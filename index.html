@@ -1750,7 +1750,7 @@
     font-weight: 500;
   }
 
-  /* 第 3 頁：Workflow for internal use (雙欄卡片化表格式排版，客戶資料區完全保留原樣) */
+  /* 第 3 頁：Workflow for Internal Use (雙欄卡片化表格式排版，客戶資料區完全保留原樣) */
   .p3-body {
     padding: 3.5mm 1mm 6mm 1mm;
     font-size: 9pt;
@@ -2555,12 +2555,12 @@
   <!-- 套用預設簽名：選擇簽名小視窗 -->
   <div id="selectPresetSigModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeSelectPresetSigModal()">
     <div class="pwd-modal-box" style="border-top-color: var(--navy); max-width: 370px;">
-      <div class="pwd-modal-title">選擇預設簽名</div>
+      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>選擇預設簽名</span>
+        <button type="button" class="btn btn-outline btn-sm" title="關閉" aria-label="關閉" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px; font-weight:800;" onclick="closeSelectPresetSigModal()">✕</button>
+      </div>
       <div class="pwd-modal-desc" style="margin-bottom:6px;">請選擇要套用至此報告的檢查人員簽名：</div>
       <div id="selectPresetSigList" class="sig-preset-list"></div>
-      <div style="display:flex; gap:8px; margin-top:14px;">
-        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeSelectPresetSigModal()">關閉</button>
-      </div>
     </div>
   </div>
 
@@ -2610,6 +2610,42 @@
     </div>
   </div>
 
+  <!-- 雲端正式完整保險庫：輸入備份標籤小視窗 -->
+  <div id="cloudVaultCreateModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeCloudVaultCreateModal()">
+    <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 370px;">
+      <div class="pwd-modal-title">🛡️ 建立雲端正式完整備份</div>
+      <div class="pwd-modal-desc" style="margin-bottom:8px;">
+        將所有<strong>客戶資料、發票、簽名及高清相片</strong>完整備份至雲端（保留最新 6 份，不會覆蓋既有紀錄）：
+      </div>
+      <input type="text" id="cloudVaultLabelInput" maxlength="40" placeholder="例如：2026年11月底月結正式備份" onkeydown="if(event.key==='Enter') confirmCreateCloudFullVault()">
+      <div id="cloudVaultCreateSummary" style="font-size:11.5px; color:#64748B; margin-top:6px;"></div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeCloudVaultCreateModal()">取消</button>
+        <button type="button" id="btnConfirmCreateCloudVault" class="btn btn-gold" style="flex:1.25;" onclick="confirmCreateCloudFullVault()">☁️ 立即封存上傳</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 雲端雙重保險庫 & 時光機還原彈窗 -->
+  <div id="cloudBackupRestoreModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeCloudBackupRestoreModal()">
+    <div class="pwd-modal-box" style="border-top-color: var(--navy); max-width: 420px; max-height: 86vh; display:flex; flex-direction:column;">
+      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>🕰️ 雲端備份保險庫與時光機</span>
+        <button type="button" class="btn btn-outline btn-sm" title="重新整理雲端備份清單" aria-label="重新整理" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px;" onclick="loadCloudBackupListsInModal()">🔄</button>
+      </div>
+      <div class="pwd-modal-desc" style="margin-bottom:8px; font-size:12px;">
+        <strong>正式保險庫</strong>：手動全庫封存備份（含相片）；<strong>自動快照</strong>：每次儲存時自動備份（最近 15 筆）。請選取時間點並點擊還原：
+      </div>
+      <div id="cloudBackupModalBody" style="overflow-y:auto; flex:1; padding-right:2px; display:flex; flex-direction:column; gap:10px; max-height:56vh;">
+        <div style="text-align:center; padding:24px 10px; color:#64748B; font-size:12.5px;">⏳ 正在讀取雲端備份清單...</div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:12px; padding-top:8px; border-top:1px solid #E2E8F0;">
+        <button type="button" class="btn btn-gold" style="flex:1.1; font-size:12px; padding:8px 8px;" onclick="closeCloudBackupRestoreModal(); openCloudVaultCreateModal();">🛡️ 新建雲端正式備份</button>
+        <button type="button" class="btn btn-outline" style="flex:0.8; font-size:12px; padding:8px 8px;" onclick="closeCloudBackupRestoreModal()">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <div id="adminPwdModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeAdminPwdModal()">
     <div class="pwd-modal-box">
       <div class="pwd-modal-title" id="pwdModalTitle">請輸入管理員密碼</div>
@@ -2638,7 +2674,7 @@
 
       <div id="invPaidDetailsFields" style="display:none; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:10px; margin-bottom:10px;">
         <div class="form-group" style="margin-bottom:9px;">
-          <label style="font-size:11.5px; color:var(--navy); font-weight:700;">繳費日期 (幾時幾日)</label>
+          <label style="font-size:11.5px; color:var(--navy); font-weight:700;">繳費日期 (DD/MM/YYYY)</label>
           <div style="position:relative; display:flex; align-items:center;">
             <input type="text" id="invPayDateText" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" style="padding-right:30px; font-weight:700; color:var(--navy);" oninput="handleInvPayDateTextInput(this)">
             <input type="date" id="invPayDatePicker" style="position:absolute; right:4px; width:28px; height:30px; opacity:0; cursor:pointer;" onchange="handleInvPayDatePicked(this.value)">
@@ -2670,10 +2706,10 @@
   <div id="paidToInspectionModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closePaidToInspectionModal()">
     <div class="pwd-modal-box" style="border-top-color: #16A34A; max-width: 360px;">
       <div class="pwd-modal-title" style="color:#15803D;">✅ 已繳費並開通房間檢查檔案</div>
-      <div class="pwd-modal-desc" id="paidToInspectionDesc" style="margin-bottom:12px;">已為客戶建立房間檢查檔案，要唔要即刻開始第 1 次檢查？</div>
+      <div class="pwd-modal-desc" id="paidToInspectionDesc" style="margin-bottom:12px;">已為客戶開通合約巡查檔案，是否立即開始第 1 次檢查？</div>
       <div style="display:flex; gap:8px; margin-top:12px;">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="closePaidToInspectionModal()">稍後再做</button>
-        <button type="button" class="btn btn-gold" style="flex:1.25;" onclick="launchInspectionFromPaidModal()">🚀 即刻開始檢查</button>
+        <button type="button" class="btn btn-gold" style="flex:1.25;" onclick="launchInspectionFromPaidModal()">🚀 立即開始巡查</button>
       </div>
     </div>
   </div>
@@ -2700,7 +2736,7 @@
         <span id="cslModalRefBadge" class="cust-ref-pill" style="margin:0; font-size:11px;">C001280</span>
       </div>
       <div class="pwd-modal-desc" style="margin-bottom:8px; font-size:12px;">
-        連結已啟用<strong>密碼鎖保護</strong>（<code>manity</code> + 客戶電話尾 6 位數字）。發送訊息時系統只會附上<strong>密碼輸入規則提示</strong>，不會直接明文顯示密碼數字，兼顧私隱安全與便利：
+        連結已設<strong>密碼保護</strong>（<code>manity</code> + 客戶電話末 6 位數字）。外發訊息僅附<strong>密碼規則提示</strong>而不顯示明文，以保障私隱：
       </div>
       <div id="cslLocalFileWarn" style="display:none; background:#FFFBEB; border:1.2px solid #F59E0B; border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:11.5px; color:#92400E; line-height:1.45;">
         💡 <strong>溫馨提示：</strong>您目前以本機檔案開啟系統。請貼上您已部署的公開網址（例如 <code>https://your-site.web.app/index.html</code>）：
@@ -2773,11 +2809,11 @@
         <!-- 步驟 1：先細閱完整發票文件 -->
         <div class="card" style="padding:12px; border-top:4px solid var(--navy);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--gold-light);">
-            <span style="font-size:14.5px; font-weight:800; color:var(--navy);">📄 第一步：請細閱發票文件內容</span>
+            <span style="font-size:14.5px; font-weight:800; color:var(--navy);">📄 第一步：核對發票文件內容</span>
             <span style="font-size:11px; font-weight:700; color:#8C6D23; background:#FAF7F0; border:1px solid #E5D4A8; padding:2px 8px; border-radius:999px;">可雙指放大檢視</span>
           </div>
           <div style="font-size:12px; color:#475569; margin-bottom:10px; line-height:1.45;">
-            請核對以下客戶資料、服務方案內容、服務期及金額明細。確認無誤後，請向下滑動至頁面底部進行電子簽署。
+            請核對以下服務內容與金額明細，確認無誤後請滑動至頁底簽署。
           </div>
           <div id="remoteInvoiceDocMount" style="width:100%; overflow-x:auto; background:#525659; padding:10px 6px; border-radius:10px; display:flex; justify-content:center;"></div>
         </div>
@@ -2791,10 +2827,10 @@
             本人已細閱並同意上述發票所列之服務內容、條款及金額：
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-            <label style="font-size:12px; color:var(--navy);">請於下方框內簽署（支援手指或觸控筆）：</label>
-            <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11.5px;" onclick="clearRemoteCustSignature()">重簽</button>
+            <label style="font-size:12px; color:var(--navy);">請於下方框內簽署：</label>
+            <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="width:30px; height:26px; padding:0; font-size:15px; font-weight:800;" onclick="clearRemoteCustSignature()">↺</button>
           </div>
-          <canvas id="remoteCustSigCanvas" class="inv-sig-canvas" style="height:130px; background:#FFFFFF;"></canvas>
+          <canvas id="remoteCustSigCanvas" class="inv-sig-canvas" style="height:185px; background:#FFFFFF;"></canvas>
           <div class="form-grid" style="margin-top:10px;">
             <div class="form-group">
               <label>客戶姓名 Name</label>
@@ -2815,21 +2851,21 @@
         </div>
 
         <!-- 完成簽署後顯示 -->
-        <div id="remoteSignedSuccessCard" class="card" style="display:none; padding:18px 14px; border-top:4px solid #16A34A; text-align:center;">
-          <div style="font-size:17.5px; font-weight:800; color:#15803D; margin-bottom:6px;">感謝您選用 Manity Property Care</div>
+        <div id="remoteSignedSuccessCard" class="card" style="display:none; padding:18px 14px; border-top:4px solid var(--gold); text-align:center;">
+          <div style="font-size:17.5px; font-weight:800; color:var(--navy); margin-bottom:6px;">感謝您選用 Manity Property Care</div>
           <div id="remoteSignedSuccessDesc" style="font-size:13px; color:#334155; line-height:1.55; margin-bottom:14px;">
             發票已完成電子簽署並安全存檔。我們將竭誠為您的物業提供貼心專業的管理服務。您可透過以下方式通知專員或下載發票副本：
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
             <button type="button" class="btn" style="background:#16A34A; color:#fff; padding:10px 8px; font-size:13px; font-weight:800;" onclick="notifyStaffViaWhatsAppAfterSign()">
-              💬 WhatsApp 通知Manity
+              💬 WhatsApp 通知 Manity
             </button>
             <button type="button" class="btn btn-gold" style="padding:10px 8px; font-size:13px; font-weight:800;" onclick="notifyStaffViaEmailAfterSign()">
-              ✉️ 電郵通知Manity
+              ✉️ 電郵通知 Manity
             </button>
           </div>
           <button type="button" id="btnRemoteDownloadPdf" class="btn btn-navy" style="width:100%; padding:11px 16px; font-size:14px;" onclick="downloadRemoteSignedInvoicePdf()">
-            📥 保存已簽署發票 (PDF)
+            📥 儲存已簽署發票 (PDF)
           </button>
         </div>
       </div>
@@ -2846,7 +2882,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v246</span>
+        <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v262</span>
         <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線中..." aria-label="雲端連線狀態">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -2860,20 +2896,43 @@
               <line x1="4" y1="17.5" x2="20" y2="17.5"/>
             </svg>
           </button>
-          <div id="homeBackupDropdown" class="cust-dropdown-menu" style="top:38px; right:0; min-width:225px; z-index:220; border:1.3px solid var(--gold-light); box-shadow:0 8px 24px rgba(15, 23, 42, 0.18);">
-            <div style="padding:7px 12px; font-size:10.5px; font-weight:800; color:var(--gold); background:#FAF7F0; border-bottom:1px solid #EFE4C8; letter-spacing:0.4px;">全庫資料備份與還原</div>
-            <button type="button" class="cust-dropdown-item" onclick="exportUnifiedExcelWorkbook(event)">
-              <span>📊</span><span>匯出統一 Excel 總檔 (.xlsx)</span>
+          <div id="homeBackupDropdown" class="cust-dropdown-menu" style="top:38px; right:0; min-width:270px; z-index:220; border:1.3px solid var(--gold-light); box-shadow:0 8px 24px rgba(15, 23, 42, 0.18);">
+            <div style="padding:6px 12px; font-size:10.5px; font-weight:800; color:var(--navy); background:#EEF2F6; border-bottom:1px solid #DCE3EC;">☁️ 雲端備份（不佔裝置空間 · 更換裝置可完整還原）</div>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openCloudVaultCreateModal(event)">
+              <span style="margin-top:1px;">🛡️</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>立即備份至雲端（含高清相片）</span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">適合月結或重要更新前使用，完整封存所有相片與資料</span>
+              </span>
             </button>
-            <button type="button" class="cust-dropdown-item" onclick="exportFullSystemJsonBackup(event)">
-              <span>💾</span><span>匯出完整系統備份 (.json)</span>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openCloudBackupRestoreModal(event)">
+              <span style="margin-top:1px;">🕰️</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>從雲端還原歷史紀錄（時光機）</span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">若不慎刪除或修改錯誤，可選取先前時間點一鍵還原</span>
+              </span>
             </button>
-            <button type="button" class="cust-dropdown-item" onclick="triggerRestoreJsonBackup(event)">
-              <span>📂</span><span>還原系統備份檔 (.json)</span>
+            <div style="padding:6px 12px; font-size:10.5px; font-weight:800; color:var(--gold); background:#FAF7F0; border-top:1px solid #EFE4C8; border-bottom:1px solid #EFE4C8;">📁 下載備份至本機裝置</div>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="exportUnifiedExcelWorkbook(event)">
+              <span style="margin-top:1px;">📊</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>下載 Excel 總表 (.xlsx)</span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">純文字與數據報表，便於電腦查閱、對帳或轉交同事</span>
+              </span>
             </button>
-            <div style="border-top:1px dashed #E2E8F0; margin:2px 0;"></div>
-            <button type="button" class="cust-dropdown-item danger" onclick="resetAllTestRecordsToC001280(event)">
-              <span>🔄</span><span>清空測試資料並由 C001280 開始</span>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="exportFullSystemJsonBackup(event)">
+              <span style="margin-top:1px;">💾</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>下載完整備份檔 (.json)</span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">將相片、簽名及所有資料打包儲存至本機，作離線備份</span>
+              </span>
+            </button>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="triggerRestoreJsonBackup(event)">
+              <span style="margin-top:1px;">📂</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>匯入本機備份檔 (.json)</span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">選取先前下載的 .json 備份檔案，一鍵還原至系統</span>
+              </span>
             </button>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -2884,8 +2943,8 @@
       <button type="button" class="btn btn-sm" id="btnBackHome" style="flex:0 0 auto; padding:6px 12px; background:#F4F6F9; color:var(--navy); border:1px solid #D5DCE4;" onclick="goHome()">← 返回主頁</button>
       <div style="margin-left:auto; display:flex; align-items:center; gap:7px;">
         <button type="button" class="topbar-action-pill lock-unlocked" id="btnTopLockToggle" onclick="toggleReportLockState()" title="點擊鎖定或解鎖編輯">🔓 編輯中</button>
-        <button type="button" class="topbar-action-pill pill-delete" id="btnTopDeletePage" onclick="deleteCurrentPeriodPage()" title="刪除此期巡查紀錄">🗑️ 刪除巡查</button>
-        <button type="button" class="topbar-action-pill pill-delete" id="btnTopDeleteInvoice" style="display:none;" onclick="deleteCurrentInvoicePage()" title="刪除此張發票紀錄">🗑️ 刪除發票</button>
+        <button type="button" class="topbar-action-pill pill-delete" id="btnTopDeletePage" onclick="deleteCurrentPeriodPage()" title="刪除此期巡查紀錄" aria-label="刪除此期巡查紀錄" style="width:28px; padding:0; font-size:13px;">🗑️</button>
+        <button type="button" class="topbar-action-pill pill-delete" id="btnTopDeleteInvoice" style="display:none; width:28px; padding:0; font-size:13px;" onclick="deleteCurrentInvoicePage()" title="刪除此張發票紀錄" aria-label="刪除此張發票紀錄">🗑️</button>
       </div>
     </div>
   </div>
@@ -2895,8 +2954,8 @@
     <div class="card" style="padding:15px 14px 13px 14px; border-top:4px solid var(--gold); background:linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%);">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div style="font-size:20.5px; font-weight:800; color:var(--navy); letter-spacing:0.2px; line-height:1.25;">Manity Property Care</div>
-        <button type="button" onclick="startNewCustomerFromHome()" title="補錄無發票舊客檔案" style="height:26px; padding:0 10px; border-radius:999px; border:1px dashed #CBD5E1; background:#F8FAFC; color:#64748B; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">
-          ＋ 補錄舊客
+        <button type="button" onclick="startNewCustomerFromHome()" title="補錄無發票既有客戶檔案" style="height:26px; padding:0 10px; border-radius:999px; border:1px dashed #CBD5E1; background:#F8FAFC; color:#64748B; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">
+          ＋ 補錄既有客戶
         </button>
       </div>
 
@@ -2938,7 +2997,7 @@
       <div id="invoiceFilterChipsBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #E2E8F0;">
         <button type="button" id="invFilterChip_all" class="btn btn-sm" style="padding:4px 10px; font-size:11px; border-radius:999px; background:var(--navy); color:#fff;" onclick="setInvoiceListFilter('all')">全部 (<span id="invFilterCnt_all">0</span>)</button>
         <button type="button" id="invFilterChip_pending_sign" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11px; border-radius:999px; color:#B45309; border-color:#FDE68A; background:#FFFBEB;" onclick="setInvoiceListFilter('pending_sign')">⏳ 待客簽署 (<span id="invFilterCnt_pending_sign">0</span>)</button>
-        <button type="button" id="invFilterChip_signed" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11px; border-radius:999px; color:#15803D; border-color:#86EFAC; background:#F0FDF4;" onclick="setInvoiceListFilter('signed')">✍️ 客已簽署 (<span id="invFilterCnt_signed">0</span>)</button>
+        <button type="button" id="invFilterChip_signed" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11px; border-radius:999px; color:#15803D; border-color:#86EFAC; background:#F0FDF4;" onclick="setInvoiceListFilter('signed')">✍️ 客戶已簽 (<span id="invFilterCnt_signed">0</span>)</button>
         <button type="button" id="invFilterChip_unpaid" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11px; border-radius:999px; color:#DC2626; border-color:#FECACA; background:#FEF2F2;" onclick="setInvoiceListFilter('unpaid')">💰 未繳費 (<span id="invFilterCnt_unpaid">0</span>)</button>
       </div>
       <div id="homeInvoiceList"></div>
@@ -3054,7 +3113,7 @@
             <div class="addr-live-preview-box">
               <div class="addr-live-preview-hdr">
                 <span>📄 列印地址即時效果預覽</span>
-                <span id="rptAddrLiveSizePill" class="addr-live-size-pill">標準字大細 (8.2pt)</span>
+                <span id="rptAddrLiveSizePill" class="addr-live-size-pill">標準字級 (8.2pt)</span>
               </div>
               <div class="addr-live-paper-sheet">
                 <span class="addr-live-paper-lbl">Address 地址 :</span>
@@ -3146,12 +3205,12 @@
         <div class="card-title">
           <span>檢查人員簽名</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; margin-bottom:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr 34px; gap:5px; margin-bottom:8px;">
           <input type="file" accept="image/*" id="sigImgInput" style="display:none;" onchange="handleSigImgUpload(event)">
-          <button type="button" class="btn btn-outline btn-sm" style="padding:7px 2px; font-size:11px;" onclick="document.getElementById('sigImgInput').click()">📷 上載簽名圖</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:7px 2px; font-size:11px;" onclick="document.getElementById('sigImgInput').click()">📷 上傳簽名圖</button>
           <button type="button" class="btn btn-navy btn-sm" style="padding:7px 2px; font-size:11px;" onclick="applyPresetSignature()">套用預設簽名</button>
           <button type="button" class="btn btn-gold btn-sm" style="padding:7px 2px; font-size:11px;" onclick="savePresetSignature()">設為預設簽名</button>
-          <button type="button" class="btn btn-outline btn-sm" style="padding:7px 2px; font-size:11px;" onclick="clearSignature()">重簽</button>
+          <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="padding:0; font-size:15px; font-weight:800;" onclick="clearSignature()">↺</button>
         </div>
         <div style="position:relative;">
           <canvas id="sigCanvas"></canvas>
@@ -3176,7 +3235,7 @@
           <span class="cat-done-badge pending" id="photoHeaderBadge"><span class="lamp-dot red"></span>0/8</span>
         </div>
         <div class="photo-status-banner pending" id="photoStatusBanner">
-          <span id="photoStatusText"><span class="lamp-dot red"></span>已上載 0 / 8 張相片（尚欠 8 張）</span>
+          <span id="photoStatusText"><span class="lamp-dot red"></span>已上傳 0 / 8 張相片（尚欠 8 張）</span>
           <span id="photoStatusSub" style="font-size:11.5px;">未完成</span>
         </div>
         <div class="photo-grid-ui" id="photoGridUI"></div>
@@ -3187,7 +3246,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: Workflow for internal use -->
+    <!-- TAB 4: Workflow for Internal Use -->
     <div class="tab-panel" id="tab3">
       <div class="card">
         <div class="card-title" style="margin-bottom:6px;">
@@ -3234,7 +3293,7 @@
             <label style="margin:0; white-space:nowrap;">Ref no. 參考編號</label>
             <div style="display:inline-flex; align-items:center; gap:5px;">
               <input type="text" id="invRefNo" readonly placeholder="C001280" style="width:104px; min-width:104px; max-width:104px; height:27px; min-height:27px; padding:0 7px; font-weight:800; font-size:12.5px; text-align:center; color:var(--navy); background:#EEF2F6; border-color:#CBD5E1; letter-spacing:0.3px;" oninput="handleInvRefNoInput(this)" onblur="handleInvRefNoInput(this)">
-              <button type="button" id="invRefNoEditBtn" onclick="toggleInvRefNoEditable()" title="手動編輯參考編號" style="height:27px; padding:0 8px; border-radius:6px; border:1px solid #CBD5E1; background:#fff; color:var(--navy); font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:3px; flex-shrink:0;">✏️ 編輯</button>
+              <button type="button" id="invRefNoEditBtn" onclick="toggleInvRefNoEditable()" title="手動編輯參考編號" aria-label="手動編輯參考編號" style="width:28px; height:27px; padding:0; border-radius:6px; border:1px solid #CBD5E1; background:#fff; color:var(--navy); font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">✏️</button>
             </div>
           </div>
           <div class="form-group full">
@@ -3283,7 +3342,7 @@
             <div class="addr-live-preview-box">
               <div class="addr-live-preview-hdr">
                 <span>📄 發票列印地址即時效果預覽</span>
-                <span id="invAddrLiveSizePill" class="addr-live-size-pill">標準字大細 (8.5pt)</span>
+                <span id="invAddrLiveSizePill" class="addr-live-size-pill">標準字級 (8.5pt)</span>
               </div>
               <div class="addr-live-paper-sheet">
                 <span class="addr-live-paper-lbl">Address 地址 :</span>
@@ -3396,7 +3455,7 @@
           <div class="form-group full" style="gap:2px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <label style="font-size:11px;">Add-on Service 增值服務</label>
-              <button type="button" id="invAddonNilBtn" onclick="setInvoiceAddonsNil()" style="height:21px; padding:0 9px; border-radius:999px; border:1.2px solid var(--navy); background:var(--navy); color:#fff; font-size:10px; font-weight:700; cursor:pointer; flex-shrink:0;">✓ Nil (不需增值)</button>
+              <button type="button" id="invAddonNilBtn" onclick="setInvoiceAddonsNil()" style="height:21px; padding:0 9px; border-radius:999px; border:1.2px solid var(--navy); background:var(--navy); color:#fff; font-size:10px; font-weight:700; cursor:pointer; flex-shrink:0;">✓ Nil (無需增值)</button>
             </div>
             <div id="invAddonCatalogContainer" class="addon-catalog-list"></div>
             <div id="invAddonSummaryPill" style="margin-top:3px; padding:4px 9px; border-radius:7px; background:#FAF7F0; border:1px solid #E5D4A8; display:flex; justify-content:space-between; align-items:center; font-size:11.5px;">
@@ -3413,7 +3472,7 @@
           <div class="form-group full" style="margin-top:2px; padding-top:6px; border-top:1px dashed #E2E8F0; gap:3px;">
             <label style="font-size:11px;">Advance Payment 預繳款項</label>
             <div id="invAdvItemCard" class="addon-item-card" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 7px; min-height:32px; gap:5px;">
-              <input type="text" id="invAdvDesc" value="Miscellaneous Fees 水電及其他雜費" placeholder="預繳款項目名稱" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 2px; font-size:11.5px; font-weight:700; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invAdvDesc" value="Utility & Miscellaneous Fees 水電及雜項預繳" placeholder="預繳款項目名稱" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 2px; font-size:11.5px; font-weight:700; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
               <div style="display:inline-flex; align-items:center; gap:1px; flex-shrink:0; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:5px; padding:0 4px; height:22px;">
                 <span style="font-size:11px; font-weight:700; color:#8C6D23;">$</span>
                 <input type="number" id="invAdvPrice" value="500" min="0" style="width:46px; height:20px; min-height:20px; border:none; background:transparent; padding:0 1px; font-size:11px; font-weight:700; color:#8C6D23; text-align:right; box-shadow:none;" oninput="handleInvoiceFieldChange()">
@@ -3488,8 +3547,8 @@
             <label style="font-size:12.5px; color:var(--navy);">1. Customer Signature 客戶簽署</label>
             <div style="display:flex; gap:5px;">
               <input type="file" accept="image/*" id="invCustSigFile" style="display:none;" onchange="handleInvSigUpload('cust', event)">
-              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11px;" onclick="document.getElementById('invCustSigFile').click()">📷 上載簽名圖</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11px;" onclick="clearInvSignature('cust')">清除</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11px;" onclick="document.getElementById('invCustSigFile').click()">📷 上傳簽名圖</button>
+              <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="width:28px; height:25px; padding:0; font-size:14px; font-weight:800;" onclick="clearInvSignature('cust')">↺</button>
             </div>
           </div>
           <canvas id="invCustSigCanvas" class="inv-sig-canvas"></canvas>
@@ -3509,19 +3568,19 @@
           <div style="margin-bottom:6px;">
             <label style="font-size:12.5px; color:var(--navy);">2. Authorized Signature 受托人簽署</label>
           </div>
-          <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; margin-bottom:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr 34px; gap:5px; margin-bottom:8px;">
             <input type="file" accept="image/*" id="invAuthSigFile" style="display:none;" onchange="handleInvSigUpload('auth', event)">
-            <button type="button" class="btn btn-outline btn-sm" style="padding:7px 2px; font-size:11px;" onclick="if(guardLockedInvoiceAction()) return; document.getElementById('invAuthSigFile').click()">📷 上載簽名圖</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:7px 2px; font-size:11px;" onclick="if(guardLockedInvoiceAction()) return; document.getElementById('invAuthSigFile').click()">📷 上傳簽名圖</button>
             <button type="button" class="btn btn-navy btn-sm" style="padding:7px 2px; font-size:11px;" onclick="applyPresetSignatureToInvoice()">套用預設簽名</button>
             <button type="button" class="btn btn-gold btn-sm" style="padding:7px 2px; font-size:11px;" onclick="savePresetSignatureFromInvoice()">設為預設簽名</button>
-            <button type="button" class="btn btn-outline btn-sm" style="padding:7px 2px; font-size:11px;" onclick="clearInvSignature('auth')">重簽</button>
+            <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="padding:0; font-size:15px; font-weight:800;" onclick="clearInvSignature('auth')">↺</button>
           </div>
           <canvas id="invAuthSigCanvas" class="inv-sig-canvas"></canvas>
           <div id="invPresetSigStatus" style="font-size:11px; color:#666; margin-top:4px; display:none;"></div>
           <div class="form-grid" style="margin-top:6px;">
             <div class="form-group">
               <label>受托人名稱</label>
-              <input type="text" id="invAuthSignName" value="Ms Namthip" placeholder="Ms Namthip" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invAuthSignName" value="Ms. Namthip" placeholder="Ms. Namthip" oninput="handleInvoiceFieldChange()">
             </div>
             <div class="form-group">
               <label>簽署日期</label>
@@ -3548,7 +3607,7 @@
           <span id="invAuditLogCountBadge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:#EEF2F6; color:var(--navy);">0 筆紀錄</span>
         </div>
         <div style="font-size:11px; color:#64748B; margin-bottom:8px; line-height:1.4;">
-          系統自動記錄每次外發連結、密碼通知、客戶解鎖閱覽及每次電子簽署（包括重簽）的完整日期與時間，供私隱及合約核對：
+          系統自動記錄每次外發連結、客戶閱覽及電子簽署之完整時間，供合約核對：
         </div>
         <div id="invAuditLogList" style="display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto;"></div>
       </div>
@@ -3581,15 +3640,15 @@
   <div id="print-preview-wrapper">
     <div class="preview-toolbar" style="flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:13px;" onclick="togglePreview(false)">← 返回</button>
-        <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:13px; color:var(--navy); border-color:#CBD5E1; background:#F8FAFC;" onclick="goHomeFromPreview()">回主頁</button>
+        <button type="button" class="btn btn-outline" title="返回編輯" aria-label="返回編輯" style="width:36px; height:34px; padding:0; font-size:16px; font-weight:800;" onclick="togglePreview(false)">←</button>
+        <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:13px; color:var(--navy); border-color:#CBD5E1; background:#F8FAFC;" onclick="goHomeFromPreview()">返回主頁</button>
       </div>
       <button type="button" id="toolbarExportBtn" class="btn btn-navy" style="padding:8px 14px; font-size:13px;" onclick="exportReportPDF()">列印 / 匯出 PDF</button>
       <div id="mobilePdfReadyBar" style="display:none; width:100%; margin-top:4px; padding-top:8px; border-top:1px dashed #CBD5E1; align-items:center; justify-content:space-between; gap:8px;">
         <span id="mobilePdfReadyText" style="font-size:12px; font-weight:700; color:#15803D;">✓ PDF 已生成就緒</span>
         <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-gold" style="padding:6px 11px; font-size:12px;" onclick="shareCachedMobilePdf()">📤 分享 (WhatsApp / 電郵)</button>
-          <button type="button" class="btn btn-outline" style="padding:6px 11px; font-size:12px;" onclick="downloadCachedMobilePdf()">📥 儲存 PDF</button>
+          <button type="button" class="btn btn-gold" style="padding:6px 11px; font-size:12px;" title="分享 PDF (WhatsApp / 電郵)" onclick="shareCachedMobilePdf()">📤 分享</button>
+          <button type="button" class="btn btn-outline" style="padding:6px 11px; font-size:12px;" title="儲存 PDF 檔案" onclick="downloadCachedMobilePdf()">📥 儲存</button>
         </div>
       </div>
     </div>
@@ -3608,7 +3667,7 @@
           <div class="inv-a4-thead">
             <div>Item Description 項目名稱</div>
             <div>Quantity 數量</div>
-            <div>Unit Price 價格</div>
+            <div>Unit Price 單價</div>
             <div>Total 合計</div>
           </div>
           <div class="inv-a4-tbody" id="invA4TableBody"></div>
@@ -3616,8 +3675,8 @@
         <div class="inv-a4-sign-area" id="invA4SignArea"></div>
         <div class="inv-a4-footer-pay">
           <div><strong>Accepted Payment Method 繳費方法</strong></div>
-          <div>Hong Kong: FPS, Cash / Thailand: PromptPay, Cash (according to the exchange rate at that time)</div>
-          <div><strong>Contact Number 聯絡號碼:</strong> +852 5335 3053 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Email 電郵:</strong> manity.propertycare@gmail.com</div>
+          <div>Hong Kong: FPS, Cash / Thailand: PromptPay, Cash (at prevailing exchange rate)</div>
+          <div><strong>Contact No. 聯絡電話:</strong> +852 5335 3053 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Email 電郵:</strong> manity.propertycare@gmail.com</div>
         </div>
       </div>
     </div>
@@ -3684,7 +3743,7 @@
     <div class="a4-page" id="a4-page-3">
       <div class="rpt-header" id="hdr-p3"></div>
       <div class="meta-grid" id="meta-p3"></div>
-      <div class="navy-bar">Workflow for internal use</div>
+      <div class="navy-bar">Workflow for Internal Use</div>
       <div class="p3-body" id="p3WorkflowBody"></div>
       <div class="page-num-red">3</div>
     </div>
@@ -4249,25 +4308,25 @@ const WORKFLOW_GROUPS = [
       { id: "wf_b2", label: "關燈" },
       { id: "wf_b3", label: "露台玻璃門鎖好" },
       { id: "wf_b4", label: "所有窗 關好" },
-      { id: "wf_b5", label: "窗簾遮好" }
+      { id: "wf_b5", label: "窗簾已拉合" }
     ]
   },
   {
     header: "電：",
     items: [
-      { id: "wf_e1", label: "所有插蘇已移除" },
+      { id: "wf_e1", label: "所有插頭已拔除" },
       { id: "wf_e2", labelPrefix: "睡房 總共", numId: "wf_e2_num", labelSuffix: " 個 已移除" },
       { id: "wf_e3", labelPrefix: "大廳 總共", numId: "wf_e3_num", labelSuffix: " 個 已移除" },
       { id: "wf_e4", label: "洗衣機 已移除" },
       { id: "wf_e5", label: "雪櫃 已移除" },
       { id: "wf_e6", label: "冷氣 已關閉" },
-      { id: "wf_e7", label: "燈制 ：露台，睡房，大廳，廁所" }
+      { id: "wf_e7", label: "燈掣 ：露台、睡房、大廳、廁所" }
     ]
   },
   {
     header: "水：",
     items: [
-      { id: "wf_w1", labelPrefix: "水制 總共", numId: "wf_w1_num", labelSuffix: " 個 已關" },
+      { id: "wf_w1", labelPrefix: "水掣 總共", numId: "wf_w1_num", labelSuffix: " 個 已關" },
       { id: "wf_w2", label: "所有去水位遮蓋" }
     ]
   },
@@ -4279,11 +4338,11 @@ const WORKFLOW_GROUPS = [
       { id: "wf_t3", label: "廁所門 關上" }
     ]
   },
-  { items: [{ id: "wf_mcb", label: "電箱總制 已關閉" }] },
+  { items: [{ id: "wf_mcb", label: "電箱總掣 已關閉" }] },
   {
     items: [
       { id: "wf_k1", label: "大門已鎖" },
-      { id: "wf_k2", label: "Conder 匙卡,郵箱匙 ,門匙 在手保管好" }
+      { id: "wf_k2", label: "Condo 匙卡、郵箱匙及門匙妥善保管" }
     ]
   }
 ];
@@ -4561,6 +4620,12 @@ function applyReportLockUI() {
   const editor = document.getElementById("editorContainer");
   if (editor) {
     const controls = editor.querySelectorAll("input, select, textarea");
+    const compactBtns = editor.querySelectorAll(".btn-compact");
+    compactBtns.forEach(cb => {
+      cb.disabled = !!isReportLocked;
+      cb.style.opacity = isReportLocked ? "0.45" : "1";
+      cb.style.pointerEvents = isReportLocked ? "none" : "auto";
+    });
     controls.forEach(el => {
       if (el.id === "homeSearchInput") return;
       el.disabled = !!isReportLocked;
@@ -4670,9 +4735,15 @@ function saveWorkflowTab() {
   performAutoSave();
   updateLastEditedBannerUI();
   showToast("✓ 已儲存離場核對（退出後將自動鎖定）");
+  {
+    const ref = (document.getElementById("refNo")?.value || "").trim();
+    const inspNo = (document.getElementById("inspNo")?.value || "").trim();
+    scheduleCloudAutoBackupSnapshot(ref ? `完成第 ${inspNo || 1} 期離場核對 [${ref}]` : "完成離場核對");
+  }
 }
 
-function showToast(msg) {
+function showToast(msg, forceInRemote = false) {
+  if (window._isClientRemoteSignMode && !forceInRemote && !/^⚠️|^✅|^📥|^💬|^✉️/.test(String(msg || ""))) return;
   const el = document.getElementById("toastMsg");
   el.textContent = msg;
   el.style.display = "block";
@@ -5042,6 +5113,7 @@ function performAutoSave() {
       setCustomers(db);
       syncCustomerToCloud(db[ref]);
       refreshCustomerDropdown(ref);
+  if (!silentToast) scheduleCloudAutoBackupSnapshot(`儲存客戶檔案 [${ref}]`);
     }
 
 
@@ -5184,50 +5256,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderHomeCustomerList();
   updateCustomerFieldHighlights();
 
-  // 強制初次升級至 v222 時重設測試編號基準，確保第一個參考編號由 C001280 開始
-  const MIGRATION_FLAG_V222 = "manity_force_c001280_v222_done";
-  let shouldPurgeCloudTestOnce = false;
-  try {
-    if (!localStorage.getItem(MIGRATION_FLAG_V222)) {
-      localStorage.removeItem("manity_customers");
-      localStorage.removeItem("manity_reports_history");
-      localStorage.removeItem(INVOICES_STORAGE_KEY);
-      localStorage.removeItem("manity_active_draft_v1");
-      localStorage.removeItem("manity_autosave_draft");
-      localStorage.setItem(MIGRATION_FLAG_V222, "1");
-      shouldPurgeCloudTestOnce = true;
-    }
-  } catch (e) {}
-
   // 自動恢復上次未關閉/未完成的即時儲存進度
   restoreAutoSavedDraft();
 
-  // 啟動 Firebase 雲端即時同步（若為初次升級則同步清理舊測試編號，確保由 C001280 順延）
-  if (shouldPurgeCloudTestOnce) {
-    (async () => {
-      try {
-        if (typeof firebase !== "undefined") {
-          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-          const tmpDb = firebase.firestore();
-          const cols = ["customers", "reports", "report_photos", "invoices"];
-          for (const colName of cols) {
-            try {
-              const snap = await tmpDb.collection(colName).get();
-              const tasks = [];
-              snap.forEach(doc => tasks.push(doc.ref.delete().catch(() => {})));
-              if (tasks.length > 0) await Promise.all(tasks);
-            } catch (err) {}
-          }
-        }
-      } catch (e) {}
-      initFirebaseRealtimeSync();
-      if (typeof refreshCustomerDropdown === "function") refreshCustomerDropdown();
-      if (typeof renderHomeCustomerList === "function") renderHomeCustomerList();
-      if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
-    })();
-  } else {
-    initFirebaseRealtimeSync();
-  }
+  // 直接啟動 Firebase 雲端即時同步（絕不自動清除本機或雲端資料）
+  initFirebaseRealtimeSync();
 
   // 監聽整個編輯區所有輸入與變更事件，觸發即時儲存
   if (editorEl) {
@@ -5319,7 +5352,7 @@ function purgeAllCustomersPrompt() {
   }
   requireAdminPwd(
     "清空所有客戶檔案驗證",
-    `確定要一次過永久刪除目前全部 ${count} 個客戶檔案及紀錄嗎？請輸入管理員密碼確認：`,
+    `確定要一次性永久刪除目前全部 ${count} 個客戶檔案及紀錄嗎？請輸入管理員密碼確認：`,
     () => {
       _activeCustomerKey = "";
       setCustomers({});
@@ -5815,7 +5848,7 @@ function renderHomeCustomerList() {
     listEl.innerHTML = `
       <div style="text-align:center; padding:24px 12px; color:#777; font-size:13px; background:#F9FAFB; border-radius:10px;">
         ${allCustomers.length === 0
-          ? "暫無房間檢查檔案。<br>請先點擊上方 <b>「🧾 新客戶登記 / 開立發票」</b> 開單簽約（或按右上角 <b>「＋ 補錄舊客」</b>）。"
+          ? "暫無房間檢查檔案。<br>請先點擊上方 <b>「🧾 新客戶登記 / 開立發票」</b> 開單簽約（或按右上角 <b>「＋ 補錄既有客戶」</b>）。"
           : "找不到符合搜尋條件的客戶檔案。"}
       </div>`;
     return;
@@ -5851,7 +5884,7 @@ function renderHomeCustomerList() {
             </button>`;
         } else {
           slotsHtml += `
-            <div class="period-slot-btn empty${extraCls}"${extraAttr} title="未檢查（請按右下角「＋ 開始巡查」建立報告）${isExtraSlot ? `（額外增加 +${extraNth}）` : ''}">
+            <div class="period-slot-btn empty${extraCls}"${extraAttr} title="未檢查（請點擊右下角「＋ 開始巡查」建立報告）${isExtraSlot ? `（額外增加 +${extraNth}）` : ''}">
               <span>${i}</span>
               <span class="slot-sub">待查</span>
             </div>`;
@@ -6354,7 +6387,7 @@ function clearCurrentTabInputs(scope) {
     if (descEl) descEl.textContent = "此操作僅清空本分頁的輸入內容，不會影響客戶資料及其他分頁。確定清除？";
   } else if (_pendingClearTabScope === "photos") {
     if (titleEl) titleEl.textContent = "確認清除「現場相片」？";
-    if (descEl) descEl.textContent = "此操作僅清空本分頁的已上載相片及說明，不會影響客戶資料及其他分頁。確定清除？";
+    if (descEl) descEl.textContent = "此操作僅清空本分頁的已上傳相片及說明，不會影響客戶資料及其他分頁。確定清除？";
   } else if (_pendingClearTabScope === "workflow") {
     if (titleEl) titleEl.textContent = "確認清除「離場核對」？";
     if (descEl) descEl.textContent = "此操作僅清空本分頁的勾選項目及數量，不會影響客戶資料及其他分頁。確定清除？";
@@ -6458,7 +6491,7 @@ function executeClearAllFormInputs() {
     const otherDesc = document.getElementById("invOtherDesc");
     const otherAmt = document.getElementById("invOtherAmount");
     const curEl = document.getElementById("invCurrency");
-    if (advDesc) advDesc.value = "Miscellaneous Fees 水電及其他雜費";
+    if (advDesc) advDesc.value = "Utility & Miscellaneous Fees 水電及雜項預繳";
     if (advQty) advQty.value = "1";
     if (advPrice) advPrice.value = "500";
     if (otherDesc) otherDesc.value = "";
@@ -6879,6 +6912,10 @@ function handleCustPhoneBlur(el) {
 }
 
 function openHeaderVisitDatePicker(e) {
+  if (isReportLocked) {
+    showToast("🔒 此報告已鎖定，請先按上方「🔒 已鎖定」解鎖後再修改");
+    return;
+  }
   const inp = document.getElementById("inspDate");
   if (!inp) return;
   if (typeof inp.showPicker === "function") {
@@ -7420,7 +7457,7 @@ function jumpToFirstIncompletePhoto() {
     }
     return;
   }
-  showToast("✓ 8 張現場相片已全部上載！");
+  showToast("✓ 8 張現場相片已全部上傳！");
 }
 
 function jumpToFirstIncompleteWorkflow() {
@@ -7468,13 +7505,13 @@ function updatePhotoStatusUI() {
   if (banner && statusText && statusSub) {
     banner.className = "photo-status-banner " + (isAllDone ? "done" : "pending");
     if (uploadedCount === total) {
-      statusText.innerHTML = `<span class="lamp-dot green"></span>已上載 8 / 8 張相片`;
+      statusText.innerHTML = `<span class="lamp-dot green"></span>已上傳 8 / 8 張相片`;
       statusSub.textContent = "已完成";
     } else if (photosConfirmed) {
-      statusText.innerHTML = `<span class="lamp-dot green"></span>已確認進度：已上載 ${uploadedCount} / 8 張`;
+      statusText.innerHTML = `<span class="lamp-dot green"></span>已確認進度：已上傳 ${uploadedCount} / 8 張`;
       statusSub.textContent = "已確認";
     } else {
-      statusText.innerHTML = `<span class="lamp-dot red"></span>已上載 ${uploadedCount} / 8 張（尚欠 ${remaining} 張）`;
+      statusText.innerHTML = `<span class="lamp-dot red"></span>已上傳 ${uploadedCount} / 8 張（尚欠 ${remaining} 張）`;
       statusSub.textContent = "未完成";
     }
   }
@@ -7506,7 +7543,7 @@ function renderPhotoUI() {
       </div>
       <div class="photo-placeholder" id="ph-${idx}" style="display:${hasImg ? 'none' : 'flex'};" onclick="document.getElementById('fileInput-${idx}').click()">
         <span style="font-size:22px;">📷</span>
-        <span>點擊拍攝 / 上載相片</span>
+        <span>點擊拍攝 / 上傳相片</span>
       </div>
       <input type="text" id="cap-${idx}" value="${(item && item.caption) ? item.caption.replace(/"/g, '&quot;') : ''}" placeholder="相片說明 (選填)" style="font-size:12px; padding:5px 7px;" oninput="photosState[${idx}].caption=this.value">
     </div>`;
@@ -7822,7 +7859,7 @@ function goToChecklistStep() {
       updateCustomerFieldHighlights();
       showStepIncompletePrompt(
         "✉️ 電郵地址不可包含空格",
-        `• <strong>Email 客戶電郵</strong>目前包含空格（<code>${escapeHtmlSafe(rawRptEmail)}</code>），請移除空格後再過版。`,
+        `• <strong>Email 客戶電郵</strong>目前包含空格（<code>${escapeHtmlSafe(rawRptEmail)}</code>），請移除空格後再繼續下一步。`,
         () => {
           const el = document.getElementById("custEmail");
           if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); }
@@ -7838,7 +7875,7 @@ function goToChecklistStep() {
     if (rptSubIssue) {
       showStepIncompletePrompt(
         "⚠️ 單位／樓層／座數包含異常或重複標點",
-        `• <strong>${escapeHtmlSafe(rptSubIssue.fieldLabel)}</strong> 偵測到「<code>${escapeHtmlSafe(rptSubIssue.badSym)}</code>」，請修正後再過版。`,
+        `• <strong>${escapeHtmlSafe(rptSubIssue.fieldLabel)}</strong> 偵測到「<code>${escapeHtmlSafe(rptSubIssue.badSym)}</code>」，請修正後再繼續下一步。`,
         () => {
           const targetId = rptSubIssue.fieldLabel.startsWith("Unit") ? "roomNo" : (rptSubIssue.fieldLabel.startsWith("Floor") ? "floorNo" : "blockNo");
           const el = document.getElementById(targetId);
@@ -7853,8 +7890,8 @@ function goToChecklistStep() {
       if (typeof _skippedAddrProofreadKeys !== "undefined") _skippedAddrProofreadKeys.rpt.clear();
   updateRptAddressLivePreviewBox();
       showStepIncompletePrompt(
-        "⚠️ 地址尚有異常符號或大細楷錯亂",
-        `• <strong>Address 地址</strong>偵測到「${escapeHtmlSafe(rptAddrBlocking[0].label)}」，請喺預覽框逐項按「更正此項」後再過版。`,
+        "⚠️ 地址尚有異常符號或大小寫格式錯誤",
+        `• <strong>Address 地址</strong>偵測到「${escapeHtmlSafe(rptAddrBlocking[0].label)}」，請於預覽框逐項點擊「更正此項」後再繼續下一步。`,
         () => {
           const el = document.getElementById("address");
           if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); }
@@ -7942,7 +7979,7 @@ function loadCustomer(ref, overrideInspNo = null) {
     snEl.value = carriedSpecialNotes;
     handleSpecialNotesInput(snEl);
   }
-  // 新開單必須重新按一次「儲存注意事項」及「儲存備註」確認，方可過版
+  // 新開單必須重新按一次「儲存注意事項」及「儲存備註」確認，方可繼續下一步
   notesSaved = false;
   specialNotesSaved = false;
   updateNotesAndSpecialStatusUI();
@@ -8012,6 +8049,7 @@ function saveChecklistAndNotes(silent = false) {
   if (!silent) {
     const ref = (document.getElementById("refNo")?.value || "").trim();
     showToast(ref ? `✓ 已儲存 [${ref}] 備註！` : "✓ 已儲存備註！");
+    scheduleCloudAutoBackupSnapshot(ref ? `儲存檢查清單/備註 [${ref}]` : "儲存檢查清單/備註");
   }
 }
 
@@ -8032,6 +8070,7 @@ function saveSpecialNotes(silent = false) {
   performAutoSave();
   if (!silent) {
     showToast(ref ? `✓ 已儲存 [${ref}] 注意事項（日後報告將自動沿用）！` : "✓ 已儲存注意事項！");
+    scheduleCloudAutoBackupSnapshot(ref ? `儲存注意事項 [${ref}]` : "儲存注意事項");
   }
 }
 
@@ -8064,10 +8103,10 @@ function goToPhotosStep() {
       parts.push(`<div style="margin-top:${parts.length > 0 ? '6px' : '0'};"><b>• 尚未點擊「儲存備註」按鈕確認</b></div>`);
     }
     if (missingSpecialNotesSave) {
-      parts.push(`<div style="margin-top:${parts.length > 0 ? '6px' : '0'};"><b>• 必須點擊一次「儲存注意事項」按鈕確認，方可過版</b></div>`);
+      parts.push(`<div style="margin-top:${parts.length > 0 ? '6px' : '0'};"><b>• 必須點擊一次「儲存注意事項」按鈕確認，方可繼續下一步</b></div>`);
     }
     if (missingSig) {
-      parts.push(`<div style="margin-top:${parts.length > 0 ? '6px' : '0'};"><b>• 尚未填寫或上載「檢查人員簽名」</b></div>`);
+      parts.push(`<div style="margin-top:${parts.length > 0 ? '6px' : '0'};"><b>• 尚未填寫或上傳「檢查人員簽名」</b></div>`);
     }
     showStepIncompletePrompt(
       "⚠️ 第 2 步「檢查清單、注意事項及簽名」尚未完成",
@@ -8096,7 +8135,9 @@ function savePhotosTab(silent = false) {
   performAutoSave();
   if (!silent) {
     const uploadedCount = photosState.filter(p => !!(p && p.img)).length;
+    const ref = (document.getElementById("refNo")?.value || "").trim();
     showToast(`✓ 已儲存相片紀錄 (${uploadedCount}/8 張)！`);
+    scheduleCloudAutoBackupSnapshot(ref ? `儲存現場相片 [${ref}] (${uploadedCount}/8)` : "儲存現場相片");
   }
 }
 
@@ -8135,8 +8176,8 @@ function goToWorkflowStep() {
     };
 
     titleEl.textContent = `⚠️ 第 3 步「現場相片」尚欠 ${missingNums.length} 張`;
-    descEl.textContent = "目前尚未上載滿 8 張相片，請選擇返回補齊或繼續下一步：";
-    detailsEl.innerHTML = `• 已上載 ${8 - missingNums.length} / 8 張相片<br>• 尚欠第 ${missingNums.join("、")} 格相片`;
+    descEl.textContent = "目前尚未上傳滿 8 張相片，請選擇返回補齊或繼續下一步：";
+    detailsEl.innerHTML = `• 已上傳 ${8 - missingNums.length} / 8 張相片<br>• 尚欠第 ${missingNums.join("、")} 格相片`;
     btnWrap.innerHTML = `
       <button type="button" class="btn btn-navy" style="flex:1;" id="photoPromptBackBtn">返回補齊相片</button>
       <button type="button" class="btn btn-outline" style="flex:1; color:#B45309; border-color:#F59E0B;" id="photoPromptNextBtn">仍然繼續下一步 →</button>
@@ -8344,7 +8385,7 @@ function savePresetSignature() {
   if (guardLockedEditAction()) return;
   _presetSigTargetContext = "report";
   if (!sigDataUrl) {
-    showToast("請先手寫簽名或上載簽名圖像！");
+    showToast("請先手寫簽名或上傳簽名圖像！");
     return;
   }
   const prevImg = document.getElementById("savePresetSigPreviewImg");
@@ -8374,7 +8415,7 @@ let _presetSigTargetContext = "report";
 function savePresetSignatureFromInvoice() {
   if (guardLockedInvoiceAction()) return;
   if (!_invAuthSigDataUrl) {
-    showToast("請先手寫簽名或上載簽名圖像！");
+    showToast("請先手寫簽名或上傳簽名圖像！");
     return;
   }
   _presetSigTargetContext = "invoice";
@@ -8386,7 +8427,7 @@ function savePresetSignatureFromInvoice() {
   if (input) {
     const existingCount = getPresetSignatureList().length;
     input.value = "";
-    input.placeholder = `例如：受托人 ${existingCount + 1} / Ms Namthip`;
+    input.placeholder = `例如：受托人 ${existingCount + 1} / Ms. Namthip`;
   }
   const modal = document.getElementById("savePresetSigModal");
   if (modal) {
@@ -8428,7 +8469,7 @@ function confirmSavePresetSignature() {
   closeSavePresetSigModal();
 
   const stEl = document.getElementById(_presetSigTargetContext === "invoice" ? "invPresetSigStatus" : "presetSigStatus");
-  if (stEl) stEl.textContent = `✓ 已儲存預設簽名「${sigName}」（共 ${list.length} 個預設簽名可隨時揀選）`;
+  if (stEl) stEl.textContent = `✓ 已儲存預設簽名「${sigName}」（共 ${list.length} 個預設簽名可供選用）`;
   showToast(`✓ 已儲存預設簽名「${sigName}」！`);
 }
 
@@ -8443,7 +8484,7 @@ function loadSavedPresetSignature(silent = false) {
     }
     if (!silent) showToast(chosen.name ? `已套用預設簽名「${chosen.name}」！` : "已自動套用簽名！");
   } else if (!silent) {
-    showToast("尚未設定預設簽名，請先簽名或上載圖檔");
+    showToast("尚未設定預設簽名，請先簽名或上傳圖檔");
   }
 }
 
@@ -8452,7 +8493,7 @@ function applyPresetSignature() {
   _presetSigTargetContext = "report";
   const list = getPresetSignatureList();
   if (list.length === 0) {
-    showToast("尚未設定預設簽名，請先簽名或上載圖檔後點擊「設為預設簽名」。");
+    showToast("尚未設定預設簽名，請先簽名或上傳圖檔後點擊「設為預設簽名」。");
     return;
   }
   renderSelectPresetSigList();
@@ -8806,7 +8847,7 @@ function getIncompleteWarnings() {
     if (!p || !p.img) missingPhotoNums.push(`#${idx + 1}`);
   });
   if (missingPhotoNums.length > 0) {
-    warnings.push(`<div style="margin-top:6px;"><b>🔴 第 2 頁現場相片未完成（已上載 ${8 - missingPhotoNums.length}/8 張）：</b><br>• 尚欠第 ${missingPhotoNums.join("、")} 格相片</div>`);
+    warnings.push(`<div style="margin-top:6px;"><b>🔴 第 2 頁現場相片未完成（已上傳 ${8 - missingPhotoNums.length}/8 張）：</b><br>• 尚欠第 ${missingPhotoNums.join("、")} 格相片</div>`);
   }
 
   return warnings;
@@ -8834,7 +8875,7 @@ function buildExportPdfFilename() {
     ref = "C000";
   }
   // 清除檔案系統不允許的斜線等字元
-  ref = ref.replace(/[\\/:*?"<>|]/g, "-");
+  ref = ref.replace(/[\\/:*?"<>|\s]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
   const inspNoNum = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
   const progVal = document.getElementById("program")?.value || "";
@@ -8917,8 +8958,8 @@ function fitA4PreviewToScreen(resetZoom = false) {
   });
 }
 
-function buildInvoiceExportFilename() {
-  const data = collectCurrentInvoiceData();
+function buildInvoiceExportFilename(overrideData = null) {
+  const data = overrideData || collectCurrentInvoiceData();
   let ref = (data.refNo || "").trim();
   if (ref && !/^c/i.test(ref)) {
     ref = "C" + ref;
@@ -8927,9 +8968,8 @@ function buildInvoiceExportFilename() {
   } else {
     ref = "C000";
   }
-  ref = ref.replace(/[\\/:*?"<>|]/g, "-");
+  ref = ref.replace(/[\\/:*?"<>|\s]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
-  const fullName = [data.custTitle, data.custName].filter(Boolean).join("_").replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "") || "Client";
   const rawDate = (data.invDate || "").trim();
   let datePart = "";
   if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
@@ -8940,7 +8980,13 @@ function buildInvoiceExportFilename() {
   } else {
     datePart = new Date().toISOString().slice(0, 10).replace(/-/g, "");
   }
-  return `${ref}_${fullName}_${datePart}_Invoice`;
+
+  const hasCustSigned = Boolean(
+    data.clientSignedRemote ||
+    (data.custSigDataUrl && String(data.custSigDataUrl).trim())
+  );
+  const statusTag = hasCustSigned ? "Signed" : "Unsigned";
+  return `${ref}_Invoice_${datePart}_${statusTag}`;
 }
 
 function resetA4PreviewScaleForPrint() {
@@ -9700,7 +9746,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
 
   }
 
-  // ================= PAGE 3: Workflow for internal use（如已勾選或僅列印第 3 頁） =================
+  // ================= PAGE 3: Workflow for Internal Use（如已勾選或僅列印第 3 頁） =================
   if (onlyPage3 || showP3) {
     if (!onlyPage3) {
       doc.addPage();
@@ -9712,7 +9758,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(255, 255, 255);
-    doc.text("Workflow for internal use", marginL + 3, 57.0);
+    doc.text("Workflow for Internal Use", marginL + 3, 57.0);
 
     const drawWfCardPdf = (x, y, w, title, items) => {
       const hdrH = 6.2;
@@ -9867,7 +9913,7 @@ async function exportReportPDF() {
             return;
           }
           // iPhone Safari 若因非同步生成超過系統即時手勢時限，會出現綠色快捷列，點一下「📤 分享」即可即時彈出原生分享窗
-          showToast("✓ PDF 已生成！請點上方「📤 分享」或「📥 儲存 PDF」");
+          showToast("✓ PDF 已生成！請點擊上方「📤 分享」或「📥 儲存 PDF」");
           return;
         }
       }
@@ -10064,24 +10110,126 @@ function exportUnifiedExcelWorkbook(e) {
 
   const db = getCustomers();
   const hist = getReportsHistory();
+  const invDb = typeof getInvoicesDb === "function" ? getInvoicesDb() : {};
+
   const allRefs = new Set([...Object.keys(db), ...Object.keys(hist)]);
   const sortedRefs = Array.from(allRefs).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-  if (sortedRefs.length === 0) {
-    showToast("⚠️ 暫無客戶報告紀錄可供匯出");
+  const sortedInvKeys = Object.keys(invDb).sort((a, b) => {
+    const refA = (invDb[a]?.refNo || a || "").trim();
+    const refB = (invDb[b]?.refNo || b || "").trim();
+    return refA.localeCompare(refB, undefined, { numeric: true });
+  });
+
+  if (sortedRefs.length === 0 && sortedInvKeys.length === 0) {
+    showToast("⚠️ 暫無客戶報告或發票紀錄可供匯出");
     return;
   }
 
   const wb = XLSX.utils.book_new();
   const usedSheetNames = new Set();
 
-  const summarySheetName = sanitizeExcelSheetName("客戶總覽目錄", usedSheetNames);
+  // ---------------- 分頁 1：客戶巡查總覽目錄 ----------------
+  const summarySheetName = sanitizeExcelSheetName("客戶巡查總覽目錄", usedSheetNames);
   const summaryRows = [
     ["Manity Property Care — 客戶巡查報告統一總覽表"],
-    [`匯出日期：${new Date().toLocaleString("zh-HK")}`, `總客戶數：${sortedRefs.length} 位`],
+    [`匯出日期：${new Date().toLocaleString("zh-HK")}`, `巡查客戶數：${sortedRefs.length} 位`, `發票總數：${sortedInvKeys.length} 張`],
     [],
-    ["分頁名稱", "參考編號 (Ref no.)", "客戶姓名", "聯絡電話", "電郵", "單位/樓層", "地址", "服務方案 (Program)", "服務期 (Period)", "已完成期數", "總期數"]
+    ["分頁名稱", "參考編號 (Ref no.)", "客戶姓名", "聯絡電話", "電郵", "單位 / 樓層 / 座數", "物業地址", "服務方案 (Program)", "服務期 (Period)", "已完成期數", "總期數"]
   ];
+
+  // ---------------- 分頁 2：發票及收款總表 ----------------
+  const invoiceSheetName = sanitizeExcelSheetName("發票及收款總表", usedSheetNames);
+  const invoiceRows = [
+    ["Manity Property Care — 發票、電子簽署及收款總覽表"],
+    [`匯出日期：${new Date().toLocaleString("zh-HK")}`, `發票總數：${sortedInvKeys.length} 張`],
+    [],
+    [
+      "參考編號 (Ref no.)",
+      "發票日期",
+      "客戶姓名",
+      "聯絡電話",
+      "客戶電郵",
+      "單位 / 樓層 / 座數",
+      "物業地址",
+      "服務套餐 (Package)",
+      "服務期 (Service Period)",
+      "年期",
+      "套餐費用",
+      "增值服務項目",
+      "增值服務費",
+      "預繳款項",
+      "其他 / 折扣",
+      "應付總額",
+      "客戶簽署狀態",
+      "客戶簽署日期",
+      "受托人簽署",
+      "繳費狀態",
+      "繳費日期",
+      "付款方式",
+      "開通檢查檔案",
+      "發件人 (Issuer)",
+      "最後更新時間"
+    ]
+  ];
+
+  sortedInvKeys.forEach(k => {
+    const inv = invDb[k] || {};
+    const cur = inv.currency || "HKD";
+    const fullName = typeof getFormattedCustomerName === "function"
+      ? getFormattedCustomerName(inv.custTitle, inv.custName)
+      : `${inv.custTitle || ""} ${inv.custName || ""}`.trim();
+    const unitFloorBlock = [inv.roomNo, inv.floorNo, inv.blockNo].filter(Boolean).join(" / ");
+    const pkgLabel = (typeof INVOICE_PACKAGES !== "undefined" && INVOICE_PACKAGES[inv.pkgKey])
+      ? `${INVOICE_PACKAGES[inv.pkgKey].enTitle} ${INVOICE_PACKAGES[inv.pkgKey].zhTitle}`
+      : (inv.pkgKey || "");
+
+    const yearsVal = parseFloat(inv.pkgYears) || parseFloat(inv.pkgQty) || 1;
+    const pkgFee = Number(inv.pkgTotal ?? ((Number(inv.pkgPrice) || 0) * yearsVal)) || 0;
+    const addonFee = Number(inv.addonTotal) || 0;
+    const advFee = Number(inv.advTotal ?? ((Number(inv.advPrice) || 0) * (Number(inv.advQty) || 0))) || 0;
+    const otherFee = Number(inv.otherAmount) || 0;
+    const grandTotal = Number(inv.grandTotal ?? (pkgFee + addonFee + advFee + otherFee)) || 0;
+
+    let addonSummary = "Nil";
+    if (Array.isArray(inv.addonItems) && inv.addonItems.length > 0) {
+      addonSummary = inv.addonItems.map(it => `${it.enTitle || it.zhTitle || it.key} x${it.qty || 1}`).join("; ");
+    } else if (inv.addonDesc && inv.addonDesc !== "Nil") {
+      addonSummary = inv.addonDesc;
+    }
+
+    const isCustSigned = Boolean(inv.clientSignedRemote || (inv.custSigDataUrl && String(inv.custSigDataUrl).trim()));
+    const isAuthSigned = Boolean(inv.authSigDataUrl && String(inv.authSigDataUrl).trim());
+    const isPaid = inv.paymentStatus === "paid";
+
+    invoiceRows.push([
+      inv.refNo || k,
+      inv.invDate || "",
+      fullName,
+      inv.custPhone || "",
+      inv.custEmail || "",
+      unitFloorBlock,
+      inv.address || "",
+      pkgLabel,
+      inv.period || "",
+      `${yearsVal} 年`,
+      `${pkgFee} ${cur}`,
+      addonSummary,
+      `${addonFee} ${cur}`,
+      `${advFee} ${cur}`,
+      `${otherFee} ${cur}`,
+      `${grandTotal} ${cur}`,
+      isCustSigned ? "✓ 已電子簽署" : "⏳ 待客戶簽署",
+      inv.custSignDate || "",
+      isAuthSigned ? `✓ 已簽署 (${inv.authSignName || "Ms. Namthip"})` : "未簽署",
+      isPaid ? "✅ 已繳費" : "⏳ 未繳費",
+      isPaid ? (inv.paymentDate || "") : "",
+      isPaid ? (inv.paymentMethod || "") : "",
+      inv.reportCreated ? "✓ 已開通" : "未開通",
+      inv.issuer || "",
+      inv.updatedAt || ""
+    ]);
+  });
 
   const customerSheetPayloads = [];
 
@@ -10100,7 +10248,7 @@ function exportUnifiedExcelWorkbook(e) {
     const fullName = typeof getFormattedCustomerName === "function"
       ? getFormattedCustomerName(c.custTitle, c.custName)
       : `${c.custTitle || ""} ${c.custName || ""}`.trim();
-    const unitFloor = [c.roomNo, c.floorNo].filter(Boolean).join(" / ");
+    const unitFloorBlock = [c.roomNo, c.floorNo, c.blockNo].filter(Boolean).join(" / ");
 
     summaryRows.push([
       sheetName,
@@ -10108,7 +10256,7 @@ function exportUnifiedExcelWorkbook(e) {
       fullName,
       c.custPhone || "",
       c.custEmail || "",
-      unitFloor,
+      unitFloorBlock,
       c.address || "",
       c.program || "",
       c.period || "",
@@ -10122,7 +10270,7 @@ function exportUnifiedExcelWorkbook(e) {
       ["【一、客戶基本資料】"],
       ["參考編號 (Ref no.)", ref, "服務方案 (Program)", c.program || ""],
       ["客戶姓名", fullName, "聯絡電話", c.custPhone || ""],
-      ["客戶電郵", c.custEmail || "", "單位 / 樓層", unitFloor],
+      ["客戶電郵", c.custEmail || "", "單位 / 樓層 / 座數", unitFloorBlock],
       ["物業地址", c.address || "", "服務期 (Period)", c.period || ""],
       ["總巡查次數", counts.safeTotal || "", "額外添加次數", c.extraInspections || 0],
       []
@@ -10164,7 +10312,7 @@ function exportUnifiedExcelWorkbook(e) {
           const hasImg = !!(ph.img || hasFlags[i]);
           rows.push([
             `Photo ${i + 1}`,
-            hasImg ? "已上載相片" : "未上載",
+            hasImg ? "已上傳相片" : "未上傳",
             ph.caption || ""
           ]);
         }
@@ -10205,10 +10353,20 @@ function exportUnifiedExcelWorkbook(e) {
 
   const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
   wsSummary["!cols"] = [
-    { wch: 22 }, { wch: 18 }, { wch: 20 }, { wch: 16 }, { wch: 24 },
-    { wch: 18 }, { wch: 30 }, { wch: 22 }, { wch: 24 }, { wch: 12 }, { wch: 10 }
+    { wch: 22 }, { wch: 18 }, { wch: 22 }, { wch: 16 }, { wch: 24 },
+    { wch: 22 }, { wch: 32 }, { wch: 22 }, { wch: 24 }, { wch: 12 }, { wch: 10 }
   ];
   XLSX.utils.book_append_sheet(wb, wsSummary, summarySheetName);
+
+  const wsInvoices = XLSX.utils.aoa_to_sheet(invoiceRows);
+  wsInvoices["!cols"] = [
+    { wch: 16 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 24 },
+    { wch: 22 }, { wch: 32 }, { wch: 22 }, { wch: 24 }, { wch: 10 },
+    { wch: 14 }, { wch: 28 }, { wch: 14 }, { wch: 14 }, { wch: 14 },
+    { wch: 15 }, { wch: 16 }, { wch: 15 }, { wch: 22 }, { wch: 13 },
+    { wch: 14 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 20 }
+  ];
+  XLSX.utils.book_append_sheet(wb, wsInvoices, invoiceSheetName);
 
   customerSheetPayloads.forEach(item => {
     const ws = XLSX.utils.aoa_to_sheet(item.rows);
@@ -10218,10 +10376,10 @@ function exportUnifiedExcelWorkbook(e) {
     XLSX.utils.book_append_sheet(wb, ws, item.sheetName);
   });
 
-  const dateTag = new Date().toISOString().slice(0, 10);
-  const fileName = `Manity_Inspection_All_Customers_${dateTag}.xlsx`;
+  const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const fileName = `Manity_All_Records_${dateTag}.xlsx`;
   XLSX.writeFile(wb, fileName);
-  showToast(`✓ 已匯出統一 Excel 總檔（共 ${sortedRefs.length} 位客戶分頁）`);
+  showToast(`✓ 已匯出統一 Excel 總檔（${sortedRefs.length} 位客戶 + ${sortedInvKeys.length} 張發票）`);
 }
 
 async function exportFullSystemJsonBackup(e) {
@@ -10232,10 +10390,11 @@ async function exportFullSystemJsonBackup(e) {
     performAutoSave();
   } catch (err) {}
 
-  showToast("⏳ 正在打包完整系統備份（含相片與簽名）...");
+  showToast("⏳ 正在打包完整系統備份（含發票、相片與簽名）...");
 
   const customers = getCustomers();
   const reports = JSON.parse(JSON.stringify(getReportsHistory()));
+  const invoices = getInvoicesDb();
 
   if (typeof fbDb !== "undefined" && fbDb) {
     try {
@@ -10265,23 +10424,24 @@ async function exportFullSystemJsonBackup(e) {
   }
 
   const backupPayload = {
-    app: "Manity Inspection Report",
-    version: "v138",
+    app: "Manity+ Property Care System",
+    version: "v262",
     exportedAt: new Date().toISOString(),
     customersCount: Object.keys(customers).length,
+    invoicesCount: Object.keys(invoices).length,
     customers: customers,
     reportsHistory: reports,
-    invoicesDb: getInvoicesDb(),
+    invoicesDb: invoices,
     presetSignatures: presetSigs
   };
 
   const jsonStr = JSON.stringify(backupPayload, null, 2);
   const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-  const dateTag = new Date().toISOString().slice(0, 10);
+  const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, "");
   const jsonFilename = `Manity_Full_Backup_${dateTag}.json`;
   downloadBlobDirectly(blob, jsonFilename);
 
-  showToast(`✓ 已下載完整系統備份檔（${Object.keys(customers).length} 位客戶）`);
+  showToast(`✓ 已下載系統備份檔（${Object.keys(customers).length} 位客戶 + ${Object.keys(invoices).length} 張發票）`);
 }
 
 function triggerRestoreJsonBackup(e) {
@@ -10302,20 +10462,22 @@ function handleRestoreJsonFileSelected(event) {
   reader.onload = async function(ev) {
     try {
       const parsed = JSON.parse(ev.target.result);
-      if (!parsed || typeof parsed !== "object" || (!parsed.customers && !parsed.reportsHistory)) {
-        showToast("⚠️ 備份檔格式不正確，請揀選有效的 Manity .json 備份檔");
+      if (!parsed || typeof parsed !== "object" || (!parsed.customers && !parsed.reportsHistory && !parsed.invoicesDb)) {
+        showToast("⚠️ 備份檔案格式不正確，請選取有效的 Manity .json 備份檔案");
         return;
       }
 
       const incomingCustomers = parsed.customers || {};
       const incomingReports = parsed.reportsHistory || {};
+      const incomingInvoices = parsed.invoicesDb || {};
       const custRefs = Object.keys(incomingCustomers);
+      const invKeys = Object.keys(incomingInvoices);
 
       const ok = window.confirm(
         `確定要還原此備份檔嗎？\n` +
         `• 匯出時間：${parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString("zh-HK") : "未知"}\n` +
-        `• 包含客戶數：${custRefs.length} 位\n\n` +
-        `（系統將合併還原備份檔內的客戶資料、檢查清單、簽名及相片至本機與雲端）`
+        `• 包含紀錄：${custRefs.length} 位檢查客戶 ＋ ${invKeys.length} 張發票\n\n` +
+        `（系統將合併還原備份檔內的客戶資料、發票、檢查清單、簽名及相片至本機與雲端）`
       );
       if (!ok) return;
 
@@ -10336,15 +10498,15 @@ function handleRestoreJsonFileSelected(event) {
       });
       setReportsHistory(curReports);
 
-      if (parsed.invoicesDb && typeof parsed.invoicesDb === "object") {
+      if (incomingInvoices && typeof incomingInvoices === "object") {
         const curInv = getInvoicesDb();
-        Object.keys(parsed.invoicesDb).forEach(k => {
-          curInv[k] = parsed.invoicesDb[k];
+        Object.keys(incomingInvoices).forEach(k => {
+          curInv[k] = incomingInvoices[k];
         });
         setInvoicesDb(curInv);
-        for (const k of Object.keys(parsed.invoicesDb)) {
+        for (const k of Object.keys(incomingInvoices)) {
           if (typeof syncInvoiceToCloud === "function") {
-            await syncInvoiceToCloud(parsed.invoicesDb[k]);
+            await syncInvoiceToCloud(incomingInvoices[k]);
           }
         }
         if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
@@ -10376,13 +10538,507 @@ function handleRestoreJsonFileSelected(event) {
       if (typeof renderHomeCustomerList === "function") {
         renderHomeCustomerList();
       }
-      showToast(`✓ 成功還原 ${custRefs.length} 位客戶資料與報告！`);
+      showToast(`✓ 成功還原 ${custRefs.length} 位客戶與 ${invKeys.length} 張發票紀錄！`);
     } catch (err) {
       console.error("Restore JSON error:", err);
       showToast("⚠️ 讀取備份檔失敗，檔案可能已損毀");
     }
   };
   reader.readAsText(file);
+}
+
+// ================= 雲端雙重備份系統：1. 背景輕量化自動快照 (15筆) + 2. 雲端正式完整保險庫 (含相片) =================
+const CLOUD_AUTO_BACKUP_COL = "cloud_auto_backups";
+const CLOUD_FULL_VAULT_COL = "cloud_full_vaults";
+const CLOUD_AUTO_BACKUP_MAX = 15;
+const CLOUD_FULL_VAULT_MAX = 6;
+let _cloudAutoSnapTimer = null;
+let _cloudAutoSnapLastReason = "";
+
+function buildLightSystemSnapshotPayload(reasonText = "自動儲存快照") {
+  const customers = getCustomers();
+  const rawReports = JSON.parse(JSON.stringify(getReportsHistory()));
+  // 輕量化處理：保留所有檢查紀錄、備註、簽名及相片文字說明與狀態標記，但剔除重複的 base64 大圖（相片本身已安全存於 report_photos）
+  const lightReports = {};
+  Object.keys(rawReports).forEach(ref => {
+    lightReports[ref] = {};
+    Object.keys(rawReports[ref]).forEach(pKey => {
+      const rec = rawReports[ref][pKey] || {};
+      const slimPhotos = Array.isArray(rec.photosState)
+        ? rec.photosState.map(ph => ({
+            img: "",
+            hasImg: !!(ph && (ph.img || ph.hasImg)),
+            caption: (ph && ph.caption) ? ph.caption : ""
+          }))
+        : [];
+      const hasFlags = Array.isArray(rec.photosState)
+        ? rec.photosState.map(ph => !!(ph && (ph.img || ph.hasImg)))
+        : (Array.isArray(rec.hasPhotos) ? rec.hasPhotos : Array(8).fill(false));
+      lightReports[ref][pKey] = {
+        ...rec,
+        photosState: slimPhotos,
+        hasPhotos: hasFlags
+      };
+    });
+  });
+
+  const invoices = getInvoicesDb();
+  let presetSigs = [];
+  try {
+    presetSigs = JSON.parse(localStorage.getItem("manity_preset_sigs_v2") || "[]");
+  } catch (err) {
+    presetSigs = window._presetSigListMem || [];
+  }
+
+  const nowMs = Date.now();
+  return {
+    snapshotId: `auto_${nowMs}_${Math.random().toString(36).slice(2, 6)}`,
+    type: "auto_light",
+    reason: String(reasonText || "完成檔案儲存"),
+    version: "v255",
+    createdAt: new Date(nowMs).toISOString(),
+    createdAtDisplay: typeof formatDateTimeDeviceLocal === "function" ? formatDateTimeDeviceLocal(nowMs) : new Date(nowMs).toLocaleString("zh-HK"),
+    createdAtMs: nowMs,
+    customersCount: Object.keys(customers).length,
+    invoicesCount: Object.keys(invoices).length,
+    customers: customers,
+    reportsHistory: lightReports,
+    invoicesDb: invoices,
+    presetSignatures: presetSigs
+  };
+}
+
+function scheduleCloudAutoBackupSnapshot(reasonText = "完成檔案儲存") {
+  if (!fbDb) return;
+  _cloudAutoSnapLastReason = reasonText || _cloudAutoSnapLastReason || "完成檔案儲存";
+  clearTimeout(_cloudAutoSnapTimer);
+  _cloudAutoSnapTimer = setTimeout(() => {
+    createCloudAutoSnapshotNow(_cloudAutoSnapLastReason);
+  }, 4500);
+}
+
+async function createCloudAutoSnapshotNow(reasonText = "完成檔案儲存") {
+  if (!fbDb) return;
+  try {
+    const payload = buildLightSystemSnapshotPayload(reasonText);
+    // 若系統完全空白則不覆蓋有效快照
+    if (payload.customersCount === 0 && payload.invoicesCount === 0) return;
+    await fbDb.collection(CLOUD_AUTO_BACKUP_COL).doc(payload.snapshotId).set(payload);
+
+    // 滾動保留最近 CLOUD_AUTO_BACKUP_MAX (15) 筆自動快照，自動清理最舊者以節省雲端空間
+    const snap = await fbDb.collection(CLOUD_AUTO_BACKUP_COL).orderBy("createdAtMs", "desc").get();
+    if (snap.size > CLOUD_AUTO_BACKUP_MAX) {
+      const delTasks = [];
+      let idx = 0;
+      snap.forEach(doc => {
+        idx++;
+        if (idx > CLOUD_AUTO_BACKUP_MAX) {
+          delTasks.push(doc.ref.delete().catch(() => {}));
+        }
+      });
+      if (delTasks.length > 0) await Promise.all(delTasks);
+    }
+  } catch (err) {
+    console.warn("Background cloud auto-snapshot skipped:", err);
+  }
+}
+
+function openCloudVaultCreateModal(e) {
+  if (e) e.stopPropagation();
+  document.querySelectorAll(".cust-dropdown-menu.open").forEach(m => m.classList.remove("open"));
+  if (!fbDb) {
+    showToast("⚠️ 尚未連線至雲端，請先檢查網絡連線");
+    return;
+  }
+  try { performAutoSave(); } catch (err) {}
+  const custCount = Object.keys(getCustomers()).length;
+  const invCount = Object.keys(getInvoicesDb()).length;
+  const d = new Date();
+  const defaultLabel = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 正式全庫備份`;
+  const inp = document.getElementById("cloudVaultLabelInput");
+  if (inp) inp.value = defaultLabel;
+  const sumEl = document.getElementById("cloudVaultCreateSummary");
+  if (sumEl) {
+    sumEl.textContent = `目前將打包：${custCount} 位巡查客戶、${invCount} 張發票紀錄、所有預設簽名及雲端高清現場相片。`;
+  }
+  document.getElementById("cloudVaultCreateModal")?.classList.add("active");
+}
+
+function closeCloudVaultCreateModal() {
+  document.getElementById("cloudVaultCreateModal")?.classList.remove("active");
+}
+
+async function confirmCreateCloudFullVault() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    showToast("⚠️ 目前處於離線狀態，請連接網絡後再進行雲端備份");
+    return;
+  }
+  if (!fbDb) {
+    showToast("⚠️ 尚未連線至雲端，請檢查網絡");
+    return;
+  }
+  const btn = document.getElementById("btnConfirmCreateCloudVault");
+  const origTxt = btn ? btn.textContent : "";
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ 打包上傳中...";
+  }
+  try {
+    try { performAutoSave(); } catch (err) {}
+    const label = (document.getElementById("cloudVaultLabelInput")?.value || "").trim() || "正式全庫備份";
+    const customers = getCustomers();
+    const reports = JSON.parse(JSON.stringify(getReportsHistory()));
+    const invoices = getInvoicesDb();
+
+    // 收集所有雲端高清現場相片並隨同封存至正式保險庫
+    const vaultPhotos = [];
+    try {
+      const photoSnap = await fbDb.collection("report_photos").get();
+      photoSnap.forEach(doc => {
+        const d = doc.data();
+        if (d && d.refNo && d.inspNo && typeof d.idx === "number" && d.img) {
+          vaultPhotos.push({
+            docId: doc.id,
+            refNo: String(d.refNo).trim(),
+            inspNo: String(d.inspNo),
+            idx: d.idx,
+            img: d.img
+          });
+          const rKey = String(d.refNo).trim();
+          const pKey = String(d.inspNo);
+          if (reports[rKey] && reports[rKey][pKey]) {
+            if (!Array.isArray(reports[rKey][pKey].photosState) || reports[rKey][pKey].photosState.length !== 8) {
+              reports[rKey][pKey].photosState = Array(8).fill(null).map(() => ({ img: "", caption: "" }));
+            }
+            reports[rKey][pKey].photosState[d.idx].img = "";
+          }
+        }
+      });
+    } catch (pErr) {
+      console.warn("Photo fetch for cloud vault:", pErr);
+    }
+
+    let presetSigs = [];
+    try {
+      presetSigs = JSON.parse(localStorage.getItem("manity_preset_sigs_v2") || "[]");
+    } catch (err) {
+      presetSigs = window._presetSigListMem || [];
+    }
+
+    const nowMs = Date.now();
+    const vaultId = `vault_${nowMs}`;
+    const metaDoc = {
+      vaultId: vaultId,
+      type: "full_vault",
+      label: label,
+      version: "v255",
+      createdAt: new Date(nowMs).toISOString(),
+      createdAtDisplay: typeof formatDateTimeDeviceLocal === "function" ? formatDateTimeDeviceLocal(nowMs) : new Date(nowMs).toLocaleString("zh-HK"),
+      createdAtMs: nowMs,
+      customersCount: Object.keys(customers).length,
+      invoicesCount: Object.keys(invoices).length,
+      photosCount: vaultPhotos.length,
+      customers: customers,
+      reportsHistory: reports,
+      invoicesDb: invoices,
+      presetSignatures: presetSigs
+    };
+
+    // 主保險庫文件存文字/簽名/發票（避免超過 Firestore 單一文件 1MB 限制），相片分片存入子集合
+    await fbDb.collection(CLOUD_FULL_VAULT_COL).doc(vaultId).set(metaDoc);
+    if (vaultPhotos.length > 0) {
+      const photoWriteTasks = vaultPhotos.map((vp, i) =>
+        fbDb.collection(CLOUD_FULL_VAULT_COL).doc(vaultId).collection("photos").doc(`p_${i}`).set(vp)
+      );
+      await Promise.all(photoWriteTasks);
+    }
+
+    // 保留最新 CLOUD_FULL_VAULT_MAX (6) 份正式保險庫，超額清理最舊者
+    const allVaults = await fbDb.collection(CLOUD_FULL_VAULT_COL).orderBy("createdAtMs", "desc").get();
+    if (allVaults.size > CLOUD_FULL_VAULT_MAX) {
+      let idx = 0;
+      const cleanupTasks = [];
+      allVaults.forEach(doc => {
+        idx++;
+        if (idx > CLOUD_FULL_VAULT_MAX) {
+          cleanupTasks.push((async () => {
+            try {
+              const subPhotos = await doc.ref.collection("photos").get();
+              const subDels = [];
+              subPhotos.forEach(sp => subDels.push(sp.ref.delete().catch(() => {})));
+              if (subDels.length > 0) await Promise.all(subDels);
+              await doc.ref.delete();
+            } catch (e) {}
+          })());
+        }
+      });
+      if (cleanupTasks.length > 0) await Promise.all(cleanupTasks);
+    }
+
+    closeCloudVaultCreateModal();
+    showToast(`🛡️ 已成功封存雲端正式備份（${metaDoc.customersCount} 客戶 · ${metaDoc.invoicesCount} 發票 · ${metaDoc.photosCount} 張相片）`);
+  } catch (err) {
+    console.error("Create cloud full vault error:", err);
+    showToast("⚠️ 雲端正式備份失敗，請檢查網絡連線");
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origTxt;
+    }
+  }
+}
+
+let _cachedCloudVaultsMap = {};
+let _cachedCloudAutoSnapsMap = {};
+
+function openCloudBackupRestoreModal(e) {
+  if (e) e.stopPropagation();
+  document.querySelectorAll(".cust-dropdown-menu.open").forEach(m => m.classList.remove("open"));
+  document.getElementById("cloudBackupRestoreModal")?.classList.add("active");
+  loadCloudBackupListsInModal();
+}
+
+function closeCloudBackupRestoreModal() {
+  document.getElementById("cloudBackupRestoreModal")?.classList.remove("active");
+}
+
+async function loadCloudBackupListsInModal() {
+  const body = document.getElementById("cloudBackupModalBody");
+  if (!body) return;
+  if (!fbDb) {
+    body.innerHTML = `<div style="text-align:center; padding:24px 10px; color:#DC2626; font-size:12.5px; font-weight:700;">⚠️ 尚未連線至雲端，請先檢查網絡連線</div>`;
+    return;
+  }
+  body.innerHTML = `<div style="text-align:center; padding:24px 10px; color:#64748B; font-size:12.5px;">⏳ 正在從雲端載入正式保險庫與自動快照...</div>`;
+
+  try {
+    _cachedCloudVaultsMap = {};
+    _cachedCloudAutoSnapsMap = {};
+
+    const [vaultSnap, autoSnap] = await Promise.all([
+      fbDb.collection(CLOUD_FULL_VAULT_COL).orderBy("createdAtMs", "desc").limit(CLOUD_FULL_VAULT_MAX).get(),
+      fbDb.collection(CLOUD_AUTO_BACKUP_COL).orderBy("createdAtMs", "desc").limit(CLOUD_AUTO_BACKUP_MAX).get()
+    ]);
+
+    const vaultItems = [];
+    vaultSnap.forEach(doc => {
+      const d = doc.data();
+      if (d) {
+        _cachedCloudVaultsMap[doc.id] = d;
+        vaultItems.push({ id: doc.id, ...d });
+      }
+    });
+
+    const autoItems = [];
+    autoSnap.forEach(doc => {
+      const d = doc.data();
+      if (d) {
+        _cachedCloudAutoSnapsMap[doc.id] = d;
+        autoItems.push({ id: doc.id, ...d });
+      }
+    });
+
+    let htmlOut = "";
+
+    // 區塊 1：雲端正式完整保險庫（含相片）
+    htmlOut += `
+      <div style="border:1.2px solid #E5D4A8; border-radius:10px; background:#FDFBF7; padding:9px 10px;">
+        <div style="font-size:12px; font-weight:800; color:#8C6D23; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+          <span>🛡️ 雲端正式完整保險庫（含高清相片）</span>
+          <span style="font-size:10.5px; background:#F3E7CA; color:var(--navy); padding:1px 7px; border-radius:999px;">${vaultItems.length} 份</span>
+        </div>
+    `;
+    if (vaultItems.length === 0) {
+      htmlOut += `<div style="font-size:11.5px; color:#64748B; padding:6px 2px;">暫無手動正式備份，可按下方「🛡️ 新建雲端正式備份」立即建立。</div>`;
+    } else {
+      vaultItems.forEach(v => {
+        htmlOut += `
+          <div style="background:#fff; border:1px solid #E2D5B5; border-radius:8px; padding:8px 9px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12.5px; font-weight:800; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtmlSafe(v.label || "正式全庫備份")}</div>
+              <div style="font-size:10.5px; color:#64748B; margin-top:2px;">🕒 ${escapeHtmlSafe(v.createdAtDisplay || "")}</div>
+              <div style="font-size:10.5px; color:#15803D; font-weight:700; margin-top:1px;">${v.customersCount || 0} 位客戶 · ${v.invoicesCount || 0} 張發票 · ${v.photosCount || 0} 張相片</div>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" style="padding:6px 10px; font-size:11.5px; flex-shrink:0;" onclick="restoreFromCloudFullVault('${escapeHtmlSafe(v.id)}')">還原此版本</button>
+          </div>
+        `;
+      });
+    }
+    htmlOut += `</div>`;
+
+    // 區塊 2：背景自動雲端快照（最近 15 筆）
+    htmlOut += `
+      <div style="border:1.2px solid #CBD5E1; border-radius:10px; background:#F8FAFC; padding:9px 10px;">
+        <div style="font-size:12px; font-weight:800; color:var(--navy); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+          <span>⚡ 背景自動雲端快照（每次完成自動存檔）</span>
+          <span style="font-size:10.5px; background:#E2E8F0; color:var(--navy); padding:1px 7px; border-radius:999px;">${autoItems.length} / ${CLOUD_AUTO_BACKUP_MAX}</span>
+        </div>
+    `;
+    if (autoItems.length === 0) {
+      htmlOut += `<div style="font-size:11.5px; color:#64748B; padding:6px 2px;">暫無自動快照（每次儲存客戶、報告或發票後將自動產生）。</div>`;
+    } else {
+      autoItems.forEach(a => {
+        htmlOut += `
+          <div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:7px 9px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12px; font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtmlSafe(a.reason || "自動儲存快照")}</div>
+              <div style="font-size:10.5px; color:#64748B; margin-top:1.5px;">🕒 ${escapeHtmlSafe(a.createdAtDisplay || "")} ｜ ${a.customersCount || 0} 客戶 · ${a.invoicesCount || 0} 發票</div>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" style="padding:5px 9px; font-size:11px; flex-shrink:0;" onclick="restoreFromCloudAutoSnapshot('${escapeHtmlSafe(a.id)}')">還原</button>
+          </div>
+        `;
+      });
+    }
+    htmlOut += `</div>`;
+
+    body.innerHTML = htmlOut;
+  } catch (err) {
+    console.error("Load cloud backup lists error:", err);
+    body.innerHTML = `<div style="text-align:center; padding:20px 10px; color:#DC2626; font-size:12px;">⚠️ 讀取雲端備份清單失敗：${escapeHtmlSafe(err.message || "網絡異常")}</div>`;
+  }
+}
+
+async function applyCloudPayloadToSystem(parsed, includeVaultPhotosList = []) {
+  const incomingCustomers = parsed.customers || {};
+  const incomingReports = parsed.reportsHistory || {};
+  const incomingInvoices = parsed.invoicesDb || {};
+
+  // 先還原保險庫內封存的高清相片（若有）
+  if (Array.isArray(includeVaultPhotosList) && includeVaultPhotosList.length > 0) {
+    includeVaultPhotosList.forEach(vp => {
+      if (!vp || !vp.refNo || !vp.inspNo || typeof vp.idx !== "number" || !vp.img) return;
+      const rKey = String(vp.refNo).trim();
+      const pKey = String(vp.inspNo);
+      if (incomingReports[rKey] && incomingReports[rKey][pKey]) {
+        if (!Array.isArray(incomingReports[rKey][pKey].photosState) || incomingReports[rKey][pKey].photosState.length !== 8) {
+          incomingReports[rKey][pKey].photosState = Array(8).fill(null).map(() => ({ img: "", caption: "" }));
+        }
+        incomingReports[rKey][pKey].photosState[vp.idx].img = vp.img;
+      }
+    });
+  }
+
+  const curCustomers = getCustomers();
+  Object.keys(incomingCustomers).forEach(ref => {
+    curCustomers[ref] = incomingCustomers[ref];
+  });
+  setCustomers(curCustomers);
+
+  const curReports = getReportsHistory();
+  Object.keys(incomingReports).forEach(ref => {
+    if (!curReports[ref]) curReports[ref] = {};
+    Object.keys(incomingReports[ref]).forEach(pKey => {
+      const oldRec = curReports[ref][pKey] || {};
+      const newRec = incomingReports[ref][pKey] || {};
+      // 若自動快照不含 base64 相片，保留本機已有的同格相片避免覆蓋成空白
+      if (Array.isArray(newRec.photosState) && Array.isArray(oldRec.photosState)) {
+        newRec.photosState = newRec.photosState.map((ph, idx) => {
+          if (ph && !ph.img && oldRec.photosState[idx] && oldRec.photosState[idx].img) {
+            return { ...ph, img: oldRec.photosState[idx].img };
+          }
+          return ph;
+        });
+      }
+      curReports[ref][pKey] = newRec;
+    });
+  });
+  setReportsHistory(curReports);
+
+  if (incomingInvoices && typeof incomingInvoices === "object") {
+    const curInv = getInvoicesDb();
+    Object.keys(incomingInvoices).forEach(k => {
+      curInv[k] = incomingInvoices[k];
+    });
+    setInvoicesDb(curInv);
+    for (const k of Object.keys(incomingInvoices)) {
+      if (typeof syncInvoiceToCloud === "function") {
+        await syncInvoiceToCloud(incomingInvoices[k]);
+      }
+    }
+    if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
+  }
+
+  if (Array.isArray(parsed.presetSignatures) && parsed.presetSignatures.length > 0) {
+    window._presetSigListMem = parsed.presetSignatures;
+    try {
+      localStorage.setItem("manity_preset_sigs_v2", JSON.stringify(parsed.presetSignatures));
+    } catch (err) {}
+    if (typeof syncPresetSignatureListToCloud === "function") {
+      await syncPresetSignatureListToCloud(parsed.presetSignatures);
+    }
+  }
+
+  for (const ref of Object.keys(incomingCustomers)) {
+    if (typeof syncCustomerToCloud === "function") {
+      await syncCustomerToCloud(incomingCustomers[ref]);
+    }
+  }
+  for (const ref of Object.keys(incomingReports)) {
+    for (const pKey of Object.keys(incomingReports[ref])) {
+      if (typeof syncReportAndPhotosToCloud === "function") {
+        await syncReportAndPhotosToCloud(ref, incomingReports[ref][pKey]);
+      }
+    }
+  }
+
+  if (typeof renderHomeCustomerList === "function") {
+    renderHomeCustomerList();
+  }
+  return {
+    custCount: Object.keys(incomingCustomers).length,
+    invCount: Object.keys(incomingInvoices).length
+  };
+}
+
+async function restoreFromCloudAutoSnapshot(snapId) {
+  const item = _cachedCloudAutoSnapsMap[snapId];
+  if (!item) return;
+  const ok = window.confirm(
+    `確定要從此自動快照還原資料嗎？\n` +
+    `• 觸發動作：${item.reason || "自動快照"}\n` +
+    `• 備份時間：${item.createdAtDisplay || ""}\n` +
+    `• 包含紀錄：${item.customersCount || 0} 位客戶 ＋ ${item.invoicesCount || 0} 張發票\n\n` +
+    `（系統將合併還原該時間點的所有客戶、發票、檢查清單及簽名至本機與雲端）`
+  );
+  if (!ok) return;
+
+  showToast("⏳ 正在從雲端自動快照還原並同步...");
+  try {
+    const res = await applyCloudPayloadToSystem(item, []);
+    closeCloudBackupRestoreModal();
+    showToast(`✓ 已成功還原 ${res.custCount} 位客戶與 ${res.invCount} 張發票！`);
+  } catch (err) {
+    console.error("Restore auto snapshot error:", err);
+    showToast("⚠️ 還原自動快照失敗，請稍後再試");
+  }
+}
+
+async function restoreFromCloudFullVault(vaultId) {
+  const item = _cachedCloudVaultsMap[vaultId];
+  if (!item || !fbDb) return;
+  const ok = window.confirm(
+    `確定要從此「雲端正式完整保險庫」還原全庫資料嗎？\n` +
+    `• 備份名稱：${item.label || "正式全庫備份"}\n` +
+    `• 封存時間：${item.createdAtDisplay || ""}\n` +
+    `• 包含紀錄：${item.customersCount || 0} 位客戶 ＋ ${item.invoicesCount || 0} 張發票 ＋ ${item.photosCount || 0} 張高清相片`
+  );
+  if (!ok) return;
+
+  showToast("⏳ 正在從雲端正式保險庫還原（含高清相片）...");
+  try {
+    const photosList = [];
+    const subSnap = await fbDb.collection(CLOUD_FULL_VAULT_COL).doc(vaultId).collection("photos").get();
+    subSnap.forEach(doc => {
+      const d = doc.data();
+      if (d) photosList.push(d);
+    });
+    const res = await applyCloudPayloadToSystem(item, photosList);
+    closeCloudBackupRestoreModal();
+    showToast(`✓ 已完整還原 ${res.custCount} 位客戶、${res.invCount} 張發票及 ${photosList.length} 張相片！`);
+  } catch (err) {
+    console.error("Restore full vault error:", err);
+    showToast("⚠️ 還原雲端正式保險庫失敗，請稍後再試");
+  }
 }
 
 // ================= 新客戶發票 (Invoice) 完整系統邏輯 (v138 First Stage) =================
@@ -10490,7 +11146,7 @@ function renderInvoiceAddonCatalog() {
       nilBtn.style.background = "var(--navy)";
       nilBtn.style.color = "#fff";
       nilBtn.style.borderColor = "var(--navy)";
-      nilBtn.textContent = "✓ Nil (不需增值)";
+      nilBtn.textContent = "✓ Nil (無需增值)";
     } else {
       nilBtn.style.background = "#fff";
       nilBtn.style.color = "#64748B";
@@ -10518,7 +11174,7 @@ const INVOICE_PACKAGES = {
       { en: "Key Holding", zh: "鎖匙保管", freq: "" },
       { en: "Room Inspection", zh: "房間檢查", freq: "4x/yr" },
       { en: "Mailbox Checking", zh: "信箱檢查", freq: "4x/yr" },
-      { en: "Bill Payment Handling", zh: "繳費代繳", freq: "12x/yr" },
+      { en: "Bill Payment Handling", zh: "帳單代繳", freq: "12x/yr" },
       { en: "Room Cleaning", zh: "房間清潔", freq: "2x/yr" },
       { en: "Photographic Inspection Report", zh: "照片報告", freq: "4x/yr" }
     ]
@@ -10532,7 +11188,7 @@ const INVOICE_PACKAGES = {
       { en: "Key Holding", zh: "鎖匙保管", freq: "" },
       { en: "Room Inspection", zh: "房間檢查", freq: "6x/yr" },
       { en: "Mailbox Checking", zh: "信箱檢查", freq: "6x/yr" },
-      { en: "Bill Payment Handling", zh: "繳費代繳", freq: "12x/yr" },
+      { en: "Bill Payment Handling", zh: "帳單代繳", freq: "12x/yr" },
       { en: "Room Cleaning", zh: "房間清潔", freq: "4x/yr" },
       { en: "Photographic Inspection Report", zh: "照片報告", freq: "6x/yr" },
       { en: "Air Conditioner Cleaning", zh: "冷氣清潔", freq: "1x/yr" },
@@ -10549,7 +11205,7 @@ const INVOICE_PACKAGES = {
       { en: "Key Holding", zh: "鎖匙保管", freq: "" },
       { en: "Room Inspection", zh: "房間檢查", freq: "8x/yr" },
       { en: "Mailbox Checking", zh: "信箱檢查", freq: "8x/yr" },
-      { en: "Bill Payment Handling", zh: "繳費代繳", freq: "12x/yr" },
+      { en: "Bill Payment Handling", zh: "帳單代繳", freq: "12x/yr" },
       { en: "Room Cleaning", zh: "房間清潔", freq: "6x/yr" },
       { en: "Photographic Inspection Report", zh: "照片報告", freq: "8x/yr" },
       { en: "Air Conditioner Cleaning", zh: "冷氣清潔", freq: "2x/yr" },
@@ -10687,25 +11343,25 @@ function goToInvoicePackageStep() {
     return;
   }
   if (!custNameVal) {
-    showToast("⚠️ 請先填寫客戶姓名才可過版！");
+    showToast("⚠️ 請先填寫客戶姓名方可繼續下一步！");
     document.getElementById("invCustName")?.focus();
     return;
   }
   if (!emailVal) {
     updateInvoiceFieldHighlights();
-    showToast("⚠️ 請先填寫客戶電郵才可過版！");
+    showToast("⚠️ 請先填寫客戶電郵方可繼續下一步！");
     document.getElementById("invCustEmail")?.focus();
     return;
   }
   if (/\s/.test(emailRawVal)) {
     updateInvoiceFieldHighlights();
-    showToast("⚠️ 電郵地址不可包含空格，請修正後再過版！");
+    showToast("⚠️ 電郵地址不可包含空格，請修正後再繼續下一步！");
     document.getElementById("invCustEmail")?.focus();
     return;
   }
   if (!isValidEmailFormat(emailVal)) {
     updateInvoiceFieldHighlights();
-    showToast("⚠️ 電郵格式不正確（須為 name@domain.com），請修正後再過版！");
+    showToast("⚠️ 電郵格式不正確（須為 name@domain.com），請修正後再繼續下一步！");
     document.getElementById("invCustEmail")?.focus();
     return;
   }
@@ -10725,7 +11381,7 @@ function goToInvoicePackageStep() {
   if (invAddrBlocking.length > 0) {
     if (typeof _skippedAddrProofreadKeys !== "undefined") _skippedAddrProofreadKeys.inv.clear();
   updateInvAddressLivePreviewBox();
-    showToast(`⚠️ 地址有「${invAddrBlocking[0].label}」，請先逐項更正或確認再過版！`);
+    showToast(`⚠️ 地址有「${invAddrBlocking[0].label}」，請先逐項更正或確認再繼續下一步！`);
     document.getElementById("invAddress")?.focus();
     return;
   }
@@ -10735,7 +11391,7 @@ function goToInvoicePackageStep() {
     return;
   }
   if (!issuerNameVal) {
-    showToast("⚠️ 請先填寫發件人名字才可過版！");
+    showToast("⚠️ 請先填寫發件人名字方可繼續下一步！");
     document.getElementById("invIssuer")?.focus();
     return;
   }
@@ -10985,7 +11641,7 @@ function setInvRefNoLockedState(locked) {
     inp.style.background = "#EEF2F6";
     inp.style.borderColor = "#CBD5E1";
     if (btn) {
-      btn.innerHTML = "✏️ 編輯";
+      btn.innerHTML = "✏️";
       btn.style.background = "#ffffff";
       btn.style.color = "var(--navy)";
       btn.style.borderColor = "#CBD5E1";
@@ -10994,7 +11650,7 @@ function setInvRefNoLockedState(locked) {
     inp.style.background = "#FFFFFF";
     inp.style.borderColor = "var(--gold)";
     if (btn) {
-      btn.innerHTML = "✓ 完成";
+      btn.innerHTML = "✓";
       btn.style.background = "var(--gold)";
       btn.style.color = "#ffffff";
       btn.style.borderColor = "var(--gold)";
@@ -11275,7 +11931,7 @@ function isWeirdMixedCasingWord(word) {
   if (/^[a-z]+$/.test(word)) return false;
   if (/^[A-Z][a-z]+$/.test(word)) return false;
   if (/^[A-Z]{1,3}$/.test(word)) return false;
-  // 常見英文混合大細楷前綴（如 McDonald / MacArthur / iCondo / eResidence）
+  // 常見英文混合大小寫前綴（如 McDonald / MacArthur / iCondo / eResidence）
   if (/^(Mc|Mac)[A-Z][a-z]+$/.test(word)) return false;
   if (/^[ie][A-Z][a-z]{2,}$/.test(word)) return false;
   // 異常全大楷（超過 3 個英文字母且非白名單縮寫，例如 BANGKOK / SUKHUMVIT）
@@ -11405,7 +12061,7 @@ function collectAddressProofreadQueue(rawStr, targetType) {
     }
   }
 
-  // 3. 奇怪大細楷 / 異常全大楷詞組（順着由左至右逐個英文字詞檢查）
+  // 3. 異常大小寫 / 異常全大楷詞組（順着由左至右逐個英文字詞檢查）
   const wordRegex = /[A-Za-z]+/g;
   while ((m = wordRegex.exec(text)) !== null) {
     const word = m[0];
@@ -11420,7 +12076,7 @@ function collectAddressProofreadQueue(rawStr, targetType) {
           key,
           blocking: !isAllCaps,
           skippable: true,
-          label: isAllCaps ? `全大楷詞組「${word}」` : `奇怪大細楷「${word}」`,
+          label: isAllCaps ? `全大楷詞組「${word}」` : `異常大小寫「${word}」`,
           suggestionLabel: `改為「${fixedWord}」`,
           nextText
         });
@@ -11527,7 +12183,7 @@ function renderAddressProofreadTip(tipEl, rawStr, targetType) {
     tipEl.style.background = "#FFFBEB";
     tipEl.style.borderColor = "#FDE68A";
     tipEl.style.color = "#92400E";
-    tipEl.innerHTML = `<span>💡 排版貼士：建議喺屋苑名、街道同地區之間加上英文逗號「<code>, </code>」，系統會自動喺逗號位置整齊分兩行。</span>`;
+    tipEl.innerHTML = `<span>💡 排版提示：建議於屋苑名稱、街道與地區之間加入英文逗號「<code>, </code>」，系統將自動於逗號位置整齊換行。</span>`;
     return;
   }
 
@@ -11544,17 +12200,17 @@ function updateRptAddressLivePreviewBox() {
       ind.textContent = `第 ${res.lineCount} / 2 行（字數較長，已微調至 ${res.fontSizePt}pt）`;
       ind.style.color = "#D97706";
     } else {
-      ind.textContent = `第 ${res.lineCount} / 2 行（標準字大細完整顯示）`;
+      ind.textContent = `第 ${res.lineCount} / 2 行（標準字級完整顯示）`;
       ind.style.color = res.lineCount === 2 ? "var(--navy)" : "#64748B";
     }
   }
   const pill = document.getElementById("rptAddrLiveSizePill");
   if (pill) {
     if (res.fontSizePt < 8.2) {
-      pill.textContent = `已微調縮細 (${res.fontSizePt}pt)`;
+      pill.textContent = `已微調字級 (${res.fontSizePt}pt)`;
       pill.classList.add("shrunk");
     } else {
-      pill.textContent = `標準字大細 (8.2pt · ${res.lineCount}/2 行)`;
+      pill.textContent = `標準字級 (8.2pt · ${res.lineCount}/2 行)`;
       pill.classList.remove("shrunk");
     }
   }
@@ -11602,17 +12258,17 @@ function updateInvAddressLivePreviewBox() {
       ind.textContent = `第 ${res.lineCount} / 2 行（字數較長，已微調至 ${res.fontSizePt}pt）`;
       ind.style.color = "#D97706";
     } else {
-      ind.textContent = `第 ${res.lineCount} / 2 行（標準字大細完整顯示）`;
+      ind.textContent = `第 ${res.lineCount} / 2 行（標準字級完整顯示）`;
       ind.style.color = res.lineCount === 2 ? "var(--navy)" : "#64748B";
     }
   }
   const pill = document.getElementById("invAddrLiveSizePill");
   if (pill) {
     if (res.fontSizePt < 8.5) {
-      pill.textContent = `已微調縮細 (${res.fontSizePt}pt)`;
+      pill.textContent = `已微調字級 (${res.fontSizePt}pt)`;
       pill.classList.add("shrunk");
     } else {
-      pill.textContent = `標準字大細 (8.5pt · ${res.lineCount}/2 行)`;
+      pill.textContent = `標準字級 (8.5pt · ${res.lineCount}/2 行)`;
       pill.classList.remove("shrunk");
     }
   }
@@ -11826,51 +12482,6 @@ function updateInvoiceFieldHighlights() {
   if (lamp3) lamp3.className = "lamp-dot " + (signOk ? "green" : "red");
 }
 
-async function resetAllTestRecordsToC001280(e) {
-  if (e) e.stopPropagation();
-  document.querySelectorAll(".cust-dropdown-menu.open").forEach(m => m.classList.remove("open"));
-  requireAdminPwd(
-    "重設測試資料並由 C001280 開始",
-    "此操作會清空目前所有客戶檔案、巡查紀錄及發票測試資料，並將下一個參考編號重設為 C001280。確定要執行嗎？",
-    async () => {
-      try {
-        const localCusts = Object.keys(getCustomers());
-        setCustomers({});
-        setReportsHistory({});
-        setInvoicesDb({});
-        try {
-          localStorage.removeItem("manity_customers");
-          localStorage.removeItem("manity_reports_history");
-          localStorage.removeItem(INVOICES_STORAGE_KEY);
-          localStorage.removeItem("manity_active_draft_v1");
-          localStorage.removeItem("manity_autosave_draft");
-        } catch (err) {}
-
-        if (fbDb) {
-          setCloudSyncBadge("syncing", "☁️ 正在清空雲端測試紀錄...");
-          const cols = ["customers", "reports", "report_photos", "invoices"];
-          for (const colName of cols) {
-            try {
-              const snap = await fbDb.collection(colName).get();
-              const tasks = [];
-              snap.forEach(doc => tasks.push(doc.ref.delete().catch(() => {})));
-              if (tasks.length > 0) await Promise.all(tasks);
-            } catch (err) {}
-          }
-          setCloudSyncBadge("ok", "☁️ 雲端即時同步");
-        }
-
-        if (typeof refreshCustomerDropdown === "function") refreshCustomerDropdown();
-        if (typeof renderHomeCustomerList === "function") renderHomeCustomerList();
-        if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
-        showToast("✓ 已清空測試資料，下一個參考編號將由 C001280 開始！");
-      } catch (err) {
-        showToast("✓ 本機紀錄已重設，下一個參考編號由 C001280 開始！");
-      }
-    }
-  );
-}
-
 function collectAllUsedRefNos(excludeCustKey = "", excludeInvId = "") {
   const usedSet = new Set();
   const addRef = (val) => {
@@ -12048,7 +12659,7 @@ function resetInvoiceForm(showNotify) {
   document.getElementById("invAddonDesc").value = "Nil";
   document.getElementById("invAddonQty").value = "0";
   document.getElementById("invAddonPrice").value = "0";
-  document.getElementById("invAdvDesc").value = "Miscellaneous Fees 水電及其他雜費";
+  document.getElementById("invAdvDesc").value = "Utility & Miscellaneous Fees 水電及雜項預繳";
   document.getElementById("invAdvQty").value = "1";
   document.getElementById("invAdvPrice").value = "500";
   const resetOtherDesc = document.getElementById("invOtherDesc");
@@ -12622,6 +13233,9 @@ function saveCurrentInvoiceRecord(silent = false, exportActivated = false) {
   db[data.invId] = data;
   setInvoicesDb(db);
   syncInvoiceToCloud(data);
+  if (!silent) {
+    scheduleCloudAutoBackupSnapshot(`${exportActivated ? "匯出發票" : "儲存發票"} [${data.refNo || data.invId}]`);
+  }
   renderHomeInvoiceList();
   const foot = document.getElementById("invLastEditedFooterText");
   if (foot && data.updatedAt) foot.textContent = `最後編輯：${data.updatedAt}`;
@@ -12690,7 +13304,7 @@ function loadInvoiceIntoEditor(invId) {
   document.getElementById("invAddonQty").value = data.addonQty || 0;
   document.getElementById("invAddonPrice").value = data.addonPrice || 0;
   renderInvoiceAddonCatalog();
-  document.getElementById("invAdvDesc").value = data.advDesc || "Miscellaneous Fees 水電及其他雜費";
+  document.getElementById("invAdvDesc").value = data.advDesc || "Utility & Miscellaneous Fees 水電及雜項預繳";
   document.getElementById("invAdvQty").value = data.advQty !== undefined ? data.advQty : 1;
   document.getElementById("invAdvPrice").value = data.advPrice !== undefined ? data.advPrice : 500;
   const otherDescEl = document.getElementById("invOtherDesc");
@@ -12850,7 +13464,7 @@ function renderHomeInvoiceList() {
     const isManualSavedUnexported = !hasReportDb && !!inv.manualSaved;
     const isSignedAny = !!(inv.clientSignedRemote || inv.custSigDataUrl);
     const remoteSignedBadge = isSignedAny
-      ? `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; white-space:nowrap; flex-shrink:0;">✍️ 客已簽署</span>`
+      ? `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; white-space:nowrap; flex-shrink:0;">✍️ 客戶已簽</span>`
       : `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px; background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; white-space:nowrap; flex-shrink:0;">⏳ 待客簽署</span>`;
     const reportStatusPillHtml = remoteSignedBadge + (hasReportDb
       ? `<span style="font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#EEF2F7; color:var(--navy); border:1px solid #CBD5E1; white-space:nowrap; flex-shrink:0; letter-spacing:0.2px;">✓ 巡查中</span>`
@@ -12868,6 +13482,9 @@ function renderHomeInvoiceList() {
 
     const totalLabelText = isPaid ? "已付總額" : "應付總額";
 
+    const signedUnpaidHintHtml = (isSignedAny && !hasReportDb)
+      ? `<span style="font-size:10.5px; font-weight:700; color:#B45309; background:#FEF3C7; border:1px solid #FDE68A; padding:2px 7px; border-radius:6px; margin-top:2px; display:inline-block;">💡 客戶已簽署，請登記繳費以開通巡查</span>`
+      : "";
     const paymentRowHtml = isPaid
       ? `
         <div onclick="openInvoicePaymentModal('${inv.invId}', event)" style="position:relative; margin-top:9px; padding:7px 32px 7px 11px; border-radius:9px; background:linear-gradient(135deg, #FBF8F1 0%, #F5EBD4 100%); border:1.2px solid #D5C49A; display:flex; flex-direction:column; gap:3px; cursor:pointer;">
@@ -12877,7 +13494,10 @@ function renderHomeInvoiceList() {
         </div>`
       : `
         <div onclick="openInvoicePaymentModal('${inv.invId}', event)" style="margin-top:9px; padding:8px 11px; border-radius:9px; background:linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); border:1.2px solid #86EFAC; display:flex; justify-content:space-between; align-items:center; gap:6px; cursor:pointer;">
-          <span style="font-size:12.5px; font-weight:800; color:#15803D; letter-spacing:0.3px; display:inline-flex; align-items:center; gap:4px;">⏳ 未繳費</span>
+          <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+            <span style="font-size:12.5px; font-weight:800; color:#15803D; letter-spacing:0.3px; display:inline-flex; align-items:center; gap:4px;">⏳ 未繳費</span>
+            ${signedUnpaidHintHtml}
+          </div>
           <span style="display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:800; color:#fff; letter-spacing:0.2px; background:linear-gradient(135deg, #16A34A 0%, #15803D 100%); padding:4px 11px; border-radius:999px; box-shadow:0 1px 4px rgba(21, 128, 61, 0.26); flex-shrink:0;">＋ 登記繳費</span>
         </div>`;
 
@@ -13069,6 +13689,7 @@ function saveInvPaymentStatusModal() {
     : `⏳ 已將 [${savedRef}] 設為未繳費`;
   closeInvPaymentModal();
   showToast(statusMsg);
+  scheduleCloudAutoBackupSnapshot(`更新發票繳費狀態 [${savedRef}] (${wasPaid ? "已繳費" : "未繳費"})`);
   if (wasPaid && inv.refNo) {
     openPaidToInspectionModal(inv.refNo, inv.custTitle, inv.custName);
   }
@@ -13080,7 +13701,7 @@ function openPaidToInspectionModal(ref, title, name) {
   const descEl = document.getElementById("paidToInspectionDesc");
   const fullName = getFormattedCustomerName(title, name);
   if (descEl) {
-    descEl.innerHTML = `已為 <strong>[${escapeHtmlSafe(_pendingPaidStartRef)}] ${escapeHtmlSafe(fullName)}</strong> 開通合約巡查檔案，要唔要即刻開始第 1 次檢查？`;
+    descEl.innerHTML = `已為 <strong>[${escapeHtmlSafe(_pendingPaidStartRef)}] ${escapeHtmlSafe(fullName)}</strong> 開通合約巡查檔案，是否立即開始第 1 次檢查？`;
   }
   document.getElementById("paidToInspectionModal")?.classList.add("active");
 }
@@ -13218,7 +13839,7 @@ function handleInvSigUpload(role, event) {
   reader.onload = (ev) => {
     setInvSignatureImage(role, ev.target.result);
     scheduleInvoiceAutoSave();
-    showToast("✓ 已上載簽名圖像");
+    showToast("✓ 已上傳簽名圖像");
   };
   reader.readAsDataURL(file);
 }
@@ -13228,7 +13849,7 @@ function applyPresetSignatureToInvoice() {
   _presetSigTargetContext = "invoice";
   const list = typeof getPresetSignatureList === "function" ? getPresetSignatureList() : [];
   if (!list || list.length === 0) {
-    showToast("尚未設定預設簽名，請先簽名或上載圖檔後點擊「設為預設簽名」。");
+    showToast("尚未設定預設簽名，請先簽名或上傳圖檔後點擊「設為預設簽名」。");
     return;
   }
   renderSelectPresetSigList();
@@ -13327,7 +13948,7 @@ function renderInvoiceA4Page(overrideData = null) {
     </div>`;
   }
 
-  const advRaw = data.advDesc || "Miscellaneous Fees 水電及其他雜費";
+  const advRaw = data.advDesc || "Utility & Miscellaneous Fees 水電及雜項預繳";
   const splitAdv = splitBilingualEnZh(advRaw);
   const advBlock = `
     <div class="inv-a4-sec-block">
@@ -13543,7 +14164,7 @@ function toggleInvoicePreview(show) {
     const first = missing[0];
     const listHtml = missing.map(m => `• ${m.label}`).join("<br>");
     showStepIncompletePrompt(
-      `⚠️ 尚欠 ${missing.length} 項未填好或未簽名，完成後方可預覽發票`,
+      `⚠️ 尚欠 ${missing.length} 項未填妥或未簽名，完成後方可預覽發票`,
       listHtml,
       () => {
         switchInvoiceTab(first.tab);
@@ -13703,7 +14324,7 @@ async function generateMobileInvoiceVectorPdfBlob(overrideData = null) {
   };
   drawTheadText("Item Description 項目名稱", innerL, "left", 95);
   drawTheadText("Quantity 數量", colQtyCenterX, "center", 24);
-  drawTheadText("Unit Price 價格", colPriceRightX, "right", 27.5);
+  drawTheadText("Unit Price 單價", colPriceRightX, "right", 27.5);
   drawTheadText("Total 合計", colTotRightX, "right", 24);
 
   const drawItemNumbers = (rowY, qtyStr, priceStr, totStr) => {
@@ -13801,7 +14422,7 @@ async function generateMobileInvoiceVectorPdfBlob(overrideData = null) {
   const sAdvTitle = createCrispTextStamp("Advance Payment 預付款項", { fontSizePt: 9.0, bold: true, color: "#1E3250", maxWidthMm: 80, lineHeightMm: 4.5 });
   if (sAdvTitle) doc.addImage(sAdvTitle.dataUrl, "PNG", innerL, ty - 0.4, sAdvTitle.wMm, sAdvTitle.hMm);
   ty += 4.5;
-  const splitAdv = splitBilingualEnZh(data.advDesc || "Miscellaneous Fees 水電及其他雜費");
+  const splitAdv = splitBilingualEnZh(data.advDesc || "Utility & Miscellaneous Fees 水電及雜項預繳");
   const sAdvEn = createCrispTextStamp(splitAdv.en, { fontSizePt: 8.2, bold: false, color: "#111111", maxWidthMm: 46, lineHeightMm: 4.3 });
   if (sAdvEn) doc.addImage(sAdvEn.dataUrl, "PNG", innerL + 4, ty - 0.3, sAdvEn.wMm, sAdvEn.hMm);
   const sAdvZh = createCrispTextStamp(splitAdv.zh, { fontSizePt: 8.2, bold: false, color: "#111111", maxWidthMm: 54, lineHeightMm: 4.3 });
@@ -13929,9 +14550,9 @@ async function generateMobileInvoiceVectorPdfBlob(overrideData = null) {
 
   const sF1 = createCrispTextStamp("Accepted Payment Method 繳費方法", { fontSizePt: 7.6, bold: true, color: "#222222", maxWidthMm: contentW, lineHeightMm: 3.8 });
   if (sF1) doc.addImage(sF1.dataUrl, "PNG", marginL, footTopY + 1.1, sF1.wMm, sF1.hMm);
-  const sF2 = createCrispTextStamp("Hong Kong: FPS, Cash / Thailand: PromptPay, Cash (according to the exchange rate at that time)", { fontSizePt: 7.6, bold: false, color: "#333333", maxWidthMm: contentW, lineHeightMm: 3.8 });
+  const sF2 = createCrispTextStamp("Hong Kong: FPS, Cash / Thailand: PromptPay, Cash (at prevailing exchange rate)", { fontSizePt: 7.6, bold: false, color: "#333333", maxWidthMm: contentW, lineHeightMm: 3.8 });
   if (sF2) doc.addImage(sF2.dataUrl, "PNG", marginL, footTopY + 4.9, sF2.wMm, sF2.hMm);
-  const sF3 = createCrispTextStamp("Contact Number 聯絡號碼: +852 5335 3053   |   Email 電郵: manity.propertycare@gmail.com", { fontSizePt: 7.6, bold: true, color: "#222222", maxWidthMm: contentW, lineHeightMm: 3.8 });
+  const sF3 = createCrispTextStamp("Contact No. 聯絡電話: +852 5335 3053   |   Email 電郵: manity.propertycare@gmail.com", { fontSizePt: 7.6, bold: true, color: "#222222", maxWidthMm: contentW, lineHeightMm: 3.8 });
   if (sF3) doc.addImage(sF3.dataUrl, "PNG", marginL, footTopY + 8.7, sF3.wMm, sF3.hMm);
 
   return doc.output("blob");
@@ -13992,7 +14613,7 @@ async function exportInvoicePDF() {
             showToast("已取消分享，可隨時點擊上方綠色列重新分享或儲存。");
             return;
           }
-          showToast("✓ 發票 PDF 已生成！請點上方「📤 分享」或「📥 儲存 PDF」");
+          showToast("✓ 發票 PDF 已生成！請點擊上方「📤 分享」或「📥 儲存 PDF」");
           return;
         }
       }
@@ -14182,7 +14803,7 @@ function proceedOpenClientSignLinkModal() {
     {
       actor: data.issuer || "職員",
       action: "🔗 產生客戶加密簽署連結",
-      detail: `發件人：${data.issuer || "職員"} ｜ 已啟用密碼保護（客戶電話尾 6 位）`
+      detail: `發件人：${data.issuer || "職員"} ｜ 已啟用密碼保護（客戶電話末 6 位）`
     },
     true
   );
@@ -14239,7 +14860,7 @@ function openClientSignLinkForCurrentInvoice() {
     const first = missing[0];
     const listHtml = missing.map(m => `• ${m.label}`).join("<br>");
     showStepIncompletePrompt(
-      `⚠️ 尚欠 ${missing.length} 項未填好，完成後方可產生簽署連結`,
+      `⚠️ 尚欠 ${missing.length} 項未填妥，完成後方可產生簽署連結`,
       listHtml,
       () => {
         switchInvoiceTab(first.tab);
@@ -14587,7 +15208,7 @@ async function revealRemoteInvoiceAfterPasswordVerified(recordUnlockLog) {
     document.getElementById("remoteSignedSuccessCard").style.display = "block";
     const desc = document.getElementById("remoteSignedSuccessDesc");
     if (desc) {
-      desc.innerHTML = `此發票（<strong>${escapeHtmlSafe(invDoc.refNo || "")}</strong>）已於 <strong>${escapeHtmlSafe(invDoc.custSignDate || "")}</strong> 完成客戶電子簽署並同步至系統。`;
+      desc.innerHTML = `發票（<strong>${escapeHtmlSafe(invDoc.refNo || "")}</strong>）已於 <strong>${escapeHtmlSafe(invDoc.custSignDate || "")}</strong> 完成電子簽署並安全存檔。我們將竭誠為您的物業提供貼心專業的管理服務。您可透過以下方式通知專員或下載發票副本：`;
     }
   } else {
     requestAnimationFrame(() => {
@@ -14644,6 +15265,9 @@ async function submitRemoteClientSignature() {
 
     if (fbDb) {
       await fbDb.collection("invoices").doc(encodeFbId(updatedDoc.invId)).set(updatedDoc, { merge: true });
+      try {
+        await createCloudAutoSnapshotNow(`客戶完成電子簽署 [${updatedDoc.refNo || updatedDoc.invId}] (${signName})`);
+      } catch (snapErr) {}
     }
     const localDb = getInvoicesDb();
     localDb[updatedDoc.invId] = updatedDoc;
@@ -14670,9 +15294,8 @@ async function submitRemoteClientSignature() {
 function notifyStaffViaWhatsAppAfterSign() {
   if (!_remoteSignInvoiceDoc) return;
   const ref = _remoteSignInvoiceDoc.refNo || "";
-  const signer = _remoteSignInvoiceDoc.custSignName || [_remoteSignInvoiceDoc.custTitle, _remoteSignInvoiceDoc.custName].filter(Boolean).join(" ") || "Client";
   const signDate = _remoteSignInvoiceDoc.custSignDate || formatEnglishShortDate(new Date());
-  const msg = `您好 Manity Property Care，本人 (${signer}) 已完成發票 [${ref}] 的電子簽署（簽署日期：${signDate}），請查收！`;
+  const msg = `您好 Manity，已完成發票 [${ref}] 的電子簽署（簽署日期：${signDate}）。 謝謝🙏`;
   const waUrl = `https://wa.me/85253353053?text=${encodeURIComponent(msg)}`;
   window.open(waUrl, "_blank");
 }
@@ -14683,7 +15306,7 @@ function notifyStaffViaEmailAfterSign() {
   const signer = _remoteSignInvoiceDoc.custSignName || [_remoteSignInvoiceDoc.custTitle, _remoteSignInvoiceDoc.custName].filter(Boolean).join(" ") || "Client";
   const signDate = _remoteSignInvoiceDoc.custSignDate || formatEnglishShortDate(new Date());
   const subject = `[Signed Invoice] ${ref} - ${signer}`;
-  const body = `您好 Manity Property Care，\n\n本人 (${signer}) 已細閱並完成發票 [${ref}] 的線上電子簽署（簽署日期：${signDate}）。\n\n此致\n${signer}`;
+  const body = `您好 Manity\n\n本人 (${signer}) 已細閱並完成發票 [${ref}] 的電子簽署（簽署日期：${signDate}）。 謝謝🙏\n\n此致\n${signer}`;
   window.location.href = `mailto:manity.propertycare@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -14697,8 +15320,7 @@ async function downloadRemoteSignedInvoicePdf() {
   }
   try {
     const blob = await generateMobileInvoiceVectorPdfBlob(_remoteSignInvoiceDoc);
-    const refPart = (_remoteSignInvoiceDoc.refNo || "Invoice").replace(/[^A-Za-z0-9_-]/g, "_");
-    const filename = `Manity_Invoice_${refPart}_Signed.pdf`;
+    const filename = buildInvoiceExportFilename(_remoteSignInvoiceDoc) + ".pdf";
     downloadBlobDirectly(blob, filename);
     showToast("✓ 已下載 " + filename);
   } catch (e) {
