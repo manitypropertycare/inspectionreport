@@ -2631,7 +2631,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.4</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.5</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -2931,7 +2931,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
         <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.4</span>
-        <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線中..." aria-label="雲端連線狀態">
+        <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
           </svg>
@@ -2993,7 +2993,7 @@
             <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openAboutChangelogModal('version', event)">
               <span style="margin-top:1px;">🏷️</span>
               <span style="display:flex; flex-direction:column; gap:1.5px;">
-                <span>版本 <strong style="color:#8C6D23; font-weight:800;">(v2.6.4)</strong></span>
+                <span>版本 <strong style="color:#8C6D23; font-weight:800;">(v2.6.5)</strong></span>
                 <span style="font-size:10.5px; font-weight:500; color:#64748B;">檢視目前系統版本號及發行資訊</span>
               </span>
             </button>
@@ -3870,43 +3870,51 @@ function initFirebaseRealtimeSync() {
     fbDb.collection("customers").onSnapshot(snapshot => {
       const localDb = getCustomers();
       let changed = false;
+      const isFromServer = !(snapshot.metadata && snapshot.metadata.fromCache);
+      const serverRefs = new Set();
 
-      snapshot.docChanges().forEach(change => {
-        const data = change.doc.data();
+      snapshot.docs.forEach(doc => {
+        const data = doc.data();
         if (!data || !data.refNo) return;
         const ref = String(data.refNo).trim();
-        if (change.type === "removed") {
-          if (localDb[ref]) {
+        serverRefs.add(ref);
+        localDb[ref] = {
+          refNo: ref,
+          custTitle: data.custTitle || "",
+          custName: data.custName || "",
+          custPhone: data.custPhone || "",
+          custEmail: data.custEmail || "",
+          roomNo: data.roomNo || "",
+          floorNo: data.floorNo || "",
+          blockNo: data.blockNo || "",
+          address: data.address || "",
+          program: data.program || "",
+          period: data.period || "",
+          periodStart: data.periodStart || "",
+          periodEnd: data.periodEnd || "",
+          lastInspNo: data.lastInspNo || 0,
+          inspTotal: data.inspTotal || "",
+          extraInspections: parseInt(data.extraInspections || "0", 10) || 0,
+          extraInspectionNotes: Array.isArray(data.extraInspectionNotes) ? data.extraInspectionNotes : [],
+          specialNotes: data.specialNotes || ""
+        };
+        changed = true;
+      });
+
+      if (isFromServer) {
+        Object.keys(localDb).forEach(ref => {
+          if (!serverRefs.has(ref)) {
             delete localDb[ref];
             changed = true;
           }
-        } else {
-          localDb[ref] = {
-            refNo: ref,
-            custTitle: data.custTitle || "",
-            custName: data.custName || "",
-            custPhone: data.custPhone || "",
-            custEmail: data.custEmail || "",
-            roomNo: data.roomNo || "",
-            floorNo: data.floorNo || "",
-            blockNo: data.blockNo || "",
-            address: data.address || "",
-            program: data.program || "",
-            period: data.period || "",
-            periodStart: data.periodStart || "",
-            periodEnd: data.periodEnd || "",
-            lastInspNo: data.lastInspNo || 0,
-            inspTotal: data.inspTotal || "",
-            extraInspections: parseInt(data.extraInspections || "0", 10) || 0,
-            extraInspectionNotes: Array.isArray(data.extraInspectionNotes) ? data.extraInspectionNotes : [],
-            specialNotes: data.specialNotes || ""
-          };
-          changed = true;
-        }
-      });
+        });
+      }
 
       if (changed) {
         setCustomers(localDb);
+        if (typeof syncHomeListsAndCountsImmediately === "function") {
+          syncHomeListsAndCountsImmediately();
+        }
         const curOpenRef = (document.getElementById("refNo")?.value || "").trim();
         if (curOpenRef && localDb[curOpenRef]) {
           const syncedC = localDb[curOpenRef];
@@ -3941,67 +3949,80 @@ function initFirebaseRealtimeSync() {
     fbDb.collection("reports").onSnapshot(snapshot => {
       const hist = getReportsHistory();
       let changed = false;
+      const isFromServer = !(snapshot.metadata && snapshot.metadata.fromCache);
+      const serverPairs = new Set();
 
-      snapshot.docChanges().forEach(change => {
-        const data = change.doc.data();
+      snapshot.docs.forEach(doc => {
+        const data = doc.data();
         if (!data || !data.refNo || !data.inspNo) return;
         const ref = String(data.refNo).trim();
         const pKey = String(data.inspNo);
+        serverPairs.add(`${ref}__${pKey}`);
 
-        if (change.type === "removed") {
-          if (hist[ref] && hist[ref][pKey]) {
-            delete hist[ref][pKey];
-            changed = true;
-          }
-        } else {
-          if (!hist[ref]) hist[ref] = {};
-          const existing = hist[ref][pKey] || {};
-          const existingPhotos = Array.isArray(existing.photosState) && existing.photosState.length === 8
-            ? existing.photosState
-            : Array(8).fill(null).map(() => ({ img: "", caption: "" }));
-          const captions = Array.isArray(data.photoCaptions) ? data.photoCaptions : [];
-          const hasFlags = Array.isArray(data.hasPhotos) ? data.hasPhotos : [];
+        if (!hist[ref]) hist[ref] = {};
+        const existing = hist[ref][pKey] || {};
+        const existingPhotos = Array.isArray(existing.photosState) && existing.photosState.length === 8
+          ? existing.photosState
+          : Array(8).fill(null).map(() => ({ img: "", caption: "" }));
+        const captions = Array.isArray(data.photoCaptions) ? data.photoCaptions : [];
+        const hasFlags = Array.isArray(data.hasPhotos) ? data.hasPhotos : [];
 
-          const mergedPhotos = existingPhotos.map((ph, idx) => ({
-            img: hasFlags[idx] ? (ph.img || "") : "",
-            caption: captions[idx] !== undefined ? captions[idx] : (ph.caption || "")
-          }));
+        const mergedPhotos = existingPhotos.map((ph, idx) => ({
+          img: hasFlags[idx] ? (ph.img || "") : "",
+          caption: captions[idx] !== undefined ? captions[idx] : (ph.caption || "")
+        }));
 
-          hist[ref][pKey] = {
-            inspNo: data.inspNo,
-            inspTotal: data.inspTotal || "",
-            inspDate: data.inspDate || "",
-            custTitle: data.custTitle || "",
-            custName: data.custName || "",
-            roomNo: data.roomNo || "",
-            address: data.address || "",
-            program: data.program || "",
-            period: data.period || "",
-            periodStart: data.periodStart || "",
-            periodEnd: data.periodEnd || "",
-            generalNotes: data.generalNotes || "",
-            specialNotes: data.specialNotes || "",
-            notesSaved: data.notesSaved !== undefined ? !!data.notesSaved : true,
-            specialNotesSaved: data.specialNotesSaved !== undefined ? !!data.specialNotesSaved : true,
-            includePage3: !!data.includePage3,
-            checkState: data.checkState || {},
-            photosState: mergedPhotos,
-            hasPhotos: hasFlags,
-            workflowState: data.workflowState || {},
-            workflowSaved: !!data.workflowSaved,
-            photosConfirmed: !!data.photosConfirmed,
-            isLocked: data.isLocked !== undefined ? !!data.isLocked : !!data.workflowSaved,
-            sigDataUrl: data.sigDataUrl || "",
-            updatedAt: data.updatedAt || "",
-            updatedAtMs: data.updatedAtMs || existing.updatedAtMs || 0
-          };
-          changed = true;
-        }
+        hist[ref][pKey] = {
+          inspNo: data.inspNo,
+          inspTotal: data.inspTotal || "",
+          inspDate: data.inspDate || "",
+          custTitle: data.custTitle || "",
+          custName: data.custName || "",
+          roomNo: data.roomNo || "",
+          address: data.address || "",
+          program: data.program || "",
+          period: data.period || "",
+          periodStart: data.periodStart || "",
+          periodEnd: data.periodEnd || "",
+          generalNotes: data.generalNotes || "",
+          specialNotes: data.specialNotes || "",
+          notesSaved: data.notesSaved !== undefined ? !!data.notesSaved : true,
+          specialNotesSaved: data.specialNotesSaved !== undefined ? !!data.specialNotesSaved : true,
+          includePage3: !!data.includePage3,
+          checkState: data.checkState || {},
+          photosState: mergedPhotos,
+          hasPhotos: hasFlags,
+          workflowState: data.workflowState || {},
+          workflowSaved: !!data.workflowSaved,
+          photosConfirmed: !!data.photosConfirmed,
+          isLocked: data.isLocked !== undefined ? !!data.isLocked : !!data.workflowSaved,
+          sigDataUrl: data.sigDataUrl || "",
+          updatedAt: data.updatedAt || "",
+          updatedAtMs: data.updatedAtMs || existing.updatedAtMs || 0
+        };
+        changed = true;
       });
+
+      if (isFromServer) {
+        Object.keys(hist).forEach(ref => {
+          const periods = hist[ref] || {};
+          Object.keys(periods).forEach(pKey => {
+            if (!serverPairs.has(`${ref}__${pKey}`)) {
+              delete periods[pKey];
+              changed = true;
+            }
+          });
+          if (Object.keys(periods).length === 0) {
+            delete hist[ref];
+          }
+        });
+      }
 
       if (changed) {
         setReportsHistory(hist);
-        if (typeof renderHomeCustomerList === "function") {
+        if (typeof syncHomeListsAndCountsImmediately === "function") {
+          syncHomeListsAndCountsImmediately();
+        } else if (typeof renderHomeCustomerList === "function") {
           renderHomeCustomerList();
         }
       }
@@ -4013,20 +4034,27 @@ function initFirebaseRealtimeSync() {
     fbDb.collection("invoices").onSnapshot(snapshot => {
       const invDb = getInvoicesDb();
       let invChanged = false;
-      snapshot.docChanges().forEach(change => {
-        const data = change.doc.data();
+      const isFromServer = !(snapshot.metadata && snapshot.metadata.fromCache);
+      const serverInvIds = new Set();
+
+      snapshot.docs.forEach(doc => {
+        const data = doc.data();
         if (!data || !data.invId) return;
         const id = String(data.invId).trim();
-        if (change.type === "removed") {
-          if (invDb[id]) {
+        serverInvIds.add(id);
+        invDb[id] = data;
+        invChanged = true;
+      });
+
+      if (isFromServer) {
+        Object.keys(invDb).forEach(id => {
+          if (!serverInvIds.has(id)) {
             delete invDb[id];
             invChanged = true;
           }
-        } else {
-          invDb[id] = data;
-          invChanged = true;
-        }
-      });
+        });
+      }
+
       if (invChanged) {
         setInvoicesDb(invDb);
         if (typeof syncHomeListsAndCountsImmediately === "function") {
@@ -10494,7 +10522,7 @@ async function exportFullSystemJsonBackup(e) {
 
   const backupPayload = {
     app: "Manity+ Property Care System",
-    version: "v2.6.4",
+    version: "v2.6.5",
     exportedAt: new Date().toISOString(),
     customersCount: Object.keys(customers).length,
     invoicesCount: Object.keys(invoices).length,
@@ -15489,16 +15517,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_VERSION_INFO = {
-  version: "v2.6.4",
+  version: "v2.6.5",
   releaseDate: "2026-11-29",
   standard: "vX.X.X (Semantic Versioning)"
 };
 
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.6.4",
+    version: "v2.6.5",
     date: "2026-11-29",
     isLatest: true,
+    title: "iOS 主畫面 App 雲端全量對齊與切回前台自動強制同步",
+    highlights: [
+      "修復 Safari 與 iPhone 主畫面書籤 App 沙盒快取隔離導致已刪除發票或報告殘留的問題，每次與雲端連線時自動比對完整清單並清除已刪除舊紀錄。",
+      "新增 iOS 主畫面 App 切回前台（visibilitychange / pageshow / online）自動向伺服器強制拉取最新狀態機制。",
+      "頂部雲朵狀態燈支援點擊手動強制與雲端全量對齊同步。"
+    ]
+  },
+  {
+    version: "v2.6.4",
+    date: "2026-11-29",
     title: "右上角「關於」選單與系統更新日誌",
     highlights: [
       "右上角選單新增「關於」分類，內置「更新日誌」與「版本」兩大功能入口。",
@@ -15681,6 +15719,154 @@ function closeAboutChangelogModal() {
   const modal = document.getElementById("aboutChangelogModal");
   if (modal) modal.classList.remove("active");
 }
+
+
+// ================= iOS 主畫面 App 切回前台強制全量對齊雲端 (v2.6.5) =================
+let _lastCloudReconcileMs = 0;
+
+async function forceCloudReconcileNow(showFeedback = false) {
+  if (!fbDb) {
+    if (showFeedback) showToast("⚠️ 目前為離線本機模式，無法連線雲端");
+    return false;
+  }
+  const now = Date.now();
+  if (!showFeedback && (now - _lastCloudReconcileMs) < 1800) {
+    return false;
+  }
+  _lastCloudReconcileMs = now;
+  try {
+    setCloudSyncBadge("syncing", "☁️ 強制對齊雲端中...");
+    const [invSnap, custSnap, repSnap] = await Promise.all([
+      fbDb.collection("invoices").get({ source: "server" }),
+      fbDb.collection("customers").get({ source: "server" }),
+      fbDb.collection("reports").get({ source: "server" })
+    ]);
+
+    // 1. 全量對齊發票紀錄 (移除雲端已刪除的舊快取)
+    const nextInvDb = {};
+    invSnap.docs.forEach(doc => {
+      const d = doc.data();
+      if (d && d.invId) {
+        nextInvDb[String(d.invId).trim()] = d;
+      }
+    });
+    setInvoicesDb(nextInvDb);
+
+    // 2. 全量對齊客戶合約檔案
+    const nextCustDb = {};
+    custSnap.docs.forEach(doc => {
+      const data = doc.data();
+      if (data && data.refNo) {
+        const ref = String(data.refNo).trim();
+        nextCustDb[ref] = {
+          refNo: ref,
+          custTitle: data.custTitle || "",
+          custName: data.custName || "",
+          custPhone: data.custPhone || "",
+          custEmail: data.custEmail || "",
+          roomNo: data.roomNo || "",
+          floorNo: data.floorNo || "",
+          blockNo: data.blockNo || "",
+          address: data.address || "",
+          program: data.program || "",
+          period: data.period || "",
+          periodStart: data.periodStart || "",
+          periodEnd: data.periodEnd || "",
+          lastInspNo: data.lastInspNo || 0,
+          inspTotal: data.inspTotal || "",
+          extraInspections: parseInt(data.extraInspections || "0", 10) || 0,
+          extraInspectionNotes: Array.isArray(data.extraInspectionNotes) ? data.extraInspectionNotes : [],
+          specialNotes: data.specialNotes || ""
+        };
+      }
+    });
+    setCustomers(nextCustDb);
+
+    // 3. 全量對齊報告期數進度
+    const prevHist = getReportsHistory();
+    const nextHist = {};
+    repSnap.docs.forEach(doc => {
+      const data = doc.data();
+      if (!data || !data.refNo || !data.inspNo) return;
+      const ref = String(data.refNo).trim();
+      const pKey = String(data.inspNo);
+      if (!nextHist[ref]) nextHist[ref] = {};
+      const existing = (prevHist[ref] && prevHist[ref][pKey]) || {};
+      const existingPhotos = Array.isArray(existing.photosState) && existing.photosState.length === 8
+        ? existing.photosState
+        : Array(8).fill(null).map(() => ({ img: "", caption: "" }));
+      const captions = Array.isArray(data.photoCaptions) ? data.photoCaptions : [];
+      const hasFlags = Array.isArray(data.hasPhotos) ? data.hasPhotos : [];
+      const mergedPhotos = existingPhotos.map((ph, idx) => ({
+        img: hasFlags[idx] ? (ph.img || "") : "",
+        caption: captions[idx] !== undefined ? captions[idx] : (ph.caption || "")
+      }));
+      nextHist[ref][pKey] = {
+        inspNo: data.inspNo,
+        inspTotal: data.inspTotal || "",
+        inspDate: data.inspDate || "",
+        custTitle: data.custTitle || "",
+        custName: data.custName || "",
+        roomNo: data.roomNo || "",
+        address: data.address || "",
+        program: data.program || "",
+        period: data.period || "",
+        periodStart: data.periodStart || "",
+        periodEnd: data.periodEnd || "",
+        generalNotes: data.generalNotes || "",
+        specialNotes: data.specialNotes || "",
+        notesSaved: data.notesSaved !== undefined ? !!data.notesSaved : true,
+        specialNotesSaved: data.specialNotesSaved !== undefined ? !!data.specialNotesSaved : true,
+        includePage3: !!data.includePage3,
+        checkState: data.checkState || {},
+        photosState: mergedPhotos,
+        hasPhotos: hasFlags,
+        workflowState: data.workflowState || {},
+        workflowSaved: !!data.workflowSaved,
+        photosConfirmed: !!data.photosConfirmed,
+        isLocked: data.isLocked !== undefined ? !!data.isLocked : !!data.workflowSaved,
+        sigDataUrl: data.sigDataUrl || "",
+        updatedAt: data.updatedAt || "",
+        updatedAtMs: data.updatedAtMs || existing.updatedAtMs || 0
+      };
+    });
+    setReportsHistory(nextHist);
+
+    if (typeof syncHomeListsAndCountsImmediately === "function") {
+      syncHomeListsAndCountsImmediately();
+    }
+    setCloudSyncBadge("ok", "☁️ 雲端即時同步");
+    if (showFeedback) {
+      showToast("✓ 已與雲端伺服器完成全量同步");
+    }
+    return true;
+  } catch (err) {
+    console.warn("forceCloudReconcileNow error:", err);
+    setCloudSyncBadge("err", "⚠️ 雲端同步異常");
+    if (showFeedback) {
+      showToast("⚠️ 無法連線雲端伺服器，請檢查網絡");
+    }
+    return false;
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && !window._isClientRemoteSignMode) {
+    forceCloudReconcileNow(false);
+  }
+});
+
+window.addEventListener("pageshow", () => {
+  if (!window._isClientRemoteSignMode) {
+    forceCloudReconcileNow(false);
+  }
+});
+
+window.addEventListener("online", () => {
+  if (!window._isClientRemoteSignMode) {
+    forceCloudReconcileNow(false);
+  }
+});
 
 </script>
 
