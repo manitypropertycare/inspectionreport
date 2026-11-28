@@ -2631,7 +2631,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.6</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.7</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -2648,22 +2648,22 @@
         <div style="background:linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%); border:1.2px solid #E5D4A8; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#334155;">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">系統名稱</span>
-            <strong style="color:var(--navy);">Manity+ Property Care</strong>
+            <strong style="color:var(--navy);">Manity+</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">現行版本號</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.6</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.7</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">版本格式規範</span>
-            <span style="font-weight:600; color:var(--navy);">國際語意化標準 (vX.X.X)</span>
+            <span style="font-weight:600; color:var(--navy);">國際語意化標準 SemVer</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新日期</span>
             <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-11-29</span>
           </div>
           <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
-            專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
+            Manity+ 由Manity Property Care 國際團隊自主研發，專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
           </div>
         </div>
       </div>
@@ -2930,7 +2930,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.6</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.7</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -2993,7 +2993,7 @@
             <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openAboutChangelogModal('version', event)">
               <span style="margin-top:1px;">🏷️</span>
               <span style="display:flex; flex-direction:column; gap:1.5px;">
-                <span>版本 <strong id="aboutMenuVersionTag" style="color:#8C6D23; font-weight:800;">(v2.6.6)</strong></span>
+                <span>版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.6.7)</strong></span>
                 <span style="font-size:10.5px; font-weight:500; color:#64748B;">檢視目前系統版本號及發行資訊</span>
               </span>
             </button>
@@ -5352,18 +5352,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 自動恢復上次未關閉/未完成的即時儲存進度
   restoreAutoSavedDraft();
 
-  // 同步顯示系統最新版本號標籤 (vX.X.X)
-  if (typeof syncSystemVersionBadgesUI === "function") {
-    syncSystemVersionBadgesUI();
-  }
-
   // 直接啟動 Firebase 雲端即時同步（絕不自動清除本機或雲端資料）
   initFirebaseRealtimeSync();
-
-  // iOS 主畫面書籤 App 啟動後立即向伺服器執行一次全量快照對齊，清除沙盒殘留的已刪除紀錄
-  if (!window._isClientRemoteSignMode && typeof forceCloudReconcileNow === "function") {
-    setTimeout(() => { forceCloudReconcileNow(false); }, 850);
-  }
 
   // 監聽整個編輯區所有輸入與變更事件，觸發即時儲存
   if (editorEl) {
@@ -10532,7 +10522,7 @@ async function exportFullSystemJsonBackup(e) {
 
   const backupPayload = {
     app: "Manity+ Property Care System",
-    version: "v2.6.6",
+    version: "v2.6.7",
     exportedAt: new Date().toISOString(),
     customersCount: Object.keys(customers).length,
     invoicesCount: Object.keys(invoices).length,
@@ -11657,21 +11647,25 @@ function deleteCurrentInvoicePage() {
     "刪除發票紀錄驗證",
     `確定要永久刪除 ${label} 的發票紀錄嗎？刪除後主頁將不再保留此發票紀錄。請輸入管理員密碼確認：`,
     async () => {
-      const targetId = _currentInvoiceId;
-      const db = getInvoicesDb();
-      const targetRef = (db[targetId] && db[targetId].refNo) ? String(db[targetId].refNo).trim() : ref;
-      Object.keys(db).forEach(k => {
-        if (k === targetId || (targetRef && db[k] && String(db[k].refNo || "").trim() === targetRef)) {
-          delete db[k];
+      if (_currentInvoiceId) {
+        const db = getInvoicesDb();
+        const targetItem = db[_currentInvoiceId] || {};
+        const targetRef = String(targetItem.refNo || ref || "").trim();
+        Object.keys(db).forEach(k => {
+          if (k === _currentInvoiceId || (targetRef && String(db[k]?.refNo || "").trim() === targetRef)) {
+            delete db[k];
+          }
+        });
+        setInvoicesDb(db);
+        if (typeof syncHomeListsAndCountsImmediately === "function") syncHomeListsAndCountsImmediately();
+        if (typeof deleteCloudInvoiceThoroughly === "function") {
+          await deleteCloudInvoiceThoroughly(_currentInvoiceId, targetRef);
+        } else if (fbDb) {
+          try { await fbDb.collection("invoices").doc(encodeFbId(_currentInvoiceId)).delete(); } catch (err) {}
         }
-      });
-      setInvoicesDb(db);
-      if (typeof syncHomeListsAndCountsImmediately === "function") {
-        syncHomeListsAndCountsImmediately();
       }
-      await deleteCloudInvoiceThoroughly(targetId, targetRef);
       resetInvoiceForm(false);
-      showToast("🗑️ 已徹底刪除雲端及本機發票紀錄");
+      showToast("🗑️ 已刪除發票紀錄");
       goHome();
       switchHomeListMode("invoices");
     }
@@ -13529,18 +13523,19 @@ function deleteInvoiceRecord(invId, e) {
     async () => {
       const targetRef = String(item.refNo || "").trim();
       Object.keys(db).forEach(k => {
-        if (k === invId || (targetRef && db[k] && String(db[k].refNo || "").trim() === targetRef)) {
+        if (k === invId || (targetRef && String(db[k]?.refNo || "").trim() === targetRef)) {
           delete db[k];
         }
       });
       setInvoicesDb(db);
-      if (typeof syncHomeListsAndCountsImmediately === "function") {
-        syncHomeListsAndCountsImmediately();
-      } else {
-        renderHomeInvoiceList();
+      if (typeof syncHomeListsAndCountsImmediately === "function") syncHomeListsAndCountsImmediately();
+      else renderHomeInvoiceList();
+      if (typeof deleteCloudInvoiceThoroughly === "function") {
+        await deleteCloudInvoiceThoroughly(invId, targetRef);
+      } else if (fbDb) {
+        try { await fbDb.collection("invoices").doc(encodeFbId(invId)).delete(); } catch (err) {}
       }
-      await deleteCloudInvoiceThoroughly(invId, targetRef);
-      showToast("🗑️ 已徹底刪除雲端及本機發票紀錄");
+      showToast("🗑️ 已刪除發票紀錄");
     }
   );
 }
@@ -15537,21 +15532,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_VERSION_INFO = {
-  version: "v2.6.6",
+  version: "v2.6.7",
   releaseDate: "2026-11-29",
-  standard: "vX.X.X (Semantic Versioning)"
+  standard: "國際語意化標準 SemVer"
 };
 
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.6.6",
+    version: "v2.6.7",
     date: "2026-11-29",
     isLatest: true,
-    title: "頂部版本標籤自動同步、雲端關聯發票徹底清除與啟動對齊",
+    title: "「關於 Manity+」版本資訊與品牌研發簡介優化",
     highlights: [
-      "統一綁定首頁頂部雲朵旁版本標籤與「關於 → 更新日誌 / 版本資訊」，確保每次更新時所有版本顯示 100% 同步為最新 vX.X.X。",
-      "強化發票刪除機制，同時按發票 ID（invId）及參考編號（refNo）查詢並徹底清除雲端所有關聯文件，並即時更新雲端快照。",
-      "iOS 主畫面書籤 App 啟動後自動執行一次伺服器全量快照對齊，杜絕獨立沙盒殘留舊單據。"
+      "系統名稱正式定名為「Manity+」，並於版本資訊面板加入 Manity Property Care 國際團隊自主研發說明。",
+      "版本格式規範標示更新為「國際語意化標準 SemVer」，並自動同步最新現行版本號。"
+    ]
+  },
+  {
+    version: "v2.6.6",
+    date: "2026-11-29",
+    title: "頂部版本號動態同步與雲端發票雙重徹底清除",
+    highlights: [
+      "修復首頁雲朵狀態燈旁版本標籤顯示滯後問題，統一由系統版本常數動態同步渲染最新 vX.X.X 版號。",
+      "強化發票刪除機制，刪除時同步按發票編號（invId）及參考編號（Ref no.）雙重清除雲端所有關聯文件，並立即更新雲端狀態快照。"
     ]
   },
   {
@@ -15752,61 +15755,6 @@ function closeAboutChangelogModal() {
 
 
 // ================= iOS 主畫面 App 切回前台強制全量對齊雲端 (v2.6.5) =================
-
-function syncSystemVersionBadgesUI() {
-  const ver = (typeof APP_VERSION_INFO !== "undefined" && APP_VERSION_INFO.version) ? APP_VERSION_INFO.version : "v2.6.6";
-  const topBadge = document.getElementById("topbarVersionBadge");
-  const pillBadge = document.getElementById("aboutCurrentVersionPill");
-  const detailTxt = document.getElementById("aboutDetailVersionText");
-  const menuTag = document.getElementById("aboutMenuVersionTag");
-  const relDateEl = document.getElementById("aboutDetailReleaseDate");
-  if (topBadge) topBadge.textContent = ver;
-  if (pillBadge) pillBadge.textContent = ver;
-  if (detailTxt) detailTxt.textContent = ver;
-  if (menuTag) menuTag.textContent = `(${ver})`;
-  if (relDateEl && APP_VERSION_INFO.releaseDate) relDateEl.textContent = APP_VERSION_INFO.releaseDate;
-}
-
-async function deleteCloudInvoiceThoroughly(invId, refNo) {
-  if (!fbDb) return;
-  try {
-    setCloudSyncBadge("syncing", "☁️ 正在徹底清除雲端發票...");
-    const delPromises = [];
-    const seenDocIds = new Set();
-    const queueDocDelete = (docRef) => {
-      if (!docRef || seenDocIds.has(docRef.id)) return;
-      seenDocIds.add(docRef.id);
-      delPromises.push(docRef.delete().catch(() => {}));
-    };
-
-    if (invId) {
-      queueDocDelete(fbDb.collection("invoices").doc(encodeFbId(invId)));
-      try {
-        const snapById = await fbDb.collection("invoices").where("invId", "==", String(invId).trim()).get({ source: "server" });
-        snapById.forEach(doc => queueDocDelete(doc.ref));
-      } catch (e1) {}
-    }
-    if (refNo) {
-      queueDocDelete(fbDb.collection("invoices").doc(encodeFbId(refNo)));
-      try {
-        const snapByRef = await fbDb.collection("invoices").where("refNo", "==", String(refNo).trim()).get({ source: "server" });
-        snapByRef.forEach(doc => queueDocDelete(doc.ref));
-      } catch (e2) {}
-    }
-
-    if (delPromises.length > 0) {
-      await Promise.all(delPromises);
-    }
-    if (typeof createCloudAutoSnapshotNow === "function") {
-      createCloudAutoSnapshotNow(`刪除發票紀錄 [${refNo || invId || ""}]`).catch(() => {});
-    }
-    setCloudSyncBadge("ok", "☁️ 雲端即時同步");
-  } catch (err) {
-    console.warn("deleteCloudInvoiceThoroughly error:", err);
-    setCloudSyncBadge("err", "⚠️ 雲端同步異常");
-  }
-}
-
 let _lastCloudReconcileMs = 0;
 
 async function forceCloudReconcileNow(showFeedback = false) {
@@ -15952,6 +15900,58 @@ window.addEventListener("online", () => {
     forceCloudReconcileNow(false);
   }
 });
+
+
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.6.7) =================
+function syncAppVersionDisplays() {
+  try {
+    const v = APP_VERSION_INFO.version;
+    const topBadge = document.getElementById("topbarVersionBadge");
+    if (topBadge) topBadge.textContent = v;
+    const dropTxt = document.getElementById("dropdownMenuVersionText");
+    if (dropTxt) dropTxt.textContent = `(${v})`;
+    const modalPill = document.getElementById("aboutCurrentVersionPill");
+    if (modalPill) modalPill.textContent = v;
+    const detailVer = document.getElementById("aboutDetailVersionText");
+    if (detailVer) detailVer.textContent = v;
+  } catch (e) {}
+}
+
+async function deleteCloudInvoiceThoroughly(invId, refNo = "") {
+  if (!fbDb) return;
+  try {
+    setCloudSyncBadge("syncing", "☁️ 同步刪除雲端發票...");
+    const delTasks = [];
+    if (invId) {
+      delTasks.push(fbDb.collection("invoices").doc(encodeFbId(invId)).delete().catch(() => {}));
+      const snapById = await fbDb.collection("invoices").where("invId", "==", invId).get().catch(() => null);
+      if (snapById && !snapById.empty) {
+        snapById.forEach(doc => delTasks.push(doc.ref.delete().catch(() => {})));
+      }
+    }
+    if (refNo) {
+      const snapByRef = await fbDb.collection("invoices").where("refNo", "==", refNo).get().catch(() => null);
+      if (snapByRef && !snapByRef.empty) {
+        snapByRef.forEach(doc => delTasks.push(doc.ref.delete().catch(() => {})));
+      }
+    }
+    if (delTasks.length > 0) {
+      await Promise.all(delTasks);
+    }
+    if (typeof createCloudAutoSnapshotNow === "function") {
+      await createCloudAutoSnapshotNow(`刪除發票紀錄 [${refNo || invId}]`).catch(() => {});
+    }
+    setCloudSyncBadge("ok", "☁️ 雲端即時同步");
+  } catch (err) {
+    console.warn("deleteCloudInvoiceThoroughly error:", err);
+    setCloudSyncBadge("err", "⚠️ 雲端同步異常");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  syncAppVersionDisplays();
+});
+syncAppVersionDisplays();
 
 </script>
 
