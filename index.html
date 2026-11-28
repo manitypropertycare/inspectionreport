@@ -2626,6 +2626,54 @@
     </div>
   </div>
 
+  <!-- 關於系統、更新日誌與版本資訊彈窗 -->
+  <div id="aboutChangelogModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeAboutChangelogModal()">
+    <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
+      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.4</span>
+      </div>
+
+      <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#F1F5F9; padding:3px; border-radius:9px; border:1px solid #E2E8F0; margin-bottom:10px;">
+        <button type="button" id="aboutTabBtnChangelog" class="btn btn-sm" style="background:var(--navy); color:#fff; border-radius:7px; padding:6px 8px; font-size:12px;" onclick="switchAboutModalTab('changelog')">📜 更新日誌</button>
+        <button type="button" id="aboutTabBtnVersion" class="btn btn-sm" style="background:transparent; color:var(--navy); border:none; border-radius:7px; padding:6px 8px; font-size:12px;" onclick="switchAboutModalTab('version')">🏷️ 版本資訊</button>
+      </div>
+
+      <!-- 分頁一：更新日誌 -->
+      <div id="aboutPanelChangelog" style="overflow-y:auto; flex:1; padding-right:3px; display:flex; flex-direction:column; gap:8px; max-height:54vh;"></div>
+
+      <!-- 分頁二：版本資訊 -->
+      <div id="aboutPanelVersion" style="display:none; overflow-y:auto; flex:1; padding-right:3px; max-height:54vh;">
+        <div style="background:linear-gradient(180deg, #FFFFFF 0%, #FCFBF7 100%); border:1.2px solid #E5D4A8; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#334155;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
+            <span style="font-weight:700; color:#64748B;">系統名稱</span>
+            <strong style="color:var(--navy);">Manity+ Property Care</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
+            <span style="font-weight:700; color:#64748B;">現行版本號</span>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.4</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
+            <span style="font-weight:700; color:#64748B;">版本格式規範</span>
+            <span style="font-weight:600; color:var(--navy);">國際語意化標準 (vX.X.X)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
+            <span style="font-weight:700; color:#64748B;">最近更新日期</span>
+            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-11-29</span>
+          </div>
+          <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
+            專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; padding-top:8px; border-top:1px solid #E2E8F0;">
+        <button type="button" class="btn btn-outline" style="width:100%; padding:8px; font-size:12.5px;" onclick="closeAboutChangelogModal()">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 雲端雙重保險庫 & 時光機還原彈窗 -->
   <div id="cloudBackupRestoreModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeCloudBackupRestoreModal()">
     <div class="pwd-modal-box" style="border-top-color: var(--navy); max-width: 420px; max-height: 86vh; display:flex; flex-direction:column;">
@@ -2882,7 +2930,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v262</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.4</span>
         <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線中..." aria-label="雲端連線狀態">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -2932,6 +2980,21 @@
               <span style="display:flex; flex-direction:column; gap:1.5px;">
                 <span>匯入本機備份檔 (.json)</span>
                 <span style="font-size:10.5px; font-weight:500; color:#64748B;">選取先前下載的 .json 備份檔案，一鍵還原至系統</span>
+              </span>
+            </button>
+            <div style="padding:6px 12px; font-size:10.5px; font-weight:800; color:var(--navy); background:#EEF2F6; border-top:1px solid #DCE3EC; border-bottom:1px solid #DCE3EC;">ℹ️ 關於</div>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openAboutChangelogModal('changelog', event)">
+              <span style="margin-top:1px;">📜</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>更新日誌</span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">查看歷代版本演進與最新功能更新紀錄</span>
+              </span>
+            </button>
+            <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openAboutChangelogModal('version', event)">
+              <span style="margin-top:1px;">🏷️</span>
+              <span style="display:flex; flex-direction:column; gap:1.5px;">
+                <span>版本 <strong style="color:#8C6D23; font-weight:800;">(v2.6.4)</strong></span>
+                <span style="font-size:10.5px; font-weight:500; color:#64748B;">檢視目前系統版本號及發行資訊</span>
               </span>
             </button>
           </div>
@@ -3015,8 +3078,8 @@
   <!-- 新客戶發票 4 欄導航 (1. 客戶資料 / 2. 服務套餐 / 3. 增值/預繳/總額 / 4. 雙方簽署) -->
   <div class="tabs" id="invoiceTabs" style="display:none;">
     <button type="button" class="tab-btn inv-tab-btn active" id="invTabNavBtn0" onclick="switchInvoiceTab(0)">1. 客戶資料 <span class="lamp-dot red" id="invTabLamp0" style="margin-left:2px;"></span></button>
-    <button type="button" class="tab-btn inv-tab-btn" id="invTabNavBtn1" onclick="switchInvoiceTab(1)">2. 服務套餐 <span class="lamp-dot green" id="invTabLamp1" style="margin-left:2px;"></span></button>
-    <button type="button" class="tab-btn inv-tab-btn" id="invTabNavBtn2" onclick="switchInvoiceTab(2)">3. 增值及總額 <span class="lamp-dot green" id="invTabLamp2" style="margin-left:2px;"></span></button>
+    <button type="button" class="tab-btn inv-tab-btn" id="invTabNavBtn1" onclick="switchInvoiceTab(1)">2. 服務套餐 <span class="lamp-dot red" id="invTabLamp1" style="margin-left:2px;"></span></button>
+    <button type="button" class="tab-btn inv-tab-btn" id="invTabNavBtn2" onclick="switchInvoiceTab(2)">3. 增值及總額 <span class="lamp-dot red" id="invTabLamp2" style="margin-left:2px;"></span></button>
     <button type="button" class="tab-btn inv-tab-btn" id="invTabNavBtn3" onclick="switchInvoiceTab(3)">4. 雙方簽署 <span class="lamp-dot red" id="invTabLamp3" style="margin-left:2px;"></span></button>
   </div>
 
@@ -3384,7 +3447,7 @@
           <button type="button" class="btn btn-compact" style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; padding:4px 11px; height:27px; border-radius:999px; font-size:11px; font-weight:700; flex-shrink:0;" onclick="clearCurrentTabInputs('invoice_package')">全部清除</button>
         </div>
         <div class="inv-pkg-pill-grid" style="margin-top:0; gap:6px;">
-          <div class="inv-pkg-pill active" id="invPkgBtn_essential" style="min-height:54px; padding:7px 4px; gap:2px;" onclick="selectInvoicePackage('essential')">
+          <div class="inv-pkg-pill" id="invPkgBtn_essential" style="min-height:54px; padding:7px 4px; gap:2px;" onclick="selectInvoicePackage('essential')">
             <span class="pkg-en" style="font-size:11.5px;">Essential Care</span>
             <span class="pkg-zh" style="font-size:14.5px; margin-top:0;">基礎方案</span>
           </div>
@@ -3425,7 +3488,7 @@
           </div>
           <div class="form-group" style="gap:2px;">
             <label style="font-size:11px;">Unit Price 單價 (HKD)</label>
-            <input type="number" id="invPkgPrice" value="2488" min="0" style="height:29px; min-height:29px; font-weight:700; color:var(--navy);" oninput="handleInvoiceFieldChange()">
+            <input type="number" id="invPkgPrice" value="" placeholder="請先選擇套餐" min="0" style="height:29px; min-height:29px; font-weight:700; color:var(--navy);" oninput="handleInvoiceFieldChange()">
           </div>
         </div>
 
@@ -3966,7 +4029,9 @@ function initFirebaseRealtimeSync() {
       });
       if (invChanged) {
         setInvoicesDb(invDb);
-        if (typeof renderHomeInvoiceList === "function") {
+        if (typeof syncHomeListsAndCountsImmediately === "function") {
+          syncHomeListsAndCountsImmediately();
+        } else if (typeof renderHomeInvoiceList === "function") {
           renderHomeInvoiceList();
         }
         snapshot.docChanges().forEach(change => {
@@ -6480,7 +6545,9 @@ function executeClearAllFormInputs() {
     const yrsEl = document.getElementById("invPkgYears");
     if (qtyEl) qtyEl.value = "1";
     if (yrsEl) yrsEl.value = "1";
-    selectInvoicePackage("essential", true);
+    _invPackageConfirmed = false;
+    selectInvoicePackage("", true);
+    updateInvoiceFieldHighlights();
     scheduleInvoiceAutoSave();
     showToast("✓ 已清除「服務套餐」本頁資料！");
   } else if (scope === "invoice_totals") {
@@ -6497,7 +6564,9 @@ function executeClearAllFormInputs() {
     if (otherDesc) otherDesc.value = "";
     if (otherAmt) otherAmt.value = "0";
     if (curEl) curEl.value = "HKD";
+    _invTotalsConfirmed = false;
     recalculateInvoiceTotals();
+    updateInvoiceFieldHighlights();
     scheduleInvoiceAutoSave();
     showToast("✓ 已清除「增值及總額」本頁資料！");
   }
@@ -10425,7 +10494,7 @@ async function exportFullSystemJsonBackup(e) {
 
   const backupPayload = {
     app: "Manity+ Property Care System",
-    version: "v262",
+    version: "v2.6.4",
     exportedAt: new Date().toISOString(),
     customersCount: Object.keys(customers).length,
     invoicesCount: Object.keys(invoices).length,
@@ -11157,7 +11226,10 @@ function renderInvoiceAddonCatalog() {
 }
 
 let _currentInvoiceId = "";
-let _currentInvoicePkgKey = "essential";
+let _currentInvoicePkgKey = "";
+let _invoiceRecordPersisted = false;
+let _invPackageConfirmed = false;
+let _invTotalsConfirmed = false;
 let _invCustSigDataUrl = "";
 let _invAuthSigDataUrl = "";
 let _invSaveTimer = null;
@@ -11268,6 +11340,21 @@ function handleHomeSearchInput() {
   }
 }
 
+function syncHomeListsAndCountsImmediately() {
+  try {
+    const invDb = getInvoicesDb();
+    const invAllCount = Object.keys(invDb || {}).length;
+    const invPill = document.getElementById("invoiceCountPill");
+    if (invPill) invPill.textContent = String(invAllCount);
+    const custDb = getCustomers();
+    const repAllCount = Object.keys(custDb || {}).length;
+    const repPill = document.getElementById("reportCountPill");
+    if (repPill) repPill.textContent = String(repAllCount);
+  } catch (e) {}
+  if (typeof renderHomeCustomerList === "function") renderHomeCustomerList();
+  if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
+}
+
 function switchHomeListMode(mode) {
   _currentHomeListMode = (mode === "invoices") ? "invoices" : "reports";
   const repCard = document.getElementById("homeReportsCard");
@@ -11275,22 +11362,20 @@ function switchHomeListMode(mode) {
   const btnRep = document.getElementById("homeModeTabReports");
   const btnInv = document.getElementById("homeModeTabInvoices");
   const sortBar = document.getElementById("reportSortBar");
-  const badgeEl = document.getElementById("customerCountBadge");
   if (_currentHomeListMode === "invoices") {
     if (sortBar) sortBar.style.visibility = "hidden";
     if (repCard) repCard.style.display = "none";
     if (invCard) invCard.style.display = "block";
     if (btnRep) { btnRep.style.background = "transparent"; btnRep.style.color = "var(--navy)"; btnRep.style.boxShadow = "none"; }
     if (btnInv) { btnInv.style.background = "var(--navy)"; btnInv.style.color = "#fff"; btnInv.style.boxShadow = "0 1px 3px rgba(15,23,42,0.14)"; }
-    renderHomeInvoiceList();
   } else {
     if (sortBar) sortBar.style.visibility = "visible";
     if (repCard) repCard.style.display = "block";
     if (invCard) invCard.style.display = "none";
     if (btnRep) { btnRep.style.background = "var(--navy)"; btnRep.style.color = "#fff"; btnRep.style.boxShadow = "0 1px 3px rgba(15,23,42,0.14)"; }
     if (btnInv) { btnInv.style.background = "transparent"; btnInv.style.color = "var(--navy)"; btnInv.style.boxShadow = "none"; }
-    renderHomeCustomerList();
   }
+  syncHomeListsAndCountsImmediately();
 }
 
 function activateInvoiceToCustomerReport(invId, event) {
@@ -11395,19 +11480,30 @@ function goToInvoicePackageStep() {
     document.getElementById("invIssuer")?.focus();
     return;
   }
-  saveCurrentInvoiceRecord(true);
+  _invoiceRecordPersisted = true;
+  saveCurrentInvoiceRecord(false, false, true);
   showToast("✓ 已儲存客戶及職員資料");
   switchInvoiceTab(1);
 }
 
 function goToInvoiceTotalsStep() {
-  saveCurrentInvoiceRecord(true);
+  if (!_currentInvoicePkgKey || !INVOICE_PACKAGES[_currentInvoicePkgKey]) {
+    showToast("⚠️ 請先選擇一個服務套餐（基礎 / 全面 / 尊貴方案）！");
+    return;
+  }
+  _invPackageConfirmed = true;
+  _invoiceRecordPersisted = true;
+  updateInvoiceFieldHighlights();
+  saveCurrentInvoiceRecord(false, false, true);
   showToast("✓ 已儲存服務套餐");
   switchInvoiceTab(2);
 }
 
 function goToInvoiceSignStep() {
-  saveCurrentInvoiceRecord(true);
+  _invTotalsConfirmed = true;
+  _invoiceRecordPersisted = true;
+  updateInvoiceFieldHighlights();
+  saveCurrentInvoiceRecord(false, false, true);
   showToast("✓ 已儲存金額明細");
   switchInvoiceTab(3);
 }
@@ -11553,10 +11649,15 @@ openEditor = function() {
 
 const _origGoHome = goHome;
 goHome = function() {
+  clearTimeout(_invSaveTimer);
   const invTabs = document.getElementById("invoiceTabs");
   if (invTabs) invTabs.style.display = "none";
   restoreTopbarReportButtons();
   _origGoHome();
+  if (typeof syncHomeListsAndCountsImmediately === "function") {
+    syncHomeListsAndCountsImmediately();
+    requestAnimationFrame(() => syncHomeListsAndCountsImmediately());
+  }
 };
 
 function startNewInvoiceFromHome() {
@@ -12454,12 +12555,14 @@ function updateInvoiceFieldHighlights() {
   const lamp0 = document.getElementById("invTabLamp0");
   if (lamp0) lamp0.className = "lamp-dot " + (custMissing === 0 ? "green" : "red");
 
-  const pkgOk = !!(document.getElementById("invPeriodStartText")?.value || "").trim() && !!(document.getElementById("invPeriodEndText")?.value || "").trim();
+  const hasValidPkg = !!(_currentInvoicePkgKey && INVOICE_PACKAGES[_currentInvoicePkgKey]);
+  const pkgPeriodOk = !!(document.getElementById("invPeriodStartText")?.value || "").trim() && !!(document.getElementById("invPeriodEndText")?.value || "").trim();
+  const pkgOk = hasValidPkg && pkgPeriodOk && !!_invPackageConfirmed;
   const lamp1 = document.getElementById("invTabLamp1");
   if (lamp1) lamp1.className = "lamp-dot " + (pkgOk ? "green" : "red");
 
   const lamp2 = document.getElementById("invTabLamp2");
-  if (lamp2) lamp2.className = "lamp-dot green";
+  if (lamp2) lamp2.className = "lamp-dot " + (_invTotalsConfirmed ? "green" : "red");
 
   const signReqIds = ["invCustSignName", "invCustSignDate", "invAuthSignName", "invAuthSignDate"];
   let signMissing = 0;
@@ -12621,6 +12724,9 @@ function syncSignedInvoiceToCustomerReport(invData, showCreatedToast = false, fo
 
 function resetInvoiceForm(showNotify) {
   _currentInvoiceId = "INV_" + Date.now();
+  _invoiceRecordPersisted = false;
+  _invPackageConfirmed = false;
+  _invTotalsConfirmed = false;
   _isInvoiceLocked = false;
   _shouldLockInvoiceOnNextOpen = false;
   applyInvoiceLockUI();
@@ -12686,28 +12792,49 @@ function resetInvoiceForm(showNotify) {
 
   clearInvSignature("cust", true);
   clearInvSignature("auth", true);
-  selectInvoicePackage("essential", true);
+  selectInvoicePackage("", true);
   updateInvoiceFieldHighlights();
   if (showNotify) showToast("✓ 已清空新客戶發票表單");
 }
 
 function selectInvoicePackage(pkgKey, skipSave) {
   if (!skipSave && guardLockedInvoiceAction()) return;
-  const pkg = INVOICE_PACKAGES[pkgKey] || INVOICE_PACKAGES.essential;
-  _currentInvoicePkgKey = pkg.key;
+  const pkg = (pkgKey && INVOICE_PACKAGES[pkgKey]) ? INVOICE_PACKAGES[pkgKey] : null;
+  _currentInvoicePkgKey = pkg ? pkg.key : "";
+  if (!skipSave && pkg) {
+    _invPackageConfirmed = true;
+  }
 
   ["essential", "plus", "premium"].forEach(k => {
     const el = document.getElementById(`invPkgBtn_${k}`);
-    if (el) el.classList.toggle("active", k === pkg.key);
+    if (el) el.classList.toggle("active", !!(pkg && k === pkg.key));
   });
 
-  document.getElementById("invPkgPrice").value = pkg.price;
+  const priceInp = document.getElementById("invPkgPrice");
   const badge = document.getElementById("invPkgPriceBadge");
   const cur = document.getElementById("invCurrency")?.value || "HKD";
+  const previewBox = document.getElementById("invPkgContentsPreview");
+
+  if (!pkg) {
+    if (priceInp) priceInp.value = "";
+    if (badge) badge.textContent = `-- ${cur}`;
+    if (previewBox) {
+      previewBox.innerHTML =
+        `<div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 12px; color:#8C6D23; gap:8px;">` +
+          `<div style="font-size:26px;">📋</div>` +
+          `<div style="font-size:14px; font-weight:800; color:var(--navy);">尚未選擇服務套餐</div>` +
+          `<div style="font-size:12px; color:#64748B; line-height:1.5;">請點擊上方金色按鈕選擇「基礎方案」、「全面方案」或「尊貴方案」，以載入對應服務內容及單價</div>` +
+        `</div>`;
+    }
+    recalculateInvoiceTotals();
+    updateInvoiceFieldHighlights();
+    return;
+  }
+
+  if (priceInp) priceInp.value = pkg.price;
   if (badge) badge.textContent = `${formatMoneyCommas(pkg.price)} ${cur}`;
 
   const zhSuffix = (pkg.programName || "").split(" ").pop() || "";
-  const previewBox = document.getElementById("invPkgContentsPreview");
   if (previewBox) {
     previewBox.innerHTML =
       `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding-bottom:7px; margin-bottom:7px; border-bottom:1.5px solid #E5D4A8;">` +
@@ -12718,6 +12845,7 @@ function selectInvoicePackage(pkgKey, skipSave) {
   }
 
   recalculateInvoiceTotals();
+  updateInvoiceFieldHighlights();
   if (!skipSave) scheduleInvoiceAutoSave();
 }
 
@@ -13152,6 +13280,8 @@ function collectCurrentInvoiceData() {
       (document.getElementById("invIssuer")?.value || "").trim()
     ].filter(Boolean).join(" "),
     pkgKey: _currentInvoicePkgKey,
+    pkgConfirmed: !!_invPackageConfirmed,
+    totalsConfirmed: !!_invTotalsConfirmed,
     periodStart: (document.getElementById("invPeriodStartText")?.value || "").trim(),
     periodEnd: (document.getElementById("invPeriodEndText")?.value || "").trim(),
     pkgQty: totals.pkgQty,
@@ -13186,17 +13316,31 @@ function scheduleInvoiceAutoSave() {
   }, 500);
 }
 
-function saveCurrentInvoiceRecord(silent = false, exportActivated = false) {
+function saveCurrentInvoiceRecord(silent = false, exportActivated = false, suppressSaveToast = false) {
   if (!silent && guardLockedInvoiceAction()) return false;
   const data = collectCurrentInvoiceData();
-  if (!data.refNo && !data.custName && !data.authSigDataUrl && silent) return;
+  const db = getInvoicesDb();
+  const prevInv = db[data.invId] || {};
+  const alreadyExists = !!(db[data.invId] || _invoiceRecordPersisted);
+  if (silent && !exportActivated && !alreadyExists) {
+    return false;
+  }
   if (!data.custTitle && !silent) {
     showToast("⚠️ 請先選擇客戶稱謂 (Mr. / Ms. / Mrs.)！");
     document.getElementById("invCustTitle")?.focus();
     return false;
   }
-  const db = getInvoicesDb();
-  const prevInv = db[data.invId] || {};
+  _invoiceRecordPersisted = true;
+  if (!silent) {
+    if (_currentInvoiceTabIdx === 1 && data.pkgKey) {
+      _invPackageConfirmed = true;
+      data.pkgConfirmed = true;
+    } else if (_currentInvoiceTabIdx === 2) {
+      _invTotalsConfirmed = true;
+      data.totalsConfirmed = true;
+    }
+    updateInvoiceFieldHighlights();
+  }
   const uniqueInvRef = ensureNonDuplicateSequentialRefNo(data.refNo, prevInv.refNo || "", data.invId);
   if (uniqueInvRef !== data.refNo) {
     data.refNo = uniqueInvRef;
@@ -13239,7 +13383,8 @@ function saveCurrentInvoiceRecord(silent = false, exportActivated = false) {
   renderHomeInvoiceList();
   const foot = document.getElementById("invLastEditedFooterText");
   if (foot && data.updatedAt) foot.textContent = `最後編輯：${data.updatedAt}`;
-  if (!silent && !exportActivated) {
+  if (typeof syncHomeListsAndCountsImmediately === "function") syncHomeListsAndCountsImmediately();
+  if (!silent && !exportActivated && !suppressSaveToast) {
     if (data.reportCreated) {
       showToast(`✓ 已儲存發票紀錄（此客戶已建立巡查檔案）`);
     } else {
@@ -13254,6 +13399,9 @@ function loadInvoiceIntoEditor(invId) {
   if (!data) return;
   openInvoiceEditor();
   _currentInvoiceId = data.invId;
+  _invoiceRecordPersisted = true;
+  _invPackageConfirmed = !!(data.pkgConfirmed !== undefined ? data.pkgConfirmed : (data.pkgKey && INVOICE_PACKAGES[data.pkgKey]));
+  _invTotalsConfirmed = !!(data.totalsConfirmed !== undefined ? data.totalsConfirmed : (data.manualSaved || data.pdfExported || data.reportCreated || data.clientSignedRemote));
   document.getElementById("invRefNo").value = data.refNo || getNextSequentialRefNo();
   setInvRefNoLockedState(true);
   const loadedIso = parseDMYToISO(data.invDate || "");
@@ -13280,7 +13428,7 @@ function loadInvoiceIntoEditor(invId) {
 
   document.getElementById("invPeriodStartText").value = data.periodStart || "";
   document.getElementById("invPeriodEndText").value = data.periodEnd || "";
-  selectInvoicePackage(data.pkgKey || "essential", true);
+  selectInvoicePackage(data.pkgKey || "", true);
 
   const loadedQty = data.pkgQty !== undefined ? data.pkgQty : 1;
   document.getElementById("invPkgQty").value = loadedQty;
@@ -13288,7 +13436,7 @@ function loadInvoiceIntoEditor(invId) {
     document.getElementById("invPkgYears").value = formatCleanYearsNumber(loadedQty);
     syncInvoiceYearsFromPeriodTexts();
   }
-  document.getElementById("invPkgPrice").value = data.pkgPrice !== undefined ? data.pkgPrice : (INVOICE_PACKAGES[data.pkgKey || "essential"].price);
+  document.getElementById("invPkgPrice").value = data.pkgPrice !== undefined ? data.pkgPrice : (data.pkgKey && INVOICE_PACKAGES[data.pkgKey] ? INVOICE_PACKAGES[data.pkgKey].price : "");
   _invAddonSelections = {};
   window._invLegacyAddonActive = false;
   if (Array.isArray(data.addonItems) && data.addonItems.length > 0) {
@@ -15337,6 +15485,202 @@ document.addEventListener("DOMContentLoaded", () => {
   initClientRemoteSignModeIfRequested();
 });
 
+
+
+// ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
+const APP_VERSION_INFO = {
+  version: "v2.6.4",
+  releaseDate: "2026-11-29",
+  standard: "vX.X.X (Semantic Versioning)"
+};
+
+const APP_CHANGELOG_ENTRIES = [
+  {
+    version: "v2.6.4",
+    date: "2026-11-29",
+    isLatest: true,
+    title: "右上角「關於」選單與系統更新日誌",
+    highlights: [
+      "右上角選單新增「關於」分類，內置「更新日誌」與「版本」兩大功能入口。",
+      "全面採用國際標準語意化版本號格式 vX.X.X（主版本.次版本.修訂版本），每次更新自動同步版本號與更新紀錄。"
+    ]
+  },
+  {
+    version: "v2.6.3",
+    date: "2026-11-29",
+    title: "發票新建防呆、燈號嚴格驗證與主頁零延遲渲染",
+    highlights: [
+      "進入新客戶登記／開立發票時不再背景自動產生空草稿，必須至少按一次第一頁儲存後才正式建檔。",
+      "第二版「服務套餐」初始全部保持金色未選中狀態，親手點擊選定並儲存後方轉深藍色及亮起綠燈。",
+      "第三版「增值及總額」取消預設預繳款自動亮綠燈，必須實際儲存或確認金額明細後方轉綠燈。",
+      "主頁雙清單同步渲染機制優化，徹底消除頂部計數與下方列表卡片延遲不同步現象。"
+    ]
+  },
+  {
+    version: "v2.6.2",
+    date: "2026-11-29",
+    title: "全面體檢與 7 項隱藏細節修復",
+    highlights: [
+      "修復重簽按鈕重複 style 屬性；全站圖片操作詞彙統一為「上傳」。",
+      "客戶遠端簽署頁面靜音內部系統同步 Toast；強化鎖定模式日曆攔截。",
+      "加入雲端備份離線檢測、PDF 檔名安全字元過濾及「已簽署待繳費」引導提示。"
+    ]
+  },
+  {
+    version: "v2.6.1",
+    date: "2026-11-28",
+    title: "雙端介面微調與字詞標準化",
+    highlights: [
+      "優化發票第 4 欄與客戶遠端簽署頁面的重簽按鈕尺寸與互動回饋。"
+    ]
+  },
+  {
+    version: "v2.6.0",
+    date: "2026-11-28",
+    title: "曼谷雙行智能地址排版與電郵防錯校對",
+    highlights: [
+      "推出列印地址即時效果預覽框與智能雙行自動斷行邏輯，支援異常標點符號檢測修正及常見電郵網域拼字提醒。"
+    ]
+  },
+  {
+    version: "v2.5.0",
+    date: "2026-11-27",
+    title: "繳費狀態管理與一鍵開通房間巡查檔案",
+    highlights: [
+      "發票紀錄卡片新增未繳費／已繳費狀態管理及繳費日期、付款方式（FPS / PromptPay / 現金 / 轉帳）登記。",
+      "登記已繳費後自動開通合約巡查檔案，支援一鍵直入第 1 次房間檢查。"
+    ]
+  },
+  {
+    version: "v2.4.0",
+    date: "2026-11-26",
+    title: "遠端客戶加密簽署連結與 Audit Log 追蹤",
+    highlights: [
+      "推出客戶專屬加密簽署網頁（manity + 客戶電話末 6 位數字加密保護），客戶可先核對完整 A4 發票再線上簽署。",
+      "自動記錄外發、閱覽與電子簽署完整時間軸（Audit Log），簽署後支援一鍵經 WhatsApp 或電郵通知專員。"
+    ]
+  },
+  {
+    version: "v2.2.0",
+    date: "2026-11-24",
+    title: "新客戶登記與電子發票（Invoice）模組",
+    highlights: [
+      "建立 4 欄式發票編輯器（客戶資料、服務套餐、增值及總額、雙方簽署）與 1:1 還原 A4 正式發票版面。"
+    ]
+  },
+  {
+    version: "v2.0.0",
+    date: "2026-11-20",
+    title: "跨裝置雲端即時同步架構上線",
+    highlights: [
+      "接入雲端資料庫即時雙向同步與狀態指示雲朵燈，推出雲端備份保險庫、時光機還原及 Excel / JSON 匯出。"
+    ]
+  },
+  {
+    version: "v1.8.0",
+    date: "2026-11-16",
+    title: "向量 PDF 極速生成與報告完工鎖定保護",
+    highlights: [
+      "整合原生向量 PDF 生成與 iOS / Android 一鍵分享列，加入報告完工鎖定及管理員密碼刪除保護。"
+    ]
+  },
+  {
+    version: "v1.6.0",
+    date: "2026-11-12",
+    title: "黃金比例相片引擎與防漏填紅綠燈系統",
+    highlights: [
+      "相片附件導入 1.618:1 黃金比例自適應預覽與單張刪除，建立底部三段式即時進度條與各分頁紅綠燈驗證。"
+    ]
+  },
+  {
+    version: "v1.4.0",
+    date: "2026-11-08",
+    title: "手寫電子簽名板與預設簽名庫",
+    highlights: [
+      "內建觸控手寫簽名畫布，支援上傳簽名圖檔及多職員具名預設簽名管理。"
+    ]
+  },
+  {
+    version: "v1.2.0",
+    date: "2026-11-04",
+    title: "客戶合約檔案庫與多期數巡訪看板",
+    highlights: [
+      "建立按參考編號分類的客戶合約檔案庫與 1 至 8 期巡訪格子看板，自動計算到期日與下次巡查提醒。"
+    ]
+  },
+  {
+    version: "v1.0.0",
+    date: "2026-11-01",
+    title: "系統創世版：A4 巡查報告數位化",
+    highlights: [
+      "建立 Manity+ 網頁應用程式基礎架構與三頁式標準 A4 巡查報告（26 項檢查清單、8 格現場相片、離場核對表）。"
+    ]
+  }
+];
+
+function renderAboutChangelogList() {
+  const box = document.getElementById("aboutPanelChangelog");
+  if (!box) return;
+  box.innerHTML = APP_CHANGELOG_ENTRIES.map(entry => {
+    const latestBadge = entry.isLatest
+      ? `<span style="font-size:10px; font-weight:800; padding:1.5px 7px; border-radius:999px; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC;">現行版本</span>`
+      : "";
+    const bullets = (entry.highlights || []).map(h => `<li style="margin-bottom:3px;">${escapeHtmlSafe(h)}</li>`).join("");
+    return `
+      <div style="border:1.2px solid ${entry.isLatest ? "var(--gold)" : "#E2E8F0"}; border-radius:10px; padding:10px 11px; background:${entry.isLatest ? "linear-gradient(180deg, #FFFDF8 0%, #FAF5E8 100%)" : "#FFFFFF"};">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+          <div style="display:inline-flex; align-items:center; gap:6px;">
+            <span style="font-size:12px; font-weight:800; padding:1.5px 8px; border-radius:6px; background:var(--navy); color:#fff;">${escapeHtmlSafe(entry.version)}</span>
+            ${latestBadge}
+          </div>
+          <span style="font-size:11px; font-weight:600; color:#64748B;">${escapeHtmlSafe(entry.date || "")}</span>
+        </div>
+        <div style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:5px; line-height:1.35;">${escapeHtmlSafe(entry.title)}</div>
+        <ul style="margin:0; padding-left:16px; font-size:12px; color:#334155; line-height:1.48;">
+          ${bullets}
+        </ul>
+      </div>
+    `;
+  }).join("");
+}
+
+function switchAboutModalTab(tab) {
+  const isVer = tab === "version";
+  const pLog = document.getElementById("aboutPanelChangelog");
+  const pVer = document.getElementById("aboutPanelVersion");
+  const bLog = document.getElementById("aboutTabBtnChangelog");
+  const bVer = document.getElementById("aboutTabBtnVersion");
+  if (pLog) pLog.style.display = isVer ? "none" : "flex";
+  if (pVer) pVer.style.display = isVer ? "block" : "none";
+  if (bLog) {
+    bLog.style.background = isVer ? "transparent" : "var(--navy)";
+    bLog.style.color = isVer ? "var(--navy)" : "#ffffff";
+  }
+  if (bVer) {
+    bVer.style.background = isVer ? "var(--navy)" : "transparent";
+    bVer.style.color = isVer ? "#ffffff" : "var(--navy)";
+  }
+}
+
+function openAboutChangelogModal(tab = "changelog", e = null) {
+  if (e) e.stopPropagation();
+  document.querySelectorAll(".cust-dropdown-menu.open").forEach(m => m.classList.remove("open"));
+  const pill = document.getElementById("aboutCurrentVersionPill");
+  const verTxt = document.getElementById("aboutDetailVersionText");
+  const relTxt = document.getElementById("aboutDetailReleaseDate");
+  if (pill) pill.textContent = APP_VERSION_INFO.version;
+  if (verTxt) verTxt.textContent = APP_VERSION_INFO.version;
+  if (relTxt) relTxt.textContent = APP_VERSION_INFO.releaseDate;
+  renderAboutChangelogList();
+  switchAboutModalTab(tab === "version" ? "version" : "changelog");
+  const modal = document.getElementById("aboutChangelogModal");
+  if (modal) modal.classList.add("active");
+}
+
+function closeAboutChangelogModal() {
+  const modal = document.getElementById("aboutChangelogModal");
+  if (modal) modal.classList.remove("active");
+}
 
 </script>
 
