@@ -3097,7 +3097,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.20</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.24</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3118,11 +3118,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.20</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.24</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.34</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.38</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -3231,6 +3231,7 @@
         <button type="button" id="btnPrintStandaloneServiceSheet" class="btn btn-navy" style="width:100%; padding:8.5px 10px; font-size:12.5px; display:none;" onclick="openStandaloneServiceSheetFromAssignModal()">📄 獨立出單（預覽 / 匯出服務單 PDF）</button>
         <button type="button" id="btnEditEmergencyItemInline" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:var(--navy); border-color:#CBD5E1; display:none;" onclick="editCurrentEmergencyServiceFromModal()">✏️ 修改緊急服務內容</button>
         <button type="button" id="btnAddonResetPending" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="resetAddonExecutionToPending()">↺ 重設為「待安排」</button>
+        <button type="button" id="btnDeleteTopupAddonItem" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="deleteCurrentTopupAddonFromModal()">🗑️ 刪除此筆加購紀錄</button>
         <button type="button" id="btnDeleteEmergencyItem" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="deleteCurrentEmergencyServiceFromModal()">🗑️ 刪除此項緊急服務</button>
         <button type="button" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px;" onclick="closeAddonAssignModal()">關閉</button>
       </div>
@@ -3256,7 +3257,30 @@
     </div>
   </div>
 
-  <!-- 獨立上門服務完成單（簽收與出單設定視窗） -->
+    <!-- 加購 / 重複購買增值服務小視窗 -->
+  <div id="addAddonServiceModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeAddAddonServiceModal()">
+    <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 440px; width: 94%; max-height: 86vh; overflow-y:auto;">
+      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap;">
+        <span style="color:var(--navy); white-space:nowrap;">✨ 加購 / 重複購買增值服務</span>
+        <span id="addAddonModalRefPill" class="cust-ref-pill" style="margin:0; font-size:11px; flex-shrink:0;">C001280</span>
+      </div>
+      <div class="pwd-modal-desc" style="margin-bottom:8px; font-size:12px;">
+        客戶可於合約期內隨時重複購買或加購增值服務。請點選項目及數量，系統將自動新增獨立「待安排」次數至客戶卡片及巡查清單：
+      </div>
+      <div id="addAddonModalCatalogList" class="addon-catalog-list" style="margin-bottom:10px;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:8px; background:#FAF7F0; border:1px solid #E5D4A8; margin-bottom:10px; font-size:12.5px;">
+        <span style="font-weight:700; color:var(--navy);">本次加購項目總計：</span>
+        <strong id="addAddonModalTotalSummary" style="color:#8C6D23; font-size:13.5px;">0 項 (฿0)</strong>
+      </div>
+      <div id="addAddonModalErr" class="pwd-modal-err">請至少選擇 1 項增值服務！</div>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeAddAddonServiceModal()">取消</button>
+        <button type="button" class="btn btn-gold" style="flex:1.3;" onclick="saveAddAddonServiceModal()">✓ 確認加購並加入</button>
+      </div>
+    </div>
+  </div>
+
+<!-- 獨立上門服務完成單（簽收與出單設定視窗） -->
   <div id="standaloneSheetSetupModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeStandaloneSheetSetupModal()">
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 410px; max-height: 88vh; overflow-y:auto;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -3520,7 +3544,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.20</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.24</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3628,7 +3652,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.20)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.24)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -3871,7 +3895,7 @@
           <span class="cat-done-badge done" id="reportAddonCardBadge" style="background:#FAF7F0; color:#8C6D23; border-color:#E5D4A8;">0 / 0 項</span>
         </div>
         <div style="font-size:11.5px; color:#64748B; margin-bottom:8px; line-height:1.4;">
-          勾選本次巡查順道處理的已購增值服務，主頁卡片將自動標示對應的「巡查期數」膠囊：
+          每次新巡查預設全部不勾選；僅在本次實際執行時剔選（每剔選一項自動扣減 1 次可用額度）：
         </div>
         <div id="reportAddonChecklistContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
@@ -6844,16 +6868,17 @@ function renderHomeCustomerList() {
             </button>`;
         } else {
           slotsHtml += `
-            <div class="period-slot-btn empty${extraCls}"${extraAttr} title="未檢查（請點擊右下角「＋ 開始巡查」建立報告）${isExtraSlot ? `（額外增加 +${extraNth}）` : ''}">
+            <div class="period-slot-btn empty${extraCls}"${extraAttr} title="未檢查（請點擊右下角「＋ 開始第 ${nextVisitNum} 次巡查」建立報告）${isExtraSlot ? `（額外增加 +${extraNth}）` : ''}">
               <span>${i}</span>
               <span class="slot-sub">待查</span>
             </div>`;
         }
       }
 
+      const nextVisitNum = slotStatus.nextEmpty || 1;
       const actionBtnHtml = isAllDone
         ? `<button type="button" class="btn btn-sm" disabled style="background:#E6F4EA; color:#1E8E3E; border:1px solid #A7F3D0; cursor:not-allowed; opacity:1;">✓ 已完成所有服務</button>`
-        : `<button type="button" class="btn btn-start-patrol btn-sm" data-ref="${refEsc}" onclick="startNextNewPeriodForCustomer(event, this.dataset.ref)">＋ 開始巡查</button>`;
+        : `<button type="button" class="btn btn-start-patrol btn-sm" data-ref="${refEsc}" onclick="startNextNewPeriodForCustomer(event, this.dataset.ref)">＋ 開始第 ${nextVisitNum} 次巡查</button>`;
 
       // 關聯發票資料（獲取簽單日子及補全稱謂/樓層）
       const linkedInv = (c.sourceInvoiceId && invById[c.sourceInvoiceId]) ? invById[c.sourceInvoiceId] : invByRef[String(c.refNo || "").trim()];
@@ -6918,6 +6943,9 @@ function renderHomeCustomerList() {
               <div class="cust-dropdown-menu">
                 <button type="button" class="cust-dropdown-item" data-ref="${refEsc}" onclick="addExtraInspectionForCustomer(event, this.dataset.ref)">
                   <span>➕</span><span>添加檢查</span>
+                </button>
+                <button type="button" class="cust-dropdown-item" style="color:#8C6D23;" data-ref="${refEsc}" onclick="openAddAddonServiceModal(event, this.dataset.ref)">
+                  <span>✨</span><span>加購增值服務</span>
                 </button>
                 <button type="button" class="cust-dropdown-item" style="color:#B91C1C;" data-ref="${refEsc}" onclick="openEmergencyServiceModal(event, this.dataset.ref)">
                   <span>🚨</span><span>添加緊急服務</span>
@@ -7000,7 +7028,10 @@ function renderHomeCustomerList() {
                   <div class="addon-track-wrap">
                     <div class="addon-track-header">
                       <span>✨ 增值服務紀錄</span>
-                      <span style="font-size:11px; font-weight:800; color:${doneAddons === addons.length ? "#1E8E3E" : "#8C6D23"};">已完成 ${doneAddons} / ${addons.length} 項</span>
+                      <div style="display:inline-flex; align-items:center; gap:6px;">
+                        <span style="font-size:11px; font-weight:800; color:${doneAddons === addons.length ? "#1E8E3E" : "#8C6D23"};">${doneAddons === addons.length ? `✓ 已全部用完 (${doneAddons}/${addons.length} 次)` : `已用 ${doneAddons} 次 · 剩餘 ${addons.length - doneAddons} 次`}</span>
+                        <button type="button" data-ref="${refEsc}" onclick="openAddAddonServiceModal(event, this.dataset.ref)" style="border:1px solid #D5C49A; background:#FAF7F0; color:#8C6D23; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:800; cursor:pointer;">＋ 加購</button>
+                      </div>
                     </div>
                     <div class="addon-track-list">${rowsHtml}</div>
                   </div>`;
@@ -7193,6 +7224,15 @@ function handleInspNoBlurOrChange(el) {
   if (curTot > 0 && curNo > curTot) {
     el.value = curTot;
     showToast(`⚠️ 檢查次數不可大於總次數（${curTot} 次），已自動調整為第 ${curTot} 次`);
+  }
+  const curRef = (document.getElementById("refNo")?.value || "").trim();
+  const nextNo = parseInt(el.value || "1", 10) || 1;
+  if (curRef && typeof renderReportAddonExecutionCard === "function") {
+    renderReportAddonExecutionCard(curRef);
+    applyAddonExecutionAutoRemarks(curRef, nextNo);
+  }
+  if (curRef && typeof renderReportEmergencyExecutionCard === "function") {
+    renderReportEmergencyExecutionCard(curRef);
   }
   updateCustomerFieldHighlights();
   if (typeof updatePreview === "function") updatePreview();
@@ -7585,6 +7625,7 @@ function deleteCurrentPeriodPage() {
                 slot.mode = "";
                 slot.inspNo = null;
                 slot.completedDate = "";
+                slot.remark = "";
               }
             });
           }
@@ -12450,11 +12491,14 @@ function renderInvoiceAddonCatalog() {
   container.innerHTML = INVOICE_ADDON_CATALOG.map(item => {
     const qty = Math.max(0, Number(_invAddonSelections[item.key] || 0));
     const isSel = qty > 0;
+    const qtyBadgeHtml = isSel
+      ? `<span style="display:inline-flex; align-items:center; margin-left:5px; padding:1px 6.5px; border-radius:999px; background:var(--navy); color:#fff; font-size:10px; font-weight:800; letter-spacing:0.2px; flex-shrink:0;">× ${qty} 次</span>`
+      : "";
     return `
       <div class="addon-item-card ${isSel ? "selected" : ""}">
         <div class="addon-item-main" onclick="toggleInvoiceAddonItem('${item.key}')">
           <div class="addon-item-info">
-            <span class="addon-item-title" title="${item.en} ${item.zh}">${item.en} ${item.zh}</span>
+            <span class="addon-item-title" title="${item.en} ${item.zh}">${item.en} ${item.zh}${qtyBadgeHtml}</span>
             <span class="addon-item-sub">$${formatMoneyCommas(item.price)}</span>
           </div>
         </div>
@@ -13928,8 +13972,14 @@ function isInvoiceFullySigned(invData) {
 function normalizeCustomerAddonExecutions(custObj, linkedInv) {
   const existingArr = Array.isArray(custObj && custObj.addonExecutions) ? custObj.addonExecutions : [];
   const existingMap = {};
+  const topupSlots = [];
   existingArr.forEach(ex => {
-    if (ex && ex.slotId) existingMap[ex.slotId] = ex;
+    if (!ex || !ex.slotId) return;
+    if (ex.isTopup || String(ex.slotId).startsWith("ADDON_TOPUP_")) {
+      topupSlots.push(ex);
+    } else {
+      existingMap[ex.slotId] = ex;
+    }
   });
 
   const sourceItems = [];
@@ -13945,10 +13995,9 @@ function normalizeCustomerAddonExecutions(custObj, linkedInv) {
         });
       }
     });
-  } else if (existingArr.length > 0) {
-    // 若無發票明細但客戶檔已有增值紀錄，保留原有紀錄
+  } else {
     const grouped = {};
-    existingArr.forEach(ex => {
+    Object.values(existingMap).forEach(ex => {
       if (!ex || !ex.key) return;
       if (!grouped[ex.key]) {
         grouped[ex.key] = { key: ex.key, en: ex.en || "", zh: ex.zh || ex.en || "", qty: 0 };
@@ -13958,28 +14007,60 @@ function normalizeCustomerAddonExecutions(custObj, linkedInv) {
     Object.values(grouped).forEach(g => sourceItems.push(g));
   }
 
-  if (sourceItems.length === 0) return [];
-
-  const result = [];
+  const baseResult = [];
   sourceItems.forEach(item => {
     for (let u = 1; u <= item.qty; u++) {
       const slotId = `${item.key}__${u}`;
       const prev = existingMap[slotId];
-      result.push({
+      baseResult.push({
         slotId: slotId,
         key: item.key,
         en: item.en,
         zh: item.zh,
         unitIndex: u,
         totalQty: item.qty,
+        isTopup: false,
         status: (prev && prev.status === "done") ? "done" : "pending",
         mode: (prev && prev.status === "done") ? (prev.mode || (prev.inspNo ? "patrol" : "standalone")) : "",
         inspNo: (prev && prev.status === "done" && prev.inspNo) ? Number(prev.inspNo) : null,
-        completedDate: (prev && prev.status === "done") ? (prev.completedDate || "") : ""
+        completedDate: (prev && prev.status === "done") ? (prev.completedDate || "") : "",
+        remark: (prev && prev.status === "done") ? (prev.remark || "") : ""
       });
     }
   });
-  return result;
+
+  const combined = [...baseResult];
+  topupSlots.forEach(ts => {
+    combined.push({
+      slotId: ts.slotId,
+      key: String(ts.key || ""),
+      en: String(ts.en || ""),
+      zh: String(ts.zh || ts.en || ""),
+      unitIndex: Number(ts.unitIndex) || 1,
+      totalQty: Number(ts.totalQty) || 1,
+      isTopup: true,
+      addedDate: ts.addedDate || "",
+      sourceInvoiceId: ts.sourceInvoiceId || "",
+      status: ts.status === "done" ? "done" : "pending",
+      mode: ts.status === "done" ? (ts.mode || (ts.inspNo ? "patrol" : "standalone")) : "",
+      inspNo: (ts.status === "done" && ts.inspNo) ? Number(ts.inspNo) : null,
+      completedDate: ts.status === "done" ? (ts.completedDate || "") : "",
+      remark: ts.status === "done" ? (ts.remark || "") : ""
+    });
+  });
+
+  const keyTotals = {};
+  combined.forEach(it => {
+    keyTotals[it.key] = (keyTotals[it.key] || 0) + 1;
+  });
+  const keyCounters = {};
+  combined.forEach(it => {
+    keyCounters[it.key] = (keyCounters[it.key] || 0) + 1;
+    it.unitIndex = keyCounters[it.key];
+    it.totalQty = keyTotals[it.key];
+  });
+
+  return combined;
 }
 
 function areAddonExecutionsEqual(a, b) {
@@ -14076,6 +14157,11 @@ function openAddonAssignModal(e, refNo, slotId, itemType = "addon") {
     delEmBtn.style.display = itemType === "emergency" ? "block" : "none";
   }
 
+  const delTopupBtn = document.getElementById("btnDeleteTopupAddonItem");
+  if (delTopupBtn) {
+    delTopupBtn.style.display = (itemType === "addon" && (item.isTopup || String(item.slotId || "").startsWith("ADDON_TOPUP_"))) ? "block" : "none";
+  }
+
   const resetBtn = document.getElementById("btnAddonResetPending");
   if (resetBtn) {
     resetBtn.style.display = item.status === "done" ? "block" : "none";
@@ -14164,11 +14250,177 @@ function resetAddonExecutionToPending() {
       slot.mode = "";
       slot.inspNo = null;
       slot.completedDate = "";
+      slot.remark = "";
     },
     "↺ 已重設為「待安排」",
     itemType
   );
   closeAddonAssignModal();
+}
+
+// ================= 重複購買 / 加購增值服務 (Top-up Add-on Services) =================
+let _addAddonModalState = { refNo: "", selections: {} };
+
+function openAddAddonServiceModal(e, refNo) {
+  if (e) e.stopPropagation();
+  document.querySelectorAll(".cust-dropdown-menu.open").forEach(m => m.classList.remove("open"));
+  const cleanRef = String(refNo || "").trim();
+  const db = getCustomers();
+  if (!cleanRef || !db[cleanRef]) return;
+
+  _addAddonModalState = { refNo: cleanRef, selections: {} };
+  const pillEl = document.getElementById("addAddonModalRefPill");
+  if (pillEl) pillEl.textContent = cleanRef;
+  const errEl = document.getElementById("addAddonModalErr");
+  if (errEl) errEl.style.display = "none";
+
+  renderAddAddonModalCatalog();
+  document.getElementById("addAddonServiceModal")?.classList.add("active");
+}
+
+function closeAddAddonServiceModal() {
+  document.getElementById("addAddonServiceModal")?.classList.remove("active");
+}
+
+function renderAddAddonModalCatalog() {
+  const listEl = document.getElementById("addAddonModalCatalogList");
+  const sumEl = document.getElementById("addAddonModalTotalSummary");
+  if (!listEl) return;
+
+  let totalQty = 0;
+  let totalAmt = 0;
+  listEl.innerHTML = INVOICE_ADDON_CATALOG.map(item => {
+    const qty = Number(_addAddonModalState.selections[item.key] || 0);
+    const isSel = qty > 0;
+    totalQty += qty;
+    totalAmt += qty * item.price;
+    return `
+      <div class="addon-item-card${isSel ? " selected" : ""}">
+        <div class="addon-item-main" onclick="toggleTopupAddonItem('${item.key}')">
+          <div class="addon-item-info">
+            <span class="addon-item-title">${escapeHtmlSafe(item.zh)} <span style="font-weight:500; color:#64748B; font-size:10.5px;">${escapeHtmlSafe(item.en)}</span></span>
+            <span class="addon-item-sub">฿${item.price.toLocaleString()}</span>
+          </div>
+        </div>
+        <div class="addon-qty-stepper" onclick="event.stopPropagation()">
+          <button type="button" class="addon-step-btn" onclick="adjustTopupAddonQty('${item.key}', -1)" ${qty <= 0 ? "disabled" : ""}>−</button>
+          <span class="addon-qty-val">${qty}</span>
+          <button type="button" class="addon-step-btn" onclick="adjustTopupAddonQty('${item.key}', 1)">＋</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (sumEl) {
+    sumEl.textContent = `${totalQty} 項 (฿${totalAmt.toLocaleString()})`;
+  }
+}
+
+function toggleTopupAddonItem(key) {
+  const cur = Number(_addAddonModalState.selections[key] || 0);
+  if (cur > 0) {
+    delete _addAddonModalState.selections[key];
+  } else {
+    _addAddonModalState.selections[key] = 1;
+  }
+  const errEl = document.getElementById("addAddonModalErr");
+  if (errEl) errEl.style.display = "none";
+  renderAddAddonModalCatalog();
+}
+
+function adjustTopupAddonQty(key, delta) {
+  const cur = Number(_addAddonModalState.selections[key] || 0);
+  const next = Math.max(0, Math.min(20, cur + delta));
+  if (next === 0) {
+    delete _addAddonModalState.selections[key];
+  } else {
+    _addAddonModalState.selections[key] = next;
+  }
+  const errEl = document.getElementById("addAddonModalErr");
+  if (errEl) errEl.style.display = "none";
+  renderAddAddonModalCatalog();
+}
+
+function saveAddAddonServiceModal() {
+  const { refNo, selections } = _addAddonModalState;
+  const errEl = document.getElementById("addAddonModalErr");
+  const pickedKeys = Object.keys(selections).filter(k => Number(selections[k]) > 0);
+  if (pickedKeys.length === 0) {
+    if (errEl) errEl.style.display = "block";
+    return;
+  }
+
+  const db = getCustomers();
+  const c = db[refNo];
+  if (!c) return;
+
+  const existingArr = Array.isArray(c.addonExecutions) ? [...c.addonExecutions] : [];
+  const todayDmy = formatDateObjDMY(new Date());
+  const batchTs = Date.now();
+  let addedTotalCount = 0;
+
+  pickedKeys.forEach(k => {
+    const meta = INVOICE_ADDON_CATALOG.find(x => x.key === k);
+    const qty = Number(selections[k]) || 0;
+    if (!meta || qty <= 0) return;
+    for (let u = 1; u <= qty; u++) {
+      addedTotalCount++;
+      existingArr.push({
+        slotId: `ADDON_TOPUP_${batchTs}_${k}_${u}`,
+        key: meta.key,
+        en: meta.en,
+        zh: meta.zh,
+        unitIndex: u,
+        totalQty: qty,
+        isTopup: true,
+        addedDate: todayDmy,
+        status: "pending",
+        mode: "",
+        inspNo: null,
+        completedDate: "",
+        remark: ""
+      });
+    }
+  });
+
+  c.addonExecutions = normalizeCustomerAddonExecutions({ ...c, addonExecutions: existingArr }, null);
+  db[refNo] = c;
+  setCustomers(db);
+  syncCustomerToCloud(c);
+  renderHomeCustomerList();
+
+  const curOpenRef = (document.getElementById("refNo")?.value || "").trim();
+  if (curOpenRef === refNo && typeof renderReportAddonExecutionCard === "function") {
+    renderReportAddonExecutionCard(refNo);
+  }
+
+  closeAddAddonServiceModal();
+  showToast(`✓ 已為 [${refNo}] 加購 ${addedTotalCount} 項增值服務（列為「待安排」）`);
+}
+
+function deleteCurrentTopupAddonFromModal() {
+  const { refNo, slotId, itemType } = _addonAssignState;
+  if (itemType !== "addon" || !refNo || !slotId) return;
+  const db = getCustomers();
+  const c = db[refNo];
+  if (!c || !Array.isArray(c.addonExecutions)) return;
+
+  const filtered = c.addonExecutions.filter(x => x.slotId !== slotId);
+  c.addonExecutions = normalizeCustomerAddonExecutions({ ...c, addonExecutions: filtered }, null);
+  db[refNo] = c;
+  setCustomers(db);
+  syncCustomerToCloud(c);
+  renderHomeCustomerList();
+
+  const curOpenRef = (document.getElementById("refNo")?.value || "").trim();
+  if (curOpenRef === refNo && typeof renderReportAddonExecutionCard === "function") {
+    const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
+    renderReportAddonExecutionCard(refNo);
+    applyAddonExecutionAutoRemarks(refNo, curInspNo);
+  }
+
+  closeAddonAssignModal();
+  showToast("🗑️ 已刪除此筆加購增值服務紀錄");
 }
 
 // ================= 緊急服務 (Emergency Service) 管理邏輯 =================
@@ -14296,27 +14548,34 @@ function renderReportEmergencyExecutionCard(ref) {
     return;
   }
 
-  card.style.display = "block";
   const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
-  const doneCount = emergencies.filter(em => em.status === "done").length;
-  if (badgeEl) {
-    badgeEl.textContent = `已完成 ${doneCount} / ${emergencies.length} 項`;
-    badgeEl.className = "cat-done-badge " + (doneCount === emergencies.length ? "done" : "pending");
+  const availableEmergencies = emergencies.filter(item => {
+    if (!item) return false;
+    const isThisPatrol = item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === curInspNo;
+    return isThisPatrol || item.status !== "done";
+  });
+
+  if (availableEmergencies.length === 0) {
+    card.style.display = "none";
+    listEl.innerHTML = "";
+    return;
   }
 
-  listEl.innerHTML = emergencies.map((item, idx) => {
+  card.style.display = "block";
+  const doneHereCount = availableEmergencies.filter(em => em.status === "done" && em.mode === "patrol" && Number(em.inspNo) === curInspNo).length;
+  if (badgeEl) {
+    badgeEl.textContent = `本期執行 ${doneHereCount} / ${availableEmergencies.length} 項`;
+    badgeEl.className = "cat-done-badge " + (doneHereCount > 0 ? "done" : "pending");
+  }
+
+  listEl.innerHTML = availableEmergencies.map((item, idx) => {
     const isThisPatrol = item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === curInspNo;
-    const isOtherDone = item.status === "done" && !isThisPatrol;
     const statusTagHtml = isThisPatrol
       ? `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">巡查 ${curInspNo}</span>`
-      : (isOtherDone
-          ? (item.mode === "patrol" && item.inspNo
-              ? `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px; opacity:0.8;">巡查 ${item.inspNo}</span>`
-              : `<span class="addon-patrol-pill done-standalone" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">獨立完成</span>`)
-          : `<span class="addon-patrol-pill pending" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">待安排</span>`);
+      : `<span class="addon-patrol-pill pending" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">待安排</span>`;
 
     return `
-      <div class="chk-item" style="${isOtherDone ? "opacity:0.8;" : ""}">
+      <div class="chk-item">
         <div class="chk-row-top">
           <div class="chk-label" style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
             <span style="color:#B91C1C;">🚨 ${idx + 1}</span>${escapeHtmlSafe(item.text || "")}${statusTagHtml}
@@ -15206,44 +15465,80 @@ function renderReportAddonExecutionCard(ref) {
     return;
   }
 
-  card.style.display = "block";
   const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
-  const doneCount = addons.filter(a => a.status === "done").length;
-  if (badgeEl) {
-    badgeEl.textContent = `已完成 ${doneCount} / ${addons.length} 項`;
-    badgeEl.className = "cat-done-badge " + (doneCount === addons.length ? "done" : "pending");
+
+  // 按服務類別 (key) 彙總：計算每種服務「總購買次數」、「本期已扣減次數」及「剩餘可用次數」
+  const groupedMap = new Map();
+  addons.forEach(item => {
+    if (!item || !item.key) return;
+    if (!groupedMap.has(item.key)) {
+      groupedMap.set(item.key, {
+        key: item.key,
+        zh: item.zh || item.en || "",
+        en: item.en || "",
+        totalPurchased: 0,
+        doneInThisPatrol: [],
+        pendingSlots: []
+      });
+    }
+    const g = groupedMap.get(item.key);
+    g.totalPurchased += 1;
+    if (item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === curInspNo) {
+      g.doneInThisPatrol.push(item);
+    } else if (item.status !== "done") {
+      g.pendingSlots.push(item);
+    }
+  });
+
+  // 只顯示「本期有勾選執行」或「仍有剩餘次數 (> 0)」的增值服務；次數已全部扣完且非本期執行的項目自動隱藏！
+  const visibleGroups = Array.from(groupedMap.values()).filter(
+    g => g.doneInThisPatrol.length > 0 || g.pendingSlots.length > 0
+  );
+
+  if (visibleGroups.length === 0) {
+    card.style.display = "none";
+    listEl.innerHTML = "";
+    return;
   }
 
-  listEl.innerHTML = addons.map((item, idx) => {
-    const qtySuffix = item.totalQty > 1 ? ` (${item.unitIndex}/${item.totalQty})` : "";
-    const isThisPatrol = item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === curInspNo;
-    const isOtherDone = item.status === "done" && !isThisPatrol;
-    const statusTagHtml = isThisPatrol
-      ? `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">巡查 ${curInspNo}</span>`
-      : (isOtherDone
-          ? (item.mode === "patrol" && item.inspNo
-              ? `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px; opacity:0.8;">巡查 ${item.inspNo}</span>`
-              : `<span class="addon-patrol-pill done-standalone" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">獨立完成</span>`)
-          : `<span class="addon-patrol-pill pending" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">待安排</span>`);
+  card.style.display = "block";
+  const totalUsedHere = visibleGroups.reduce((sum, g) => sum + g.doneInThisPatrol.length, 0);
+  const totalRemainingAll = Array.from(groupedMap.values()).reduce((sum, g) => sum + g.pendingSlots.length, 0);
+  if (badgeEl) {
+    badgeEl.textContent = totalUsedHere > 0
+      ? `本期已用 ${totalUsedHere} 次 · 剩餘 ${totalRemainingAll} 次`
+      : `預設不勾選 · 剩餘 ${totalRemainingAll} 次`;
+    badgeEl.className = "cat-done-badge " + (totalUsedHere > 0 ? "done" : "pending");
+  }
 
-    const remVal = item.remark || "";
+  listEl.innerHTML = visibleGroups.map((g, idx) => {
+    const isUsedHere = g.doneInThisPatrol.length > 0;
+    const activeSlot = isUsedHere ? g.doneInThisPatrol[0] : g.pendingSlots[0];
+    const targetSlotId = activeSlot ? activeSlot.slotId : "";
+    const remCount = g.pendingSlots.length;
+
+    const statusTagHtml = isUsedHere
+      ? `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">巡查 ${curInspNo} 已扣 1 次</span><span style="margin-left:4px; font-size:10.5px; font-weight:700; color:#8C6D23;">（剩餘 ${remCount}/${g.totalPurchased} 次）</span>`
+      : `<span class="addon-patrol-pill pending" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">剩餘 ${remCount}/${g.totalPurchased} 次</span>`;
+
+    const remVal = isUsedHere && activeSlot ? (activeSlot.remark || "") : "";
     const remLeft = getRemarkRemainingChars(remVal);
     const remClass = remLeft === 0 ? "at-limit" : (remLeft <= 4 ? "near-limit" : "");
     const remLabel = remLeft === 0 ? "已滿" : `剩 ${remLeft} 字`;
 
     return `
-      <div class="chk-item" style="${isOtherDone ? "opacity:0.8;" : ""}">
+      <div class="chk-item">
         <div class="chk-row-top">
           <div class="chk-label" style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-            <span>7.${idx + 1}</span>${escapeHtmlSafe(item.zh)}${escapeHtmlSafe(qtySuffix)}${statusTagHtml}
+            <span>7.${idx + 1}</span>${escapeHtmlSafe(g.zh)}${statusTagHtml}
           </div>
           <div class="status-pills">
-            <button type="button" class="pill${isThisPatrol ? " active-ok" : ""}" onclick="toggleReportAddonExecution('${escapeHtmlSafe(cleanRef)}', '${escapeHtmlSafe(item.slotId)}')" title="標記於本次巡查完成">✓</button>
+            <button type="button" class="pill${isUsedHere ? " active-ok" : ""}" onclick="toggleReportAddonExecution('${escapeHtmlSafe(cleanRef)}', '${escapeHtmlSafe(targetSlotId)}')" title="${isUsedHere ? "取消本期扣減（還原 1 次）" : "勾選於本次巡查使用並扣減 1 次"}">✓</button>
           </div>
         </div>
-        <div class="input-with-counter">
-          <input type="text" class="chk-remark-input" id="addon-rem-${escapeHtmlSafe(item.slotId)}" value="${escapeHtmlSafe(remVal)}" placeholder="輸入增值服務備註 (選填)..." oninput="handleAddonExecutionRemarkInput('${escapeHtmlSafe(cleanRef)}', '${escapeHtmlSafe(item.slotId)}', this)">
-          <span class="char-counter-pill ${remClass}" id="addon-rem-cnt-${escapeHtmlSafe(item.slotId)}">${remLabel}</span>
+        <div class="input-with-counter" style="${isUsedHere ? "" : "display:none;"}">
+          <input type="text" class="chk-remark-input" id="addon-rem-${escapeHtmlSafe(targetSlotId)}" value="${escapeHtmlSafe(remVal)}" placeholder="輸入增值服務備註 (選填)..." oninput="handleAddonExecutionRemarkInput('${escapeHtmlSafe(cleanRef)}', '${escapeHtmlSafe(targetSlotId)}', this)">
+          <span class="char-counter-pill ${remClass}" id="addon-rem-cnt-${escapeHtmlSafe(targetSlotId)}">${remLabel}</span>
         </div>
       </div>`;
   }).join("");
@@ -15422,9 +15717,11 @@ function toggleReportAddonExecution(ref, slotId) {
   const c = getCustomers()[ref];
   const updated = c && Array.isArray(c.addonExecutions) ? c.addonExecutions.find(x => x.slotId === slotId) : null;
   if (updated) {
+    const sameKeySlots = Array.isArray(c.addonExecutions) ? c.addonExecutions.filter(x => x.key === updated.key) : [];
+    const remLeft = sameKeySlots.filter(x => x.status !== "done").length;
     showToast(updated.status === "done"
-      ? `✓ 已標記「${updated.zh}」於 巡查 ${curInspNo} 完成並寫入備註`
-      : `↺ 已取消「${updated.zh}」完成標記`);
+      ? `✓ 已扣減「${updated.zh}」1 次（巡查 ${curInspNo} 完成，剩餘 ${remLeft}/${sameKeySlots.length} 次）`
+      : `↺ 已取消「${updated.zh}」扣減（已還原為剩餘 ${remLeft}/${sameKeySlots.length} 次）`);
   }
 }
 
@@ -15490,8 +15787,42 @@ function syncSignedInvoiceToCustomerReport(invData, showCreatedToast = false, fo
     extraInspections: trueExtraCount,
     extraInspectionNotes: preservedNotes,
     specialNotes: existing.specialNotes || "",
-    sourceInvoiceId: invData.invId || existing.sourceInvoiceId || "",
-    addonExecutions: normalizeCustomerAddonExecutions(existing, invData),
+    sourceInvoiceId: existing.sourceInvoiceId || invData.invId || "",
+    addonExecutions: (() => {
+      const isSecondaryInv = !!(existing.sourceInvoiceId && invData.invId && existing.sourceInvoiceId !== invData.invId);
+      if (!isSecondaryInv) {
+        return normalizeCustomerAddonExecutions(existing, invData);
+      }
+      const curList = Array.isArray(existing.addonExecutions) ? [...existing.addonExecutions] : [];
+      const alreadyImported = curList.some(x => x && x.sourceInvoiceId === invData.invId);
+      if (!alreadyImported && Array.isArray(invData.addonItems)) {
+        const todayDmy = formatDateObjDMY(new Date());
+        invData.addonItems.forEach(it => {
+          const q = Math.max(0, Number(it && it.qty) || 0);
+          if (q > 0 && it.key) {
+            for (let u = 1; u <= q; u++) {
+              curList.push({
+                slotId: `ADDON_TOPUP_${invData.invId}_${it.key}_${u}`,
+                key: String(it.key),
+                en: String(it.en || ""),
+                zh: String(it.zh || it.en || ""),
+                unitIndex: u,
+                totalQty: q,
+                isTopup: true,
+                addedDate: todayDmy,
+                sourceInvoiceId: invData.invId,
+                status: "pending",
+                mode: "",
+                inspNo: null,
+                completedDate: "",
+                remark: ""
+              });
+            }
+          }
+        });
+      }
+      return normalizeCustomerAddonExecutions({ ...existing, addonExecutions: curList }, null);
+    })(),
     emergencyServices: Array.isArray(existing.emergencyServices) ? existing.emergencyServices : []
   };
 
@@ -16082,10 +16413,22 @@ function recalculateInvoiceTotals() {
 
   const sumLabelEl = document.getElementById("invAddonSummaryLabel");
   const sumTotalEl = document.getElementById("invAddonSummaryTotal");
+  const sumPillEl = document.getElementById("invAddonSummaryPill");
+  if (sumPillEl) {
+    sumPillEl.style.flexWrap = "wrap";
+    sumPillEl.style.gap = "4px";
+  }
   if (sumLabelEl) {
-    sumLabelEl.textContent = selectedAddons.length > 0
-      ? `已選 ${selectedAddons.length} 項服務 (共 ${addonQty} 次)`
-      : (addonTotal > 0 ? `已選增值服務 (${addonQty} 次)` : "已選增值服務：Nil (0 項)");
+    if (selectedAddons.length > 0) {
+      const chipsHtml = selectedAddons.map(it =>
+        `<span style="display:inline-flex; align-items:center; gap:3px; padding:1.5px 7px; border-radius:999px; background:#fff; border:1px solid #D5C49A; color:var(--navy); font-size:10.5px; font-weight:800;">${escapeHtmlSafe(it.zh)} <span style="color:#B45309;">×${it.qty} 次</span></span>`
+      ).join(" ");
+      sumLabelEl.innerHTML = `<div style="display:flex; flex-direction:column; gap:4px;"><span>已選 ${selectedAddons.length} 項服務（合共 ${addonQty} 次）：</span><div style="display:flex; flex-wrap:wrap; gap:4px;">${chipsHtml}</div></div>`;
+    } else if (addonTotal > 0) {
+      sumLabelEl.textContent = `已選增值服務 (${addonQty} 次)`;
+    } else {
+      sumLabelEl.textContent = "已選增值服務：Nil (0 項)";
+    }
   }
   if (sumTotalEl) {
     sumTotalEl.textContent = `${formatMoneyCommas(addonTotal)} ${cur}`;
@@ -16620,6 +16963,21 @@ function renderHomeInvoiceList() {
               <span style="${metaColonStyle}">：</span>
               <span style="${metaValStyle}">${escapeHtmlSafe(effectivePeriodDisp)}</span>
             </div>
+            ${(() => {
+              const invAddons = Array.isArray(inv.addonItems) ? inv.addonItems.filter(it => Number(it && it.qty) > 0) : [];
+              if (invAddons.length === 0) return "";
+              const totalTimes = invAddons.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+              const tags = invAddons.map(it =>
+                `<span style="display:inline-flex; align-items:center; gap:2px; padding:1px 6.5px; border-radius:999px; background:#FAF7F0; border:1px solid #D5C49A; color:var(--navy); font-size:10.5px; font-weight:700;">${escapeHtmlSafe(it.zh || it.en)} <strong style="color:#8C6D23;">×${Number(it.qty)} 次</strong></span>`
+              ).join(" ");
+              return `
+                <div style="display:flex; align-items:flex-start; gap:5px; margin-top:2px;">
+                  <span style="font-size:12px; line-height:1.4;">✨</span>
+                  <span style="${metaLblStyle}; line-height:1.4;">增值服務</span>
+                  <span style="${metaColonStyle}; line-height:1.4;">：</span>
+                  <div style="flex:1; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">${tags}<span style="font-size:10px; font-weight:700; color:#64748B;">（共 ${totalTimes} 次）</span></div>
+                </div>`;
+            })()}
           </div>
           <div style="margin-top:8px; padding-top:7px; border-top:1px dashed #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:12.5px; font-weight:700; letter-spacing:0.3px; color:${isPaid ? '#8C6D23' : '#475569'};">${totalLabelText}</span>
@@ -19062,9 +19420,45 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.7.20",
+    version: "v2.7.24",
     date: "2026-11-29",
     isLatest: true,
+    title: "增值服務按次扣減並顯示剩餘次數，每次新巡訪預設全部不勾選",
+    highlights: [
+      "房間檢查「✨ 本次巡查順道執行之增值服務」改為按服務項目彙總並顯示「剩餘 X/Y 次」額度；每次勾選完成即自動扣減 1 次，額度用完後自動隱藏。",
+      "進入下一次新巡查（如第 2 次、第 3 次巡訪）時，所有尚餘額度的增值服務一律預設為「未勾選」，絕不會自動沿用上一期的勾選狀態。"
+    ]
+  },
+  {
+    version: "v2.7.23",
+    date: "2026-11-29",
+    title: "開立新發票及發票列表卡片清楚顯示每項增值服務之購買次數（×N 次）",
+    highlights: [
+      "於開立發票「3. 增值及總額」分頁中，每個已選增值服務項目及底部摘要列均清楚列出該項服務的購買次數標籤（例如「冷氣清潔 ×2 次」及合共總次數）。",
+      "於主頁「🧾 發票紀錄」卡片明細中亦同步顯示「✨ 增值服務」各項購買次數標籤，方便隨時核對首次購買及後續加購次數。"
+    ]
+  },
+  {
+    version: "v2.7.22",
+    date: "2026-11-29",
+    title: "支援增值服務重複購買／隨時加購，並自動累計服務總次數與期次編號",
+    highlights: [
+      "於主頁客戶卡片右上角「⋮」選單及「✨ 增值服務紀錄」標題列新增「✨ 加購增值服務」入口，支援隨時為同一客戶重複加購任何增值服務項目與數量。",
+      "若客戶於合約期內另開新發票續購增值服務，系統亦會自動把新購項目累加至該客戶檔案，並自動重新編號為「(1/2)、(2/2)」及列入後續巡查「待安排」清單。"
+    ]
+  },
+  {
+    version: "v2.7.21",
+    date: "2026-11-29",
+    title: "修復後續巡查重複顯示已核銷增值服務的問題，並將主頁按鈕升級為「＋ 開始第 X 次巡查」",
+    highlights: [
+      "修復第 1 期已核銷之增值服務或緊急服務在進入第 2 期（及後續期數）檢查時仍重複出現於卡片的問題，現僅顯示「本期已執行」或「尚待安排」之項目。",
+      "主頁客戶卡片右下角操作按鈕明確顯示下一期次「＋ 開始第 X 次巡查」，讓現場巡訪期數一目了然。"
+    ]
+  },
+  {
+    version: "v2.7.20",
+    date: "2026-11-29",
     title: "新增房間巡查報告「🔐 發送加密報告連結」及外發與閱覽完整紀錄 (Audit Log)",
     highlights: [
       "於房間檢查第 4 欄「離場核對」加入「🔐 發送加密報告連結」按鈕及唯讀「📋 外發與閱覽完整紀錄 (Audit Log)」卡片，支援中文 / English / 雙語一鍵切換、複製訊息、發送電郵及分享發送。",
@@ -19465,7 +19859,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.34",
+  buildNumber: "Build 20261129.38",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -19693,7 +20087,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.20) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.24) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
