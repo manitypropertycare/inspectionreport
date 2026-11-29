@@ -3103,7 +3103,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.9</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.10</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3124,11 +3124,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.9</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.10</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.23</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.24</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -3507,7 +3507,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.9</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.10</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3615,7 +3615,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.9)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.10)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -4176,8 +4176,8 @@
           <!-- 項目 2：Advance Payment 預繳款項 (簡潔純白卡片 + 統一金邊小細項金額列) -->
           <div class="form-group full" style="margin-top:2px; padding-top:6px; border-top:1px dashed #E2E8F0; gap:3px;">
             <label style="font-size:11px;">Advance Payment 預繳款項</label>
-            <div id="invAdvItemCard" class="addon-item-card" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 7px; min-height:32px; gap:5px;">
-              <input type="text" id="invAdvDesc" value="Utility & Miscellaneous Fees 水電及雜項預繳" placeholder="預繳款項目名稱" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 2px; font-size:11.5px; font-weight:700; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
+            <div id="invAdvItemCard" class="addon-item-card" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 6px; min-height:32px; gap:4px;">
+              <input type="text" id="invAdvDesc" value="Utility & Miscellaneous Fees 水電及雜項預繳" placeholder="預繳款項目名稱" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 1px; font-size:10.5px; letter-spacing:-0.2px; font-weight:700; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
               <div style="display:inline-flex; align-items:center; gap:1px; flex-shrink:0; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:5px; padding:0 4px; height:22px;">
                 <span style="font-size:11px; font-weight:700; color:#8C6D23;">$</span>
                 <input type="number" id="invAdvPrice" value="500" min="0" style="width:46px; height:20px; min-height:20px; border:none; background:transparent; padding:0 1px; font-size:11px; font-weight:700; color:#8C6D23; text-align:right; box-shadow:none;" oninput="handleInvoiceFieldChange()">
@@ -4198,8 +4198,8 @@
           <!-- 項目 3：Other 其他 (簡潔純白卡片 + 暖金色小細項金額列) -->
           <div class="form-group full" style="margin-top:2px; padding-top:6px; border-top:1px dashed #E2E8F0; gap:3px;">
             <label style="font-size:11px;">Other 其他 (可輸入正數附加費或負數折扣)</label>
-            <div class="addon-item-card" id="invOtherItemCard" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 7px; min-height:32px; gap:6px;">
-              <input type="text" id="invOtherDesc" value="" placeholder="輸入其他項目說明（例如：特別折扣 / 額外雜費）" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 2px; font-size:11.5px; font-weight:600; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
+            <div class="addon-item-card" id="invOtherItemCard" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 6px; min-height:32px; gap:5px;">
+              <input type="text" id="invOtherDesc" value="" placeholder="輸入其他項目說明（例如：特別折扣 / 額外雜費）" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 1px; font-size:11px; letter-spacing:-0.15px; font-weight:600; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
               <div style="display:inline-flex; align-items:center; gap:2px; flex-shrink:0; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:0 6px; height:23px;">
                 <span style="font-size:11px; font-weight:700; color:#8C6D23;">$</span>
                 <input type="number" id="invOtherAmount" value="0" step="any" placeholder="0" style="width:62px; height:21px; min-height:21px; border:none; background:transparent; padding:0 1px; font-size:11.5px; font-weight:800; color:var(--navy); text-align:right; box-shadow:none;" oninput="handleInvoiceFieldChange()">
@@ -18289,9 +18289,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.7.9",
+    version: "v2.7.10",
     date: "2026-11-29",
     isLatest: true,
+    title: "修正預付款項「Utility & Miscellaneous Fees 水電及雜項預繳」於 iPhone 17 Pro Max 單行完整顯示",
+    highlights: [
+      "微調預付款項及「其他」項目輸入框於大螢幕（iPhone 16 / 17 Pro Max）下的字級至 10.5px，確保「Utility & Miscellaneous Fees 水電及雜項預繳」全句於單行內完整顯示，不再於「預」字位置裁切。"
+    ]
+  },
+  {
+    version: "v2.7.9",
+    date: "2026-11-29",
     title: "取消 iPhone 14 雙行換行，改以單行等比例字級微縮完整顯示（iPhone 16 / 17 維持完全不變）",
     highlights: [
       "移除窄螢幕下的自動換行設計，所有項目列（包含預付款項「Utility & Miscellaneous Fees 水電及雜項預繳」、增值服務、其他項目及主頁服務紀錄）均維持原本單行並排設計，僅透過按比例微縮字級與控制項寬度完整呈現全句，絕不換行亦不截斷。"
@@ -18645,7 +18653,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.23",
+  buildNumber: "Build 20261129.24",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -18867,7 +18875,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.9) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.10) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
