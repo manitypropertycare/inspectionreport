@@ -1732,6 +1732,10 @@
     #invPkgContentsPreview {
       min-height: 275px !important;
     }
+    #invPkgContentsPreview > div:first-child > div:first-child {
+      grid-template-columns: 144px auto !important;
+      font-size: 12.8px !important;
+    }
   }
 
   /* ================= 100% 還原 Canva A4 列印版面 (支援手機螢幕自適應縮放 + 手勢縮放) ================= */
@@ -2439,6 +2443,77 @@
     background: #FAFBFC;
     touch-action: none;
     display: block;
+  }
+  .sig-pad-wrapper {
+    position: relative;
+    width: 100%;
+  }
+  .sig-pad-wrapper.sig-locked canvas,
+  .sig-pad-wrapper.sig-locked #presetSigPreview {
+    pointer-events: none !important;
+  }
+  .sig-pad-wrapper.sig-locked canvas {
+    border-style: solid !important;
+    border-color: #CBD5E1 !important;
+    background: #F8FAFC !important;
+  }
+  .sig-lock-pill {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    z-index: 6;
+    display: none;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7.5px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    pointer-events: none;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+  .sig-lock-pill.counting {
+    display: inline-flex;
+    background: #FFFBEB;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+  }
+  .sig-lock-pill.locked {
+    display: inline-flex;
+    background: rgba(30, 50, 80, 0.90);
+    color: #F3E7CA;
+    border: 1px solid var(--gold);
+  }
+  .sig-date-picker-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .sig-date-picker-wrap input[type="text"] {
+    padding-right: 30px !important;
+  }
+  .sig-date-picker-wrap input[type="date"] {
+    position: absolute;
+    right: 3px;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+    margin: 0;
+    padding: 0 !important;
+  }
+  .sig-date-cal-icon {
+    position: absolute;
+    right: 8px;
+    pointer-events: none;
+    font-size: 13.5px;
+    line-height: 1;
+    z-index: 1;
   }
 
   /* A4 Invoice 列印與預覽精準排版 (100% 還原 Canva Invoice_template.pdf) */
@@ -3189,7 +3264,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.8.3</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.8.7</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3210,11 +3285,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.8.3</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.8.7</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.65</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.69</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -3415,7 +3490,10 @@
             <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11px;" onclick="clearSvcSheetCanvas('staff')">↺</button>
           </div>
         </div>
-        <canvas id="svcSheetStaffCanvas" class="inv-sig-canvas" style="height:76px; background:#fff;"></canvas>
+        <div id="svcSheetStaffWrap" class="sig-pad-wrapper">
+          <span id="svcSheetStaffLockBadge" class="sig-lock-pill"></span>
+          <canvas id="svcSheetStaffCanvas" class="inv-sig-canvas" style="height:76px; background:#fff;"></canvas>
+        </div>
       </div>
 
       <div class="form-group" style="margin-bottom:10px;">
@@ -3423,7 +3501,10 @@
           <label>客戶簽收（選填，可供客戶當場簽收）</label>
           <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11px;" onclick="clearSvcSheetCanvas('cust')">↺</button>
         </div>
-        <canvas id="svcSheetCustCanvas" class="inv-sig-canvas" style="height:76px; background:#fff;"></canvas>
+        <div id="svcSheetCustWrap" class="sig-pad-wrapper">
+          <span id="svcSheetCustLockBadge" class="sig-lock-pill"></span>
+          <canvas id="svcSheetCustCanvas" class="inv-sig-canvas" style="height:76px; background:#fff;"></canvas>
+        </div>
       </div>
 
       <div style="display:flex; gap:8px;">
@@ -3534,12 +3615,45 @@
       </div>
 
       <!-- 客戶端密碼驗證關卡 -->
-      <div id="remotePasswordGateCard" class="card" style="display:none; max-width:400px; margin:20px auto; padding:20px 16px; border-top:4px solid var(--navy); text-align:center;">
-        <div style="font-size:28px; margin-bottom:6px;">🔐</div>
-        <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:12px;">請輸入密碼</div>
-        <input type="text" id="remoteAccessPwdInput" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入密碼" style="text-align:center; font-size:14px; font-weight:700; height:38px; margin-bottom:8px;" onkeydown="if(event.key==='Enter') verifyRemoteClientPassword()">
-        <div id="remoteAccessPwdErr" style="display:none; font-size:12px; font-weight:700; color:#DC2626; margin-bottom:8px;">⚠️ 密碼不正確，請核對後重新輸入！</div>
-        <button type="button" id="btnUnlockRemoteDoc" class="btn btn-navy" style="width:100%; padding:11px; font-size:14px; font-weight:800;" onclick="verifyRemoteClientPassword()">🔓 解鎖並閱覽文件</button>
+      <div id="remotePasswordGateCard" class="card" style="display:none; max-width:400px; margin:22px auto; padding:24px 18px 22px 18px; border-top:4px solid var(--navy); border-radius:14px; text-align:center; box-shadow:0 4px 16px rgba(30,50,80,0.07);">
+        <div style="margin-bottom:14px;">
+          <span id="remoteGateDocBadge" style="display:inline-flex; align-items:center; gap:5px; padding:4px 13px; border-radius:999px; background:#B69A58; color:#FFFFFF; font-size:11.5px; font-weight:700; letter-spacing:0.3px;">專屬電子發票</span>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-bottom:12px;">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#B69A58" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4.5" y="11" width="15" height="10" rx="2.2"/>
+            <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+            <circle cx="12" cy="15.3" r="1.15"/>
+            <line x1="12" y1="16.5" x2="12" y2="18.2"/>
+          </svg>
+        </div>
+
+        <div style="font-size:18px; font-weight:800; color:var(--navy); letter-spacing:0.4px; line-height:1.3;">專屬文件閱覽</div>
+        <div style="font-size:12px; font-weight:600; color:#64748B; letter-spacing:0.3px; margin-top:2px; margin-bottom:12px;">Private Document Access</div>
+
+        <div style="font-size:13px; color:#334155; line-height:1.55; margin-bottom:14px; padding:0 4px;">
+          感謝您選用 Manity Property Care 服務，請輸入密碼以檢視您的專屬文件。
+        </div>
+
+        <div style="background:#F7F1E3; border:1px solid #EAE0C8; border-radius:9px; padding:9px 12px; margin-bottom:12px; text-align:left; font-size:12px; line-height:1.5; color:#1E3250;">
+          <span style="margin-right:3px;">💡</span><strong style="font-weight:800;">密碼提示：</strong><code style="font-weight:700; color:#1E3250;">manity</code> + 登記電話最後 <strong>6</strong> 位數字（小寫）
+        </div>
+
+        <div style="position:relative; display:flex; align-items:center; margin-bottom:10px;">
+          <input type="password" id="remoteAccessPwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入密碼" style="width:100%; height:42px; min-height:42px; padding:0 42px 0 14px; font-size:14.5px; font-weight:700; color:var(--navy); border:1.3px solid #CBD5E1; border-radius:9px; background:#FFFFFF;" onkeydown="if(event.key==='Enter') verifyRemoteClientPassword()">
+          <button type="button" id="btnToggleRemotePwdVis" onclick="toggleRemoteAccessPwdVisibility()" title="顯示或隱藏密碼" aria-label="顯示或隱藏密碼" style="position:absolute; right:6px; width:32px; height:32px; border:none; background:transparent; color:#64748B; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
+            <svg id="remotePwdEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="remoteAccessPwdErr" style="display:none; font-size:12px; font-weight:700; color:#DC2626; margin-bottom:10px;">⚠️ 密碼不正確，請核對後重新輸入！</div>
+        <button type="button" id="btnUnlockRemoteDoc" class="btn btn-navy" style="width:100%; height:44px; padding:0 16px; font-size:14.5px; font-weight:800; border-radius:9px; letter-spacing:0.3px;" onclick="verifyRemoteClientPassword()">解鎖並閱覽文件</button>
       </div>
 
       <div id="remoteMainContent" style="display:none;">
@@ -3586,7 +3700,10 @@
             <label style="font-size:12px; color:var(--navy);">請於下方框內簽署：</label>
             <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="width:30px; height:26px; padding:0; font-size:15px; font-weight:800;" onclick="clearRemoteCustSignature()">↺</button>
           </div>
-          <canvas id="remoteCustSigCanvas" class="inv-sig-canvas" style="height:185px; background:#FFFFFF;"></canvas>
+          <div id="remoteCustSigWrap" class="sig-pad-wrapper">
+            <span id="remoteCustSigLockBadge" class="sig-lock-pill"></span>
+            <canvas id="remoteCustSigCanvas" class="inv-sig-canvas" style="height:185px; background:#FFFFFF;"></canvas>
+          </div>
           <div class="form-grid" style="margin-top:10px;">
             <div class="form-group">
               <label>客戶姓名 Name</label>
@@ -3638,7 +3755,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.8.3</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.8.7</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3748,7 +3865,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.8.3)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.8.7)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -4050,7 +4167,8 @@
           <button type="button" class="btn btn-gold btn-sm" style="padding:7px 2px; font-size:11px;" onclick="savePresetSignature()">設為預設簽名</button>
           <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="padding:0; font-size:15px; font-weight:800;" onclick="clearSignature()">↺</button>
         </div>
-        <div style="position:relative;">
+        <div id="rptSigWrap" class="sig-pad-wrapper">
+          <span id="rptSigLockBadge" class="sig-lock-pill"></span>
           <canvas id="sigCanvas"></canvas>
           <img id="presetSigPreview" src="" style="display:none; position:absolute; inset:0; margin:auto; max-height:105px; max-width:90%; object-fit:contain; pointer-events:none; filter:brightness(0);">
         </div>
@@ -4412,7 +4530,10 @@
               <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="width:28px; height:25px; padding:0; font-size:14px; font-weight:800;" onclick="clearInvSignature('cust')">↺</button>
             </div>
           </div>
-          <canvas id="invCustSigCanvas" class="inv-sig-canvas"></canvas>
+          <div id="invCustSigWrap" class="sig-pad-wrapper">
+            <span id="invCustSigLockBadge" class="sig-lock-pill"></span>
+            <canvas id="invCustSigCanvas" class="inv-sig-canvas"></canvas>
+          </div>
           <div class="form-grid" style="margin-top:6px;">
             <div class="form-group">
               <label>客戶姓名</label>
@@ -4420,7 +4541,11 @@
             </div>
             <div class="form-group">
               <label>簽署日期</label>
-              <input type="text" id="invCustSignDate" placeholder="例如：18 Nov 2026" oninput="handleInvoiceFieldChange()">
+              <div class="sig-date-picker-wrap">
+                <input type="text" id="invCustSignDate" placeholder="例如：18 Nov 2026" oninput="this.dataset.manualEdited='1'; handleInvoiceFieldChange();">
+                <input type="date" id="invCustSignDatePicker" title="選擇簽署日期" onchange="handleInvSignDatePicked('cust', this.value)">
+                <span class="sig-date-cal-icon">📅</span>
+              </div>
             </div>
           </div>
         </div>
@@ -4436,7 +4561,10 @@
             <button type="button" class="btn btn-gold btn-sm" style="padding:7px 2px; font-size:11px;" onclick="savePresetSignatureFromInvoice()">設為預設簽名</button>
             <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="padding:0; font-size:15px; font-weight:800;" onclick="clearInvSignature('auth')">↺</button>
           </div>
-          <canvas id="invAuthSigCanvas" class="inv-sig-canvas"></canvas>
+          <div id="invAuthSigWrap" class="sig-pad-wrapper">
+            <span id="invAuthSigLockBadge" class="sig-lock-pill"></span>
+            <canvas id="invAuthSigCanvas" class="inv-sig-canvas"></canvas>
+          </div>
           <div id="invPresetSigStatus" style="font-size:11px; color:#666; margin-top:4px; display:none;"></div>
           <div class="form-grid" style="margin-top:6px;">
             <div class="form-group">
@@ -4445,7 +4573,11 @@
             </div>
             <div class="form-group">
               <label>簽署日期</label>
-              <input type="text" id="invAuthSignDate" placeholder="例如：18 Nov 2026" oninput="handleInvoiceFieldChange()">
+              <div class="sig-date-picker-wrap">
+                <input type="text" id="invAuthSignDate" placeholder="例如：18 Nov 2026" oninput="this.dataset.manualEdited='1'; handleInvoiceFieldChange();">
+                <input type="date" id="invAuthSignDatePicker" title="選擇簽署日期" onchange="handleInvSignDatePicked('auth', this.value)">
+                <span class="sig-date-cal-icon">📅</span>
+              </div>
             </div>
           </div>
         </div>
@@ -9934,6 +10066,113 @@ function saveCurrentDraft() {
   showToast("✓ 所有輸入內容及相片已即時儲存！");
 }
 
+
+// ================= 簽名板防誤觸自動鎖定管理器 (手寫停筆 2.5 秒自動鎖定；套用/上傳即時鎖定) =================
+const _sigPadLockRegistry = {};
+const HANDWRITE_LOCK_DELAY_MS = 2500;
+
+function setSignaturePadLockState(padKey, locked, reasonText = "") {
+  const entry = _sigPadLockRegistry[padKey] || (_sigPadLockRegistry[padKey] = { locked: false, timer: null, interval: null });
+  if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+  if (entry.interval) { clearInterval(entry.interval); entry.interval = null; }
+  entry.locked = !!locked;
+
+  const mapIds = {
+    inv_cust: { wrap: "invCustSigWrap", badge: "invCustSigLockBadge" },
+    inv_auth: { wrap: "invAuthSigWrap", badge: "invAuthSigLockBadge" },
+    rpt_staff: { wrap: "rptSigWrap", badge: "rptSigLockBadge" },
+    svc_staff: { wrap: "svcSheetStaffWrap", badge: "svcSheetStaffLockBadge" },
+    svc_cust: { wrap: "svcSheetCustWrap", badge: "svcSheetCustLockBadge" },
+    remote_cust: { wrap: "remoteCustSigWrap", badge: "remoteCustSigLockBadge" }
+  };
+  const cfg = mapIds[padKey];
+  if (!cfg) return;
+  const wrapEl = document.getElementById(cfg.wrap);
+  const badgeEl = document.getElementById(cfg.badge);
+  if (wrapEl) {
+    wrapEl.classList.toggle("sig-locked", entry.locked);
+  }
+  if (badgeEl) {
+    if (entry.locked) {
+      badgeEl.className = "sig-lock-pill locked";
+      badgeEl.textContent = reasonText || "🔒 已鎖定（按 ↺ 重簽）";
+    } else {
+      badgeEl.className = "sig-lock-pill";
+      badgeEl.textContent = "";
+    }
+  }
+}
+
+function isSignaturePadLocked(padKey) {
+  return !!(_sigPadLockRegistry[padKey] && _sigPadLockRegistry[padKey].locked);
+}
+
+function cancelSignaturePadPendingLock(padKey) {
+  const entry = _sigPadLockRegistry[padKey];
+  if (!entry) return;
+  if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+  if (entry.interval) { clearInterval(entry.interval); entry.interval = null; }
+  const mapBadges = {
+    inv_cust: "invCustSigLockBadge",
+    inv_auth: "invAuthSigLockBadge",
+    rpt_staff: "rptSigLockBadge",
+    svc_staff: "svcSheetStaffLockBadge",
+    svc_cust: "svcSheetCustLockBadge",
+    remote_cust: "remoteCustSigLockBadge"
+  };
+  const badgeEl = document.getElementById(mapBadges[padKey]);
+  if (badgeEl && !entry.locked) {
+    badgeEl.className = "sig-lock-pill";
+    badgeEl.textContent = "";
+  }
+}
+
+function scheduleSignaturePadAutoLock(padKey, delayMs = HANDWRITE_LOCK_DELAY_MS) {
+  const entry = _sigPadLockRegistry[padKey] || (_sigPadLockRegistry[padKey] = { locked: false, timer: null, interval: null });
+  cancelSignaturePadPendingLock(padKey);
+  if (entry.locked) return;
+
+  const mapBadges = {
+    inv_cust: "invCustSigLockBadge",
+    inv_auth: "invAuthSigLockBadge",
+    rpt_staff: "rptSigLockBadge",
+    svc_staff: "svcSheetStaffLockBadge",
+    svc_cust: "svcSheetCustLockBadge",
+    remote_cust: "remoteCustSigLockBadge"
+  };
+  const badgeEl = document.getElementById(mapBadges[padKey]);
+  const deadline = Date.now() + delayMs;
+  const updateCountdown = () => {
+    if (!badgeEl || entry.locked) return;
+    const rem = Math.max(0, (deadline - Date.now()) / 1000);
+    if (rem > 0.05) {
+      badgeEl.className = "sig-lock-pill counting";
+      badgeEl.textContent = `⏳ ${rem.toFixed(1)}s 後自動鎖定`;
+    }
+  };
+  updateCountdown();
+  entry.interval = setInterval(updateCountdown, 250);
+  entry.timer = setTimeout(() => {
+    if (entry.interval) { clearInterval(entry.interval); entry.interval = null; }
+    entry.timer = null;
+    setSignaturePadLockState(padKey, true, "🔒 已鎖定（按 ↺ 重簽）");
+  }, delayMs);
+}
+
+function handleInvSignDatePicked(role, isoVal) {
+  if (guardLockedInvoiceAction()) return;
+  if (!isoVal) return;
+  const formatted = formatEnglishShortFromISOorDMY(isoVal);
+  const inputId = role === "cust" ? "invCustSignDate" : "invAuthSignDate";
+  const inp = document.getElementById(inputId);
+  if (inp && formatted) {
+    inp.value = formatted;
+    inp.dataset.manualEdited = "1";
+    updateInvoiceFieldHighlights();
+    scheduleInvoiceAutoSave();
+  }
+}
+
 // 手寫簽名板 + 預設簽名圖像功能
 let sigDataUrl = "";
 function initSignaturePad() {
@@ -9966,6 +10205,8 @@ function initSignaturePad() {
     return { x: t.clientX - rect.left, y: t.clientY - rect.top };
   };
   canvas.addEventListener("pointerdown", e => {
+    if (isReportLocked || isSignaturePadLocked("rpt_staff")) return;
+    cancelSignaturePadPendingLock("rpt_staff");
     // 若原本顯示圖片預覽，開始手寫時切換回手寫畫布
     const prevImg = document.getElementById("presetSigPreview");
     if (prevImg && prevImg.style.display !== "none") {
@@ -9991,6 +10232,7 @@ function initSignaturePad() {
         updateBottomBarActionBtn();
       }
       performAutoSave();
+      scheduleSignaturePadAutoLock("rpt_staff", HANDWRITE_LOCK_DELAY_MS);
       const stEl = document.getElementById("presetSigStatus");
       if (stEl) stEl.textContent = "✓ 已儲存簽名（點擊「設為預設簽名」可保存供日後套用）";
     }
@@ -10059,13 +10301,18 @@ function getLastAppliedOrPresetStaffSignature() {
 
 function setSignatureImage(dataUrl) {
   sigDataUrl = dataUrl;
-  if (dataUrl) rememberLastAppliedStaffSignature(dataUrl);
+  if (dataUrl) {
+    rememberLastAppliedStaffSignature(dataUrl);
+    setSignaturePadLockState("rpt_staff", true, "🔒 已鎖定（按 ↺ 重簽）");
+  } else {
+    setSignaturePadLockState("rpt_staff", false);
+  }
   const canvas = document.getElementById("sigCanvas");
   canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
   const prevImg = document.getElementById("presetSigPreview");
   if (prevImg) {
-    prevImg.src = dataUrl;
-    prevImg.style.display = "block";
+    prevImg.src = dataUrl || "";
+    prevImg.style.display = dataUrl ? "block" : "none";
   }
   if (typeof updateBottomBarActionBtn === "function") {
     updateBottomBarActionBtn();
@@ -10400,6 +10647,7 @@ function deletePresetSigItem(e, sigId) {
 
 function clearSignature() {
   if (!_isRestoring && guardLockedEditAction()) return;
+  setSignaturePadLockState("rpt_staff", false);
   const canvas = document.getElementById("sigCanvas");
   canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
   const prevImg = document.getElementById("presetSigPreview");
@@ -10408,6 +10656,11 @@ function clearSignature() {
     prevImg.style.display = "none";
   }
   sigDataUrl = "";
+  const stEl = document.getElementById("presetSigStatus");
+  if (stEl) {
+    stEl.style.display = "none";
+    stEl.textContent = "";
+  }
   if (typeof updateBottomBarActionBtn === "function") {
     updateBottomBarActionBtn();
   }
@@ -15323,7 +15576,10 @@ function initSvcSheetSignaturePads() {
       const t = ev.touches ? ev.touches[0] : ev;
       return { x: t.clientX - rect.left, y: t.clientY - rect.top };
     };
+    const padKey = role === "staff" ? "svc_staff" : "svc_cust";
     canvas.addEventListener("pointerdown", (ev) => {
+      if (isSignaturePadLocked(padKey)) return;
+      cancelSignaturePadPendingLock(padKey);
       if (canvas.width === 0) resize();
       drawing = true;
       const p = getPos(ev);
@@ -15344,6 +15600,7 @@ function initSvcSheetSignaturePads() {
       const url = canvas.toDataURL("image/png");
       if (role === "staff") _svcSheetState.staffSigDataUrl = url;
       else _svcSheetState.custSigDataUrl = url;
+      scheduleSignaturePadAutoLock(padKey, HANDWRITE_LOCK_DELAY_MS);
     };
     canvas.addEventListener("pointerup", endDraw);
     canvas.addEventListener("pointercancel", endDraw);
@@ -15383,6 +15640,8 @@ function drawImageOnSvcSheetCanvas(role, dataUrl) {
 }
 
 function clearSvcSheetCanvas(role) {
+  const padKey = role === "staff" ? "svc_staff" : "svc_cust";
+  setSignaturePadLockState(padKey, false);
   if (role === "staff") _svcSheetState.staffSigDataUrl = "";
   else _svcSheetState.custSigDataUrl = "";
   drawImageOnSvcSheetCanvas(role, "");
@@ -15396,6 +15655,7 @@ function applyPresetToSvcSheetStaffSig() {
   }
   _svcSheetState.staffSigDataUrl = chosen.sigDataUrl;
   drawImageOnSvcSheetCanvas("staff", chosen.sigDataUrl);
+  setSignaturePadLockState("svc_staff", true, "🔒 已鎖定（按 ↺ 重簽）");
   showToast(chosen.name ? `✓ 已套用預設簽名「${chosen.name}」` : "✓ 已套用預設簽名");
 }
 
@@ -16642,10 +16902,14 @@ function selectInvoicePackage(pkgKey, skipSave) {
   if (badge) badge.textContent = `${formatMoneyCommas(pkg.price)} ${cur}`;
 
   const zhSuffix = (pkg.programName || "").split(" ").pop() || "";
+  const enCleanTitle = pkg.titleLine.replace(/^Package\s*-\s*/i, "");
   if (previewBox) {
     previewBox.innerHTML =
       `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding-bottom:7px; margin-bottom:7px; border-bottom:1.5px solid #E5D4A8;">` +
-        `<div style="font-weight:800; font-size:13.5px; color:var(--navy); line-height:1.25;">${pkg.titleLine.replace(/^Package\s*-\s*/i, "")} <span style="color:#8C6D23;">${zhSuffix}</span></div>` +
+        `<div style="display:grid; grid-template-columns:152px auto; align-items:baseline; font-weight:800; font-size:13.5px; color:var(--navy); line-height:1.25; white-space:nowrap;">` +
+          `<span>${enCleanTitle}</span>` +
+          `<span style="color:#8C6D23;">${zhSuffix}</span>` +
+        `</div>` +
         `<span style="display:inline-flex; align-items:center; gap:3px; padding:2.5px 9px; border-radius:999px; background:var(--navy); color:#F3E7CA; font-size:11px; font-weight:700; letter-spacing:0.6px; flex-shrink:0; box-shadow:0 1px 3px rgba(30,50,80,0.16);">✦ 服務內容</span>` +
       `</div>` +
       pkg.items.map(it => `<div class="inv-content-row" style="padding:3.5px 0; font-size:12.5px;"><span>${it.en} <span style="color:#64748B;">${it.zh}</span></span><strong style="color:var(--navy);">${it.freq || "✓"}</strong></div>`).join("");
@@ -17414,8 +17678,13 @@ function loadInvoiceIntoEditor(invId) {
 
   document.getElementById("invCustSignName").value = data.custSignName || "";
   document.getElementById("invCustSignDate").value = data.custSignDate || "";
+  const custPickerEl = document.getElementById("invCustSignDatePicker");
+  if (custPickerEl) custPickerEl.value = parseFlexibleEnglishOrIsoDate(data.custSignDate || "") || "";
   document.getElementById("invAuthSignName").value = data.authSignName || "";
-  document.getElementById("invAuthSignDate").value = String(data.authSignDate || "").replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, "$1 $2 $3");
+  const cleanAuthDateStr = String(data.authSignDate || "").replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, "$1 $2 $3");
+  document.getElementById("invAuthSignDate").value = cleanAuthDateStr;
+  const authPickerEl = document.getElementById("invAuthSignDatePicker");
+  if (authPickerEl) authPickerEl.value = parseFlexibleEnglishOrIsoDate(cleanAuthDateStr) || "";
 
   setInvSignatureImage("cust", data.custSigDataUrl || "");
   setInvSignatureImage("auth", data.authSigDataUrl || "");
@@ -17888,7 +18157,10 @@ function setupSingleInvCanvas(canvasId, role) {
     const t = e.touches ? e.touches[0] : e;
     return { x: t.clientX - r.left, y: t.clientY - r.top };
   };
+  const padKey = role === "cust" ? "inv_cust" : "inv_auth";
   const start = (e) => {
+    if (_isInvoiceLocked || isSignaturePadLocked(padKey)) return;
+    cancelSignaturePadPendingLock(padKey);
     resize();
     drawing = true;
     const p = getPos(e);
@@ -17914,6 +18186,7 @@ function setupSingleInvCanvas(canvasId, role) {
     }
     if (typeof updateInvoiceFieldHighlights === "function") updateInvoiceFieldHighlights();
     scheduleInvoiceAutoSave();
+    scheduleSignaturePadAutoLock(padKey, HANDWRITE_LOCK_DELAY_MS);
   };
 
   canvas.addEventListener("mousedown", start);
@@ -17950,11 +18223,17 @@ function syncInvPresetSigStatusBanner(explicitName = "") {
 }
 
 function setInvSignatureImage(role, dataUrl) {
+  const padKey = role === "cust" ? "inv_cust" : "inv_auth";
   if (role === "cust") _invCustSigDataUrl = dataUrl || "";
   else {
     _invAuthSigDataUrl = dataUrl || "";
     if (_invAuthSigDataUrl) rememberLastAppliedStaffSignature(_invAuthSigDataUrl);
     syncInvPresetSigStatusBanner();
+  }
+  if (dataUrl) {
+    setSignaturePadLockState(padKey, true, "🔒 已鎖定（按 ↺ 重簽）");
+  } else {
+    setSignaturePadLockState(padKey, false);
   }
   if (typeof updateInvoiceFieldHighlights === "function") updateInvoiceFieldHighlights();
   const canvas = document.getElementById(role === "cust" ? "invCustSigCanvas" : "invAuthSigCanvas");
@@ -19108,14 +19387,13 @@ function buildPoliteClientReportShareText(refNo, inspNo, url, lang) {
 
 function buildClientSignEmailSubject(refNo, lang) {
   const mode = lang || _cslShareLang || "zh";
-  const refTag = refNo ? ` (${refNo})` : "";
   if (mode === "en") {
-    return `Manity Property Care – Exclusive Invoice & E-Signature Link${refTag}`;
+    return `Manity Property Care – Invoice & E-Signature Link`;
   }
   if (mode === "bi") {
-    return `Manity Property Care 專屬發票閱覽及電子簽署連結 | Exclusive Invoice & E-Signature Link${refTag}`;
+    return `Manity Property Care 發票及電子簽署連結 | Invoice & E-Signature Link`;
   }
-  return `Manity Property Care – 專屬發票閱覽及電子簽署連結${refTag}`;
+  return `Manity Property Care – 發票及電子簽署連結`;
 }
 
 function setCslShareLang(lang) {
@@ -19154,8 +19432,8 @@ function buildPoliteClientSignShareText(refNo, url, lang) {
   const mode = lang || _cslShareLang || "zh";
   const refZh = refNo ? `（參考編號：${refNo}）` : "";
   const refEn = refNo ? ` (Ref: ${refNo})` : "";
-  const zhText = `您好！感謝您選用 Manity Property Care 物業管理服務。\n\n茲附上您的專屬發票文件閱覽及電子簽署連結${refZh}：\n${url}\n\n🔐 為保障您的個人資料私隱，文件已設密碼保護。請於打開連結後輸入閱覽密碼：manity 加上閣下登記的聯絡電話號碼最後 6 位數字（全部小寫，無需空格）。\n\n請細閱文件內容，確認無誤後即可直接於頁底電子簽署，謝謝！`;
-  const enText = `Thank you for choosing Manity Property Care.\n\nPlease find your exclusive invoice viewing and e-signature link below${refEn}:\n${url}\n\n🔐 For your privacy and security, this document is password-protected. Please enter the password: manity followed by the last 6 digits of your registered phone number (all lowercase, no spaces).\n\nKindly review the details and complete your e-signature at the bottom of the page. Thank you!`;
+  const zhText = `您好！感謝您選用 Manity Property Care 物業管理服務。\n\n茲附上您的發票文件及電子簽署連結${refZh}：\n${url}\n\n🔐 為保障您的個人資料私隱，文件已設密碼保護。請於打開連結後輸入閱覽密碼：manity 加上閣下登記的聯絡電話號碼最後 6 位數字（全部小寫，無需空格）。\n\n請細閱文件內容，確認無誤後即可直接於頁底電子簽署，謝謝！`;
+  const enText = `Thank you for choosing Manity Property Care.\n\nPlease find your invoice and e-signature link below${refEn}:\n${url}\n\n🔐 For your privacy and security, this document is password-protected. Please enter the password: manity followed by the last 6 digits of your registered phone number (all lowercase, no spaces).\n\nKindly review the details and complete your e-signature at the bottom of the page. Thank you!`;
   if (mode === "en") return enText;
   if (mode === "bi") return `${zhText}\n\n--------------------\n\n${enText}`;
   return zhText;
@@ -19333,6 +19611,8 @@ function setupRemoteClientSignaturePad() {
     return { x: t.clientX - r.left, y: t.clientY - r.top };
   };
   const start = (e) => {
+    if (isSignaturePadLocked("remote_cust")) return;
+    cancelSignaturePadPendingLock("remote_cust");
     drawing = true;
     const p = getPos(e);
     ctx.beginPath();
@@ -19350,6 +19630,7 @@ function setupRemoteClientSignaturePad() {
     if (!drawing) return;
     drawing = false;
     _remoteCustSigDataUrl = canvas.toDataURL("image/png");
+    scheduleSignaturePadAutoLock("remote_cust", HANDWRITE_LOCK_DELAY_MS);
   };
 
   canvas.addEventListener("mousedown", start);
@@ -19361,6 +19642,7 @@ function setupRemoteClientSignaturePad() {
 }
 
 function clearRemoteCustSignature() {
+  setSignaturePadLockState("remote_cust", false);
   const canvas = document.getElementById("remoteCustSigCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -19888,8 +20170,14 @@ async function initClientRemoteSignModeIfRequested() {
     const expectedPwd = (rptDoc.accessPassword || buildInvoiceClientAccessPassword(rptDoc.custPhone || "")).trim();
     if (expectedPwd && expectedPwd.length > 6) {
       const gateCard = document.getElementById("remotePasswordGateCard");
+      const gateBadge = document.getElementById("remoteGateDocBadge");
+      const rNo = String(rptDoc.refNo || refNo || "").trim();
+      const iNo = String(rptDoc.inspNo || inspNo || "1").trim();
+      if (gateBadge) {
+        gateBadge.textContent = rNo ? `Ref: ${rNo} · 第 ${iNo} 期巡查報告` : `第 ${iNo} 期巡查報告`;
+      }
       const unlockBtn = document.getElementById("btnUnlockRemoteDoc");
-      if (unlockBtn) unlockBtn.textContent = "🔓 解鎖並閱覽巡查報告";
+      if (unlockBtn) unlockBtn.textContent = "解鎖並閱覽巡查報告";
       if (gateCard) gateCard.style.display = "block";
       setTimeout(() => document.getElementById("remoteAccessPwdInput")?.focus(), 120);
     } else {
@@ -19927,14 +20215,32 @@ async function initClientRemoteSignModeIfRequested() {
   const expectedPwd = (invDoc.accessPassword || buildInvoiceClientAccessPassword(invDoc.custPhone || "")).trim();
   if (expectedPwd && expectedPwd.length > 6) {
     const gateCard = document.getElementById("remotePasswordGateCard");
+    const gateBadge = document.getElementById("remoteGateDocBadge");
+    const rNo = String(invDoc.refNo || "").trim();
+    if (gateBadge) {
+      gateBadge.textContent = rNo ? `Ref: ${rNo} · 專屬電子發票` : "專屬電子發票";
+    }
     const unlockBtn = document.getElementById("btnUnlockRemoteDoc");
-    if (unlockBtn) unlockBtn.textContent = "🔓 解鎖並閱覽發票文件";
+    if (unlockBtn) unlockBtn.textContent = "解鎖並閱覽發票文件";
     if (gateCard) gateCard.style.display = "block";
     setTimeout(() => document.getElementById("remoteAccessPwdInput")?.focus(), 120);
   } else {
     revealRemoteInvoiceAfterPasswordVerified(false);
   }
   return true;
+}
+
+function toggleRemoteAccessPwdVisibility() {
+  const inp = document.getElementById("remoteAccessPwdInput");
+  const icon = document.getElementById("remotePwdEyeIcon");
+  if (!inp) return;
+  const isMasked = inp.type === "password";
+  inp.type = isMasked ? "text" : "password";
+  if (icon) {
+    icon.innerHTML = isMasked
+      ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  }
 }
 
 async function verifyRemoteClientPassword() {
@@ -20159,9 +20465,44 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.8.3",
+    version: "v2.8.7",
     date: "2026-11-29",
     isLatest: true,
+    title: "升級客戶加密文件驗證頁視覺排版與密碼隱藏／顯示切換功能",
+    highlights: [
+      "為客戶端密碼驗證卡加入參考編號與文件類型膠囊標籤、細線金色鎖頭圖示、中英雙語標題（「專屬文件閱覽 / Private Document Access」）及溫馨密碼規則提示。",
+      "密碼輸入框預設遮罩隱藏字元（•••），並於右側增設「眼睛」切換按鈕供客戶隨時核對輸入內容。"
+    ]
+  },
+  {
+    version: "v2.8.6",
+    date: "2026-11-29",
+    title: "精簡發票及電子簽署連結外發電郵標題與中文／英文／雙語訊息文案",
+    highlights: [
+      "將外發電郵標題更新為「Manity Property Care 發票及電子簽署連結 | Invoice & E-Signature Link」（並同步更新純中文及純英文標題）。",
+      "同步調整中文、英文及雙語外發訊息內文為「茲附上您的發票文件及電子簽署連結」及「Please find your invoice and e-signature link below」。"
+    ]
+  },
+  {
+    version: "v2.8.5",
+    date: "2026-11-29",
+    title: "簽署日期小月曆選擇器及簽名板防誤觸自動鎖定保護",
+    highlights: [
+      "為發票「4. 雙方簽署」的客戶與受託人簽署日期欄增設 📅 小月曆按鈕，點擊即可挑選日期並自動轉換為英文短日期格式。",
+      "全面升級簽名板防畫花鎖定保護：手寫簽名停筆 2.5 秒後自動鎖定畫布；套用預設簽名或上傳簽名圖則即時鎖定畫布，必須按右上角「↺」重簽或重新套用／上傳方可更改。"
+    ]
+  },
+  {
+    version: "v2.8.4",
+    date: "2026-11-29",
+    title: "固定「服務套餐」預覽標題中文名稱（基礎方案／全面方案／尊貴方案）水平座標，切換不跳動",
+    highlights: [
+      "為服務套餐預覽卡片左上角英文套餐名稱設定固定欄位寬度（以最長之 Manity Premium Care 為基準），確保切換基礎方案、全面方案及尊貴方案時，中文方案名稱始終固定於同一垂直位置。"
+    ]
+  },
+  {
+    version: "v2.8.3",
+    date: "2026-11-29",
     title: "統一電郵草稿內文、Excel 總表匯出欄位及空白狀態提示用語",
     highlights: [
       "修正遠端巡查報告聯絡電郵草稿的標點與全形括號，並將 Excel 總表欄位統一為「預付款項」、「繳費方式」及「已填妥並儲存」。",
@@ -20828,7 +21169,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.65",
+  buildNumber: "Build 20261129.69",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -21060,7 +21401,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.8.3) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.8.7) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
