@@ -833,6 +833,28 @@
     box-shadow: 0 1px 2px rgba(0,0,0,0.22);
     z-index: 2;
   }
+  .period-slot-btn.has-planned-addon {
+    position: relative;
+  }
+  .period-slot-addon-dot {
+    position: absolute;
+    top: -5px;
+    left: -2px;
+    background: linear-gradient(135deg, #B69A58 0%, #8C6D23 100%);
+    color: #fff;
+    font-size: 7px;
+    font-weight: 800;
+    padding: 0 3.5px;
+    border-radius: 6px;
+    line-height: 1.3;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    z-index: 2;
+  }
+  .addon-patrol-pill.planned-patrol {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    color: #92400E;
+    border: 1.2px dashed #D97706;
+  }
   .extra-insp-remark {
     margin-top: 6px;
     padding: 4px 8px;
@@ -1358,7 +1380,35 @@
     width: 48px !important; padding: 4px 6px !important;
     text-align: center; display: inline-block; margin: 0 4px;
   }
-  .wf-check { width: 22px; height: 22px; accent-color: var(--navy); }
+  .wf-pill-check {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #D0D5DD;
+    background: #fff;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: #64748B;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .wf-pill-check:active { transform: scale(0.94); }
+  .wf-pill-check.active-ok {
+    background: #E6F4EA;
+    border-color: #1E8E3E;
+    color: #1E8E3E;
+    box-shadow: 0 1px 3px rgba(30, 142, 62, 0.16);
+  }
+  .wf-pill-check:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
 
   /* 簽名板 */
   #sigCanvas {
@@ -3053,6 +3103,17 @@
     </div>
   </div>
 
+  <div id="confirmCancelPlannedAddonModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeConfirmCancelPlannedAddonModal()">
+    <div class="pwd-modal-box" style="border-top-color: #D97706; max-width: 350px;">
+      <div class="pwd-modal-title">確認取消此項巡查安排？</div>
+      <div class="pwd-modal-desc" id="confirmCancelPlannedAddonDesc">確定要取消並還原增值服務次數嗎？</div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeConfirmCancelPlannedAddonModal()">保留</button>
+        <button type="button" class="btn" style="flex:1; background:#D97706; color:#fff;" onclick="executeConfirmedCancelPlannedAddon()">確認取消</button>
+      </div>
+    </div>
+  </div>
+
   <div id="confirmPrintP3Modal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeConfirmPrintP3Modal()">
     <div class="pwd-modal-box" style="border-top-color: #D97706; max-width: 370px;">
       <div class="pwd-modal-title" style="color:#B45309;">⚠️ 離場核對表尚未完成</div>
@@ -3097,7 +3158,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.24</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.42</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3118,11 +3179,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.24</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.42</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.38</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.56</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -3215,6 +3276,8 @@
       </div>
     </div>
   </div>
+
+
 
   <!-- 增值服務 / 緊急服務 指派／核銷小視窗 -->
   <div id="addonAssignModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeAddonAssignModal()">
@@ -3544,7 +3607,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.24</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.42</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3652,7 +3715,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.24)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.42)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -3693,7 +3756,7 @@
       </div>
 
       <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #E5D4A8;">
-        <input type="text" id="homeSearchInput" placeholder="🔍 搜尋參考編號 (Ref no.)、客戶姓名或單位..." oninput="handleHomeSearchInput()">
+        <input type="search" id="homeSearchInput" name="manity_home_filter_q" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="🔍 搜尋參考編號 (Ref no.)、客戶姓名或單位..." oninput="handleHomeSearchInput()">
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
         <div id="reportSortBar" style="display:inline-flex; align-items:center; gap:5px; min-width:0; flex:1;">
@@ -3998,9 +4061,9 @@
         <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
           <span class="cat-done-badge pending" id="wfHeaderBadge"><span class="lamp-dot red"></span>未儲存</span>
         </div>
-        <div style="background:linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border:1.8px solid #F59E0B; box-shadow:0 2px 6px rgba(245, 158, 11, 0.22); padding:10px 0 10px 11px; border-radius:9px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="background:linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border:1.8px solid #F59E0B; box-shadow:0 2px 6px rgba(245, 158, 11, 0.22); padding:9px 11px; border-radius:9px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <span style="font-size:14.5px; font-weight:800; color:#92400E; letter-spacing:0.2px; display:flex; align-items:center; gap:5px;">📄 匯出 PDF 時包含第 3 頁內部核對表</span>
-          <input type="checkbox" id="includePage3" class="wf-check" style="margin:0; flex-shrink:0;" onchange="markWorkflowDirty()">
+          <button type="button" id="includePage3" class="wf-pill-check" data-checked="0" aria-pressed="false" onclick="toggleWfCirclePill('includePage3', true)">✓</button>
         </div>
         <div id="workflowFormUI"></div>
         <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
@@ -4631,6 +4694,10 @@ function initFirebaseRealtimeSync() {
         if (!data || !data.refNo) return;
         const ref = String(data.refNo).trim();
         serverRefs.add(ref);
+        const lockUntil = Number(_localCustMutationLockUntil[ref] || 0);
+        if (lockUntil > Date.now() && localDb[ref]) {
+          return;
+        }
         localDb[ref] = {
           refNo: ref,
           custTitle: data.custTitle || "",
@@ -4877,6 +4944,13 @@ function initFirebaseRealtimeSync() {
     console.warn("Firebase init error:", e);
     setCloudSyncBadge("err", "⚠️ 本機模式");
   }
+}
+
+const _localCustMutationLockUntil = {};
+function markCustomerLocalMutation(refNo, holdMs = 8000) {
+  const cleanRef = String(refNo || "").trim();
+  if (!cleanRef) return;
+  _localCustMutationLockUntil[cleanRef] = Date.now() + holdMs;
 }
 
 async function syncCustomerToCloud(custObj) {
@@ -5238,7 +5312,7 @@ function getMissingWorkflowItems() {
       }
       totalFields++;
       const chkEl = document.getElementById(it.id);
-      const isChecked = chkEl ? !!chkEl.checked : !!workflowState[it.id];
+      const isChecked = chkEl ? (chkEl.type === "checkbox" ? !!chkEl.checked : chkEl.dataset.checked === "1") : !!workflowState[it.id];
       if (!isChecked) {
         const cleanLabel = it.numId
           ? `${it.labelPrefix}${it.labelSuffix}`.replace(/\s+/g, " ")
@@ -5481,7 +5555,7 @@ function applyReportLockUI() {
   }
   const editor = document.getElementById("editorContainer");
   if (editor) {
-    const controls = editor.querySelectorAll("input, select, textarea");
+    const controls = editor.querySelectorAll("input, select, textarea, .wf-pill-check");
     const compactBtns = editor.querySelectorAll(".btn-compact");
     compactBtns.forEach(cb => {
       cb.disabled = !!isReportLocked;
@@ -5716,7 +5790,7 @@ function saveCurrentReportToHistory() {
     specialNotes: document.getElementById("specialNotes")?.value || "",
     notesSaved: !!notesSaved,
     specialNotesSaved: !!specialNotesSaved,
-    includePage3: !!document.getElementById("includePage3")?.checked,
+    includePage3: !!(document.getElementById("includePage3")?.dataset.checked === "1"),
     checkState: JSON.parse(JSON.stringify(checkState)),
     photosState: JSON.parse(JSON.stringify(photosState)),
     workflowState: JSON.parse(JSON.stringify(workflowState)),
@@ -5773,7 +5847,7 @@ function applyReportRecordToEditor(ref, rec) {
   notesSaved = (rec.notesSaved !== undefined) ? !!rec.notesSaved : true;
   specialNotesSaved = (rec.specialNotesSaved !== undefined) ? !!rec.specialNotesSaved : true;
   updateNotesAndSpecialStatusUI();
-  document.getElementById("includePage3").checked = !!rec.includePage3;
+  setWfCirclePillState("includePage3", !!rec.includePage3);
 
   Object.keys(checkState).forEach(code => {
     const savedItem = rec.checkState && rec.checkState[code];
@@ -5797,7 +5871,7 @@ function applyReportRecordToEditor(ref, rec) {
       workflowState[k] = rec.workflowState[k];
       const el = document.getElementById(k);
       if (el) {
-        if (el.type === "checkbox") el.checked = !!rec.workflowState[k];
+        if (el.classList.contains("wf-pill-check") || el.type === "checkbox") setWfCirclePillState(k, !!rec.workflowState[k]);
         else el.value = rec.workflowState[k] || "";
       }
     });
@@ -5903,14 +5977,250 @@ function getCustomerNextEmptySlot(ref) {
   };
 }
 
-function startNextNewPeriodForCustomer(e, ref) {
+let _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+
+function getAddonGroupKeySafe(a) {
+  if (!a) return "";
+  return String(a.key || a.zh || a.en || a.slotId || "").trim();
+}
+
+function isAddonSlotUnscheduled(a) {
+  if (!a) return false;
+  if (a.status === "done") return false;
+  if (a.status === "planned" && a.inspNo) return false;
+  return true;
+}
+
+function ensureCustomerAddonsInitialized(cleanRef) {
+  const db = getCustomers();
+  const c = db[cleanRef];
+  if (!c) return null;
+  const invDb = getInvoicesDb();
+  const linkedInv = (c.sourceInvoiceId && invDb[c.sourceInvoiceId])
+    ? invDb[c.sourceInvoiceId]
+    : Object.values(invDb).find(inv => inv && String(inv.refNo || "").trim() === cleanRef);
+  const normalized = normalizeCustomerAddonExecutions(c, linkedInv || null);
+  if (!Array.isArray(c.addonExecutions) || !areAddonExecutionsEqual(c.addonExecutions, normalized)) {
+    c.addonExecutions = normalized;
+    db[cleanRef] = c;
+    setCustomers(db);
+  }
+  return c;
+}
+
+function startDirectNextPatrolForCustomer(e, ref) {
   if (e) e.stopPropagation();
   const status = getCustomerNextEmptySlot(ref);
   if (status.isAllDone) {
     showToast(`✓ [${ref}] 已完成所有服務 (${status.total}/${status.total} 次)`);
     return;
   }
-  openExistingCustomerInspectionSession(ref, status.nextEmpty);
+  openExistingCustomerInspectionSession(ref, status.nextEmpty || 1);
+}
+
+function toggleInlineAddonPatrolPicker(e, refNo, addonKey) {
+  if (e) e.stopPropagation();
+  const cleanRef = String(refNo || "").trim();
+  const cleanKey = String(addonKey || "").trim();
+  if (_inlineAddonPickerTarget.refNo === cleanRef && _inlineAddonPickerTarget.addonKey === cleanKey) {
+    if (remLeft === 0) {
+    const nextUnsched = c.addonExecutions.find(a => a && isAddonSlotUnscheduled(a));
+    if (nextUnsched) {
+      _inlineAddonPickerTarget = { refNo: cleanRef, addonKey: getAddonGroupKeySafe(nextUnsched) };
+    } else {
+      _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+    }
+  }
+  } else {
+    ensureCustomerAddonsInitialized(cleanRef);
+    _inlineAddonPickerTarget = { refNo: cleanRef, addonKey: cleanKey };
+  }
+  renderHomeCustomerList();
+}
+
+function finishInlineAddonPatrolPicker(e) {
+  if (e) e.stopPropagation();
+  _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+  renderHomeCustomerList();
+}
+
+function assignOneAddonToVisitInline(e, refNo, addonKey, targetInsp) {
+  if (e) e.stopPropagation();
+  const cleanRef = String(refNo || "").trim();
+  const cleanKey = String(addonKey || "").trim();
+  const visitNo = Number(targetInsp);
+  if (!cleanRef || !cleanKey || !visitNo) return;
+
+  ensureCustomerAddonsInitialized(cleanRef);
+  const db = getCustomers();
+  const c = db[cleanRef];
+  if (!c || !Array.isArray(c.addonExecutions)) return;
+
+  const freeIdx = c.addonExecutions.findIndex(
+    a => getAddonGroupKeySafe(a) === cleanKey && isAddonSlotUnscheduled(a)
+  );
+  if (freeIdx === -1) {
+    _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+    renderHomeCustomerList();
+    showToast("⚠️ 此增值服務名額已全部用盡");
+    return;
+  }
+
+  const zhName = c.addonExecutions[freeIdx].zh || cleanKey;
+  const dupInSameVisit = c.addonExecutions.some(
+    a => a && getAddonGroupKeySafe(a) === cleanKey && a.mode === "patrol" && Number(a.inspNo) === visitNo && (a.status === "planned" || a.status === "done")
+  );
+  if (dupInSameVisit) {
+    showToast(`⚠️ 「${zhName}」已加入第 ${visitNo} 次巡查，同一次巡查不可重複`);
+    return;
+  }
+
+  const custHist = getReportsHistory()[cleanRef] || {};
+  const rec = custHist[String(visitNo)];
+  const hasReport = !!rec;
+  const dateStr = (rec && rec.inspDate) ? rec.inspDate : "";
+
+  if (hasReport) {
+    c.addonExecutions[freeIdx].status = "done";
+    c.addonExecutions[freeIdx].mode = "patrol";
+    c.addonExecutions[freeIdx].inspNo = visitNo;
+    c.addonExecutions[freeIdx].completedDate = dateStr || formatIsoLocal(new Date());
+  } else {
+    c.addonExecutions[freeIdx].status = "planned";
+    c.addonExecutions[freeIdx].mode = "patrol";
+    c.addonExecutions[freeIdx].inspNo = visitNo;
+    c.addonExecutions[freeIdx].completedDate = "";
+  }
+
+  const remLeft = c.addonExecutions.filter(
+    a => getAddonGroupKeySafe(a) === cleanKey && isAddonSlotUnscheduled(a)
+  ).length;
+  const totalForKey = c.addonExecutions.filter(
+    a => getAddonGroupKeySafe(a) === cleanKey
+  ).length;
+
+  // 保留連續選期狀態：若當前項目仍有剩餘次數則繼續停留；若本項已排滿，自動跳去下一個未排滿的增值服務（全排滿才自動結束）
+  if (remLeft === 0) {
+    const nextUnsched = c.addonExecutions.find(a => a && isAddonSlotUnscheduled(a));
+    if (nextUnsched) {
+      _inlineAddonPickerTarget = { refNo: cleanRef, addonKey: getAddonGroupKeySafe(nextUnsched) };
+    } else {
+      _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+    }
+  }
+
+  markCustomerLocalMutation(cleanRef);
+  db[cleanRef] = c;
+  setCustomers(db);
+  syncCustomerToCloud(c);
+  renderHomeCustomerList();
+  showToast(`✓ 已加入第 ${visitNo} 次巡查：「${zhName}」（剩餘 ${remLeft}/${totalForKey} 次）`);
+}
+
+function assignOneAddonStandaloneInline(e, refNo, addonKey) {
+  if (e) e.stopPropagation();
+  const cleanRef = String(refNo || "").trim();
+  const cleanKey = String(addonKey || "").trim();
+  if (!cleanRef || !cleanKey) return;
+
+  ensureCustomerAddonsInitialized(cleanRef);
+  const db = getCustomers();
+  const c = db[cleanRef];
+  if (!c || !Array.isArray(c.addonExecutions)) return;
+
+  const freeIdx = c.addonExecutions.findIndex(
+    a => getAddonGroupKeySafe(a) === cleanKey && isAddonSlotUnscheduled(a)
+  );
+  if (freeIdx === -1) {
+    _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+    renderHomeCustomerList();
+    showToast("⚠️ 此增值服務名額已全部用盡");
+    return;
+  }
+
+  const zhName = c.addonExecutions[freeIdx].zh || cleanKey;
+  c.addonExecutions[freeIdx].status = "done";
+  c.addonExecutions[freeIdx].mode = "standalone";
+  c.addonExecutions[freeIdx].inspNo = null;
+  c.addonExecutions[freeIdx].completedDate = formatIsoLocal(new Date());
+
+  const remLeft = c.addonExecutions.filter(
+    a => getAddonGroupKeySafe(a) === cleanKey && isAddonSlotUnscheduled(a)
+  ).length;
+  const totalForKey = c.addonExecutions.filter(
+    a => getAddonGroupKeySafe(a) === cleanKey
+  ).length;
+
+  _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
+
+  markCustomerLocalMutation(cleanRef);
+  db[cleanRef] = c;
+  setCustomers(db);
+  syncCustomerToCloud(c);
+  renderHomeCustomerList();
+  showToast(`✓ 已登記獨立完成：「${zhName}」（剩餘 ${remLeft}/${totalForKey} 次）`);
+}
+
+let _pendingCancelPlannedAddon = { refNo: "", slotId: "" };
+
+function promptCancelPlannedAddon(e, refNo, slotId) {
+  if (e) e.stopPropagation();
+  const cleanRef = String(refNo || "").trim();
+  const c = getCustomers()[cleanRef];
+  if (!c || !Array.isArray(c.addonExecutions)) return;
+  const slot = c.addonExecutions.find(a => a && a.slotId === slotId);
+  if (!slot) return;
+
+  _pendingCancelPlannedAddon = { refNo: cleanRef, slotId: slotId };
+  const descEl = document.getElementById("confirmCancelPlannedAddonDesc");
+  if (descEl) {
+    descEl.innerHTML = `確定要取消 <strong>第 ${slot.inspNo} 次巡查</strong> 的「<strong>${escapeHtmlSafe(slot.zh || slot.key || "")}</strong>」嗎？（取消後將還原 1 次剩餘名額）`;
+  }
+  const modal = document.getElementById("confirmCancelPlannedAddonModal");
+  if (modal) modal.classList.add("active");
+}
+
+function closeConfirmCancelPlannedAddonModal() {
+  _pendingCancelPlannedAddon = { refNo: "", slotId: "" };
+  const modal = document.getElementById("confirmCancelPlannedAddonModal");
+  if (modal) modal.classList.remove("active");
+}
+
+function executeConfirmedCancelPlannedAddon() {
+  const { refNo, slotId } = _pendingCancelPlannedAddon;
+  closeConfirmCancelPlannedAddonModal();
+  if (refNo && slotId) {
+    cancelPlannedAddonInline(null, refNo, slotId);
+  }
+}
+
+function cancelPlannedAddonInline(e, refNo, slotId) {
+  if (e) e.stopPropagation();
+  const cleanRef = String(refNo || "").trim();
+  const db = getCustomers();
+  const c = db[cleanRef];
+  if (!c || !Array.isArray(c.addonExecutions)) return;
+
+  const idx = c.addonExecutions.findIndex(a => a && a.slotId === slotId);
+  if (idx === -1) return;
+
+  const zhName = c.addonExecutions[idx].zh || "";
+  const oldVisit = c.addonExecutions[idx].inspNo;
+  c.addonExecutions[idx].status = "pending";
+  c.addonExecutions[idx].mode = "";
+  c.addonExecutions[idx].inspNo = null;
+  c.addonExecutions[idx].completedDate = "";
+
+  markCustomerLocalMutation(cleanRef);
+  db[cleanRef] = c;
+  setCustomers(db);
+  syncCustomerToCloud(c);
+  renderHomeCustomerList();
+  showToast(`↺ 已取消第 ${oldVisit} 次的「${zhName}」（次數已還原）`);
+}
+
+function startNextNewPeriodForCustomer(e, ref) {
+  startDirectNextPatrolForCustomer(e, ref);
 }
 
 // ================= 即時自動儲存引擎 (Real-Time Auto-Save) =================
@@ -5956,7 +6266,7 @@ function performAutoSave() {
       specialNotes: document.getElementById("specialNotes")?.value || "",
       notesSaved: !!notesSaved,
       specialNotesSaved: !!specialNotesSaved,
-      includePage3: !!document.getElementById("includePage3")?.checked,
+      includePage3: !!(document.getElementById("includePage3")?.dataset.checked === "1"),
       checkState: checkState,
       photosState: photosState,
       workflowState: workflowState,
@@ -6044,7 +6354,7 @@ function performAutoSave() {
         inspNo: document.getElementById("inspNo")?.value || "1",
         inspTotal: document.getElementById("inspTotal")?.value || "12",
         generalNotes: document.getElementById("generalNotes")?.value || "",
-        includePage3: !!document.getElementById("includePage3")?.checked,
+        includePage3: !!(document.getElementById("includePage3")?.dataset.checked === "1"),
         checkState: checkState,
         workflowState: workflowState,
         sigDataUrl: sigDataUrl
@@ -6086,7 +6396,7 @@ function restoreAutoSavedDraft() {
     notesSaved = !!d.notesSaved;
     specialNotesSaved = !!d.specialNotesSaved;
     updateNotesAndSpecialStatusUI();
-    document.getElementById("includePage3").checked = !!d.includePage3;
+    setWfCirclePillState("includePage3", !!d.includePage3);
 
     if (d.checkState) {
       Object.keys(d.checkState).forEach(code => {
@@ -6110,7 +6420,7 @@ function restoreAutoSavedDraft() {
         workflowState[k] = d.workflowState[k];
         const el = document.getElementById(k);
         if (el) {
-          if (el.type === "checkbox") el.checked = !!d.workflowState[k];
+          if (el.classList.contains("wf-pill-check") || el.type === "checkbox") setWfCirclePillState(k, !!d.workflowState[k]);
           else el.value = d.workflowState[k] || "";
         }
       });
@@ -6772,10 +7082,12 @@ function renderHomeCustomerList() {
     if (!c.custPhone && linkedInv.custPhone) { c.custPhone = formatSmartContactPhone(linkedInv.custPhone); changed = true; }
     if (!c.custEmail && linkedInv.custEmail) { c.custEmail = linkedInv.custEmail.toLowerCase(); changed = true; }
     if (!c.sourceInvoiceId && linkedInv.invId) { c.sourceInvoiceId = linkedInv.invId; changed = true; }
-    const reconciledAddons = normalizeCustomerAddonExecutions(c, linkedInv);
-    if (!areAddonExecutionsEqual(c.addonExecutions, reconciledAddons)) {
-      c.addonExecutions = reconciledAddons;
-      changed = true;
+    if (!Array.isArray(c.addonExecutions) || c.addonExecutions.length === 0) {
+      const reconciledAddons = normalizeCustomerAddonExecutions(c, linkedInv);
+      if (reconciledAddons.length > 0) {
+        c.addonExecutions = reconciledAddons;
+        changed = true;
+      }
     }
     if (changed) {
       db[refKey] = c;
@@ -6840,7 +7152,9 @@ function renderHomeCustomerList() {
 
   const hist = getReportsHistory();
   listEl.innerHTML = filtered.map(c => {
-      const refEsc = c.refNo.replace(/"/g, '&quot;');
+    try {
+      if (!c || !c.refNo) return "";
+      const refEsc = String(c.refNo).replace(/"/g, '&quot;');
       const custHist = hist[c.refNo] || {};
       const slotStatus = getCustomerNextEmptySlot(c.refNo);
       const total = slotStatus.total;
@@ -6852,33 +7166,78 @@ function renderHomeCustomerList() {
       const basePlanTotal = progCounts.basePlanTotal;
       const extraNotesArr = Array.isArray(c.extraInspectionNotes) ? c.extraInspectionNotes : [];
 
+      const cardAddons = Array.isArray(c.addonExecutions) ? c.addonExecutions : [];
+      const cleanCardRef = String(c.refNo || "").trim();
+      const activePickerKey = (_inlineAddonPickerTarget.refNo === cleanCardRef && _inlineAddonPickerTarget.addonKey)
+        ? String(_inlineAddonPickerTarget.addonKey).trim()
+        : "";
+      const activePickerSlot = activePickerKey
+        ? cardAddons.find(a => getAddonGroupKeySafe(a) === activePickerKey && isAddonSlotUnscheduled(a))
+        : null;
+      const isAssigningAddonMode = !!(activePickerKey && activePickerSlot);
+      const activePickerZh = activePickerSlot ? (activePickerSlot.zh || activePickerSlot.en || activePickerKey) : "";
+      const activePickerKeyEsc = escapeHtmlSafe(activePickerKey);
+
+      const nextVisitNum = slotStatus.nextEmpty || 1;
       let slotsHtml = "";
       for (let i = 1; i <= total; i++) {
         const isExtraSlot = extraCount > 0 && i > basePlanTotal;
         const extraNth = isExtraSlot ? (i - basePlanTotal) : 0;
         const extraCls = isExtraSlot ? " extra-slot" : "";
         const extraAttr = isExtraSlot ? ` data-extra-label="+${extraNth}"` : "";
+        const addonsInSlot = cardAddons.filter(a => a && a.mode === "patrol" && Number(a.inspNo) === i && (a.status === "planned" || a.status === "done"));
+        const addonBadgeHtml = addonsInSlot.length > 0
+          ? `<span class="period-slot-addon-dot" title="已安排 ${addonsInSlot.length} 項增值服務">✨${addonsInSlot.length}</span>`
+          : "";
+        const hasPlannedCls = addonsInSlot.length > 0 ? " has-planned-addon" : "";
         const rec = custHist[String(i)];
-        if (rec) {
+
+        if (isAssigningAddonMode) {
+          const isDoneVisit = !!rec;
+          const alreadyHasThisKey = addonsInSlot.some(a => getAddonGroupKeySafe(a) === activePickerKey);
+          if (alreadyHasThisKey) {
+            const lockedStyle = isDoneVisit
+              ? "cursor:not-allowed; opacity:0.55; border:1.2px solid #94A3B8; background:var(--navy); color:#fff;"
+              : "cursor:not-allowed; opacity:0.55; border:1.2px dashed #CBD5E1; background:#F1F5F9; color:#94A3B8;";
+            slotsHtml += `
+              <button type="button" disabled class="period-slot-btn ${isDoneVisit ? "done" : "empty"}${extraCls}${hasPlannedCls}"${extraAttr} style="${lockedStyle}" title="第 ${i} 次巡查已加入「${escapeHtmlSafe(activePickerZh)}」，不可重複加入">
+                ${addonBadgeHtml}
+                <span>${i}${isDoneVisit ? "✓" : ""}</span>
+                <span class="slot-sub" style="font-weight:700;">已加入</span>
+              </button>`;
+          } else {
+            const pickStyle = isDoneVisit
+              ? "cursor:pointer; border:1.8px solid #D97706; background:var(--navy); color:#fff; box-shadow:0 0 0 2px rgba(217,119,6,0.22);"
+              : "cursor:pointer; border:1.8px solid #D97706; background:#FFFBEB; color:#92400E; box-shadow:0 0 0 2px rgba(217,119,6,0.22);";
+            slotsHtml += `
+              <button type="button" class="period-slot-btn ${isDoneVisit ? "done" : "empty"}${extraCls}${hasPlannedCls}"${extraAttr} style="${pickStyle}" data-ref="${refEsc}" data-key="${activePickerKeyEsc}" onclick="assignOneAddonToVisitInline(event, this.dataset.ref, this.dataset.key, ${i})" title="點擊將「${escapeHtmlSafe(activePickerZh)}」加入第 ${i} 次巡查">
+                ${addonBadgeHtml}
+                <span>${i}${isDoneVisit ? "✓" : ""}</span>
+                <span class="slot-sub" style="color:${isDoneVisit ? "var(--gold-light)" : "#B45309"}; font-weight:800;">＋加入</span>
+              </button>`;
+          }
+        } else if (rec) {
           const shortDate = rec.inspDate ? rec.inspDate.split("-").slice(1).reverse().join("/") : "已存";
           slotsHtml += `
-            <button type="button" class="period-slot-btn done${extraCls}"${extraAttr} data-ref="${refEsc}" onclick="openHistoricalReport(event, this.dataset.ref, ${i})" title="點擊查閱或修改第 ${i} 次報告${isExtraSlot ? `（額外增加 +${extraNth}）` : ''}">
+            <button type="button" class="period-slot-btn done${extraCls}${hasPlannedCls}"${extraAttr} data-ref="${refEsc}" onclick="openHistoricalReport(event, this.dataset.ref, ${i})" title="點擊查閱或修改第 ${i} 次報告${addonsInSlot.length > 0 ? `（含 ${addonsInSlot.length} 項增值服務）` : ''}">
+              ${addonBadgeHtml}
               <span>${i}✓</span>
               <span class="slot-sub">${shortDate}</span>
             </button>`;
         } else {
+          const subLabel = addonsInSlot.length > 0 ? `排${addonsInSlot.length}項` : "待查";
+          const slotBorderStyle = addonsInSlot.length > 0 ? "border-color:#D97706; background:#FFFBEB; color:#92400E;" : "";
           slotsHtml += `
-            <div class="period-slot-btn empty${extraCls}"${extraAttr} title="未檢查（請點擊右下角「＋ 開始第 ${nextVisitNum} 次巡查」建立報告）${isExtraSlot ? `（額外增加 +${extraNth}）` : ''}">
+            <button type="button" class="period-slot-btn empty${extraCls}${hasPlannedCls}"${extraAttr} style="${slotBorderStyle}" title="第 ${i} 次巡查（未記低紀錄）">
+              ${addonBadgeHtml}
               <span>${i}</span>
-              <span class="slot-sub">待查</span>
-            </div>`;
+              <span class="slot-sub" style="${addonsInSlot.length > 0 ? "color:#B45309; font-weight:700;" : ""}">${subLabel}</span>
+            </button>`;
         }
       }
-
-      const nextVisitNum = slotStatus.nextEmpty || 1;
       const actionBtnHtml = isAllDone
-        ? `<button type="button" class="btn btn-sm" disabled style="background:#E6F4EA; color:#1E8E3E; border:1px solid #A7F3D0; cursor:not-allowed; opacity:1;">✓ 已完成所有服務</button>`
-        : `<button type="button" class="btn btn-start-patrol btn-sm" data-ref="${refEsc}" onclick="startNextNewPeriodForCustomer(event, this.dataset.ref)">＋ 開始第 ${nextVisitNum} 次巡查</button>`;
+        ? `<button type="button" class="btn btn-sm" disabled style="background:#E6F4EA; color:#1E8E3E; border:1.2px solid #86EFAC; font-weight:800; cursor:not-allowed; opacity:1;">✓ 已完成所有服務 (${completedCount}/${total})</button>`
+        : `<button type="button" class="btn btn-start-patrol btn-sm" data-ref="${refEsc}" onclick="startDirectNextPatrolForCustomer(event, this.dataset.ref)">＋ 開始第 ${nextVisitNum} 次巡查</button>`;
 
       // 關聯發票資料（獲取簽單日子及補全稱謂/樓層）
       const linkedInv = (c.sourceInvoiceId && invById[c.sourceInvoiceId]) ? invById[c.sourceInvoiceId] : invByRef[String(c.refNo || "").trim()];
@@ -6984,7 +7343,16 @@ function renderHomeCustomerList() {
               </div>
             </div>
             ${buildCustomerScheduleSentence(c, custHist, total, isAllDone)}
-            <div class="period-slots-wrap">
+            <div class="period-slots-wrap" style="${isAssigningAddonMode ? "background:#FFFBEB; border:1.5px solid #F59E0B; border-radius:9px; padding:8px 9px; margin-top:10px;" : ""}">
+              ${isAssigningAddonMode ? `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; padding-bottom:5px; border-bottom:1px dashed #FDE68A;">
+                  <span style="font-size:11px; font-weight:800; color:#92400E; line-height:1.35;">👇 點選巡查加入「${escapeHtmlSafe(activePickerZh)}」（可連續點選）：</span>
+                  <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;">
+                    <button type="button" data-ref="${refEsc}" data-key="${activePickerKeyEsc}" onclick="assignOneAddonStandaloneInline(event, this.dataset.ref, this.dataset.key)" style="border:1px solid var(--gold); background:#fff; color:#8C6D23; border-radius:6px; padding:2px 6px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">🏠 獨立完成</button>
+                    <button type="button" onclick="finishInlineAddonPatrolPicker(event)" style="border:1.2px solid #16A34A; background:#16A34A; color:#fff; border-radius:6px; padding:2px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 1px 3px rgba(22,163,74,0.28);">✓ 完成</button>
+                  </div>
+                </div>
+              ` : ""}
               <div class="period-slots-label">
                 <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">檢查次數紀錄${extraBadgeHtml}</span>
                 <span style="font-size:11.5px; font-weight:800; color:${isAllDone ? '#1E8E3E' : '#8C6D23'}; letter-spacing:0.2px; white-space:nowrap;">已完成 ${completedCount} / ${total} 次</span>
@@ -6997,29 +7365,82 @@ function renderHomeCustomerList() {
               const emergencies = Array.isArray(c.emergencyServices) ? c.emergencyServices : [];
               let htmlOut = "";
               if (addons.length > 0) {
-                const doneAddons = addons.filter(a => a.status === "done").length;
-                const rowsHtml = addons.map(a => {
-                  const isDone = a.status === "done";
-                  const isStandalone = isDone && a.mode !== "patrol";
-                  const qtyTag = a.totalQty > 1 ? ` (${a.unitIndex}/${a.totalQty})` : "";
-                  const shortDt = isDone && a.completedDate ? formatShortDayMonth(a.completedDate) : "";
-                  const pillHtml = isDone
-                    ? (a.mode === "patrol" && a.inspNo
-                        ? `<span class="addon-patrol-pill done-patrol" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openAddonAssignModal(event, this.dataset.ref, this.dataset.slot, 'addon')">巡查 ${a.inspNo}</span>`
-                        : `<span class="addon-patrol-pill done-standalone" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openAddonAssignModal(event, this.dataset.ref, this.dataset.slot, 'addon')">獨立完成</span>`)
-                    : `<span class="addon-patrol-pill pending" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openAddonAssignModal(event, this.dataset.ref, this.dataset.slot, 'addon')">待安排</span>`;
-                  const printMiniBtn = isStandalone
-                    ? `<button type="button" title="獨立出單預覽／匯出PDF" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openStandaloneServiceSheetSetup(event, this.dataset.ref, 'addon', this.dataset.slot)" style="border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:5px; padding:1.5px 6px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">📄 出單</button>`
+                const doneAddons = addons.filter(a => a && a.status === "done").length;
+                const plannedAddons = addons.filter(a => a && a.status === "planned" && a.inspNo).length;
+                const remAddonsTotal = Math.max(0, addons.length - doneAddons - plannedAddons);
+
+                // 按服務項目 (key) 合併成單一行顯示：清楚展示「已排：第 X 次」小卡片、「巡查 X ✓」已完成小卡片及「未排 R/T 次」剩餘額度！
+                const homeAddonGroups = new Map();
+                addons.forEach(a => {
+                  if (!a) return;
+                  const gKey = a.key || a.zh || a.en || a.slotId;
+                  if (!homeAddonGroups.has(gKey)) {
+                    homeAddonGroups.set(gKey, {
+                      key: gKey,
+                      zh: a.zh || a.en || "",
+                      slots: [],
+                      doneSlots: [],
+                      plannedSlots: [],
+                      unscheduledSlots: []
+                    });
+                  }
+                  const g = homeAddonGroups.get(gKey);
+                  g.slots.push(a);
+                  if (a.status === "done") {
+                    g.doneSlots.push(a);
+                  } else if (a.status === "planned" && a.inspNo) {
+                    g.plannedSlots.push(a);
+                  } else {
+                    g.unscheduledSlots.push(a);
+                  }
+                });
+
+                const rowsHtml = Array.from(homeAddonGroups.values()).map(g => {
+                  const totalQty = g.slots.length;
+                  const unschedQty = g.unscheduledSlots.length;
+                  const remNotDoneQty = g.plannedSlots.length + unschedQty;
+                  const isAllDone = remNotDoneQty === 0;
+                  const gKeyEsc = escapeHtmlSafe(g.key);
+                  const isPickerOpen = (_inlineAddonPickerTarget.refNo === String(c.refNo || "").trim() && _inlineAddonPickerTarget.addonKey === g.key);
+
+                  const usedTagsHtml = g.doneSlots
+                    .slice()
+                    .sort((x, y) => Number(x.inspNo || 0) - Number(y.inspNo || 0))
+                    .map(ds => {
+                      const label = (ds.mode === "patrol" && ds.inspNo) ? `${ds.inspNo}✓` : "獨立✓";
+                      return `<span class="addon-patrol-pill ${ds.mode === "patrol" ? "done-patrol" : "done-standalone"}" style="padding:1.5px 6px; font-size:10.5px; cursor:default;" title="${(ds.mode === "patrol" && ds.inspNo) ? `已於第 ${ds.inspNo} 次巡查完成` : "已獨立完成"}">${label}</span>`;
+                    }).join("");
+
+                  const plannedTagsHtml = g.plannedSlots
+                    .slice()
+                    .sort((x, y) => Number(x.inspNo || 0) - Number(y.inspNo || 0))
+                    .map(ps => `<button type="button" class="addon-patrol-pill planned-patrol" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(ps.slotId)}" onclick="promptCancelPlannedAddon(event, this.dataset.ref, this.dataset.slot)" style="padding:1.5px 7px; font-size:10.5px; cursor:pointer;" title="點擊取消第 ${ps.inspNo} 次編排並還原次數">${ps.inspNo}</button>`)
+                    .join("");
+
+                  const standaloneSlots = g.doneSlots.filter(ds => ds.mode !== "patrol");
+                  const lastStandalone = standaloneSlots[standaloneSlots.length - 1];
+                  const printMiniBtn = lastStandalone
+                    ? `<button type="button" title="獨立出單預覽／匯出PDF" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(lastStandalone.slotId)}" onclick="openStandaloneServiceSheetSetup(event, this.dataset.ref, 'addon', this.dataset.slot)" style="border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:5px; padding:1.5px 6px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">📄 出單</button>`
                     : "";
+
+                  const remBadgeHtml = unschedQty > 0
+                    ? `<span style="font-size:10px; font-weight:800; color:#8C6D23; white-space:nowrap;">剩 ${unschedQty}/${totalQty} 次</span>`
+                    : `<span style="font-size:10px; font-weight:800; color:#1E8E3E; white-space:nowrap;">✓ 已全排 (${totalQty}/${totalQty})</span>`;
+
+                  const joinPatrolBtnHtml = unschedQty > 0
+                    ? `<button type="button" data-ref="${refEsc}" data-key="${gKeyEsc}" onclick="${isPickerOpen ? "finishInlineAddonPatrolPicker(event)" : "toggleInlineAddonPatrolPicker(event, this.dataset.ref, this.dataset.key)"}" style="border:1.2px solid ${isPickerOpen ? "#16A34A" : "var(--navy)"}; background:${isPickerOpen ? "#16A34A" : "#FFFFFF"}; color:${isPickerOpen ? "#FFFFFF" : "var(--navy)"}; border-radius:6px; padding:2px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">${isPickerOpen ? "✓ 完成" : "＋ 加入巡查"}</button>`
+                    : "";
+
                   return `
-                    <div class="addon-track-row ${isDone ? "done" : ""}">
+                    <div class="addon-track-row ${isAllDone ? "done" : ""}" style="${isPickerOpen ? "background:#FFFBEB; border-color:#F59E0B;" : ""}">
                       <span class="addon-track-name">
-                        <span style="color:${isDone ? "#16A34A" : "#94A3B8"}; font-weight:800; flex-shrink:0;">${isDone ? "✓" : "○"}</span>
-                        <span class="addon-track-name-txt">${escapeHtmlSafe(a.zh)}${escapeHtmlSafe(qtyTag)}</span>
+                        <span class="addon-track-name-txt" style="${isAllDone ? "color:#64748B;" : ""}">${escapeHtmlSafe(g.zh)}</span>
                       </span>
-                      <span class="addon-track-right">
-                        ${shortDt ? `<span class="addon-track-date">${escapeHtmlSafe(shortDt)}</span>` : ""}
-                        ${pillHtml}
+                      <span class="addon-track-right" style="flex-wrap:wrap; justify-content:flex-end;">
+                        ${usedTagsHtml}
+                        ${plannedTagsHtml}
+                        ${remBadgeHtml}
+                        ${joinPatrolBtnHtml}
                         ${printMiniBtn}
                       </span>
                     </div>`;
@@ -7029,7 +7450,7 @@ function renderHomeCustomerList() {
                     <div class="addon-track-header">
                       <span>✨ 增值服務紀錄</span>
                       <div style="display:inline-flex; align-items:center; gap:6px;">
-                        <span style="font-size:11px; font-weight:800; color:${doneAddons === addons.length ? "#1E8E3E" : "#8C6D23"};">${doneAddons === addons.length ? `✓ 已全部用完 (${doneAddons}/${addons.length} 次)` : `已用 ${doneAddons} 次 · 剩餘 ${addons.length - doneAddons} 次`}</span>
+                        <span style="font-size:11px; font-weight:800; color:${remAddonsTotal === 0 ? "#1E8E3E" : "#8C6D23"};">${remAddonsTotal === 0 ? (plannedAddons > 0 ? `已全部編排 (${plannedAddons + doneAddons}/${addons.length} 次)` : `已全部用完 (${doneAddons}/${addons.length} 次)`) : `未排 ${remAddonsTotal}/${addons.length} 次`}</span>
                         <button type="button" data-ref="${refEsc}" onclick="openAddAddonServiceModal(event, this.dataset.ref)" style="border:1px solid #D5C49A; background:#FAF7F0; color:#8C6D23; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:800; cursor:pointer;">＋ 加購</button>
                       </div>
                     </div>
@@ -7082,6 +7503,11 @@ function renderHomeCustomerList() {
             </div>
           </div>
         </div>`;
+    } catch (cardErr) {
+      console.error("Render customer card error:", c && c.refNo, cardErr);
+      const safeRef = escapeHtmlSafe((c && c.refNo) || "未知編號");
+      return `<div class="cust-card-v21" style="padding:10px 12px; border-color:#FECACA; background:#FFF8F8;"><strong style="color:var(--navy);">${safeRef}</strong> <span style="font-size:12px; color:#B91C1C;">（資料格式異常，請點擊雲朵同步或編輯修復）</span></div>`;
+    }
   }).join("");
 }
 
@@ -7547,7 +7973,7 @@ function executeClearAllFormInputs() {
     showToast("✓ 已清除「現場相片」本頁資料！");
   } else if (scope === "workflow") {
     const incP3 = document.getElementById("includePage3");
-    if (incP3) incP3.checked = false;
+    setWfCirclePillState("includePage3", false);
     renderWorkflowUI();
     workflowSaved = false;
     updateWorkflowStatusUI();
@@ -8728,8 +9154,7 @@ function handleWorkflowNotesInput(el) {
     WORKFLOW_GROUPS.forEach(grp => {
       grp.items.forEach(it => {
         workflowState[it.id] = true;
-        const chk = document.getElementById(it.id);
-        if (chk) chk.checked = true;
+        setWfCirclePillState(it.id, true);
         if (it.numId) {
           workflowState[it.numId] = "3";
           const numEl = document.getElementById(it.numId);
@@ -8749,6 +9174,33 @@ function handleWorkflowNotesInput(el) {
   markWorkflowDirty();
 }
 
+function setWfCirclePillState(id, checked) {
+  const el = document.getElementById(id);
+  const val = !!checked;
+  if (el) {
+    if (el.type === "checkbox") {
+      el.checked = val;
+    } else {
+      el.dataset.checked = val ? "1" : "0";
+      el.setAttribute("aria-pressed", val ? "true" : "false");
+      el.classList.toggle("active-ok", val);
+    }
+  }
+  if (id !== "includePage3") {
+    workflowState[id] = val;
+  }
+}
+
+function toggleWfCirclePill(id, isIncludeP3 = false) {
+  if (typeof guardLockedEditAction === "function" && guardLockedEditAction()) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  const cur = (el.type === "checkbox") ? !!el.checked : (el.dataset.checked === "1");
+  const next = !cur;
+  setWfCirclePillState(id, next);
+  markWorkflowDirty();
+}
+
 function renderWorkflowUI() {
   const container = document.getElementById("workflowFormUI");
   let html = "";
@@ -8765,7 +9217,7 @@ function renderWorkflowUI() {
       html += `
         <div class="wf-row">
           <div>${labelHtml}</div>
-          <input type="checkbox" id="${it.id}" class="wf-check" onchange="workflowState['${it.id}']=this.checked; markWorkflowDirty();">
+          <button type="button" id="${it.id}" class="wf-pill-check" data-checked="0" aria-pressed="false" onclick="toggleWfCirclePill('${it.id}', false)">✓</button>
         </div>`;
     });
   });
@@ -9140,6 +9592,26 @@ function loadCustomer(ref, overrideInspNo = null) {
   specialNotesSaved = false;
   updateNotesAndSpecialStatusUI();
 
+  // 若本期（第 nextNo 次）預先編排了增值服務（status === "planned"），開始檢查時自動套用並扣減次數
+  if (Array.isArray(c.addonExecutions) && c.addonExecutions.length > 0) {
+    const visitDt = (document.getElementById("inspDate")?.value || "").trim() || formatIsoLocal(new Date());
+    let appliedPlanned = false;
+    c.addonExecutions.forEach(slot => {
+      if (slot && slot.status === "planned" && Number(slot.inspNo) === Number(nextNo)) {
+        slot.status = "done";
+        slot.mode = "patrol";
+        slot.inspNo = Number(nextNo);
+        slot.completedDate = slot.completedDate || visitDt;
+        appliedPlanned = true;
+      }
+    });
+    if (appliedPlanned) {
+      custDb[ref] = c;
+      setCustomers(custDb);
+      syncCustomerToCloud(c);
+    }
+  }
+
   if (typeof renderReportAddonExecutionCard === "function") {
     renderReportAddonExecutionCard(c.refNo);
     applyAddonExecutionAutoRemarks(c.refNo, nextNo);
@@ -9187,7 +9659,7 @@ function newCustomer(silent = false) {
   photosConfirmed = false;
   renderPhotoUI();
   const incP3 = document.getElementById("includePage3");
-  if (incP3) incP3.checked = false;
+  setWfCirclePillState("includePage3", false);
   renderWorkflowUI();
   workflowSaved = false;
   updateWorkflowStatusUI();
@@ -10033,7 +10505,7 @@ function renderReportPages(overrideRec = null) {
 
   const p3 = document.getElementById("a4-page-3");
   const slot3 = document.getElementById("slot-page-3");
-  const showP3 = overrideRec ? false : document.getElementById("includePage3").checked;
+  const showP3 = overrideRec ? false : (document.getElementById("includePage3")?.dataset.checked === "1");
   p3.classList.toggle("hide-p3", !showP3);
   p3.style.display = showP3 ? "flex" : "none";
   if (slot3) {
@@ -10231,7 +10703,7 @@ function fitA4PreviewToScreen(resetZoom = false) {
   _previewBaseScale = Math.min(1, availW / rawW);
   const effectiveScale = _previewBaseScale * _previewUserZoom;
 
-  const showP3 = _previewOnlyPage3 || !!document.getElementById("includePage3")?.checked;
+  const showP3 = _previewOnlyPage3 || !!(document.getElementById("includePage3")?.dataset.checked === "1");
   [1, 2, 3].forEach(num => {
     const slot = document.getElementById(`slot-page-${num}`);
     const page = document.getElementById(`a4-page-${num}`);
@@ -10321,7 +10793,7 @@ function resetA4PreviewScaleForPrint() {
   const invSlotHide = document.getElementById("slot-invoice-page");
   if (invSlotHide) invSlotHide.style.display = "none";
 
-  const showP3 = _previewOnlyPage3 || !!document.getElementById("includePage3")?.checked;
+  const showP3 = _previewOnlyPage3 || !!(document.getElementById("includePage3")?.dataset.checked === "1");
   [1, 2, 3].forEach(num => {
     const slot = document.getElementById(`slot-page-${num}`);
     const page = document.getElementById(`a4-page-${num}`);
@@ -10391,7 +10863,7 @@ window.addEventListener("resize", () => {
 function buildStandaloneReportBlob() {
   const p1 = document.getElementById("a4-page-1")?.outerHTML || "";
   const p2 = document.getElementById("a4-page-2")?.outerHTML || "";
-  const showP3 = document.getElementById("includePage3")?.checked;
+  const showP3 = (document.getElementById("includePage3")?.dataset.checked === "1");
   const p3 = showP3 ? (document.getElementById("a4-page-3")?.outerHTML || "") : "";
   const titleStr = buildExportPdfFilename();
 
@@ -10725,7 +11197,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false, overrideRec = null
   const inspTotal = overrideRec ? String(overrideRec.inspTotal || "") : (document.getElementById("inspTotal")?.value || "");
   const rawDate = overrideRec ? (overrideRec.inspDate || "") : (document.getElementById("inspDate")?.value || "");
   const fmtDate = rawDate ? rawDate.split("-").reverse().join("/") : "";
-  const showP3 = overrideRec ? false : !!document.getElementById("includePage3")?.checked;
+  const showP3 = overrideRec ? false : !!(document.getElementById("includePage3")?.dataset.checked === "1");
 
   // 繪製共用頁首與客戶資料欄（第 1、2、3 頁完全一致，Logo 比例與位置與 Invoice 完全統一）
   const drawPageHeaderAndMeta = (pageNum) => {
@@ -13986,11 +14458,12 @@ function normalizeCustomerAddonExecutions(custObj, linkedInv) {
   if (linkedInv && Array.isArray(linkedInv.addonItems) && linkedInv.addonItems.length > 0) {
     linkedInv.addonItems.forEach(it => {
       const q = Math.max(0, Number(it && it.qty) || 0);
-      if (q > 0 && it.key) {
+      const rawKey = String((it && (it.key || it.zh || it.zhTitle || it.en || it.enTitle)) || "").trim();
+      if (q > 0 && rawKey) {
         sourceItems.push({
-          key: String(it.key),
-          en: String(it.en || ""),
-          zh: String(it.zh || it.en || ""),
+          key: rawKey,
+          en: String(it.en || it.enTitle || ""),
+          zh: String(it.zh || it.zhTitle || it.en || it.enTitle || rawKey),
           qty: q
         });
       }
@@ -14007,11 +14480,35 @@ function normalizeCustomerAddonExecutions(custObj, linkedInv) {
     Object.values(grouped).forEach(g => sourceItems.push(g));
   }
 
+  const resolveSlotState = (prev) => {
+    const st = prev && prev.status;
+    if (st === "done") {
+      return {
+        status: "done",
+        mode: prev.mode || (prev.inspNo ? "patrol" : "standalone"),
+        inspNo: prev.inspNo ? Number(prev.inspNo) : null,
+        completedDate: prev.completedDate || "",
+        remark: prev.remark || ""
+      };
+    }
+    if (st === "planned" && prev.inspNo) {
+      return {
+        status: "planned",
+        mode: "patrol",
+        inspNo: Number(prev.inspNo),
+        completedDate: "",
+        remark: prev.remark || ""
+      };
+    }
+    return { status: "pending", mode: "", inspNo: null, completedDate: "", remark: "" };
+  };
+
   const baseResult = [];
   sourceItems.forEach(item => {
     for (let u = 1; u <= item.qty; u++) {
       const slotId = `${item.key}__${u}`;
       const prev = existingMap[slotId];
+      const stObj = resolveSlotState(prev);
       baseResult.push({
         slotId: slotId,
         key: item.key,
@@ -14020,17 +14517,14 @@ function normalizeCustomerAddonExecutions(custObj, linkedInv) {
         unitIndex: u,
         totalQty: item.qty,
         isTopup: false,
-        status: (prev && prev.status === "done") ? "done" : "pending",
-        mode: (prev && prev.status === "done") ? (prev.mode || (prev.inspNo ? "patrol" : "standalone")) : "",
-        inspNo: (prev && prev.status === "done" && prev.inspNo) ? Number(prev.inspNo) : null,
-        completedDate: (prev && prev.status === "done") ? (prev.completedDate || "") : "",
-        remark: (prev && prev.status === "done") ? (prev.remark || "") : ""
+        ...stObj
       });
     }
   });
 
   const combined = [...baseResult];
   topupSlots.forEach(ts => {
+    const stObj = resolveSlotState(ts);
     combined.push({
       slotId: ts.slotId,
       key: String(ts.key || ""),
@@ -14041,11 +14535,7 @@ function normalizeCustomerAddonExecutions(custObj, linkedInv) {
       isTopup: true,
       addedDate: ts.addedDate || "",
       sourceInvoiceId: ts.sourceInvoiceId || "",
-      status: ts.status === "done" ? "done" : "pending",
-      mode: ts.status === "done" ? (ts.mode || (ts.inspNo ? "patrol" : "standalone")) : "",
-      inspNo: (ts.status === "done" && ts.inspNo) ? Number(ts.inspNo) : null,
-      completedDate: ts.status === "done" ? (ts.completedDate || "") : "",
-      remark: ts.status === "done" ? (ts.remark || "") : ""
+      ...stObj
     });
   });
 
@@ -14119,9 +14609,11 @@ function openAddonAssignModal(e, refNo, slotId, itemType = "addon") {
   if (descEl) {
     const curStateText = item.status === "done"
       ? (item.mode === "patrol" && item.inspNo
-          ? `目前狀態：已於「巡查 ${item.inspNo}」完成`
-          : `目前狀態：已獨立完成${item.completedDate ? ` (${fmtDMY(item.completedDate)})` : ""}`)
-      : "目前狀態：待安排";
+          ? `目前狀態：已於「巡查 ${item.inspNo}」完成 ✓`
+          : `目前狀態：已獨立完成${item.completedDate ? ` (${fmtDMY(item.completedDate)})` : ""} ✓`)
+      : (item.status === "planned" && item.inspNo
+          ? `目前狀態：📅 已預先編排於「第 ${item.inspNo} 次巡查」執行`
+          : "目前狀態：待安排");
     descEl.innerHTML = `${escapeHtmlSafe(mainTitle)}<div style="font-size:11.5px; font-weight:600; color:#64748B; margin-top:2px;">${curStateText}</div>`;
   }
 
@@ -14132,12 +14624,25 @@ function openAddonAssignModal(e, refNo, slotId, itemType = "addon") {
   if (gridEl) {
     let btns = "";
     for (let i = 1; i <= total; i++) {
-      const isSelected = (item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === i);
+      const isDoneSelected = (item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === i);
+      const isPlannedSelected = (item.status === "planned" && Number(item.inspNo) === i);
       const hasReport = !!hist[String(i)];
-      const bgStyle = isSelected
-        ? "background:var(--navy); color:#fff; border:1.5px solid var(--navy);"
-        : (hasReport ? "background:#EEF2F6; color:var(--navy); border:1.2px solid #CBD5E1;" : "background:#fff; color:#475569; border:1.2px dashed #CBD5E1;");
-      btns += `<button type="button" class="btn btn-sm" style="padding:7px 4px; font-size:11.5px; border-radius:7px; ${bgStyle}" onclick="assignAddonExecutionToPatrol(${i})">巡查 ${i}${hasReport ? "✓" : ""}</button>`;
+      let bgStyle = "";
+      let subHint = "";
+      if (isDoneSelected) {
+        bgStyle = "background:var(--navy); color:#fff; border:1.5px solid var(--navy);";
+        subHint = "已完成";
+      } else if (isPlannedSelected) {
+        bgStyle = "background:#FEF3C7; color:#92400E; border:1.5px solid #D97706;";
+        subHint = "已編排";
+      } else if (hasReport) {
+        bgStyle = "background:#EEF2F6; color:var(--navy); border:1.2px solid #CBD5E1;";
+        subHint = "已巡查✓";
+      } else {
+        bgStyle = "background:#FAF7F0; color:#8C6D23; border:1.2px dashed #D5C49A;";
+        subHint = "預先編排";
+      }
+      btns += `<button type="button" class="btn btn-sm" style="flex-direction:column; gap:1px; padding:6px 3px; font-size:11.5px; border-radius:7px; ${bgStyle}" onclick="assignAddonExecutionToPatrol(${i})"><span>巡查 ${i}</span><span style="font-size:9px; opacity:0.85;">${subHint}</span></button>`;
     }
     gridEl.innerHTML = btns;
   }
@@ -14164,7 +14669,7 @@ function openAddonAssignModal(e, refNo, slotId, itemType = "addon") {
 
   const resetBtn = document.getElementById("btnAddonResetPending");
   if (resetBtn) {
-    resetBtn.style.display = item.status === "done" ? "block" : "none";
+    resetBtn.style.display = (item.status === "done" || item.status === "planned") ? "block" : "none";
   }
 
   document.getElementById("addonAssignModal")?.classList.add("active");
@@ -14183,6 +14688,7 @@ function updateCustomerAddonExecutionSlot(refNo, slotId, updaterFn, toastText, i
   const idx = arr.findIndex(x => x.slotId === slotId);
   if (idx === -1) return;
   updaterFn(arr[idx], c);
+  markCustomerLocalMutation(refNo);
   db[refNo] = c;
   setCustomers(db);
   syncCustomerToCloud(c);
@@ -14203,17 +14709,27 @@ function assignAddonExecutionToPatrol(inspNo) {
   if (!refNo || !slotId) return;
   const hist = getReportsHistory()[refNo] || {};
   const rec = hist[String(inspNo)];
-  const dateStr = (rec && rec.inspDate) ? rec.inspDate : formatIsoLocal(new Date());
+  const hasReport = !!rec;
+  const dateStr = (rec && rec.inspDate) ? rec.inspDate : "";
   updateCustomerAddonExecutionSlot(
     refNo,
     slotId,
     (slot) => {
-      slot.status = "done";
-      slot.mode = "patrol";
-      slot.inspNo = Number(inspNo);
-      slot.completedDate = dateStr;
+      if (hasReport) {
+        slot.status = "done";
+        slot.mode = "patrol";
+        slot.inspNo = Number(inspNo);
+        slot.completedDate = dateStr || formatIsoLocal(new Date());
+      } else {
+        slot.status = "planned";
+        slot.mode = "patrol";
+        slot.inspNo = Number(inspNo);
+        slot.completedDate = "";
+      }
     },
-    `✓ 已標記為「巡查 ${inspNo}」完成`,
+    hasReport
+      ? `✓ 已標記為「巡查 ${inspNo}」完成`
+      : `📅 已預先編排於「第 ${inspNo} 次巡查」執行`,
     itemType
   );
   closeAddonAssignModal();
@@ -15467,7 +15983,7 @@ function renderReportAddonExecutionCard(ref) {
 
   const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
 
-  // 按服務類別 (key) 彙總：計算每種服務「總購買次數」、「本期已扣減次數」及「剩餘可用次數」
+  // 按服務類別 (key) 彙總：計算每種服務「總購買次數」、「本期已扣減次數」、「本期已預先編排」及「剩餘可用次數」
   const groupedMap = new Map();
   addons.forEach(item => {
     if (!item || !item.key) return;
@@ -15478,6 +15994,8 @@ function renderReportAddonExecutionCard(ref) {
         en: item.en || "",
         totalPurchased: 0,
         doneInThisPatrol: [],
+        plannedInThisPatrol: [],
+        plannedInOtherPatrol: [],
         pendingSlots: []
       });
     }
@@ -15485,15 +16003,19 @@ function renderReportAddonExecutionCard(ref) {
     g.totalPurchased += 1;
     if (item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === curInspNo) {
       g.doneInThisPatrol.push(item);
+    } else if (item.status === "planned" && Number(item.inspNo) === curInspNo) {
+      g.plannedInThisPatrol.push(item);
+    } else if (item.status === "planned" && item.inspNo) {
+      g.plannedInOtherPatrol.push(item);
     } else if (item.status !== "done") {
       g.pendingSlots.push(item);
     }
   });
 
-  // 只顯示「本期有勾選執行」或「仍有剩餘次數 (> 0)」的增值服務；次數已全部扣完且非本期執行的項目自動隱藏！
-  const visibleGroups = Array.from(groupedMap.values()).filter(
-    g => g.doneInThisPatrol.length > 0 || g.pendingSlots.length > 0
-  );
+  // 只顯示「本期有勾選執行」、「本期已預先編排」或「仍有未排剩餘次數 (> 0)」的增值服務
+  const visibleGroups = Array.from(groupedMap.values())
+    .filter(g => g.doneInThisPatrol.length > 0 || g.plannedInThisPatrol.length > 0 || g.pendingSlots.length > 0)
+    .sort((a, b) => ((b.doneInThisPatrol.length + b.plannedInThisPatrol.length) - (a.doneInThisPatrol.length + a.plannedInThisPatrol.length)));
 
   if (visibleGroups.length === 0) {
     card.style.display = "none";
@@ -15503,23 +16025,32 @@ function renderReportAddonExecutionCard(ref) {
 
   card.style.display = "block";
   const totalUsedHere = visibleGroups.reduce((sum, g) => sum + g.doneInThisPatrol.length, 0);
+  const totalPlannedHere = visibleGroups.reduce((sum, g) => sum + g.plannedInThisPatrol.length, 0);
   const totalRemainingAll = Array.from(groupedMap.values()).reduce((sum, g) => sum + g.pendingSlots.length, 0);
   if (badgeEl) {
     badgeEl.textContent = totalUsedHere > 0
       ? `本期已用 ${totalUsedHere} 次 · 剩餘 ${totalRemainingAll} 次`
-      : `預設不勾選 · 剩餘 ${totalRemainingAll} 次`;
+      : (totalPlannedHere > 0 ? `本期已排 ${totalPlannedHere} 項 · 剩餘 ${totalRemainingAll} 次` : `預設不勾選 · 剩餘 ${totalRemainingAll} 次`);
     badgeEl.className = "cat-done-badge " + (totalUsedHere > 0 ? "done" : "pending");
   }
 
   listEl.innerHTML = visibleGroups.map((g, idx) => {
     const isUsedHere = g.doneInThisPatrol.length > 0;
-    const activeSlot = isUsedHere ? g.doneInThisPatrol[0] : g.pendingSlots[0];
+    const isPlannedHere = !isUsedHere && g.plannedInThisPatrol.length > 0;
+    const activeSlot = isUsedHere
+      ? g.doneInThisPatrol[0]
+      : (isPlannedHere ? g.plannedInThisPatrol[0] : g.pendingSlots[0]);
     const targetSlotId = activeSlot ? activeSlot.slotId : "";
     const remCount = g.pendingSlots.length;
 
-    const statusTagHtml = isUsedHere
-      ? `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">巡查 ${curInspNo} 已扣 1 次</span><span style="margin-left:4px; font-size:10.5px; font-weight:700; color:#8C6D23;">（剩餘 ${remCount}/${g.totalPurchased} 次）</span>`
-      : `<span class="addon-patrol-pill pending" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">剩餘 ${remCount}/${g.totalPurchased} 次</span>`;
+    let statusTagHtml = "";
+    if (isUsedHere) {
+      statusTagHtml = `<span class="addon-patrol-pill done-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">巡查 ${curInspNo} 已扣 1 次 ✓</span><span style="margin-left:4px; font-size:10.5px; font-weight:700; color:#8C6D23;">（剩餘 ${remCount}/${g.totalPurchased} 次）</span>`;
+    } else if (isPlannedHere) {
+      statusTagHtml = `<span class="addon-patrol-pill planned-patrol" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">📅 本期已預先編排</span><span style="margin-left:4px; font-size:10.5px; font-weight:700; color:#8C6D23;">（剩餘 ${remCount}/${g.totalPurchased} 次）</span>`;
+    } else {
+      statusTagHtml = `<span class="addon-patrol-pill pending" style="margin-left:6px; font-size:10px; padding:1.5px 7px;">剩餘 ${remCount}/${g.totalPurchased} 次</span>`;
+    }
 
     const remVal = isUsedHere && activeSlot ? (activeSlot.remark || "") : "";
     const remLeft = getRemarkRemainingChars(remVal);
@@ -15529,8 +16060,8 @@ function renderReportAddonExecutionCard(ref) {
     return `
       <div class="chk-item">
         <div class="chk-row-top">
-          <div class="chk-label" style="display:flex; align-items:center; flex-wrap:wrap; gap:2px;">
-            <span>7.${idx + 1}</span>${escapeHtmlSafe(g.zh)}${statusTagHtml}
+          <div class="chk-label" style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+            <span>${idx + 1}.</span>${escapeHtmlSafe(g.zh)}${statusTagHtml}
           </div>
           <div class="status-pills">
             <button type="button" class="pill${isUsedHere ? " active-ok" : ""}" onclick="toggleReportAddonExecution('${escapeHtmlSafe(cleanRef)}', '${escapeHtmlSafe(targetSlotId)}')" title="${isUsedHere ? "取消本期扣減（還原 1 次）" : "勾選於本次巡查使用並扣減 1 次"}">✓</button>
@@ -15691,10 +16222,11 @@ function toggleReportAddonExecution(ref, slotId) {
   const curDate = (document.getElementById("inspDate")?.value || "").trim() || formatIsoLocal(new Date());
   let toggledKey = "";
   let becameDone = false;
+  let blockedDup = false;
   updateCustomerAddonExecutionSlot(
     ref,
     slotId,
-    (slot) => {
+    (slot, custObj) => {
       toggledKey = slot.key || "";
       if (slot.status === "done" && slot.mode === "patrol" && Number(slot.inspNo) === curInspNo) {
         slot.status = "pending";
@@ -15703,6 +16235,14 @@ function toggleReportAddonExecution(ref, slotId) {
         slot.completedDate = "";
         becameDone = false;
       } else {
+        const list = Array.isArray(custObj && custObj.addonExecutions) ? custObj.addonExecutions : [];
+        const dupInRpt = list.some(
+          a => a && a.slotId !== slotId && getAddonGroupKeySafe(a) === toggledKey && a.mode === "patrol" && Number(a.inspNo) === curInspNo && (a.status === "planned" || a.status === "done")
+        );
+        if (dupInRpt) {
+          blockedDup = true;
+          return;
+        }
         slot.status = "done";
         slot.mode = "patrol";
         slot.inspNo = curInspNo;
@@ -15712,13 +16252,17 @@ function toggleReportAddonExecution(ref, slotId) {
     },
     ""
   );
+  if (blockedDup) {
+    showToast("⚠️ 同一次巡查不可重複加入相同增值服務");
+    return;
+  }
   applyAddonExecutionAutoRemarks(ref, curInspNo, toggledKey, becameDone);
   scheduleAutoSave(true);
   const c = getCustomers()[ref];
   const updated = c && Array.isArray(c.addonExecutions) ? c.addonExecutions.find(x => x.slotId === slotId) : null;
   if (updated) {
     const sameKeySlots = Array.isArray(c.addonExecutions) ? c.addonExecutions.filter(x => x.key === updated.key) : [];
-    const remLeft = sameKeySlots.filter(x => x.status !== "done").length;
+    const remLeft = sameKeySlots.filter(x => x.status !== "done" && !(x.status === "planned" && x.inspNo)).length;
     showToast(updated.status === "done"
       ? `✓ 已扣減「${updated.zh}」1 次（巡查 ${curInspNo} 完成，剩餘 ${remLeft}/${sameKeySlots.length} 次）`
       : `↺ 已取消「${updated.zh}」扣減（已還原為剩餘 ${remLeft}/${sameKeySlots.length} 次）`);
@@ -16864,7 +17408,9 @@ function renderHomeInvoiceList() {
   }
 
   listEl.innerHTML = filtered.map(inv => {
-    const pkg = INVOICE_PACKAGES[inv.pkgKey] || INVOICE_PACKAGES.essential;
+    try {
+      if (!inv) return "";
+      const pkg = INVOICE_PACKAGES[inv.pkgKey] || INVOICE_PACKAGES.essential;
     const parsedCust = splitCustTitleAndName(inv.custTitle, inv.custName);
     const fullName = getFormattedCustomerName(parsedCust.title, parsedCust.name) || "（未填寫客戶姓名）";
     const cur = inv.currency || "HKD";
@@ -16967,15 +17513,15 @@ function renderHomeInvoiceList() {
               const invAddons = Array.isArray(inv.addonItems) ? inv.addonItems.filter(it => Number(it && it.qty) > 0) : [];
               if (invAddons.length === 0) return "";
               const totalTimes = invAddons.reduce((s, it) => s + (Number(it.qty) || 0), 0);
-              const tags = invAddons.map(it =>
-                `<span style="display:inline-flex; align-items:center; gap:2px; padding:1px 6.5px; border-radius:999px; background:#FAF7F0; border:1px solid #D5C49A; color:var(--navy); font-size:10.5px; font-weight:700;">${escapeHtmlSafe(it.zh || it.en)} <strong style="color:#8C6D23;">×${Number(it.qty)} 次</strong></span>`
-              ).join(" ");
+              const plainItemsText = invAddons
+                .map(it => `${escapeHtmlSafe(it.zh || it.en)} ×${Number(it.qty)}次`)
+                .join("、");
               return `
-                <div style="display:flex; align-items:flex-start; gap:5px; margin-top:2px;">
-                  <span style="font-size:12px; line-height:1.4;">✨</span>
-                  <span style="${metaLblStyle}; line-height:1.4;">增值服務</span>
-                  <span style="${metaColonStyle}; line-height:1.4;">：</span>
-                  <div style="flex:1; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">${tags}<span style="font-size:10px; font-weight:700; color:#64748B;">（共 ${totalTimes} 次）</span></div>
+                <div style="${metaRowStyle}">
+                  <span style="font-size:12px;">✨</span>
+                  <span style="${metaLblStyle}">增值服務</span>
+                  <span style="${metaColonStyle}">：</span>
+                  <span style="${metaValStyle}">${plainItemsText}（共 ${totalTimes} 次）</span>
                 </div>`;
             })()}
           </div>
@@ -16987,6 +17533,10 @@ function renderHomeInvoiceList() {
         </div>
       </div>
     `;
+    } catch (invCardErr) {
+      console.error("Render invoice card error:", inv && inv.invId, invCardErr);
+      return "";
+    }
   }).join("");
 }
 
@@ -18830,7 +19380,7 @@ function openClientViewLinkForCurrentReport() {
       specialNotes: document.getElementById("specialNotes")?.value || "",
       notesSaved: !!notesSaved,
       specialNotesSaved: !!specialNotesSaved,
-      includePage3: !!document.getElementById("includePage3")?.checked,
+      includePage3: !!(document.getElementById("includePage3")?.dataset.checked === "1"),
       checkState: JSON.parse(JSON.stringify(checkState)),
       photosState: JSON.parse(JSON.stringify(photosState)),
       workflowState: JSON.parse(JSON.stringify(workflowState)),
@@ -19420,9 +19970,169 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.7.24",
+    version: "v2.7.42",
     date: "2026-11-29",
     isLatest: true,
+    title: "統一「離場核對」分頁的勾選框樣式為與「檢查清單」相同的圓形波波剔按鈕",
+    highlights: [
+      "將「離場核對」分頁的所有核對項目及「包含第 3 頁內部核對表」選項統一改為圓形波波剔按鈕（點擊後亮起綠色 ✓ 狀態），操作手感與視覺風格與「檢查清單」完全一致。"
+    ]
+  },
+  {
+    version: "v2.7.41",
+    date: "2026-11-29",
+    title: "增值服務支援連續批次編排並新增「✓ 完成」按鈕，無需每次重新點選「＋ 加入巡查」",
+    highlights: [
+      "點選某項增值服務「＋ 加入巡查」後保持選期模式，可連續點選多個巡查期數（如連續點選 1、3、5），亦可直接點選另一項增值服務切換編排。",
+      "於上方「檢查次數紀錄」提示列及項目列新增綠色「✓ 完成」按鈕，全部編排妥當後一鍵完成收起。"
+    ]
+  },
+  {
+    version: "v2.7.40",
+    date: "2026-11-29",
+    title: "移除增值服務期數標籤旁的「✕」按鈕，改為直接點擊期數數字時彈出確認取消提示",
+    highlights: [
+      "移除數字標籤旁的「✕」符號，讓版面更簡潔美觀。",
+      "直接點選已加入的巡查期數數字（如「1」、「2」）時，彈出確認視窗詢問是否取消該次安排並還原次數，避免誤觸。"
+    ]
+  },
+  {
+    version: "v2.7.39",
+    date: "2026-11-29",
+    title: "限制同一增值服務不可重複加入同一次巡查，並簡化已加入標籤僅顯示巡查次數數字",
+    highlights: [
+      "同一個增值服務項目在同一期巡查中不可重複加入（選期時該格自動顯示「已加入」並鎖定防重複點選）。",
+      "簡化已排入標籤文字，不再顯示「已排：第 X 次」，直接顯示精簡巡查次數數字（如「1 ✕」、「2✓」）。"
+    ]
+  },
+  {
+    version: "v2.7.38",
+    date: "2026-11-29",
+    title: "簡化增值服務「＋ 加入巡查」體驗，無需展開額外板塊，直接於上方「檢查次數紀錄」提示並點選期數",
+    highlights: [
+      "點擊增值服務右側「＋ 加入巡查」後不再彈出額外選擇板塊，直接高亮上方「檢查次數紀錄」並顯示提示「👇 請在下方點選邊次巡查加入」。",
+      "直接點選上方第 1 次至第 N 次方塊即可完成指派並自動扣減次數，版面更簡潔直觀。"
+    ]
+  },
+  {
+    version: "v2.7.37",
+    date: "2026-11-29",
+    title: "修復「＋ 加入巡查」選取第 X 次後被雲端快取監聽與重繪邏輯回滾覆寫導致未扣減次數的問題",
+    highlights: [
+      "新增本機寫入防回滾保護鎖，確保點擊「＋ 加入巡查 → 第 X 次」後即時扣減剩餘次數並穩定寫入雲端，不被快取快照覆蓋還原。",
+      "優化主頁渲染與發票增值項目欄位對齊邏輯，確保「已排：第 X 次」與剩餘次數扣減即時準確顯示。"
+    ]
+  },
+  {
+    version: "v2.7.36",
+    date: "2026-11-29",
+    title: "移除檢查次數彈出視窗，改於主頁增值服務欄直接提供「＋ 加入巡查」按鈕並自動扣減次數",
+    highlights: [
+      "取消點擊檢查次數格子彈出小視窗的設計，保持主頁操作簡潔直觀。",
+      "於客戶卡片「增值服務紀錄」每項未排完的服務右側新增「＋ 加入巡查」按鈕，點擊即可直接展開選擇加入第幾次巡查，選取後即時自動扣減剩餘次數並標示「已排：第 X 次」。"
+    ]
+  },
+  {
+    version: "v2.7.35",
+    date: "2026-11-29",
+    title: "升級增值服務「嚴格名額扣數 + 用盡鎖定提示」雙向編排體驗，加入後即時扣減並鎖定已用盡項目",
+    highlights: [
+      "每項增值服務清晰顯示「剩餘可用 X/Y 次」，加入第 X 次巡查後即時高亮標示「✓ 第 X 次 ×1」並扣減可用名額。",
+      "當某項服務全部次數用盡（0/Y 次）時自動鎖定並顯示「🚫 名額已用盡」，點擊即提示「全部次數名額已用盡」，杜絕重複超額加入。"
+    ]
+  },
+  {
+    version: "v2.7.34",
+    date: "2026-11-29",
+    title: "修復多項增值服務批量加入與次數即時扣減邏輯，支援按「✓ 完成編排」自動寫入及開單自動套用扣減",
+    highlights: [
+      "修復勾選多項增值服務後，無論點擊「＋ 一齊加入第 X 次」或直接按「✓ 完成編排」均可靠寫入資料庫，並即時扣減「未排 X/Y 次」剩餘額度。",
+      "主頁客戶卡片標題同步扣減已編排次數；點擊「＋ 開始第 X 次巡查」進入報告時自動勾選本期已排增值服務並同步填入第 7 項備註。"
+    ]
+  },
+  {
+    version: "v2.7.33",
+    date: "2026-11-29",
+    title: "增值服務編排支援多項勾選（Checkbox）並一鍵「＋ 一齊加入第 X 次」批量編排入同一期巡查",
+    highlights: [
+      "於增值服務編排彈窗內可同時勾選多個增值服務項目（亦支援「全選未排」），點擊「＋ 一齊加入第 X 次」即可一次過將多個項目批量加入同一期巡查。",
+      "支援先選期數再勾選多項服務加入，或先勾選多項服務再點選上方第幾次加入，完成後按「✓ 完成編排」返回主頁。"
+    ]
+  },
+  {
+    version: "v2.7.32",
+    date: "2026-11-29",
+    title: "優化「檢查次數紀錄」與「增值服務紀錄」雙向多選編排流程，完成後按「✓ 完成編排」返回主頁並保留「＋ 開始第 X 次巡查」",
+    highlights: [
+      "點擊「檢查次數紀錄」方塊進入後，可先點選上方期數再以「＋ / −」多選加入多項增值服務；亦可先點選下方「✨ 增值服務紀錄」項目再查詢及指派入哪一次巡查。",
+      "編排彈窗內僅保留「✓ 完成編排」返回主頁，而主頁卡片右下角回復為「＋ 開始第 X 次巡查」一鍵直接開始檢查。"
+    ]
+  },
+  {
+    version: "v2.7.31",
+    date: "2026-11-29",
+    title: "優化增值服務預先編排彈窗為固定高度防跳動設計，新增「✓ 完成編排」先返回主頁儲存排程後再開始巡查",
+    highlights: [
+      "巡查期數與增值服務編排視窗改用固定高度單行提示列與固定高度服務清單區，點選第 1 次至第 8 次時視窗大小完全一致、不再上下跳動。",
+      "支援同一視窗內連續切換不同期數編排多項增值服務，完成後按「✓ 完成編排」先返回主頁更新卡片排程徽章，再按需要點擊開始巡查。"
+    ]
+  },
+  {
+    version: "v2.7.30",
+    date: "2026-11-29",
+    title: "支援於「檢查次數紀錄」預先編排增值服務執行期數，並於下方增值服務小卡片即時顯示「已排：第 X 次」與「巡查 X ✓」",
+    highlights: [
+      "點擊主頁「檢查次數紀錄」期數格或「＋ 開始巡查 ▾」，即可在建立報告前預先編排定哪一次巡查順道執行增值服務，期數格右上角自動顯示「✨N」標記。",
+      "下方「✨ 增值服務紀錄」小卡片即時同步展示「已排：第 X 次」預排標籤、「巡查 X ✓」已完成標籤及「未排 R/T 次」剩餘次數，並在進入該期巡查時自動置頂提示。"
+    ]
+  },
+  {
+    version: "v2.7.29",
+    date: "2026-11-29",
+    title: "主頁客戶卡片右下角常駐「＋ 開始巡查 ▾」期數選擇器，點選未建立期數即時提示「未記低紀錄」並自動扣減增值服務",
+    highlights: [
+      "客戶卡片右下角固定常駐「＋ 開始巡查 ▾」按鈕，點擊即可自由揀選第 1 至第 N 次巡查期數；已存檔期數可直接查閱，未建立期數則清楚提示「第 X 次巡查未記低紀錄」。",
+      "於所選巡查期數內勾選增值服務後，主頁卡片自動扣減剩餘次數並顯示「剩餘 X/Y 次」或「✓ 已完成 (Y/Y 次)」。"
+    ]
+  },
+  {
+    version: "v2.7.28",
+    date: "2026-11-29",
+    title: "房間檢查客戶卡片「✨ 增值服務紀錄」合併同類項目為單行顯示，移除冗餘圖示並以數字即時扣減剩餘次數",
+    highlights: [
+      "將房間檢查主頁客戶卡片的「✨ 增值服務紀錄」由逐次分行改為同類服務單行彙總（即使購買 10 次亦只佔 1 行），移除前方多餘的 ✓/○ 圓圈符號。",
+      "每行直接顯示「剩餘 X/Y 次」額度及已執行的「巡查 N」標記；每次巡查勾選完成即自動扣減 1 次並即時更新剩餘數字。"
+    ]
+  },
+  {
+    version: "v2.7.27",
+    date: "2026-11-29",
+    title: "簡化發票紀錄卡片中「✨ 增值服務」之排版與字體大小，與詳細地址／生效日期完全統一",
+    highlights: [
+      "將主頁「🧾 發票紀錄」卡片內的「✨ 增值服務」調整為與上方「詳細地址」、「簽單日子」、「生效日期」完全一致的網格對齊與 12.5px 標準字體。",
+      "移除增值服務項目的圓角膠囊外框，改以簡潔清晰的純文字描述（例如「冷氣清潔 ×2次、房間清潔 ×1次（共 3 次）」），視覺更清爽整齊。"
+    ]
+  },
+  {
+    version: "v2.7.26",
+    date: "2026-11-29",
+    title: "徹底修復 v2.7.21 起導致「📋 房間檢查」客戶卡片無法渲染及雲朵同步中斷之變數宣告順序錯誤",
+    highlights: [
+      "修復 renderHomeCustomerList() 中 nextVisitNum 變數於宣告前被期數格子迴圈提前引用（ReferenceError: Cannot access 'nextVisitNum' before initialization），導致主頁「📋 房間檢查」列表空白及雲端同步流程提前中斷的根本原因。"
+    ]
+  },
+  {
+    version: "v2.7.25",
+    date: "2026-11-29",
+    title: "強化主頁客戶／發票列表容錯保護、防止搜尋欄自動填充及雲端逾時提示",
+    highlights: [
+      "為「📋 房間檢查」與「🧾 發票紀錄」卡片加入單卡獨立容錯保護，確保任何單一資料異常絕不會導致整個列表空白。",
+      "停用主頁搜尋欄的瀏覽器自動填充（autocomplete），並於啟動時自動清除殘留字眼；同時為雲端同步加入 10 秒逾時偵測與清晰提示。"
+    ]
+  },
+  {
+    version: "v2.7.24",
+    date: "2026-11-29",
     title: "增值服務按次扣減並顯示剩餘次數，每次新巡訪預設全部不勾選",
     highlights: [
       "房間檢查「✨ 本次巡查順道執行之增值服務」改為按服務項目彙總並顯示「剩餘 X/Y 次」額度；每次勾選完成即自動扣減 1 次，額度用完後自動隱藏。",
@@ -19859,7 +20569,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.38",
+  buildNumber: "Build 20261129.56",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -19945,11 +20655,15 @@ async function forceCloudReconcileNow(showFeedback = false) {
   _lastCloudReconcileMs = now;
   try {
     setCloudSyncBadge("syncing", "☁️ 強制對齊雲端中...");
-    const [invSnap, custSnap, repSnap] = await Promise.all([
+    const withTimeout = (p, ms = 10000) => Promise.race([
+      p,
+      new Promise((_, reject) => setTimeout(() => reject(new Error("雲端連線逾時，請確認網絡或改用 Safari / Chrome 瀏覽器開啟")), ms))
+    ]);
+    const [invSnap, custSnap, repSnap] = await withTimeout(Promise.all([
       fbDb.collection("invoices").get({ source: "server" }),
       fbDb.collection("customers").get({ source: "server" }),
       fbDb.collection("reports").get({ source: "server" })
-    ]);
+    ]), 10000);
 
     // 1. 全量對齊發票紀錄 (移除雲端已刪除的舊快取)
     const nextInvDb = {};
@@ -20062,7 +20776,7 @@ async function forceCloudReconcileNow(showFeedback = false) {
     console.warn("forceCloudReconcileNow error:", err);
     setCloudSyncBadge("err", "⚠️ 雲端同步異常");
     if (showFeedback) {
-      showToast("⚠️ 無法連線雲端伺服器，請檢查網絡");
+      showToast("⚠️ " + (err && err.message ? err.message : "無法連線雲端伺服器，請檢查網絡"));
     }
     return false;
   }
@@ -20087,7 +20801,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.24) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.42) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
@@ -20141,6 +20855,14 @@ document.addEventListener("DOMContentLoaded", () => {
   syncAppVersionDisplays();
 });
 syncAppVersionDisplays();
+setTimeout(() => {
+  const sInp = document.getElementById("homeSearchInput");
+  if (sInp && sInp.value && document.activeElement !== sInp) {
+    sInp.value = "";
+    if (typeof renderHomeCustomerList === "function") renderHomeCustomerList();
+    if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
+  }
+}, 250);
 
 </script>
 
