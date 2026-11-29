@@ -2555,12 +2555,19 @@
   <!-- 套用預設簽名：選擇簽名小視窗 -->
   <div id="selectPresetSigModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeSelectPresetSigModal()">
     <div class="pwd-modal-box" style="border-top-color: var(--navy); max-width: 370px;">
-      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center;">
-        <span>選擇預設簽名</span>
-        <button type="button" class="btn btn-outline btn-sm" title="關閉" aria-label="關閉" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px; font-weight:800;" onclick="closeSelectPresetSigModal()">✕</button>
+      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span id="selectPresetSigModalTitle">選擇預設簽名</span>
+        <div style="display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" id="btnTogglePresetSigDeleteMode" class="btn btn-outline btn-sm" title="管理／刪除預設簽名" aria-label="管理／刪除預設簽名" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px; color:#DC2626; border-color:#FECACA; background:#FFF5F5;" onclick="togglePresetSigDeleteMode()">🗑️</button>
+          <button type="button" class="btn btn-outline btn-sm" title="關閉" aria-label="關閉" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px; font-weight:800;" onclick="closeSelectPresetSigModal()">✕</button>
+        </div>
       </div>
-      <div class="pwd-modal-desc" style="margin-bottom:6px;">請選擇要套用至此報告的檢查人員簽名：</div>
+      <div class="pwd-modal-desc" id="selectPresetSigModalDesc" style="margin-bottom:6px;">請選擇要套用至此報告的檢查人員簽名：</div>
       <div id="selectPresetSigList" class="sig-preset-list"></div>
+      <div id="presetSigDeleteActionBar" style="display:none; margin-top:12px; gap:8px;">
+        <button type="button" class="btn btn-outline" style="flex:1; padding:8px; font-size:12.5px;" onclick="togglePresetSigDeleteMode(false)">取消</button>
+        <button type="button" id="btnConfirmDeleteSelectedPresetSigs" class="btn" style="flex:1.3; padding:8px; font-size:12.5px; background:#DC2626; color:#fff; opacity:0.5;" disabled onclick="deleteSelectedPresetSigItems()">🗑️ 刪除已選 (0)</button>
+      </div>
     </div>
   </div>
 
@@ -2631,7 +2638,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.7</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.12</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -2651,15 +2658,15 @@
             <strong style="color:var(--navy);">Manity+</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
-            <span style="font-weight:700; color:#64748B;">現行版本號</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.7</strong>
+            <span style="font-weight:700; color:#64748B;">發行版本</span>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.12</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
-            <span style="font-weight:700; color:#64748B;">版本格式規範</span>
-            <span style="font-weight:600; color:var(--navy);">國際語意化標準 SemVer</span>
+            <span style="font-weight:700; color:#64748B;">建置編號</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.5</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
-            <span style="font-weight:700; color:#64748B;">最近更新日期</span>
+            <span style="font-weight:700; color:#64748B;">最近更新</span>
             <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-11-29</span>
           </div>
           <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
@@ -2802,23 +2809,29 @@
         <div id="cslPwdPhoneHint" style="font-size:10.5px; color:#92400E; margin-top:4px; display:none;"></div>
       </div>
 
-      <!-- 訊息內容預覽（支援一鍵切換 中文 / English / 中英雙語，不含明文密碼） -->
+      <!-- 訊息內容預覽（支援一鍵切換 中文 / English / 中英雙語，同步更新電郵標題及內文） -->
       <div style="background:#FAF7F0; border:1px solid #E5D4A8; border-radius:8px; padding:8px 10px; margin-bottom:10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
-          <span style="font-size:10.5px; font-weight:800; color:#8C6D23;">📨 訊息預覽（不含明文密碼）：</span>
+          <span style="font-size:10.5px; font-weight:800; color:#8C6D23;">📨 訊息預覽：</span>
           <div style="display:inline-flex; gap:3px; background:#EFE6CF; padding:2px; border-radius:999px;">
             <button type="button" id="cslLangBtn_zh" onclick="setCslShareLang('zh')" style="border:none; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; cursor:pointer; background:var(--navy); color:#fff;">中文</button>
             <button type="button" id="cslLangBtn_en" onclick="setCslShareLang('en')" style="border:none; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; cursor:pointer; background:transparent; color:var(--navy);">English</button>
             <button type="button" id="cslLangBtn_bi" onclick="setCslShareLang('bi')" style="border:none; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800; cursor:pointer; background:transparent; color:var(--navy);">雙語</button>
           </div>
         </div>
-        <textarea id="cslCombinedMsgPreview" readonly rows="6" style="font-size:11.5px; line-height:1.45; color:#1E3250; background:#fff; border:1px solid #E2D5B5; border-radius:6px; padding:6px 8px; resize:none; height:118px; min-height:118px;" onclick="this.select()"></textarea>
+        <div style="display:flex; align-items:center; gap:5px; margin-bottom:5px; background:#fff; border:1px solid #E2D5B5; border-radius:6px; padding:3px 6px;">
+          <span style="font-size:10.5px; font-weight:800; color:#8C6D23; white-space:nowrap; flex-shrink:0;">電郵標題：</span>
+          <input type="text" id="cslEmailSubjectInput" style="flex:1; min-width:0; border:none; background:transparent; padding:0 2px; font-size:11px; font-weight:700; color:var(--navy); height:22px; min-height:22px; box-shadow:none;" onclick="this.select()">
+          <button type="button" onclick="copyClientSignEmailSubject()" title="複製電郵標題" style="border:1px solid #E2D5B5; background:#FAF7F0; color:#8C6D23; border-radius:4px; padding:1px 6px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap; flex-shrink:0;">複製標題</button>
+        </div>
+        <textarea id="cslCombinedMsgPreview" readonly rows="6" style="font-size:11.5px; line-height:1.45; color:#1E3250; background:#fff; border:1px solid #E2D5B5; border-radius:6px; padding:6px 8px; resize:none; height:112px; min-height:112px;" onclick="this.select()"></textarea>
       </div>
 
       <!-- 一鍵合併發送按鈕 -->
-      <div style="display:grid; grid-template-columns:1fr 1.25fr; gap:8px;">
-        <button type="button" class="btn btn-outline" style="padding:10px 6px; font-size:12px; font-weight:800; border-color:var(--navy); color:var(--navy);" onclick="copyCombinedClientSignMessage()">📋 複製訊息</button>
-        <button type="button" class="btn btn-gold" style="padding:10px 8px; font-size:12.5px; font-weight:800; box-shadow:0 2px 8px rgba(158,124,50,0.25);" onclick="shareCombinedClientSignMessage()">📤 一鍵發送給客戶</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:6px;">
+        <button type="button" class="btn btn-outline" style="padding:10px 4px; font-size:11.5px; font-weight:800; border-color:var(--navy); color:var(--navy);" onclick="copyCombinedClientSignMessage()">📋 複製訊息</button>
+        <button type="button" class="btn btn-outline" style="padding:10px 4px; font-size:11.5px; font-weight:800; border-color:#B45309; color:#92400E; background:#FFFBEB;" onclick="sendClientSignLinkViaEmail()">✉️ 發送電郵</button>
+        <button type="button" class="btn btn-gold" style="padding:10px 6px; font-size:12px; font-weight:800; box-shadow:0 2px 8px rgba(158,124,50,0.25);" onclick="shareCombinedClientSignMessage()">📤 一鍵發送</button>
       </div>
       <button type="button" class="btn btn-outline" style="width:100%; margin-top:8px; padding:7px; font-size:12px;" onclick="closeClientSignLinkModal()">關閉</button>
     </div>
@@ -2930,7 +2943,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.7</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.12</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -2993,7 +3006,7 @@
             <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openAboutChangelogModal('version', event)">
               <span style="margin-top:1px;">🏷️</span>
               <span style="display:flex; flex-direction:column; gap:1.5px;">
-                <span>版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.6.7)</strong></span>
+                <span>版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.6.12)</strong></span>
                 <span style="font-size:10.5px; font-weight:500; color:#64748B;">檢視目前系統版本號及發行資訊</span>
               </span>
             </button>
@@ -8588,6 +8601,8 @@ function loadSavedPresetSignature(silent = false) {
 function applyPresetSignature() {
   if (guardLockedEditAction()) return;
   _presetSigTargetContext = "report";
+  _isPresetSigDeleteMode = false;
+  _selectedPresetSigDeleteIds.clear();
   const list = getPresetSignatureList();
   if (list.length === 0) {
     showToast("尚未設定預設簽名，請先簽名或上傳圖檔後點擊「設為預設簽名」。");
@@ -8598,22 +8613,95 @@ function applyPresetSignature() {
   if (modal) modal.classList.add("active");
 }
 
+let _isPresetSigDeleteMode = false;
+let _selectedPresetSigDeleteIds = new Set();
+
 function closeSelectPresetSigModal() {
+  _isPresetSigDeleteMode = false;
+  _selectedPresetSigDeleteIds.clear();
   const modal = document.getElementById("selectPresetSigModal");
   if (modal) modal.classList.remove("active");
+}
+
+function togglePresetSigDeleteMode(forceState) {
+  _isPresetSigDeleteMode = (typeof forceState === "boolean") ? forceState : !_isPresetSigDeleteMode;
+  _selectedPresetSigDeleteIds.clear();
+  renderSelectPresetSigList();
+}
+
+function togglePresetSigDeleteSelect(sigId) {
+  const key = String(sigId);
+  if (_selectedPresetSigDeleteIds.has(key)) {
+    _selectedPresetSigDeleteIds.delete(key);
+  } else {
+    _selectedPresetSigDeleteIds.add(key);
+  }
+  renderSelectPresetSigList();
 }
 
 function renderSelectPresetSigList() {
   const container = document.getElementById("selectPresetSigList");
   if (!container) return;
   const list = getPresetSignatureList();
+  const titleEl = document.getElementById("selectPresetSigModalTitle");
+  const descEl = document.getElementById("selectPresetSigModalDesc");
+  const trashToggleBtn = document.getElementById("btnTogglePresetSigDeleteMode");
+  const delBar = document.getElementById("presetSigDeleteActionBar");
+  const delConfirmBtn = document.getElementById("btnConfirmDeleteSelectedPresetSigs");
+
+  if (_isPresetSigDeleteMode) {
+    if (titleEl) titleEl.textContent = "選擇要刪除的預設簽名";
+    if (descEl) descEl.textContent = "請勾選要刪除的預設簽名（不會誤觸套用）：";
+    if (trashToggleBtn) {
+      trashToggleBtn.style.background = "#DC2626";
+      trashToggleBtn.style.color = "#fff";
+      trashToggleBtn.style.borderColor = "#DC2626";
+    }
+    if (delBar) delBar.style.display = list.length > 0 ? "flex" : "none";
+    if (delConfirmBtn) {
+      const cnt = _selectedPresetSigDeleteIds.size;
+      delConfirmBtn.textContent = `🗑️ 刪除已選 (${cnt})`;
+      delConfirmBtn.disabled = cnt === 0;
+      delConfirmBtn.style.opacity = cnt > 0 ? "1" : "0.45";
+    }
+  } else {
+    if (titleEl) titleEl.textContent = "選擇預設簽名";
+    if (descEl) descEl.textContent = _presetSigTargetContext === "invoice"
+      ? "請選擇要套用至此發票的受托人簽名："
+      : "請選擇要套用至此報告的檢查人員簽名：";
+    if (trashToggleBtn) {
+      trashToggleBtn.style.background = "#FFF5F5";
+      trashToggleBtn.style.color = "#DC2626";
+      trashToggleBtn.style.borderColor = "#FECACA";
+      trashToggleBtn.style.display = list.length > 0 ? "inline-flex" : "none";
+    }
+    if (delBar) delBar.style.display = "none";
+  }
+
   if (list.length === 0) {
     container.innerHTML = `<div style="text-align:center; padding:18px 10px; color:#777; font-size:12.5px; background:#F9FAFB; border-radius:8px;">暫時未有已儲存的預設簽名。</div>`;
     return;
   }
+
   container.innerHTML = list.map((item, idx) => {
     const safeName = String(item.name || `簽名 ${idx + 1}`).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const safeId = String(item.id || idx).replace(/"/g, "&quot;");
+    if (_isPresetSigDeleteMode) {
+      const isChecked = _selectedPresetSigDeleteIds.has(String(item.id || idx));
+      return `
+        <div class="sig-preset-item" style="cursor:pointer; border-color:${isChecked ? "#DC2626" : "#DCE1E8"}; background:${isChecked ? "#FEF2F2" : "#FDFCF9"};" onclick="togglePresetSigDeleteSelect('${safeId}')">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+            <input type="checkbox" ${isChecked ? "checked" : ""} style="width:18px; height:18px; accent-color:#DC2626; pointer-events:none; flex-shrink:0;">
+            <div class="sig-preset-thumb-box">
+              <img src="${item.sigDataUrl}" alt="${safeName}">
+            </div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13.5px; font-weight:800; color:${isChecked ? "#DC2626" : "var(--navy)"}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${safeName}</div>
+              <div style="font-size:11px; color:${isChecked ? "#B91C1C" : "#64748B"}; margin-top:2px;">${isChecked ? "已選取待刪除" : "點擊勾選此簽名"}</div>
+            </div>
+          </div>
+        </div>`;
+    }
     return `
       <div class="sig-preset-item">
         <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1; cursor:pointer;" onclick="selectAndApplyPresetSig('${safeId}')">
@@ -8625,12 +8713,26 @@ function renderSelectPresetSigList() {
             <div style="font-size:11px; color:#64748B; margin-top:2px;">點擊套用此簽名</div>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-          <button type="button" class="btn btn-navy btn-sm" style="padding:6px 10px; font-size:11.5px;" onclick="selectAndApplyPresetSig('${safeId}')">套用</button>
-          <button type="button" class="btn btn-outline btn-sm" style="padding:6px 8px; font-size:11.5px; color:#DC2626; border-color:#FECACA;" onclick="deletePresetSigItem(event, '${safeId}')" title="刪除此預設簽名">🗑️</button>
+        <div style="display:flex; align-items:center; flex-shrink:0;">
+          <button type="button" class="btn btn-navy btn-sm" style="padding:6px 12px; font-size:11.5px;" onclick="selectAndApplyPresetSig('${safeId}')">套用</button>
         </div>
       </div>`;
   }).join("");
+}
+
+function deleteSelectedPresetSigItems() {
+  if (_selectedPresetSigDeleteIds.size === 0) return;
+  const list = getPresetSignatureList();
+  const delCount = _selectedPresetSigDeleteIds.size;
+  const nextList = list.filter((item, idx) => !_selectedPresetSigDeleteIds.has(String(item.id || idx)));
+  _selectedPresetSigDeleteIds.clear();
+  _isPresetSigDeleteMode = false;
+  setPresetSignatureList(nextList);
+  renderSelectPresetSigList();
+  showToast(`🗑️ 已刪除 ${delCount} 個預設簽名`);
+  if (nextList.length === 0) {
+    closeSelectPresetSigModal();
+  }
 }
 
 function selectAndApplyPresetSig(sigId) {
@@ -10522,7 +10624,7 @@ async function exportFullSystemJsonBackup(e) {
 
   const backupPayload = {
     app: "Manity+ Property Care System",
-    version: "v2.6.7",
+    version: APP_VERSION_INFO.version,
     exportedAt: new Date().toISOString(),
     customersCount: Object.keys(customers).length,
     invoicesCount: Object.keys(invoices).length,
@@ -14038,6 +14140,8 @@ function handleInvSigUpload(role, event) {
 function applyPresetSignatureToInvoice() {
   if (guardLockedInvoiceAction()) return;
   _presetSigTargetContext = "invoice";
+  _isPresetSigDeleteMode = false;
+  _selectedPresetSigDeleteIds.clear();
   const list = typeof getPresetSignatureList === "function" ? getPresetSignatureList() : [];
   if (!list || list.length === 0) {
     showToast("尚未設定預設簽名，請先簽名或上傳圖檔後點擊「設為預設簽名」。");
@@ -15025,6 +15129,10 @@ function proceedOpenClientSignLinkModal() {
   const staffPwdPrev = document.getElementById("cslStaffPwdPreview");
   if (staffPwdPrev) staffPwdPrev.textContent = accessPwd;
 
+  const subjInputEl = document.getElementById("cslEmailSubjectInput");
+  if (subjInputEl) {
+    subjInputEl.value = buildClientSignEmailSubject(data.refNo || data.invId, _cslShareLang);
+  }
   const msgPreviewEl = document.getElementById("cslCombinedMsgPreview");
   if (msgPreviewEl) {
     msgPreviewEl.value = buildPoliteClientSignShareText(data.refNo || data.invId, generatedUrl);
@@ -15093,6 +15201,18 @@ function closeClientSignLinkModal() {
 
 let _cslShareLang = "zh";
 
+function buildClientSignEmailSubject(refNo, lang) {
+  const mode = lang || _cslShareLang || "zh";
+  const refTag = refNo ? ` (${refNo})` : "";
+  if (mode === "en") {
+    return `Manity Property Care – Exclusive Invoice & E-Signature Link${refTag}`;
+  }
+  if (mode === "bi") {
+    return `Manity Property Care 專屬發票閱覽及電子簽署連結 | Exclusive Invoice & E-Signature Link${refTag}`;
+  }
+  return `Manity Property Care – 專屬發票閱覽及電子簽署連結${refTag}`;
+}
+
 function setCslShareLang(lang) {
   _cslShareLang = (lang === "en" || lang === "bi") ? lang : "zh";
   ["zh", "en", "bi"].forEach(k => {
@@ -15109,6 +15229,10 @@ function setCslShareLang(lang) {
   const urlInp = document.getElementById("cslGeneratedUrlInput");
   const url = urlInp ? urlInp.value.trim() : "";
   const ref = document.getElementById("cslModalRefBadge")?.textContent || "";
+  const subjInp = document.getElementById("cslEmailSubjectInput");
+  if (subjInp) {
+    subjInp.value = buildClientSignEmailSubject(ref, _cslShareLang);
+  }
   const msgPrev = document.getElementById("cslCombinedMsgPreview");
   if (msgPrev && url) {
     msgPrev.value = buildPoliteClientSignShareText(ref, url, _cslShareLang);
@@ -15124,6 +15248,47 @@ function buildPoliteClientSignShareText(refNo, url, lang) {
   if (mode === "en") return enText;
   if (mode === "bi") return `${zhText}\n\n--------------------\n\n${enText}`;
   return zhText;
+}
+
+async function copyClientSignEmailSubject() {
+  const subjInp = document.getElementById("cslEmailSubjectInput");
+  const subj = subjInp ? subjInp.value.trim() : "";
+  if (!subj) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(subj);
+    } else if (subjInp) {
+      subjInp.focus();
+      subjInp.select();
+      document.execCommand("copy");
+    }
+  } catch (e) {}
+  showToast("✓ 已複製電郵標題！");
+}
+
+function sendClientSignLinkViaEmail() {
+  const urlInp = document.getElementById("cslGeneratedUrlInput");
+  const url = urlInp ? urlInp.value.trim() : "";
+  if (!url) return;
+  const ref = document.getElementById("cslModalRefBadge")?.textContent || "";
+  const subjInp = document.getElementById("cslEmailSubjectInput");
+  const subject = (subjInp && subjInp.value.trim()) ? subjInp.value.trim() : buildClientSignEmailSubject(ref, _cslShareLang);
+  const msgEl = document.getElementById("cslCombinedMsgPreview");
+  const bodyText = (msgEl && msgEl.value.trim()) ? msgEl.value.trim() : buildPoliteClientSignShareText(ref, url, _cslShareLang);
+
+  let clientEmail = "";
+  if (_cslCurrentInvId) {
+    const db = getInvoicesDb();
+    const doc = db[_cslCurrentInvId];
+    if (doc && doc.custEmail) clientEmail = String(doc.custEmail).trim();
+    appendInvoiceAuditLog(_cslCurrentInvId, {
+      actor: "職員",
+      action: "✉️ 透過電郵發送加密簽署連結及密碼提示",
+      detail: `已開啟電郵草稿（${ref}，標題：${subject}）`
+    }, true);
+  }
+  const mailtoHref = `mailto:${encodeURIComponent(clientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+  window.location.href = mailtoHref;
 }
 
 async function copyCombinedClientSignMessage() {
@@ -15166,10 +15331,12 @@ async function shareCombinedClientSignMessage() {
       detail: `已發送專屬連結及密碼規則提示（${ref}，不含明文密碼）`
     }, true);
   }
+  const subjInp = document.getElementById("cslEmailSubjectInput");
+  const shareTitle = (subjInp && subjInp.value.trim()) ? subjInp.value.trim() : buildClientSignEmailSubject(ref, _cslShareLang);
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({
-        title: `Manity Property Care 發票閱覽及電子簽署 (${ref})`,
+        title: shareTitle,
         text: shareText
       });
       return;
@@ -15531,17 +15698,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
-const APP_VERSION_INFO = {
-  version: "v2.6.7",
-  releaseDate: "2026-11-29",
-  standard: "國際語意化標準 SemVer"
-};
-
 const APP_CHANGELOG_ENTRIES = [
+  {
+    version: "v2.6.12",
+    date: "2026-11-29",
+    isLatest: true,
+    title: "徹底修正系統版本常數動態連動機制（單一真實來源）",
+    highlights: [
+      "修正腳本內 APP_VERSION_INFO.version 仍殘留舊版號並覆蓋頂部及關於彈窗顯示的問題，改為直接由更新日誌首筆最新版本（APP_CHANGELOG_ENTRIES[0]）自動衍生，保證所有頁面版本顯示 100% 一致。"
+    ]
+  },
+  {
+    version: APP_VERSION_INFO.version,
+    date: "2026-11-29",
+    title: "新增電郵標題預覽與「✉️ 發送電郵」一鍵帶標題草稿功能",
+    highlights: [
+      "解決 iPhone 系統分享選單選擇「郵件 (Mail)」時未自動帶入電郵主旨的問題，於客戶加密簽署連結彈窗新增「電郵標題」欄位（隨中／英／雙語切換自動更新，並支援一鍵複製標題）。",
+      "新增「✉️ 發送電郵」專用按鈕，點擊即可直接喚起 iPhone Mail 並自動填妥客戶電郵地址、電郵標題及完整發票連結與密碼提示內文。"
+    ]
+  },
+  {
+    version: "v2.6.10",
+    date: "2026-11-29",
+    title: "客戶加密簽署連結彈窗標題文案精簡",
+    highlights: [
+      "將客戶加密簽署連結彈窗內的「📨 訊息預覽（不含明文密碼）：」精簡為「📨 訊息預覽：」，使介面顯示更簡潔清晰。"
+    ]
+  },
+  {
+    version: "v2.6.9",
+    date: "2026-11-29",
+    title: "預設簽名選擇彈窗防誤刪優化（右上角批次勾選刪除模式）",
+    highlights: [
+      "將預設簽名清單每列「套用」旁的垃圾桶圖示移除，搬移至彈窗右上角關閉按鈕（✕）左側，徹底避免套用簽名時誤按刪除。",
+      "點擊右上角垃圾桶圖示即可切換至安全勾選刪除模式，支援點選單個或多個預設簽名後統一確認刪除。"
+    ]
+  },
+  {
+    version: "v2.6.8",
+    date: "2026-11-29",
+    title: "版本資訊欄位精簡並新增建置編號（Build 20261129.1）",
+    highlights: [
+      "將版本資訊面板調整為「系統名稱：Manity+」、「發行版本」、「建置編號：Build YYYYMMDD.N」及「最近更新」，移除版本格式規範欄位。",
+      "建立每日建置編號自動格式規則（當日日期後加 .1，同日多次建置遞增），同步更新首頁與關於選單版本號。"
+    ]
+  },
   {
     version: "v2.6.7",
     date: "2026-11-29",
-    isLatest: true,
     title: "「關於 Manity+」版本資訊與品牌研發簡介優化",
     highlights: [
       "系統名稱正式定名為「Manity+」，並於版本資訊面板加入 Manity Property Care 國際團隊自主研發說明。",
@@ -15689,6 +15893,12 @@ const APP_CHANGELOG_ENTRIES = [
   }
 ];
 
+const APP_VERSION_INFO = {
+  version: APP_CHANGELOG_ENTRIES[0].version,
+  buildNumber: "Build 20261129.5",
+  releaseDate: APP_CHANGELOG_ENTRIES[0].date
+};
+
 function renderAboutChangelogList() {
   const box = document.getElementById("aboutPanelChangelog");
   if (!box) return;
@@ -15738,9 +15948,11 @@ function openAboutChangelogModal(tab = "changelog", e = null) {
   document.querySelectorAll(".cust-dropdown-menu.open").forEach(m => m.classList.remove("open"));
   const pill = document.getElementById("aboutCurrentVersionPill");
   const verTxt = document.getElementById("aboutDetailVersionText");
+  const buildTxt = document.getElementById("aboutDetailBuildText");
   const relTxt = document.getElementById("aboutDetailReleaseDate");
   if (pill) pill.textContent = APP_VERSION_INFO.version;
   if (verTxt) verTxt.textContent = APP_VERSION_INFO.version;
+  if (buildTxt && APP_VERSION_INFO.buildNumber) buildTxt.textContent = APP_VERSION_INFO.buildNumber;
   if (relTxt) relTxt.textContent = APP_VERSION_INFO.releaseDate;
   renderAboutChangelogList();
   switchAboutModalTab(tab === "version" ? "version" : "changelog");
@@ -15902,7 +16114,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.6.7) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.6.12) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
@@ -15914,6 +16126,10 @@ function syncAppVersionDisplays() {
     if (modalPill) modalPill.textContent = v;
     const detailVer = document.getElementById("aboutDetailVersionText");
     if (detailVer) detailVer.textContent = v;
+    const detailBuild = document.getElementById("aboutDetailBuildText");
+    if (detailBuild && APP_VERSION_INFO.buildNumber) detailBuild.textContent = APP_VERSION_INFO.buildNumber;
+    const detailRel = document.getElementById("aboutDetailReleaseDate");
+    if (detailRel && APP_VERSION_INFO.releaseDate) detailRel.textContent = APP_VERSION_INFO.releaseDate;
   } catch (e) {}
 }
 
