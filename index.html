@@ -906,6 +906,100 @@
     white-space: nowrap;
   }
 
+  /* 主頁客戶卡片：增值服務紀錄欄 + 長方形圓邊巡查膠囊 */
+  .addon-track-wrap {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed #E2E8F0;
+  }
+  .addon-track-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .addon-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+  }
+  .addon-track-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4.5px 8px;
+    border-radius: 7px;
+    background: #FAF8F3;
+    border: 1px solid #EAE2CE;
+    font-size: 11.5px;
+  }
+  .addon-track-row.done {
+    background: #F4F7FB;
+    border-color: #D5DFEC;
+  }
+  .addon-track-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 0;
+    flex: 1;
+    line-height: 1.25;
+  }
+  .addon-track-name-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .addon-track-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .addon-track-date {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748B;
+    white-space: nowrap;
+  }
+  .addon-patrol-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5px 9px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease;
+  }
+  .addon-patrol-pill:active { transform: scale(0.95); }
+  .addon-patrol-pill.done-patrol {
+    background: var(--navy);
+    color: #FFFFFF;
+    border: 1.2px solid var(--navy);
+    box-shadow: 0 1px 2px rgba(30, 50, 80, 0.16);
+  }
+  .addon-patrol-pill.done-standalone {
+    background: linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%);
+    color: #8C6D23;
+    border: 1.2px solid var(--gold);
+  }
+  .addon-patrol-pill.pending {
+    background: #FFFFFF;
+    color: #64748B;
+    border: 1.2px dashed #CBD5E1;
+  }
+
   /* 雲端同步圓形雲朵狀態徽章 */
   .cloud-status-orb {
     width: 32px;
@@ -987,14 +1081,15 @@
     line-height: 1.4;
   }
 
-  /* 檢查項目大標題放大 + 右側完成狀態徽章 */
+  /* 檢查項目大標題放大 + 右側完成狀態徽章（統一使用 Manity+ 主題色，維持視覺清爽） */
   .cat-subject-header {
     font-weight: 800;
     color: var(--navy);
-    background: #EEF2F7;
+    background: linear-gradient(90deg, #FBF6EA 0%, #F4E9CE 100%);
+    border: 1px solid #E5D4A8;
     border-left: 4px solid var(--gold);
     padding: 9px 12px;
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 15.5px;
     letter-spacing: 0.25px;
     margin-bottom: 4px;
@@ -1002,11 +1097,12 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    transition: background 0.2s ease, border-left-color 0.2s ease;
+    transition: all 0.2s ease;
   }
   .cat-subject-header.cat-complete {
-    background: #E6F4EA;
-    border-left-color: #1E8E3E;
+    background: linear-gradient(90deg, #FBF6EA 0%, #F4E9CE 100%);
+    border-color: #E5D4A8;
+    border-left-color: var(--gold);
   }
   .cat-done-badge {
     font-size: 12px;
@@ -1161,17 +1257,22 @@
   }
   .chk-label { font-size: 13.5px; font-weight: 500; line-height: 1.45; flex: 1; }
   .chk-label span { color: var(--navy); font-weight: 700; margin-right: 4px; }
-  .status-pills { display: flex; gap: 4px; }
+  .status-pills { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
   .pill {
-    width: 36px; height: 32px;
-    border-radius: 7px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
     border: 1.5px solid #D0D5DD;
     background: #fff;
-    font-weight: 700;
-    font-size: 14px;
-    color: #777;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: #64748B;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     cursor: pointer;
     touch-action: manipulation;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .pill.active-ok { background: #E6F4EA; border-color: #1E8E3E; color: #1E8E3E; }
   .pill.active-no { background: #FCE8E6; border-color: #D93025; color: #D93025; }
@@ -2556,7 +2657,7 @@
   <div id="selectPresetSigModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeSelectPresetSigModal()">
     <div class="pwd-modal-box" style="border-top-color: var(--navy); max-width: 370px;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <span id="selectPresetSigModalTitle">選擇預設簽名</span>
+        <span id="selectPresetSigModalTitle">預設簽名</span>
         <div style="display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">
           <button type="button" id="btnTogglePresetSigDeleteMode" class="btn btn-outline btn-sm" title="管理／刪除預設簽名" aria-label="管理／刪除預設簽名" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px; color:#DC2626; border-color:#FECACA; background:#FFF5F5;" onclick="togglePresetSigDeleteMode()">🗑️</button>
           <button type="button" class="btn btn-outline btn-sm" title="關閉" aria-label="關閉" style="width:28px; height:28px; padding:0; border-radius:50%; font-size:13px; font-weight:800;" onclick="closeSelectPresetSigModal()">✕</button>
@@ -2638,7 +2739,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.12</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.6.18</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -2659,11 +2760,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.12</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.6.18</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.5</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.11</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -2753,6 +2854,24 @@
       <div style="display:flex; gap:8px; margin-top:12px;">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeInvPaymentModal()">取消</button>
         <button type="button" class="btn btn-navy" style="flex:1;" onclick="saveInvPaymentStatusModal()">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 增值服務指派／核銷小視窗 -->
+  <div id="addonAssignModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeAddonAssignModal()">
+    <div class="pwd-modal-box" style="border-top-color: var(--navy); max-width: 375px;">
+      <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span>✨ 增值服務執行紀錄</span>
+        <span id="addonAssignRefPill" class="cust-ref-pill" style="margin:0; font-size:11px;">C001280</span>
+      </div>
+      <div class="pwd-modal-desc" id="addonAssignServiceDesc" style="margin-bottom:10px; font-weight:700; color:var(--navy);"></div>
+      <div style="font-size:11.5px; font-weight:700; color:#64748B; margin-bottom:6px;">選擇於哪一次房間巡查順道完成：</div>
+      <div id="addonAssignPatrolGrid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:10px;"></div>
+      <div style="display:flex; flex-direction:column; gap:7px; padding-top:8px; border-top:1px dashed #E2E8F0;">
+        <button type="button" id="btnAddonStandaloneDone" class="btn btn-gold" style="width:100%; padding:8px 10px; font-size:12.5px;" onclick="assignAddonExecutionStandalone()">🏠 獨立上門完成（非定期巡查）</button>
+        <button type="button" id="btnAddonResetPending" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="resetAddonExecutionToPending()">↺ 重設為「待安排」</button>
+        <button type="button" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px;" onclick="closeAddonAssignModal()">關閉</button>
       </div>
     </div>
   </div>
@@ -2943,7 +3062,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.12</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.6.18</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3006,7 +3125,7 @@
             <button type="button" class="cust-dropdown-item" style="align-items:flex-start; padding:8px 12px;" onclick="openAboutChangelogModal('version', event)">
               <span style="margin-top:1px;">🏷️</span>
               <span style="display:flex; flex-direction:column; gap:1.5px;">
-                <span>版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.6.12)</strong></span>
+                <span>版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.6.18)</strong></span>
                 <span style="font-size:10.5px; font-weight:500; color:#64748B;">檢視目前系統版本號及發行資訊</span>
               </span>
             </button>
@@ -3235,7 +3354,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: 26項檢查清單 + 備註及簽名 -->
+    <!-- TAB 2: 27項檢查清單 + 備註及簽名 -->
     <div class="tab-panel" id="tab1">
       <div class="card">
         <div class="card-title">
@@ -3243,6 +3362,17 @@
           <button type="button" class="btn btn-compact" style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; padding:4px 11px; height:27px; border-radius:999px; font-size:11px; font-weight:700; flex-shrink:0;" onclick="clearCurrentTabInputs('checklist')">全部清除</button>
         </div>
         <div id="checklistFormContainer"></div>
+      </div>
+
+      <div class="card" id="reportAddonExecutionCard" style="display:none; border-left:4px solid var(--gold);">
+        <div class="card-title">
+          <span>✨ 本次巡查順道執行之增值服務</span>
+          <span class="cat-done-badge done" id="reportAddonCardBadge" style="background:#FAF7F0; color:#8C6D23; border-color:#E5D4A8;">0 / 0 項</span>
+        </div>
+        <div style="font-size:11.5px; color:#64748B; margin-bottom:8px; line-height:1.4;">
+          勾選本次巡查順道處理的已購增值服務，主頁卡片將自動標示對應的「巡查期數」膠囊：
+        </div>
+        <div id="reportAddonChecklistContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
 
       <div class="card" id="notesCardBox">
@@ -3417,7 +3547,7 @@
             <textarea id="invAddress" rows="3" maxlength="300" placeholder="輸入屋苑/大廈名稱及詳細地址（滿一行會自動跳至第 2 行，與發票顯示完全一致）" style="resize:none; height:68px; min-height:68px; max-height:68px; line-height:19px; font-size:13px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;" oninput="handleInvAddressWysiwygInput(this)"></textarea>
             <div class="addr-live-preview-box">
               <div class="addr-live-preview-hdr">
-                <span>📄 發票列印地址即時效果預覽</span>
+                <span>📄 發票地址預覽</span>
                 <span id="invAddrLiveSizePill" class="addr-live-size-pill">標準字級 (8.5pt)</span>
               </div>
               <div class="addr-live-paper-sheet">
@@ -3432,7 +3562,7 @@
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
               <span style="font-size:11.5px; font-weight:800; color:#8C6D23; letter-spacing:0.4px; background:#FAF7F0; border:1px solid #E5D4A8; padding:2px 8px; border-radius:999px;">👤 職員資料</span>
             </div>
-            <label>Issuer 發件人*</label>
+            <label>Issuer 發件人</label>
             <div style="display:flex; gap:6px; align-items:center;">
               <select id="invIssuerTitle" style="width:74px; flex-shrink:0; padding:5px 4px; font-weight:600;" onchange="handleInvoiceFieldChange()">
                 <option value="">稱謂</option>
@@ -3586,21 +3716,29 @@
         <div style="margin-top:7px; border:1px solid #E5D4A8; border-radius:8px; overflow:hidden; font-size:11.5px;">
           <div style="padding:6px 10px 5px 10px; background:#FDFBF6;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5px; color:#6E551C; font-weight:600;">
-              <span>Package Fee | 套餐費用：</span>
-              <strong style="color:var(--navy); font-weight:800;" id="invPkgFeeSummaryText">2,488 HKD</strong>
+              <span style="display:inline-grid; grid-template-columns:105px 10px 84px 12px; align-items:baseline; white-space:nowrap;">
+                <span>Package Fee</span><span style="text-align:center;">|</span><span style="text-align:left;">套餐費用</span><span style="text-align:left;">：</span>
+              </span>
+              <strong style="color:var(--navy); font-weight:800; white-space:nowrap;" id="invPkgFeeSummaryText">2,488 HKD</strong>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5px; color:#6E551C; font-weight:600;">
-              <span>Add-on &amp; Advance | 增值服務及預繳：</span>
-              <strong style="color:var(--navy); font-weight:800;" id="invAddonAndAdvSummaryText">500 HKD</strong>
+              <span style="display:inline-grid; grid-template-columns:105px 10px 84px 12px; align-items:baseline; white-space:nowrap;">
+                <span>Add-on &amp; Advance</span><span style="text-align:center;">|</span><span style="text-align:left;">增值服務及預繳</span><span style="text-align:left;">：</span>
+              </span>
+              <strong style="color:var(--navy); font-weight:800; white-space:nowrap;" id="invAddonAndAdvSummaryText">500 HKD</strong>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; color:#6E551C; font-weight:600;">
-              <span>Other | 其他：</span>
-              <strong style="color:var(--navy); font-weight:800;" id="invOtherText">0 HKD</strong>
+              <span style="display:inline-grid; grid-template-columns:105px 10px 84px 12px; align-items:baseline; white-space:nowrap;">
+                <span>Other</span><span style="text-align:center;">|</span><span style="text-align:left;">其他</span><span style="text-align:left;">：</span>
+              </span>
+              <strong style="color:var(--navy); font-weight:800; white-space:nowrap;" id="invOtherText">0 HKD</strong>
             </div>
           </div>
-          <div style="padding:6px 10px; background:#FAF7F0; border-top:1px solid #D5C49A; display:flex; justify-content:space-between; align-items:center; font-size:13.5px; color:var(--navy);">
-            <span style="font-weight:800;">Total Amount | 應付總額：</span>
-            <strong style="font-size:15.5px;" id="invGrandTotalText">2,988 HKD</strong>
+          <div style="padding:6px 10px; background:#FAF7F0; border-top:1px solid #D5C49A; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--navy);">
+            <span style="display:inline-grid; grid-template-columns:105px 10px 84px 12px; align-items:baseline; font-weight:800; white-space:nowrap;">
+              <span>Total Amount</span><span style="text-align:center;">|</span><span style="text-align:left;">應付總額</span><span style="text-align:left;">：</span>
+            </span>
+            <strong style="font-size:15.5px; white-space:nowrap;" id="invGrandTotalText">2,988 HKD</strong>
           </div>
         </div>
 
@@ -3622,8 +3760,6 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
             <label style="font-size:12.5px; color:var(--navy);">1. Customer Signature 客戶簽署</label>
             <div style="display:flex; gap:5px;">
-              <input type="file" accept="image/*" id="invCustSigFile" style="display:none;" onchange="handleInvSigUpload('cust', event)">
-              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11px;" onclick="document.getElementById('invCustSigFile').click()">📷 上傳簽名圖</button>
               <button type="button" class="btn btn-outline btn-sm" title="重簽" aria-label="重簽" style="width:28px; height:25px; padding:0; font-size:14px; font-weight:800;" onclick="clearInvSignature('cust')">↺</button>
             </div>
           </div>
@@ -3671,7 +3807,7 @@
         </div>
         <div style="margin-top:8px;">
           <button type="button" class="btn btn-outline" style="width:100%; border:1.5px solid var(--navy); color:var(--navy); background:#F8FAFC; padding:10px 12px; font-size:13px; font-weight:800;" onclick="openClientSignLinkForCurrentInvoice()">
-            🔐 產生加密簽署連結（一鍵發送給客戶）
+            🔐 發送加密簽署連結
           </button>
         </div>
       </div>
@@ -3909,7 +4045,9 @@ function initFirebaseRealtimeSync() {
           inspTotal: data.inspTotal || "",
           extraInspections: parseInt(data.extraInspections || "0", 10) || 0,
           extraInspectionNotes: Array.isArray(data.extraInspectionNotes) ? data.extraInspectionNotes : [],
-          specialNotes: data.specialNotes || ""
+          specialNotes: data.specialNotes || "",
+          sourceInvoiceId: data.sourceInvoiceId || (localDb[ref] && localDb[ref].sourceInvoiceId) || "",
+          addonExecutions: Array.isArray(data.addonExecutions) ? data.addonExecutions : ((localDb[ref] && Array.isArray(localDb[ref].addonExecutions)) ? localDb[ref].addonExecutions : [])
         };
         changed = true;
       });
@@ -4386,9 +4524,10 @@ const CATEGORIES = [
     id: 7, title: "7 額外服務",
     icon: `<svg viewBox="0 0 48 48" fill="none" stroke="#1E3250" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9H13C11.3 9 10 10.3 10 12V37C10 38.7 11.3 40 13 40H26"/><rect x="18" y="6" width="12" height="5" rx="1.5"/><path d="M30 9H35C36.7 9 38 10.3 38 12V24"/><line x1="15" y1="19" x2="29" y2="19"/><line x1="15" y1="25" x2="24" y2="25"/><circle cx="34" cy="34" r="7"/><line x1="34" y1="31" x2="34" y2="37"/><line x1="31" y1="34" x2="37" y2="34"/></svg>`,
     items: [
-      { code: "7.1", name: "清洗冷氣機" },
-      { code: "7.2", name: "清洗洗衣機" },
-      { code: "7.3", name: "梳化/布藝/床四套/床褥清潔" }
+      { code: "7.1", name: "冷氣清潔" },
+      { code: "7.2", name: "洗衣機清潔" },
+      { code: "7.3", name: "床品四件套清潔 / 布藝清潔" },
+      { code: "7.4", name: "除蟲服務" }
     ]
   },
   {
@@ -5200,21 +5339,25 @@ function performAutoSave() {
         : [];
       db[ref] = {
         refNo: ref,
-        custTitle: draft.custTitle,
-        custName: draft.custName,
+        custTitle: (draft.custTitle || "").trim() || prevCustObj.custTitle || "",
+        custName: (draft.custName || "").trim() || prevCustObj.custName || "",
         custPhone: (draft.custPhone || "").trim() || prevCustObj.custPhone || "",
         custEmail: ((draft.custEmail || "").trim() || prevCustObj.custEmail || "").toLowerCase(),
-        roomNo: draft.roomNo,
-        address: draft.address,
-        program: draft.program,
-        period: draft.period,
-        periodStart: draft.periodStart,
-        periodEnd: draft.periodEnd,
+        roomNo: (draft.roomNo || "").trim() || prevCustObj.roomNo || "",
+        floorNo: formatSmartFloorNo((draft.floorNo || "").trim() || prevCustObj.floorNo || ""),
+        blockNo: formatSmartBlockNo((draft.blockNo || "").trim() || prevCustObj.blockNo || ""),
+        address: (draft.address || "").trim() || prevCustObj.address || "",
+        program: (draft.program || "").trim() || prevCustObj.program || "",
+        period: (draft.period || "").trim() || prevCustObj.period || "",
+        periodStart: (draft.periodStart || "").trim() || prevCustObj.periodStart || "",
+        periodEnd: (draft.periodEnd || "").trim() || prevCustObj.periodEnd || "",
         lastInspNo: maxCompletedNo,
         inspTotal: counts.safeTotal,
         extraInspections: counts.extraCount,
         extraInspectionNotes: preservedNotes,
-        specialNotes: (draft.specialNotes !== undefined) ? draft.specialNotes : (prevCustObj.specialNotes || "")
+        specialNotes: (draft.specialNotes !== undefined) ? draft.specialNotes : (prevCustObj.specialNotes || ""),
+        sourceInvoiceId: prevCustObj.sourceInvoiceId || "",
+        addonExecutions: Array.isArray(prevCustObj.addonExecutions) ? prevCustObj.addonExecutions : []
       };
       setCustomers(db);
       syncCustomerToCloud(db[ref]);
@@ -5909,6 +6052,68 @@ function renderHomeCustomerList() {
     }
   });
 
+  // 自動對齊發票資料至客戶巡查檔案（補全方案、服務期、完整地址及修正誤計的額外次數）
+  let dbHealed = false;
+  Object.keys(db).forEach(refKey => {
+    const c = db[refKey];
+    if (!c) return;
+    const linkedInv = (c.sourceInvoiceId && invById[c.sourceInvoiceId]) ? invById[c.sourceInvoiceId] : invByRef[String(c.refNo || refKey).trim()];
+    if (!linkedInv) return;
+    let changed = false;
+    const pkg = resolvePackageFromInvoiceData(linkedInv);
+    if ((!c.program || !PROGRAM_TOTAL_MAP[c.program]) && pkg && pkg.programName) {
+      c.program = pkg.programName;
+      changed = true;
+    }
+    if (c.program && PROGRAM_TOTAL_MAP[c.program]) {
+      const baseMin = PROGRAM_TOTAL_MAP[c.program];
+      const years = Math.max(0.25, Number(linkedInv.pkgQty || linkedInv.pkgYears) || 1);
+      const invCalcTotal = Math.max(baseMin, Math.round(baseMin * years));
+      const curTot = Math.max(invCalcTotal, parseInt(c.inspTotal || "0", 10) || 0);
+      const trueExtra = Math.max(0, curTot - baseMin);
+      if (Number(c.inspTotal) !== curTot || Number(c.extraInspections) !== trueExtra) {
+        c.inspTotal = curTot;
+        c.extraInspections = trueExtra;
+        if (Array.isArray(c.extraInspectionNotes) && c.extraInspectionNotes.length > trueExtra) {
+          c.extraInspectionNotes = c.extraInspectionNotes.slice(0, trueExtra);
+        }
+        changed = true;
+      }
+    }
+    const dStart = parseFlexibleEnglishOrIsoDate(linkedInv.periodStart);
+    const dEnd = parseFlexibleEnglishOrIsoDate(linkedInv.periodEnd);
+    const pStartIso = dStart ? formatIsoLocal(dStart) : "";
+    const pEndIso = dEnd ? formatIsoLocal(dEnd) : "";
+    if (!c.periodStart && pStartIso) { c.periodStart = pStartIso; changed = true; }
+    if (!c.periodEnd && pEndIso) { c.periodEnd = pEndIso; changed = true; }
+    if (!c.period && c.periodStart && c.periodEnd) {
+      c.period = `${fmtDMY(c.periodStart)} 至 ${fmtDMY(c.periodEnd)}`;
+      changed = true;
+    }
+    if (!c.roomNo && linkedInv.roomNo) { c.roomNo = linkedInv.roomNo; changed = true; }
+    if (!c.floorNo && linkedInv.floorNo) { c.floorNo = formatSmartFloorNo(linkedInv.floorNo); changed = true; }
+    if (!c.blockNo && linkedInv.blockNo) { c.blockNo = formatSmartBlockNo(linkedInv.blockNo); changed = true; }
+    if (!c.address && linkedInv.address) { c.address = linkedInv.address; changed = true; }
+    if (!c.custTitle && linkedInv.custTitle) { c.custTitle = linkedInv.custTitle; changed = true; }
+    if (!c.custName && linkedInv.custName) { c.custName = linkedInv.custName; changed = true; }
+    if (!c.custPhone && linkedInv.custPhone) { c.custPhone = formatSmartContactPhone(linkedInv.custPhone); changed = true; }
+    if (!c.custEmail && linkedInv.custEmail) { c.custEmail = linkedInv.custEmail.toLowerCase(); changed = true; }
+    if (!c.sourceInvoiceId && linkedInv.invId) { c.sourceInvoiceId = linkedInv.invId; changed = true; }
+    const reconciledAddons = normalizeCustomerAddonExecutions(c, linkedInv);
+    if (!areAddonExecutionsEqual(c.addonExecutions, reconciledAddons)) {
+      c.addonExecutions = reconciledAddons;
+      changed = true;
+    }
+    if (changed) {
+      db[refKey] = c;
+      dbHealed = true;
+      if (typeof syncCustomerToCloud === "function") syncCustomerToCloud(c);
+    }
+  });
+  if (dbHealed) {
+    setCustomers(db);
+  }
+
   const histForSort = getReportsHistory();
   const allCustomers = Object.values(db).sort((a, b) => {
     const refCmp = (a.refNo || "").localeCompare(b.refNo || "", undefined, { numeric: true });
@@ -6008,9 +6213,13 @@ function renderHomeCustomerList() {
       const pName = splitCustTitleAndName(c.custTitle || (linkedInv && linkedInv.custTitle) || "", c.custName || (linkedInv && linkedInv.custName) || "");
       const fullCustDisplayName = getFormattedCustomerName(pName.title, pName.name) || "（未填寫客戶姓名）";
 
-      // 詳細地址（單位 + 樓層 + 地址）
-      const unitFloorBlk = formatUnitFloorBlockDisplay(c.roomNo, c.floorNo || (linkedInv && linkedInv.floorNo) || "", c.blockNo || (linkedInv && linkedInv.blockNo) || "");
-      const unitAndAddrText = [unitFloorBlk ? `${unitFloorBlk},` : "", String(c.address || "").replace(/\n/g, " ")].filter(Boolean).join(" ") || "未填寫地址";
+      // 詳細地址（單位 + 樓層 + 座數 + 地址，缺漏時自動由關聯發票補齊）
+      const mergedRoomNo = c.roomNo || (linkedInv && linkedInv.roomNo) || "";
+      const mergedFloorNo = c.floorNo || (linkedInv && linkedInv.floorNo) || "";
+      const mergedBlockNo = c.blockNo || (linkedInv && linkedInv.blockNo) || "";
+      const mergedAddress = String(c.address || (linkedInv && linkedInv.address) || "").replace(/\n/g, " ").trim();
+      const unitFloorBlk = formatUnitFloorBlockDisplay(mergedRoomNo, mergedFloorNo, mergedBlockNo);
+      const unitAndAddrText = [unitFloorBlk ? `${unitFloorBlk},` : "", mergedAddress].filter(Boolean).join(" ") || "未填寫地址";
 
       // 簽單日子（優先取發票簽署日期或發票日期，其次取首期檢查或開始日期）
       const rawSignDate = (linkedInv && (linkedInv.custSignDate || linkedInv.invDate))
@@ -6103,6 +6312,40 @@ function renderHomeCustomerList() {
               <div class="period-slots-grid" style="grid-template-columns: repeat(8, minmax(0, 1fr));">${slotsHtml}</div>
               ${extraRemarkHtml}
             </div>
+            ${(() => {
+              const addons = Array.isArray(c.addonExecutions) ? c.addonExecutions : [];
+              if (addons.length === 0) return "";
+              const doneAddons = addons.filter(a => a.status === "done").length;
+              const rowsHtml = addons.map(a => {
+                const isDone = a.status === "done";
+                const qtyTag = a.totalQty > 1 ? ` (${a.unitIndex}/${a.totalQty})` : "";
+                const shortDt = isDone && a.completedDate ? formatShortDayMonth(a.completedDate) : "";
+                const pillHtml = isDone
+                  ? (a.mode === "patrol" && a.inspNo
+                      ? `<span class="addon-patrol-pill done-patrol" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openAddonAssignModal(event, this.dataset.ref, this.dataset.slot)">巡查 ${a.inspNo}</span>`
+                      : `<span class="addon-patrol-pill done-standalone" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openAddonAssignModal(event, this.dataset.ref, this.dataset.slot)">獨立完成</span>`)
+                  : `<span class="addon-patrol-pill pending" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(a.slotId)}" onclick="openAddonAssignModal(event, this.dataset.ref, this.dataset.slot)">待安排</span>`;
+                return `
+                  <div class="addon-track-row ${isDone ? "done" : ""}">
+                    <span class="addon-track-name">
+                      <span style="color:${isDone ? "#16A34A" : "#94A3B8"}; font-weight:800; flex-shrink:0;">${isDone ? "✓" : "○"}</span>
+                      <span class="addon-track-name-txt">${escapeHtmlSafe(a.zh)}${escapeHtmlSafe(qtyTag)}</span>
+                    </span>
+                    <span class="addon-track-right">
+                      ${shortDt ? `<span class="addon-track-date">${escapeHtmlSafe(shortDt)}</span>` : ""}
+                      ${pillHtml}
+                    </span>
+                  </div>`;
+              }).join("");
+              return `
+                <div class="addon-track-wrap">
+                  <div class="addon-track-header">
+                    <span>✨ 增值服務紀錄</span>
+                    <span style="font-size:11px; font-weight:800; color:${doneAddons === addons.length ? "#1E8E3E" : "#8C6D23"};">已完成 ${doneAddons} / ${addons.length} 項</span>
+                  </div>
+                  <div class="addon-track-list">${rowsHtml}</div>
+                </div>`;
+            })()}
             <div class="cust-card-bottom-action">
               ${actionBtnHtml}
             </div>
@@ -6118,7 +6361,7 @@ function isEntireReportReadyForExport() {
   if (typeof getMissingCustomerFields === "function" && getMissingCustomerFields().length > 0) {
     return false;
   }
-  // 2. 檢查清單 26 項全部已剔選 + 備註已儲存 + 注意事項已按一次儲存 + 檢查人員簽名已填寫
+  // 2. 檢查清單 27 項全部已剔選 + 備註已儲存 + 注意事項已按一次儲存 + 檢查人員簽名已填寫
   const allChecksDone = CATEGORIES.every(cat =>
     cat.items.every(it => !!(checkState[it.code] && checkState[it.code].status))
   );
@@ -7864,7 +8107,9 @@ function saveCustomerProfile(silentToast = false) {
     inspTotal: counts.safeTotal,
     extraInspections: counts.extraCount,
     extraInspectionNotes: existingExtraNotes,
-    specialNotes: document.getElementById("specialNotes")?.value || prevCust.specialNotes || ""
+    specialNotes: document.getElementById("specialNotes")?.value || prevCust.specialNotes || "",
+    sourceInvoiceId: prevCust.sourceInvoiceId || "",
+    addonExecutions: Array.isArray(prevCust.addonExecutions) ? prevCust.addonExecutions : []
   };
   setCustomers(db);
   syncCustomerToCloud(db[ref]);
@@ -8037,8 +8282,47 @@ function refreshCustomerDropdown(selectedRef = "") {
 
 function loadCustomer(ref, overrideInspNo = null) {
   if (!ref) return;
-  const c = getCustomers()[ref];
+  const custDb = getCustomers();
+  const c = custDb[ref];
   if (!c) return;
+  const invDb = getInvoicesDb();
+  const linkedInv = (c.sourceInvoiceId && invDb[c.sourceInvoiceId])
+    ? invDb[c.sourceInvoiceId]
+    : Object.values(invDb).find(inv => inv && String(inv.refNo || "").trim() === String(ref).trim());
+  if (linkedInv) {
+    let patched = false;
+    const pkg = resolvePackageFromInvoiceData(linkedInv);
+    if ((!c.program || !PROGRAM_TOTAL_MAP[c.program]) && pkg && pkg.programName) {
+      c.program = pkg.programName;
+      patched = true;
+    }
+    if (c.program && PROGRAM_TOTAL_MAP[c.program]) {
+      const baseMin = PROGRAM_TOTAL_MAP[c.program];
+      const years = Math.max(0.25, Number(linkedInv.pkgQty || linkedInv.pkgYears) || 1);
+      const invCalcTotal = Math.max(baseMin, Math.round(baseMin * years));
+      const curTot = Math.max(invCalcTotal, parseInt(c.inspTotal || "0", 10) || 0);
+      const trueExtra = Math.max(0, curTot - baseMin);
+      if (Number(c.inspTotal) !== curTot || Number(c.extraInspections) !== trueExtra) {
+        c.inspTotal = curTot;
+        c.extraInspections = trueExtra;
+        patched = true;
+      }
+    }
+    const dStart = parseFlexibleEnglishOrIsoDate(linkedInv.periodStart);
+    const dEnd = parseFlexibleEnglishOrIsoDate(linkedInv.periodEnd);
+    if (!c.periodStart && dStart) { c.periodStart = formatIsoLocal(dStart); patched = true; }
+    if (!c.periodEnd && dEnd) { c.periodEnd = formatIsoLocal(dEnd); patched = true; }
+    if (!c.period && c.periodStart && c.periodEnd) { c.period = `${fmtDMY(c.periodStart)} 至 ${fmtDMY(c.periodEnd)}`; patched = true; }
+    if (!c.roomNo && linkedInv.roomNo) { c.roomNo = linkedInv.roomNo; patched = true; }
+    if (!c.floorNo && linkedInv.floorNo) { c.floorNo = formatSmartFloorNo(linkedInv.floorNo); patched = true; }
+    if (!c.blockNo && linkedInv.blockNo) { c.blockNo = formatSmartBlockNo(linkedInv.blockNo); patched = true; }
+    if (!c.address && linkedInv.address) { c.address = linkedInv.address; patched = true; }
+    if (patched) {
+      custDb[ref] = c;
+      setCustomers(custDb);
+      syncCustomerToCloud(c);
+    }
+  }
   _activeCustomerKey = c.refNo;
   document.getElementById("refNo").value = c.refNo;
   const parsedCustName = splitCustTitleAndName(c.custTitle, c.custName);
@@ -8094,6 +8378,10 @@ function loadCustomer(ref, overrideInspNo = null) {
   specialNotesSaved = false;
   updateNotesAndSpecialStatusUI();
 
+  if (typeof renderReportAddonExecutionCard === "function") {
+    renderReportAddonExecutionCard(c.refNo);
+    applyAddonExecutionAutoRemarks(c.refNo, nextNo);
+  }
   updateLastEditedBannerUI();
   updateCustomerFieldHighlights();
   showToast(`已開啟 ${c.refNo}（第 ${nextNo} 次報告）`);
@@ -8101,6 +8389,8 @@ function loadCustomer(ref, overrideInspNo = null) {
 
 function newCustomer(silent = false) {
   _activeCustomerKey = "";
+  const addonCardEl = document.getElementById("reportAddonExecutionCard");
+  if (addonCardEl) addonCardEl.style.display = "none";
   ["refNo", "custTitle", "custName", "custPhone", "custEmail", "roomNo", "floorNo", "blockNo", "address", "program", "period", "periodStart", "periodEnd", "periodStartDisplay", "periodEndDisplay", "generalNotes", "specialNotes"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = "";
@@ -8579,7 +8869,10 @@ function confirmSavePresetSignature() {
   closeSavePresetSigModal();
 
   const stEl = document.getElementById(_presetSigTargetContext === "invoice" ? "invPresetSigStatus" : "presetSigStatus");
-  if (stEl) stEl.textContent = `✓ 已儲存預設簽名「${sigName}」（共 ${list.length} 個預設簽名可供選用）`;
+  if (stEl) {
+    stEl.style.display = "block";
+    stEl.textContent = `✓ 已套用預設簽名「${sigName}」`;
+  }
   showToast(`✓ 已儲存預設簽名「${sigName}」！`);
 }
 
@@ -8665,7 +8958,7 @@ function renderSelectPresetSigList() {
       delConfirmBtn.style.opacity = cnt > 0 ? "1" : "0.45";
     }
   } else {
-    if (titleEl) titleEl.textContent = "選擇預設簽名";
+    if (titleEl) titleEl.textContent = "預設簽名";
     if (descEl) descEl.textContent = _presetSigTargetContext === "invoice"
       ? "請選擇要套用至此發票的受托人簽名："
       : "請選擇要套用至此報告的檢查人員簽名：";
@@ -8747,7 +9040,7 @@ function selectAndApplyPresetSig(sigId) {
     const stEl = document.getElementById("invPresetSigStatus");
     if (stEl) {
       stEl.style.display = "block";
-      stEl.textContent = `✓ 已套用預設簽名「${chosen.name}」（可自動轉移至巡查報告使用）`;
+      stEl.textContent = `✓ 已套用預設簽名「${chosen.name}」`;
     }
     showToast(`✓ 已套用預設簽名「${chosen.name}」！`);
     return;
@@ -8758,7 +9051,7 @@ function selectAndApplyPresetSig(sigId) {
   const stEl = document.getElementById("presetSigStatus");
   if (stEl) {
     stEl.style.display = "block";
-    stEl.textContent = `✓ 已套用預設簽名「${chosen.name}」（可自動轉移至其他巡查報告）`;
+    stEl.textContent = `✓ 已套用預設簽名「${chosen.name}」`;
   }
   showToast(`✓ 已套用預設簽名「${chosen.name}」！`);
 }
@@ -9026,7 +9319,7 @@ function renderReportPages() {
 function getIncompleteWarnings() {
   const warnings = [];
 
-  // 1. 檢查第 1 頁 8 大類檢查清單（26 項）是否全部亮綠燈
+  // 1. 檢查第 1 頁 8 大類檢查清單（27 項）是否全部亮綠燈
   const incompleteCats = [];
   let totalMissingChecks = 0;
   CATEGORIES.forEach(cat => {
@@ -12438,7 +12731,7 @@ function updateRptAddressLivePreviewBox() {
       ind.textContent = `第 ${res.lineCount} / 2 行（字數較長，已微調至 ${res.fontSizePt}pt）`;
       ind.style.color = "#D97706";
     } else {
-      ind.textContent = `第 ${res.lineCount} / 2 行（標準字級完整顯示）`;
+      ind.textContent = `第 ${res.lineCount} / 2 行`;
       ind.style.color = res.lineCount === 2 ? "var(--navy)" : "#64748B";
     }
   }
@@ -12496,7 +12789,7 @@ function updateInvAddressLivePreviewBox() {
       ind.textContent = `第 ${res.lineCount} / 2 行（字數較長，已微調至 ${res.fontSizePt}pt）`;
       ind.style.color = "#D97706";
     } else {
-      ind.textContent = `第 ${res.lineCount} / 2 行（標準字級完整顯示）`;
+      ind.textContent = `第 ${res.lineCount} / 2 行`;
       ind.style.color = res.lineCount === 2 ? "var(--navy)" : "#64748B";
     }
   }
@@ -12796,6 +13089,425 @@ function isInvoiceFullySigned(invData) {
   return !!invData.authSigDataUrl;
 }
 
+function normalizeCustomerAddonExecutions(custObj, linkedInv) {
+  const existingArr = Array.isArray(custObj && custObj.addonExecutions) ? custObj.addonExecutions : [];
+  const existingMap = {};
+  existingArr.forEach(ex => {
+    if (ex && ex.slotId) existingMap[ex.slotId] = ex;
+  });
+
+  const sourceItems = [];
+  if (linkedInv && Array.isArray(linkedInv.addonItems) && linkedInv.addonItems.length > 0) {
+    linkedInv.addonItems.forEach(it => {
+      const q = Math.max(0, Number(it && it.qty) || 0);
+      if (q > 0 && it.key) {
+        sourceItems.push({
+          key: String(it.key),
+          en: String(it.en || ""),
+          zh: String(it.zh || it.en || ""),
+          qty: q
+        });
+      }
+    });
+  } else if (existingArr.length > 0) {
+    // 若無發票明細但客戶檔已有增值紀錄，保留原有紀錄
+    const grouped = {};
+    existingArr.forEach(ex => {
+      if (!ex || !ex.key) return;
+      if (!grouped[ex.key]) {
+        grouped[ex.key] = { key: ex.key, en: ex.en || "", zh: ex.zh || ex.en || "", qty: 0 };
+      }
+      grouped[ex.key].qty += 1;
+    });
+    Object.values(grouped).forEach(g => sourceItems.push(g));
+  }
+
+  if (sourceItems.length === 0) return [];
+
+  const result = [];
+  sourceItems.forEach(item => {
+    for (let u = 1; u <= item.qty; u++) {
+      const slotId = `${item.key}__${u}`;
+      const prev = existingMap[slotId];
+      result.push({
+        slotId: slotId,
+        key: item.key,
+        en: item.en,
+        zh: item.zh,
+        unitIndex: u,
+        totalQty: item.qty,
+        status: (prev && prev.status === "done") ? "done" : "pending",
+        mode: (prev && prev.status === "done") ? (prev.mode || (prev.inspNo ? "patrol" : "standalone")) : "",
+        inspNo: (prev && prev.status === "done" && prev.inspNo) ? Number(prev.inspNo) : null,
+        completedDate: (prev && prev.status === "done") ? (prev.completedDate || "") : ""
+      });
+    }
+  });
+  return result;
+}
+
+function areAddonExecutionsEqual(a, b) {
+  const arrA = Array.isArray(a) ? a : [];
+  const arrB = Array.isArray(b) ? b : [];
+  if (arrA.length !== arrB.length) return false;
+  for (let i = 0; i < arrA.length; i++) {
+    const x = arrA[i] || {};
+    const y = arrB[i] || {};
+    if (x.slotId !== y.slotId || x.status !== y.status || x.mode !== y.mode || Number(x.inspNo || 0) !== Number(y.inspNo || 0) || x.completedDate !== y.completedDate) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function formatShortDayMonth(dateStr) {
+  const s = String(dateStr || "").trim();
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const parts = s.split("-");
+    return `${parts[2]}/${parts[1]}`;
+  }
+  const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return `${dmy[1].padStart(2, "0")}/${dmy[2].padStart(2, "0")}`;
+  }
+  return s;
+}
+
+let _addonAssignState = { refNo: "", slotId: "" };
+
+function openAddonAssignModal(e, refNo, slotId) {
+  if (e) e.stopPropagation();
+  const db = getCustomers();
+  const c = db[refNo];
+  if (!c) return;
+  const list = Array.isArray(c.addonExecutions) ? c.addonExecutions : [];
+  const item = list.find(x => x.slotId === slotId);
+  if (!item) return;
+
+  _addonAssignState = { refNo: refNo, slotId: slotId };
+  const refPill = document.getElementById("addonAssignRefPill");
+  if (refPill) refPill.textContent = refNo;
+
+  const qtySuffix = item.totalQty > 1 ? ` (${item.unitIndex}/${item.totalQty})` : "";
+  const descEl = document.getElementById("addonAssignServiceDesc");
+  if (descEl) {
+    const curStateText = item.status === "done"
+      ? (item.mode === "patrol" && item.inspNo ? `目前狀態：已於「巡查 ${item.inspNo}」完成` : "目前狀態：已獨立完成")
+      : "目前狀態：待安排";
+    descEl.innerHTML = `${escapeHtmlSafe(item.zh)}${escapeHtmlSafe(qtySuffix)}<div style="font-size:11.5px; font-weight:600; color:#64748B; margin-top:2px;">${curStateText}</div>`;
+  }
+
+  const slotStatus = getCustomerNextEmptySlot(refNo);
+  const total = slotStatus.total || 8;
+  const hist = getReportsHistory()[refNo] || {};
+  const gridEl = document.getElementById("addonAssignPatrolGrid");
+  if (gridEl) {
+    let btns = "";
+    for (let i = 1; i <= total; i++) {
+      const isSelected = (item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === i);
+      const hasReport = !!hist[String(i)];
+      const bgStyle = isSelected
+        ? "background:var(--navy); color:#fff; border:1.5px solid var(--navy);"
+        : (hasReport ? "background:#EEF2F6; color:var(--navy); border:1.2px solid #CBD5E1;" : "background:#fff; color:#475569; border:1.2px dashed #CBD5E1;");
+      btns += `<button type="button" class="btn btn-sm" style="padding:7px 4px; font-size:11.5px; border-radius:7px; ${bgStyle}" onclick="assignAddonExecutionToPatrol(${i})">巡查 ${i}${hasReport ? "✓" : ""}</button>`;
+    }
+    gridEl.innerHTML = btns;
+  }
+
+  const resetBtn = document.getElementById("btnAddonResetPending");
+  if (resetBtn) {
+    resetBtn.style.display = item.status === "done" ? "block" : "none";
+  }
+
+  document.getElementById("addonAssignModal")?.classList.add("active");
+}
+
+function closeAddonAssignModal() {
+  document.getElementById("addonAssignModal")?.classList.remove("active");
+}
+
+function updateCustomerAddonExecutionSlot(refNo, slotId, updaterFn, toastText) {
+  const db = getCustomers();
+  const c = db[refNo];
+  if (!c || !Array.isArray(c.addonExecutions)) return;
+  const idx = c.addonExecutions.findIndex(x => x.slotId === slotId);
+  if (idx === -1) return;
+  updaterFn(c.addonExecutions[idx], c);
+  db[refNo] = c;
+  setCustomers(db);
+  syncCustomerToCloud(c);
+  renderHomeCustomerList();
+  const curOpenRef = (document.getElementById("refNo")?.value || "").trim();
+  if (curOpenRef === refNo) {
+    renderReportAddonExecutionCard(refNo);
+    renderCustomerProfileReadonlyCard();
+    const openInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
+    applyAddonExecutionAutoRemarks(refNo, openInspNo);
+  }
+  if (toastText) showToast(toastText);
+}
+
+function assignAddonExecutionToPatrol(inspNo) {
+  const { refNo, slotId } = _addonAssignState;
+  if (!refNo || !slotId) return;
+  const hist = getReportsHistory()[refNo] || {};
+  const rec = hist[String(inspNo)];
+  const dateStr = (rec && rec.inspDate) ? rec.inspDate : formatIsoLocal(new Date());
+  updateCustomerAddonExecutionSlot(
+    refNo,
+    slotId,
+    (slot) => {
+      slot.status = "done";
+      slot.mode = "patrol";
+      slot.inspNo = Number(inspNo);
+      slot.completedDate = dateStr;
+    },
+    `✓ 已標記為「巡查 ${inspNo}」完成`
+  );
+  closeAddonAssignModal();
+}
+
+function assignAddonExecutionStandalone() {
+  const { refNo, slotId } = _addonAssignState;
+  if (!refNo || !slotId) return;
+  const todayIso = formatIsoLocal(new Date());
+  updateCustomerAddonExecutionSlot(
+    refNo,
+    slotId,
+    (slot) => {
+      slot.status = "done";
+      slot.mode = "standalone";
+      slot.inspNo = null;
+      slot.completedDate = todayIso;
+    },
+    "✓ 已標記為「獨立完成」"
+  );
+  closeAddonAssignModal();
+}
+
+function resetAddonExecutionToPending() {
+  const { refNo, slotId } = _addonAssignState;
+  if (!refNo || !slotId) return;
+  updateCustomerAddonExecutionSlot(
+    refNo,
+    slotId,
+    (slot) => {
+      slot.status = "pending";
+      slot.mode = "";
+      slot.inspNo = null;
+      slot.completedDate = "";
+    },
+    "↺ 已重設為「待安排」"
+  );
+  closeAddonAssignModal();
+}
+
+function renderReportAddonExecutionCard(ref) {
+  const card = document.getElementById("reportAddonExecutionCard");
+  const listEl = document.getElementById("reportAddonChecklistContainer");
+  const badgeEl = document.getElementById("reportAddonCardBadge");
+  if (!card || !listEl) return;
+
+  const cleanRef = String(ref || "").trim();
+  const c = cleanRef ? getCustomers()[cleanRef] : null;
+  const addons = (c && Array.isArray(c.addonExecutions)) ? c.addonExecutions : [];
+  if (addons.length === 0) {
+    card.style.display = "none";
+    listEl.innerHTML = "";
+    return;
+  }
+
+  card.style.display = "block";
+  const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
+  const doneCount = addons.filter(a => a.status === "done").length;
+  if (badgeEl) {
+    badgeEl.textContent = `已完成 ${doneCount} / ${addons.length} 項`;
+    badgeEl.className = "cat-done-badge " + (doneCount === addons.length ? "done" : "pending");
+  }
+
+  listEl.innerHTML = addons.map(item => {
+    const qtySuffix = item.totalQty > 1 ? ` (${item.unitIndex}/${item.totalQty})` : "";
+    const isThisPatrol = item.status === "done" && item.mode === "patrol" && Number(item.inspNo) === curInspNo;
+    const isOtherDone = item.status === "done" && !isThisPatrol;
+    const pillHtml = isThisPatrol
+      ? `<span class="addon-patrol-pill done-patrol">巡查 ${curInspNo}</span>`
+      : (isOtherDone
+          ? (item.mode === "patrol" && item.inspNo
+              ? `<span class="addon-patrol-pill done-patrol" style="opacity:0.8;">巡查 ${item.inspNo}</span>`
+              : `<span class="addon-patrol-pill done-standalone">獨立完成</span>`)
+          : `<span class="addon-patrol-pill pending">待安排</span>`);
+
+    const rowBg = isThisPatrol
+      ? "background:#EEF2F6; border-color:var(--navy);"
+      : (isOtherDone ? "background:#F8FAFC; border-color:#E2E8F0; opacity:0.82;" : "background:#FAF8F3; border-color:#E5D4A8;");
+
+    return `
+      <div onclick="toggleReportAddonExecution('${escapeHtmlSafe(cleanRef)}', '${escapeHtmlSafe(item.slotId)}')" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; border:1.2px solid; cursor:pointer; ${rowBg}">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+          <input type="checkbox" class="wf-check" style="width:19px; height:19px; margin:0; pointer-events:none; flex-shrink:0;" ${item.status === "done" ? "checked" : ""}>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:13px; font-weight:700; color:var(--navy); line-height:1.25;">${escapeHtmlSafe(item.zh)}${escapeHtmlSafe(qtySuffix)}</div>
+            <div style="font-size:11px; color:#64748B;">${escapeHtmlSafe(item.en)}</div>
+          </div>
+        </div>
+        ${pillHtml}
+      </div>`;
+  }).join("");
+}
+
+const ADDON_CHECKLIST_CODE_MAP = {
+  ac_cleaning: "7.1",
+  washer_cleaning: "7.2",
+  bed_linen: "7.3",
+  upholstery: "7.3",
+  pest_control: "7.4"
+};
+
+const ADDON_SINGLE_REMARK_MAP = {
+  ac_cleaning: "增值服務：冷氣清潔（已於本期完成）",
+  washer_cleaning: "增值服務：洗衣機清潔（已於本期完成）",
+  bed_linen: "增值服務：床品四件套清潔（已於本期完成）",
+  upholstery: "增值服務：布藝清潔（已於本期完成）",
+  pest_control: "增值服務：除蟲服務（已於本期完成）"
+};
+
+const ADDON_ROOM_CLEANING_NOTE_LINE = "本期已安排並完成增值服務：房間清潔";
+
+function stripAutoAddonTagFromRemark(rem) {
+  let s = String(rem || "");
+  s = s.replace(/增值服務：[^；\n]*（[^）\n]*完成）/g, "");
+  s = s.replace(/^[；;\s]+|[；;\s]+$/g, "");
+  s = s.replace(/[；;]{2,}/g, "；");
+  return s.trim();
+}
+
+function applyAddonExecutionAutoRemarks(ref, inspNo, changedKey = "", becameDone = null) {
+  const cleanRef = String(ref || "").trim();
+  const targetNo = parseInt(inspNo || "1", 10) || 1;
+  if (!cleanRef) return;
+  const c = getCustomers()[cleanRef];
+  const addons = (c && Array.isArray(c.addonExecutions)) ? c.addonExecutions : [];
+  const activeHere = addons.filter(a => a && a.status === "done" && a.mode === "patrol" && Number(a.inspNo) === targetNo);
+  const activeKeys = new Set(activeHere.map(a => a.key));
+
+  // 1. 處理 7.1 ~ 7.4 對應項目與 Remark
+  const codeGroups = {
+    "7.1": ["ac_cleaning"],
+    "7.2": ["washer_cleaning"],
+    "7.3": ["bed_linen", "upholstery"],
+    "7.4": ["pest_control"]
+  };
+
+  Object.entries(codeGroups).forEach(([code, keys]) => {
+    if (!checkState[code]) checkState[code] = { status: "", remark: "" };
+    const matchedKeys = keys.filter(k => activeKeys.has(k));
+    const userCustomRemark = stripAutoAddonTagFromRemark(checkState[code].remark || "");
+
+    let autoTag = "";
+    if (code === "7.3" && matchedKeys.includes("bed_linen") && matchedKeys.includes("upholstery")) {
+      autoTag = "增值服務：床品四件套及布藝清潔（本期完成）";
+    } else if (matchedKeys.length > 0) {
+      autoTag = ADDON_SINGLE_REMARK_MAP[matchedKeys[0]] || "";
+    }
+
+    const combinedRaw = [autoTag, userCustomRemark].filter(Boolean).join("；");
+    const clamped = clampToMaxUnits(combinedRaw, REMARK_MAX_UNITS).text;
+    checkState[code].remark = clamped;
+
+    const remEl = document.getElementById(`rem-${code}`);
+    if (remEl && remEl.value !== clamped) {
+      remEl.value = clamped;
+    }
+    if (typeof updateRemarkCounterUI === "function") {
+      updateRemarkCounterUI(code, clamped);
+    }
+
+    if (matchedKeys.length > 0) {
+      if (!checkState[code].status) {
+        checkState[code].status = "ok";
+      }
+    } else if (changedKey && keys.includes(changedKey) && becameDone === false && !userCustomRemark) {
+      if (checkState[code].status === "ok") {
+        checkState[code].status = "";
+      }
+    }
+
+    if (typeof updatePillUI === "function") {
+      updatePillUI(code);
+    }
+  });
+
+  // 2. 處理第 6 項「房間清潔」→ 自動寫入第 1 頁左下角「備註：」欄
+  const notesEl = document.getElementById("generalNotes");
+  if (notesEl) {
+    const hasRoomCleaning = activeKeys.has("room_cleaning");
+    const lines = String(notesEl.value || "")
+      .split(/\r?\n/)
+      .map(l => l.trim())
+      .filter(l => l && l !== ADDON_ROOM_CLEANING_NOTE_LINE);
+    if (hasRoomCleaning) {
+      lines.unshift(ADDON_ROOM_CLEANING_NOTE_LINE);
+    }
+    const nextNotes = lines.join("\n");
+    if (notesEl.value !== nextNotes) {
+      notesEl.value = nextNotes;
+      if (typeof handleNotesInput === "function") {
+        handleNotesInput(notesEl);
+      }
+    }
+  }
+}
+
+function toggleReportAddonExecution(ref, slotId) {
+  if (guardLockedEditAction()) return;
+  const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
+  const curDate = (document.getElementById("inspDate")?.value || "").trim() || formatIsoLocal(new Date());
+  let toggledKey = "";
+  let becameDone = false;
+  updateCustomerAddonExecutionSlot(
+    ref,
+    slotId,
+    (slot) => {
+      toggledKey = slot.key || "";
+      if (slot.status === "done" && slot.mode === "patrol" && Number(slot.inspNo) === curInspNo) {
+        slot.status = "pending";
+        slot.mode = "";
+        slot.inspNo = null;
+        slot.completedDate = "";
+        becameDone = false;
+      } else {
+        slot.status = "done";
+        slot.mode = "patrol";
+        slot.inspNo = curInspNo;
+        slot.completedDate = curDate;
+        becameDone = true;
+      }
+    },
+    ""
+  );
+  applyAddonExecutionAutoRemarks(ref, curInspNo, toggledKey, becameDone);
+  scheduleAutoSave(true);
+  const c = getCustomers()[ref];
+  const updated = c && Array.isArray(c.addonExecutions) ? c.addonExecutions.find(x => x.slotId === slotId) : null;
+  if (updated) {
+    showToast(updated.status === "done"
+      ? `✓ 已標記「${updated.zh}」於 巡查 ${curInspNo} 完成並寫入備註`
+      : `↺ 已取消「${updated.zh}」完成標記`);
+  }
+}
+
+function resolvePackageFromInvoiceData(invData) {
+  if (!invData) return null;
+  const rawKey = String(invData.pkgKey || "").trim().toLowerCase();
+  if (rawKey && INVOICE_PACKAGES[rawKey]) return INVOICE_PACKAGES[rawKey];
+  const combined = `${rawKey} ${String(invData.program || "")}`.toLowerCase();
+  if (combined.includes("premium") || combined.includes("尊貴")) return INVOICE_PACKAGES.premium;
+  if (combined.includes("plus") || combined.includes("全面")) return INVOICE_PACKAGES.plus;
+  if (combined.includes("essential") || combined.includes("基礎")) return INVOICE_PACKAGES.essential;
+  return null;
+}
+
 function syncSignedInvoiceToCustomerReport(invData, showCreatedToast = false, forceActivate = false) {
   if (!invData || (!forceActivate && !isInvoiceFullySigned(invData))) return false;
   let ref = String(invData.refNo || "").trim();
@@ -12805,10 +13517,10 @@ function syncSignedInvoiceToCustomerReport(invData, showCreatedToast = false, fo
     const invRefEl = document.getElementById("invRefNo");
     if (invRefEl && !invRefEl.value.trim()) invRefEl.value = ref;
   }
-  const pkg = INVOICE_PACKAGES[invData.pkgKey] || INVOICE_PACKAGES.essential;
+  const pkg = resolvePackageFromInvoiceData(invData) || INVOICE_PACKAGES.essential;
   const progName = pkg.programName || "Essential Care 基礎方案";
   const basePerYear = PROGRAM_TOTAL_MAP[progName] || 4;
-  const years = Math.max(0.25, Number(invData.pkgQty) || 1);
+  const years = Math.max(0.25, Number(invData.pkgQty || invData.pkgYears) || 1);
   const calcTotal = Math.max(basePerYear, Math.round(basePerYear * years));
 
   const dStart = parseFlexibleEnglishOrIsoDate(invData.periodStart);
@@ -12823,7 +13535,10 @@ function syncSignedInvoiceToCustomerReport(invData, showCreatedToast = false, fo
   const existing = db[ref] || {};
   const isBrandNew = !db[ref];
   const mergedTotal = Math.max(calcTotal, parseInt(existing.inspTotal || "0", 10) || 0);
-  const extraCount = Math.max(0, mergedTotal - basePerYear);
+  const trueExtraCount = Math.max(0, mergedTotal - basePerYear);
+  const preservedNotes = Array.isArray(existing.extraInspectionNotes)
+    ? existing.extraInspectionNotes.slice(0, trueExtraCount)
+    : [];
 
   const custObj = {
     refNo: ref,
@@ -12841,10 +13556,11 @@ function syncSignedInvoiceToCustomerReport(invData, showCreatedToast = false, fo
     periodEnd: pEndIso || existing.periodEnd || "",
     lastInspNo: existing.lastInspNo || 0,
     inspTotal: mergedTotal,
-    extraInspections: existing.extraInspections !== undefined ? existing.extraInspections : extraCount,
-    extraInspectionNotes: Array.isArray(existing.extraInspectionNotes) ? existing.extraInspectionNotes : [],
+    extraInspections: trueExtraCount,
+    extraInspectionNotes: preservedNotes,
     specialNotes: existing.specialNotes || "",
-    sourceInvoiceId: invData.invId || existing.sourceInvoiceId || ""
+    sourceInvoiceId: invData.invId || existing.sourceInvoiceId || "",
+    addonExecutions: normalizeCustomerAddonExecutions(existing, invData)
   };
 
   db[ref] = custObj;
@@ -14088,11 +14804,37 @@ function setupSingleInvCanvas(canvasId, role) {
   canvas.addEventListener("touchend", end);
 }
 
+function syncInvPresetSigStatusBanner(explicitName = "") {
+  const stEl = document.getElementById("invPresetSigStatus");
+  if (!stEl) return;
+  if (!_invAuthSigDataUrl) {
+    stEl.style.display = "none";
+    stEl.textContent = "";
+    return;
+  }
+  let matchedName = String(explicitName || "").trim();
+  if (!matchedName && typeof getPresetSignatureList === "function") {
+    const found = getPresetSignatureList().find(item => item && item.sigDataUrl === _invAuthSigDataUrl);
+    if (found && found.name) matchedName = found.name;
+  }
+  if (!matchedName && window._lastAppliedStaffSig === _invAuthSigDataUrl && window._lastAppliedStaffSigName) {
+    matchedName = window._lastAppliedStaffSigName;
+  }
+  if (matchedName) {
+    stEl.style.display = "block";
+    stEl.textContent = `✓ 已套用預設簽名「${matchedName}」`;
+  } else {
+    stEl.style.display = "none";
+    stEl.textContent = "";
+  }
+}
+
 function setInvSignatureImage(role, dataUrl) {
   if (role === "cust") _invCustSigDataUrl = dataUrl || "";
   else {
     _invAuthSigDataUrl = dataUrl || "";
     if (_invAuthSigDataUrl) rememberLastAppliedStaffSignature(_invAuthSigDataUrl);
+    syncInvPresetSigStatusBanner();
   }
   if (typeof updateInvoiceFieldHighlights === "function") updateInvoiceFieldHighlights();
   const canvas = document.getElementById(role === "cust" ? "invCustSigCanvas" : "invAuthSigCanvas");
@@ -15700,9 +16442,64 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.6.12",
+    version: "v2.6.18",
     date: "2026-11-29",
     isLatest: true,
+    title: "精簡發票與地址預覽介面文字、常駐預設簽名提示及總額明細中文冒號垂直拍齊",
+    highlights: [
+      "精簡地址行數指示與發票預覽標題為「發票地址預覽」，並將「Issuer 發件人*」改為「Issuer 發件人」。",
+      "移除發票客戶簽署區多餘的「上傳簽名圖」按鈕，簡化加密連結按鈕為「🔐 發送加密簽署連結」，彈窗標題改為「預設簽名」。",
+      "確保「✓ 已套用預設簽名「...」」提示長期保留顯示不會消失，並將發票總額明細 4 行之中文字及冒號（：）統一靠左垂直拍齊。"
+    ]
+  },
+  {
+    version: "v2.6.17",
+    date: "2026-11-29",
+    title: "勾選完成增值服務時自動剔選對應檢查項目並寫入中文 Remark／備註說明",
+    highlights: [
+      "於報告內勾選順道完成之增值服務（冷氣清潔、洗衣機清潔、床品四件套清潔、布藝清潔、除蟲服務）時，系統自動將 7.1–7.4 設為「✓」並於 Remark 欄自動寫入「增值服務：XXX（已於本期完成）」。",
+      "若本期順道完成「房間清潔」，系統自動於第 1 頁左下角「備註：」欄寫入「本期已安排並完成增值服務：房間清潔」，匯出 A4 PDF 時清晰列明。"
+    ]
+  },
+  {
+    version: "v2.6.16",
+    date: "2026-11-29",
+    title: "檢查清單「7 額外服務」補齊「除蟲服務」並統一標準中文名稱",
+    highlights: [
+      "於檢查清單「7 額外服務」新增第 7.4 項「除蟲服務」，並同步更新第 1 頁 A4 報告預覽、向量 PDF 匯出及 Excel 總表。",
+      "將 7.1 至 7.3 的中文名稱統一為「冷氣清潔」、「洗衣機清潔」及「床品四件套清潔 / 布藝清潔」，與發票增值服務名稱完全一致。"
+    ]
+  },
+  {
+    version: "v2.6.15",
+    date: "2026-11-29",
+    title: "檢查清單分類標題統一主題色及三個狀態掣改為獨立圓形設計",
+    highlights: [
+      "將檢查清單各分類標題背景統一為 Manity+ 暖金色主題底色，移除完成時的整行綠色變色，保持介面整齊一致。",
+      "將每個檢查項目右側的三個狀態按鈕（✓ / ✕ / N/A）調整為正圓形設計並拉闊按鈕間距，點擊更順手且不易誤觸。"
+    ]
+  },
+  {
+    version: "v2.6.14",
+    date: "2026-11-29",
+    title: "新增增值服務執行追蹤欄與「巡查 N」長方形圓邊膠囊連動標記",
+    highlights: [
+      "主頁「房間檢查」卡片自動同步客戶已購增值服務清單，每項服務右側配備長方形圓邊膠囊（如「巡查 3」、「獨立完成」或「待安排」），與上方巡查格仔一對一對應。",
+      "支援於房間檢查報告內直接勾選「本次巡查順道執行之增值服務」，或於主頁點擊膠囊快速指派歸入指定巡查期數。"
+    ]
+  },
+  {
+    version: "v2.6.13",
+    date: "2026-11-29",
+    title: "修復發票轉房間檢查檔案之方案、服務期、次數及完整地址自動同步",
+    highlights: [
+      "修復發票開通或編輯後「房間檢查」卡片誤顯示「未選擇方案」、將尊貴方案 8 次巡查誤判為「額外增加 4 次」、服務期/生效日期顯示未設定及詳細地址僅殘留樓層的問題。",
+      "防止自動儲存草稿覆蓋既有客戶的樓層、座數、方案與服務期資料，並為現有客戶卡片加入關聯發票自動補全修正機制。"
+    ]
+  },
+  {
+    version: "v2.6.12",
+    date: "2026-11-29",
     title: "徹底修正系統版本常數動態連動機制（單一真實來源）",
     highlights: [
       "修正腳本內 APP_VERSION_INFO.version 仍殘留舊版號並覆蓋頂部及關於彈窗顯示的問題，改為直接由更新日誌首筆最新版本（APP_CHANGELOG_ENTRIES[0]）自動衍生，保證所有頁面版本顯示 100% 一致。"
@@ -15895,7 +16692,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.5",
+  buildNumber: "Build 20261129.11",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -16021,7 +16818,9 @@ async function forceCloudReconcileNow(showFeedback = false) {
           inspTotal: data.inspTotal || "",
           extraInspections: parseInt(data.extraInspections || "0", 10) || 0,
           extraInspectionNotes: Array.isArray(data.extraInspectionNotes) ? data.extraInspectionNotes : [],
-          specialNotes: data.specialNotes || ""
+          specialNotes: data.specialNotes || "",
+          sourceInvoiceId: data.sourceInvoiceId || "",
+          addonExecutions: Array.isArray(data.addonExecutions) ? data.addonExecutions : []
         };
       }
     });
@@ -16114,7 +16913,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.6.12) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.6.18) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
