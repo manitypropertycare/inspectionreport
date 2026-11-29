@@ -3097,7 +3097,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.19</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.20</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3118,11 +3118,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.19</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.20</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.33</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.34</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -3421,20 +3421,39 @@
         <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:12px;">請輸入密碼</div>
         <input type="text" id="remoteAccessPwdInput" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入密碼" style="text-align:center; font-size:14px; font-weight:700; height:38px; margin-bottom:8px;" onkeydown="if(event.key==='Enter') verifyRemoteClientPassword()">
         <div id="remoteAccessPwdErr" style="display:none; font-size:12px; font-weight:700; color:#DC2626; margin-bottom:8px;">⚠️ 密碼不正確，請核對後重新輸入！</div>
-        <button type="button" class="btn btn-navy" style="width:100%; padding:11px; font-size:14px; font-weight:800;" onclick="verifyRemoteClientPassword()">🔓 解鎖並閱覽發票文件</button>
+        <button type="button" id="btnUnlockRemoteDoc" class="btn btn-navy" style="width:100%; padding:11px; font-size:14px; font-weight:800;" onclick="verifyRemoteClientPassword()">🔓 解鎖並閱覽文件</button>
       </div>
 
       <div id="remoteMainContent" style="display:none;">
-        <!-- 步驟 1：先細閱完整發票文件 -->
+        <!-- 步驟 1：細閱完整文件 -->
         <div class="card" style="padding:12px; border-top:4px solid var(--navy);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--gold-light);">
-            <span style="font-size:14.5px; font-weight:800; color:var(--navy);">📄 第一步：核對發票文件內容</span>
+            <span id="remoteStep1Title" style="font-size:14.5px; font-weight:800; color:var(--navy);">📄 第一步：核對發票文件內容</span>
             <span style="font-size:11px; font-weight:700; color:#8C6D23; background:#FAF7F0; border:1px solid #E5D4A8; padding:2px 8px; border-radius:999px;">可雙指放大檢視</span>
           </div>
-          <div style="font-size:12px; color:#475569; margin-bottom:10px; line-height:1.45;">
+          <div id="remoteStep1Desc" style="font-size:12px; color:#475569; margin-bottom:10px; line-height:1.45;">
             請核對以下服務內容與金額明細，確認無誤後請滑動至頁底簽署。
           </div>
           <div id="remoteInvoiceDocMount" style="width:100%; overflow-x:auto; background:#525659; padding:10px 6px; border-radius:10px; display:flex; justify-content:center;"></div>
+        </div>
+
+        <!-- 純報告閱覽專屬底部下載與聯絡卡（無簽名） -->
+        <div id="remoteReportActionCard" class="card" style="display:none; padding:16px 14px; border-top:4px solid var(--gold); text-align:center;">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:5px;">感謝您選用 Manity Property Care</div>
+          <div id="remoteReportActionDesc" style="font-size:12.5px; color:#475569; line-height:1.55; margin-bottom:12px;">
+            您可隨時下載本物業巡查報告 PDF 副本留底；如有任何查詢，歡迎直接透過 WhatsApp 或電郵聯絡我們：
+          </div>
+          <button type="button" id="btnRemoteDownloadRptPdf" class="btn btn-navy" style="width:100%; padding:11px 16px; font-size:14px; font-weight:800; margin-bottom:9px;" onclick="downloadRemoteInspectionReportPdf()">
+            📥 儲存巡查報告 (PDF)
+          </button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn" style="background:#16A34A; color:#fff; padding:10px 8px; font-size:13px; font-weight:800;" onclick="contactStaffViaWhatsAppFromReport()">
+              💬 WhatsApp 聯絡 Manity
+            </button>
+            <button type="button" class="btn btn-gold" style="padding:10px 8px; font-size:13px; font-weight:800;" onclick="contactStaffViaEmailFromReport()">
+              ✉️ 電郵聯絡 Manity
+            </button>
+          </div>
         </div>
 
         <!-- 步驟 2：客戶電子簽署區 -->
@@ -3501,7 +3520,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.19</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.20</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3609,7 +3628,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.19)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.20)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -3963,7 +3982,22 @@
         <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
           <button type="button" id="saveWorkflowBtn" class="btn btn-navy" style="width:100%; padding:11px 14px; font-size:14px; opacity:0.52; background:#64748B;" onclick="saveWorkflowTab()">儲存離場核對（尚欠 24 項未填滿）</button>
           <button type="button" id="printOnlyPage3Btn" class="btn btn-gold" style="width:100%; padding:11px 14px; font-size:14px;" onclick="handlePrintOnlyPage3Click()">👁️ 僅預覽 / 匯出第 3 頁內部核對表</button>
+          <button type="button" class="btn btn-outline" style="width:100%; border:1.5px solid var(--navy); color:var(--navy); background:#F8FAFC; padding:10px 12px; font-size:13px; font-weight:800;" onclick="openClientViewLinkForCurrentReport()">
+            🔐 發送加密報告連結
+          </button>
         </div>
+      </div>
+
+      <!-- 報告連結外發與客戶閱覽完整時間追蹤紀錄（唯讀留底） -->
+      <div class="card" id="rptAuditLogCard" style="border-top:3px solid var(--navy); background:#FAFBFD;">
+        <div class="card-title" style="margin-bottom:6px; padding-bottom:5px;">
+          <span style="font-size:13.5px;">📋 外發與閱覽完整紀錄 (Audit Log)</span>
+          <span id="rptAuditLogCountBadge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:#EEF2F6; color:var(--navy);">0 筆紀錄</span>
+        </div>
+        <div style="font-size:11px; color:#64748B; margin-bottom:8px; line-height:1.4;">
+          系統自動記錄每次外發連結及客戶通過密碼驗證閱覽報告之完整時間，供服務核對：
+        </div>
+        <div id="rptAuditLogList" style="display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto;"></div>
       </div>
     </div>
 
@@ -4693,6 +4727,12 @@ function initFirebaseRealtimeSync() {
           workflowState: data.workflowState || {},
           workflowSaved: !!data.workflowSaved,
           photosConfirmed: !!data.photosConfirmed,
+          custPhone: data.custPhone || existing.custPhone || "",
+          custEmail: data.custEmail || existing.custEmail || "",
+          floorNo: data.floorNo || existing.floorNo || "",
+          blockNo: data.blockNo || existing.blockNo || "",
+          accessPassword: data.accessPassword || existing.accessPassword || "",
+          auditLogs: Array.isArray(data.auditLogs) ? data.auditLogs : (Array.isArray(existing.auditLogs) ? existing.auditLogs : []),
           isLocked: data.isLocked !== undefined ? !!data.isLocked : !!data.workflowSaved,
           sigDataUrl: data.sigDataUrl || "",
           updatedAt: data.updatedAt || "",
@@ -4871,6 +4911,12 @@ async function syncReportAndPhotosToCloud(ref, rec) {
       workflowState: rec.workflowState || {},
       workflowSaved: !!rec.workflowSaved,
       photosConfirmed: !!rec.photosConfirmed,
+      custPhone: rec.custPhone || "",
+      custEmail: rec.custEmail || "",
+      floorNo: rec.floorNo || "",
+      blockNo: rec.blockNo || "",
+      accessPassword: rec.accessPassword || "",
+      auditLogs: Array.isArray(rec.auditLogs) ? rec.auditLogs : [],
       isLocked: !!rec.isLocked,
       sigDataUrl: rec.sigDataUrl || "",
       updatedAt: rec.updatedAt || "",
@@ -5652,6 +5698,10 @@ function saveCurrentReportToHistory() {
     workflowState: JSON.parse(JSON.stringify(workflowState)),
     workflowSaved: !!workflowSaved,
     photosConfirmed: !!photosConfirmed,
+    custPhone: formatSmartContactPhone(document.getElementById("custPhone")?.value || (getCustomers()[ref]?.custPhone || "")),
+    custEmail: (document.getElementById("custEmail")?.value || (getCustomers()[ref]?.custEmail || "")).trim().toLowerCase(),
+    accessPassword: (hist[ref] && hist[ref][String(inspNo)] && hist[ref][String(inspNo)].accessPassword) || buildInvoiceClientAccessPassword(document.getElementById("custPhone")?.value || (getCustomers()[ref]?.custPhone || "")),
+    auditLogs: (hist[ref] && hist[ref][String(inspNo)] && Array.isArray(hist[ref][String(inspNo)].auditLogs)) ? [...hist[ref][String(inspNo)].auditLogs] : [],
     isLocked: !!(shouldLockOnNextOpen || workflowSaved),
     sigDataUrl: sigDataUrl || "",
     updatedAt: (!isReportLocked || !currentReportUpdatedAt)
@@ -5744,6 +5794,9 @@ function applyReportRecordToEditor(ref, rec) {
   }
   if (typeof renderReportEmergencyExecutionCard === "function") {
     renderReportEmergencyExecutionCard(ref);
+  }
+  if (typeof renderReportAuditLogsUI === "function") {
+    renderReportAuditLogsUI(rec);
   }
 
   currentReportUpdatedAt = rec.updatedAt || "";
@@ -9798,20 +9851,24 @@ function calcAddressFontSize(addr) {
   return "6.1pt";
 }
 
-function buildMetaHTML() {
-  const custName = getFormattedCustomerName(document.getElementById("custTitle")?.value, document.getElementById("custName").value);
-  const roomNo = formatUnitFloorBlockDisplay(
-    document.getElementById("roomNo")?.value || "",
-    document.getElementById("floorNo")?.value || "",
-    document.getElementById("blockNo")?.value || ""
+function buildMetaHTML(overrideRec = null) {
+  const src = overrideRec || {};
+  const custName = getFormattedCustomerName(
+    overrideRec ? src.custTitle : document.getElementById("custTitle")?.value,
+    overrideRec ? (src.custName || "") : document.getElementById("custName").value
   );
-  const address = document.getElementById("address").value;
-  const refNo = document.getElementById("refNo").value;
-  const program = document.getElementById("program").value;
-  const period = document.getElementById("period").value;
-  const inspNo = document.getElementById("inspNo").value;
-  const inspTotal = document.getElementById("inspTotal").value;
-  const rawDate = document.getElementById("inspDate").value;
+  const roomNo = formatUnitFloorBlockDisplay(
+    overrideRec ? (src.roomNo || "") : (document.getElementById("roomNo")?.value || ""),
+    overrideRec ? (src.floorNo || "") : (document.getElementById("floorNo")?.value || ""),
+    overrideRec ? (src.blockNo || "") : (document.getElementById("blockNo")?.value || "")
+  );
+  const address = overrideRec ? (src.address || "") : document.getElementById("address").value;
+  const refNo = overrideRec ? (src.refNo || "") : document.getElementById("refNo").value;
+  const program = overrideRec ? (src.program || "") : document.getElementById("program").value;
+  const period = overrideRec ? (src.period || "") : document.getElementById("period").value;
+  const inspNo = overrideRec ? String(src.inspNo || "") : document.getElementById("inspNo").value;
+  const inspTotal = overrideRec ? String(src.inspTotal || "") : document.getElementById("inspTotal").value;
+  const rawDate = overrideRec ? (src.inspDate || "") : document.getElementById("inspDate").value;
   const fmtDate = rawDate ? rawDate.split("-").reverse().join("/") : "";
 
   return `
@@ -9872,13 +9929,19 @@ function buildMetaHTML() {
   `;
 }
 
-function renderReportPages() {
+function renderReportPages(overrideRec = null) {
   const hdr = buildHeaderHTML();
-  const meta = buildMetaHTML();
+  const meta = buildMetaHTML(overrideRec);
   ["p1", "p2", "p3"].forEach(p => {
     document.getElementById(`hdr-${p}`).innerHTML = hdr;
     document.getElementById(`meta-${p}`).innerHTML = meta;
   });
+
+  const activeCheck = (overrideRec && overrideRec.checkState) ? overrideRec.checkState : checkState;
+  const activePhotos = (overrideRec && Array.isArray(overrideRec.photosState)) ? overrideRec.photosState : photosState;
+  const activeNotes = overrideRec ? (overrideRec.generalNotes || "") : document.getElementById("generalNotes").value;
+  const activeSpNotes = overrideRec ? (overrideRec.specialNotes || "") : (document.getElementById("specialNotes")?.value || "");
+  const activeSig = overrideRec ? (overrideRec.sigDataUrl || "") : sigDataUrl;
 
   document.getElementById("p1TableBody").innerHTML = CATEGORIES.map(cat => `
     <tr>
@@ -9890,7 +9953,7 @@ function renderReportPages() {
       <td class="cat-check-cell">
         <div class="chk-box-stack">
           ${cat.items.map(it => {
-            const st = checkState[it.code].status;
+            const st = (activeCheck[it.code] && activeCheck[it.code].status) || "";
             const sym = st === "ok" ? "✓" : (st === "no" ? "✗" : (st === "na" ? "—" : ""));
             return `<div class="canva-square ${st}">${sym}</div>`;
           }).join("")}
@@ -9898,38 +9961,38 @@ function renderReportPages() {
       </td>
       <td class="cat-remark-cell">
         <div class="remark-stack">
-          ${cat.items.map(it => `<div class="remark-line">${checkState[it.code].remark || ""}</div>`).join("")}
+          ${cat.items.map(it => `<div class="remark-line">${(activeCheck[it.code] && activeCheck[it.code].remark) || ""}</div>`).join("")}
         </div>
       </td>
     </tr>
   `).join("");
 
-  document.getElementById("outNotes").textContent = document.getElementById("generalNotes").value;
+  document.getElementById("outNotes").textContent = activeNotes;
   const outSpEl = document.getElementById("outSpecialNotes");
-  if (outSpEl) outSpEl.textContent = document.getElementById("specialNotes")?.value || "";
+  if (outSpEl) outSpEl.textContent = activeSpNotes;
   const sigImg = document.getElementById("outSigImg");
-  if (sigDataUrl) {
-    sigImg.src = sigDataUrl;
+  if (activeSig) {
+    sigImg.src = activeSig;
     sigImg.style.display = "block";
   } else {
     sigImg.style.display = "none";
   }
-  const rawDate = document.getElementById("inspDate").value;
+  const rawDate = overrideRec ? (overrideRec.inspDate || "") : document.getElementById("inspDate").value;
   document.getElementById("outSignDate").textContent = rawDate ? rawDate.split("-").reverse().join("/") : "";
 
-  document.getElementById("p2PhotoGrid").innerHTML = photosState.map((p, i) => `
+  document.getElementById("p2PhotoGrid").innerHTML = activePhotos.map((p, i) => `
     <div class="gold-photo-frame">
       <div class="gold-photo-num">${i + 1}</div>
       <div class="gold-photo-inner">
-        ${p.img ? `<img src="${p.img}">` : ""}
+        ${p && p.img ? `<img src="${p.img}">` : ""}
       </div>
-      ${p.caption ? `<div class="gold-photo-cap">${p.caption}</div>` : ""}
+      ${p && p.caption ? `<div class="gold-photo-cap">${p.caption}</div>` : ""}
     </div>
   `).join("");
 
   const p3 = document.getElementById("a4-page-3");
   const slot3 = document.getElementById("slot-page-3");
-  const showP3 = document.getElementById("includePage3").checked;
+  const showP3 = overrideRec ? false : document.getElementById("includePage3").checked;
   p3.classList.toggle("hide-p3", !showP3);
   p3.style.display = showP3 ? "flex" : "none";
   if (slot3) {
@@ -10029,8 +10092,8 @@ function proceedPreviewAnyway() {
 
 const DEFAULT_APP_TITLE = "Manity+";
 
-function buildExportPdfFilename() {
-  let ref = (document.getElementById("refNo")?.value || "").trim();
+function buildExportPdfFilename(overrideRec = null) {
+  let ref = (overrideRec ? (overrideRec.refNo || "") : (document.getElementById("refNo")?.value || "")).trim();
   // 確保參考編號為 C 字頭（若尚未以 C/c 開頭則自動補上 C）
   if (ref && !/^c/i.test(ref)) {
     ref = "C" + ref;
@@ -10042,13 +10105,13 @@ function buildExportPdfFilename() {
   // 清除檔案系統不允許的斜線等字元
   ref = ref.replace(/[\\/:*?"<>|\s]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
 
-  const inspNoNum = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
-  const progVal = document.getElementById("program")?.value || "";
-  const inspTotalNum = parseInt(document.getElementById("inspTotal")?.value || "0", 10) || PROGRAM_TOTAL_MAP[progVal] || 8;
+  const inspNoNum = parseInt(overrideRec ? (overrideRec.inspNo || "1") : (document.getElementById("inspNo")?.value || "1"), 10) || 1;
+  const progVal = overrideRec ? (overrideRec.program || "") : (document.getElementById("program")?.value || "");
+  const inspTotalNum = parseInt(overrideRec ? (overrideRec.inspTotal || "0") : (document.getElementById("inspTotal")?.value || "0"), 10) || PROGRAM_TOTAL_MAP[progVal] || 8;
   const pad2 = n => String(Math.max(0, n)).padStart(2, "0");
   const periodPart = `${pad2(inspNoNum)}of${pad2(inspTotalNum)}`;
 
-  const rawDate = (document.getElementById("inspDate")?.value || "").trim();
+  const rawDate = (overrideRec ? (overrideRec.inspDate || "") : (document.getElementById("inspDate")?.value || "")).trim();
   // 到訪日轉為 YYYYMMDD（例如 20261126）方便手機及電腦排序，無斜線避免被當作資料夾路徑
   const datePart = rawDate ? rawDate.replace(/-/g, "") : new Date().toISOString().slice(0, 10).replace(/-/g, "");
 
@@ -10591,7 +10654,7 @@ function normalizeImageToSafeDataUrl(dataUrl) {
   });
 }
 
-async function generateMobileVectorPdfBlob(onlyPage3 = false) {
+async function generateMobileVectorPdfBlob(onlyPage3 = false, overrideRec = null) {
   const JsPDFCtor = await ensureJsPdfLoaded();
 
   const doc = new JsPDFCtor({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
@@ -10600,21 +10663,28 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
   const marginR = 11;
   const contentW = pageW - marginL - marginR; // 188mm
 
-  const custName = getFormattedCustomerName(document.getElementById("custTitle")?.value, document.getElementById("custName")?.value || "");
-  const roomNo = formatUnitFloorBlockDisplay(
-    document.getElementById("roomNo")?.value || "",
-    document.getElementById("floorNo")?.value || "",
-    document.getElementById("blockNo")?.value || ""
+  const activeCheck = (overrideRec && overrideRec.checkState) ? overrideRec.checkState : checkState;
+  const activePhotos = (overrideRec && Array.isArray(overrideRec.photosState)) ? overrideRec.photosState : photosState;
+  const activeSigUrl = overrideRec ? (overrideRec.sigDataUrl || "") : sigDataUrl;
+
+  const custName = getFormattedCustomerName(
+    overrideRec ? overrideRec.custTitle : document.getElementById("custTitle")?.value,
+    overrideRec ? (overrideRec.custName || "") : (document.getElementById("custName")?.value || "")
   );
-  const address = document.getElementById("address")?.value || "";
-  const refNo = document.getElementById("refNo")?.value || "";
-  const program = document.getElementById("program")?.value || "";
-  const period = document.getElementById("period")?.value || "";
-  const inspNo = document.getElementById("inspNo")?.value || "";
-  const inspTotal = document.getElementById("inspTotal")?.value || "";
-  const rawDate = document.getElementById("inspDate")?.value || "";
+  const roomNo = formatUnitFloorBlockDisplay(
+    overrideRec ? (overrideRec.roomNo || "") : (document.getElementById("roomNo")?.value || ""),
+    overrideRec ? (overrideRec.floorNo || "") : (document.getElementById("floorNo")?.value || ""),
+    overrideRec ? (overrideRec.blockNo || "") : (document.getElementById("blockNo")?.value || "")
+  );
+  const address = overrideRec ? (overrideRec.address || "") : (document.getElementById("address")?.value || "");
+  const refNo = overrideRec ? (overrideRec.refNo || "") : (document.getElementById("refNo")?.value || "");
+  const program = overrideRec ? (overrideRec.program || "") : (document.getElementById("program")?.value || "");
+  const period = overrideRec ? (overrideRec.period || "") : (document.getElementById("period")?.value || "");
+  const inspNo = overrideRec ? String(overrideRec.inspNo || "") : (document.getElementById("inspNo")?.value || "");
+  const inspTotal = overrideRec ? String(overrideRec.inspTotal || "") : (document.getElementById("inspTotal")?.value || "");
+  const rawDate = overrideRec ? (overrideRec.inspDate || "") : (document.getElementById("inspDate")?.value || "");
   const fmtDate = rawDate ? rawDate.split("-").reverse().join("/") : "";
-  const showP3 = !!document.getElementById("includePage3")?.checked;
+  const showP3 = overrideRec ? false : !!document.getElementById("includePage3")?.checked;
 
   // 繪製共用頁首與客戶資料欄（第 1、2、3 頁完全一致，Logo 比例與位置與 Invoice 完全統一）
   const drawPageHeaderAndMeta = (pageNum) => {
@@ -10755,7 +10825,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
       if (sIt) doc.addImage(sIt.dataUrl, "PNG", marginL + col1W + 2, itemY, sIt.wMm, sIt.hMm);
 
       // 剔選方框
-      const st = (checkState[it.code] && checkState[it.code].status) || "";
+      const st = (activeCheck[it.code] && activeCheck[it.code].status) || "";
       const sqSize = 3.1;
       const sqX = marginL + col1W + col2W + (col3W - sqSize) / 2;
       const sqY = itemY + (unitH - sqSize) / 2 - 0.2;
@@ -10787,7 +10857,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
       doc.setLineWidth(0.2);
       doc.line(remX, lineBottomY, remX + remW, lineBottomY);
 
-      const remTxt = (checkState[it.code] && checkState[it.code].remark) || "";
+      const remTxt = (activeCheck[it.code] && activeCheck[it.code].remark) || "";
       if (remTxt.trim()) {
         const sRem = createCrispTextStamp(remTxt, { fontSizePt: 7.2, bold: false, color: "#1E3250", maxWidthMm: remW, lineHeightMm: unitH * 0.92 });
         if (sRem) doc.addImage(sRem.dataUrl, "PNG", remX, itemY - 0.1, sRem.wMm, sRem.hMm);
@@ -10820,7 +10890,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
     doc.setLineWidth(0.22);
     doc.line(dashStartX, ly, lineEndX, ly);
   }
-  const notesVal = document.getElementById("generalNotes")?.value || "";
+  const notesVal = (overrideRec ? (overrideRec.generalNotes || "") : (document.getElementById("generalNotes")?.value || ""));
   if (notesVal.trim()) {
     const noteLines = clampNotesToMaxLines(notesVal, 3, NOTES_FIRST_LINE_UNITS).lines;
     noteLines.forEach((lnText, rIdx) => {
@@ -10845,7 +10915,7 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
     doc.setLineWidth(0.22);
     doc.line(dashStartX, ly, lineEndX, ly);
   }
-  const spNotesVal = document.getElementById("specialNotes")?.value || "";
+  const spNotesVal = (overrideRec ? (overrideRec.specialNotes || "") : (document.getElementById("specialNotes")?.value || ""));
   if (spNotesVal.trim()) {
     const spLines = clampNotesToMaxLines(spNotesVal, 3, SPECIAL_NOTES_FIRST_LINE_UNITS).lines;
     spLines.forEach((lnText, rIdx) => {
@@ -10864,9 +10934,9 @@ async function generateMobileVectorPdfBlob(onlyPage3 = false) {
   doc.setLineWidth(0.25);
   doc.line(signLineX, footY + 11.5, signLineEnd, footY + 11.5);
 
-  if (sigDataUrl) {
+  if (activeSigUrl) {
     try {
-      const blackSigUrl = (await convertSignatureDataUrlToBlack(sigDataUrl)) || sigDataUrl;
+      const blackSigUrl = (await convertSignatureDataUrlToBlack(activeSigUrl)) || activeSigUrl;
       const safeSig = await normalizeImageToSafeDataUrl(blackSigUrl);
       if (safeSig) {
         const sigDim = await getImageNaturalSize(safeSig.dataUrl);
@@ -17701,13 +17771,19 @@ function handleHostedBaseUrlChange(val) {
     if (clean) localStorage.setItem("manity_hosted_app_url", clean);
     else localStorage.removeItem("manity_hosted_app_url");
   } catch (e) {}
-  if (_cslCurrentInvId) {
+  if (_cslModalMode === "report" && _cslCurrentRptMeta) {
+    const newUrl = buildClientViewUrlForReport(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo);
+    const inp = document.getElementById("cslGeneratedUrlInput");
+    if (inp) inp.value = newUrl;
+    const msgPrev = document.getElementById("cslCombinedMsgPreview");
+    if (msgPrev) msgPrev.value = buildPoliteClientReportShareText(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, newUrl, _cslShareLang);
+  } else if (_cslCurrentInvId) {
     const newUrl = buildClientSignUrlForInvId(_cslCurrentInvId);
     const inp = document.getElementById("cslGeneratedUrlInput");
     if (inp) inp.value = newUrl;
     const ref = document.getElementById("cslModalRefBadge")?.textContent || _cslCurrentInvId;
     const msgPrev = document.getElementById("cslCombinedMsgPreview");
-    if (msgPrev) msgPrev.value = buildPoliteClientSignShareText(ref, newUrl);
+    if (msgPrev) msgPrev.value = buildPoliteClientSignShareText(ref, newUrl, _cslShareLang);
   }
 }
 
@@ -17841,7 +17917,13 @@ function proceedOpenClientSignLinkModal() {
   );
   renderHomeInvoiceList();
 
+  _cslModalMode = "invoice";
+  _cslCurrentRptMeta = null;
   _cslCurrentInvId = data.invId;
+  const modalTitleSpan = document.querySelector("#clientSignLinkModal .pwd-modal-title > span:first-child");
+  if (modalTitleSpan) modalTitleSpan.textContent = "🔐 客戶加密簽署連結";
+  const urlFieldLabel = document.querySelector("#cslGeneratedUrlInput")?.previousElementSibling?.querySelector("span:first-child");
+  if (urlFieldLabel) urlFieldLabel.textContent = "專屬簽署網址：";
   const refBadge = document.getElementById("cslModalRefBadge");
   if (refBadge) refBadge.textContent = data.refNo || data.invId;
 
@@ -17937,6 +18019,37 @@ function closeClientSignLinkModal() {
 }
 
 let _cslShareLang = "zh";
+let _cslModalMode = "invoice"; // "invoice" | "report"
+let _cslCurrentRptMeta = null; // { refNo, inspNo }
+
+function buildClientReportEmailSubject(refNo, inspNo, lang) {
+  const mode = lang || _cslShareLang || "zh";
+  const r = refNo || "";
+  const n = inspNo || "1";
+  if (mode === "en") {
+    const tag = r ? ` (${r} | Visit ${n})` : ` (Visit ${n})`;
+    return `Manity Property Care – Exclusive Property Inspection Report Link${tag}`;
+  }
+  if (mode === "bi") {
+    const tag = r ? ` (${r}｜第 ${n} 期)` : ` (第 ${n} 期)`;
+    return `Manity Property Care 專屬物業巡查報告閱覽連結 | Exclusive Inspection Report Link${tag}`;
+  }
+  const tag = r ? ` (${r}｜第 ${n} 期)` : ` (第 ${n} 期)`;
+  return `Manity Property Care – 專屬物業巡查報告閱覽連結${tag}`;
+}
+
+function buildPoliteClientReportShareText(refNo, inspNo, url, lang) {
+  const mode = lang || _cslShareLang || "zh";
+  const r = refNo || "";
+  const n = inspNo || "1";
+  const refZh = r ? `（參考編號：${r}｜第 ${n} 期）` : `（第 ${n} 期）`;
+  const refEn = r ? ` (Ref: ${r} | Visit ${n})` : ` (Visit ${n})`;
+  const zhText = `您好！感謝您選用 Manity Property Care 物業管理服務。\n\n茲附上閣下物業的最新巡查報告閱覽連結${refZh}：\n${url}\n\n🔐 為保障您的個人資料私隱，報告已設密碼保護。請於打開連結後輸入閱覽密碼：manity 加上閣下登記的聯絡電話號碼最後 6 位數字（全部小寫，無需空格）。\n\n閣下可隨時於網上細閱報告內容及下載 PDF 副本留底。如有任何查詢，歡迎隨時聯絡我們，謝謝！`;
+  const enText = `Thank you for choosing Manity Property Care.\n\nPlease find your exclusive property inspection report viewing link below${refEn}:\n${url}\n\n🔐 For your privacy and security, this report is password-protected. Please enter the password: manity followed by the last 6 digits of your registered phone number (all lowercase, no spaces).\n\nYou may review the full report and download a PDF copy for your records anytime. Please feel free to contact us if you have any questions. Thank you!`;
+  if (mode === "en") return enText;
+  if (mode === "bi") return `${zhText}\n\n--------------------\n\n${enText}`;
+  return zhText;
+}
 
 function buildClientSignEmailSubject(refNo, lang) {
   const mode = lang || _cslShareLang || "zh";
@@ -17965,14 +18078,20 @@ function setCslShareLang(lang) {
   });
   const urlInp = document.getElementById("cslGeneratedUrlInput");
   const url = urlInp ? urlInp.value.trim() : "";
-  const ref = document.getElementById("cslModalRefBadge")?.textContent || "";
+  const ref = (_cslModalMode === "report" && _cslCurrentRptMeta)
+    ? _cslCurrentRptMeta.refNo
+    : (document.getElementById("cslModalRefBadge")?.textContent || "");
   const subjInp = document.getElementById("cslEmailSubjectInput");
   if (subjInp) {
-    subjInp.value = buildClientSignEmailSubject(ref, _cslShareLang);
+    subjInp.value = (_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildClientReportEmailSubject(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, _cslShareLang)
+      : buildClientSignEmailSubject(ref, _cslShareLang);
   }
   const msgPrev = document.getElementById("cslCombinedMsgPreview");
   if (msgPrev && url) {
-    msgPrev.value = buildPoliteClientSignShareText(ref, url, _cslShareLang);
+    msgPrev.value = (_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildPoliteClientReportShareText(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, url, _cslShareLang)
+      : buildPoliteClientSignShareText(ref, url, _cslShareLang);
   }
 }
 
@@ -18009,12 +18128,31 @@ function sendClientSignLinkViaEmail() {
   if (!url) return;
   const ref = document.getElementById("cslModalRefBadge")?.textContent || "";
   const subjInp = document.getElementById("cslEmailSubjectInput");
-  const subject = (subjInp && subjInp.value.trim()) ? subjInp.value.trim() : buildClientSignEmailSubject(ref, _cslShareLang);
+  const subject = (subjInp && subjInp.value.trim())
+    ? subjInp.value.trim()
+    : ((_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildClientReportEmailSubject(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, _cslShareLang)
+      : buildClientSignEmailSubject(ref, _cslShareLang));
   const msgEl = document.getElementById("cslCombinedMsgPreview");
-  const bodyText = (msgEl && msgEl.value.trim()) ? msgEl.value.trim() : buildPoliteClientSignShareText(ref, url, _cslShareLang);
+  const bodyText = (msgEl && msgEl.value.trim())
+    ? msgEl.value.trim()
+    : ((_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildPoliteClientReportShareText(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, url, _cslShareLang)
+      : buildPoliteClientSignShareText(ref, url, _cslShareLang));
 
   let clientEmail = "";
-  if (_cslCurrentInvId) {
+  if (_cslModalMode === "report" && _cslCurrentRptMeta) {
+    const { refNo, inspNo } = _cslCurrentRptMeta;
+    const hist = getReportsHistory();
+    const rec = hist[refNo] && hist[refNo][String(inspNo)];
+    const cust = getCustomers()[refNo] || {};
+    clientEmail = String((rec && rec.custEmail) || cust.custEmail || "").trim();
+    appendReportAuditLog(refNo, inspNo, {
+      actor: "職員",
+      action: "✉️ 透過電郵發送加密報告連結及密碼提示",
+      detail: `已開啟電郵草稿（${refNo} 第 ${inspNo} 期，標題：${subject}）`
+    }, true);
+  } else if (_cslCurrentInvId) {
     const db = getInvoicesDb();
     const doc = db[_cslCurrentInvId];
     if (doc && doc.custEmail) clientEmail = String(doc.custEmail).trim();
@@ -18034,7 +18172,11 @@ async function copyCombinedClientSignMessage() {
   if (!url) return;
   const ref = document.getElementById("cslModalRefBadge")?.textContent || "";
   const msgEl = document.getElementById("cslCombinedMsgPreview");
-  const shareText = (msgEl && msgEl.value.trim()) ? msgEl.value.trim() : buildPoliteClientSignShareText(ref, url);
+  const shareText = (msgEl && msgEl.value.trim())
+    ? msgEl.value.trim()
+    : ((_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildPoliteClientReportShareText(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, url)
+      : buildPoliteClientSignShareText(ref, url));
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(shareText);
@@ -18044,7 +18186,14 @@ async function copyCombinedClientSignMessage() {
       document.execCommand("copy");
     }
   } catch (e) {}
-  if (_cslCurrentInvId) {
+  if (_cslModalMode === "report" && _cslCurrentRptMeta) {
+    const { refNo, inspNo } = _cslCurrentRptMeta;
+    appendReportAuditLog(refNo, inspNo, {
+      actor: "職員",
+      action: "📋 複製加密報告連結及密碼提示訊息",
+      detail: `已複製完整訊息（${refNo} 第 ${inspNo} 期，附密碼格式提示、不含明文密碼）`
+    }, true);
+  } else if (_cslCurrentInvId) {
     appendInvoiceAuditLog(_cslCurrentInvId, {
       actor: "職員",
       action: "📋 複製加密簽署連結及密碼提示訊息",
@@ -18060,8 +18209,19 @@ async function shareCombinedClientSignMessage() {
   if (!url) return;
   const ref = document.getElementById("cslModalRefBadge")?.textContent || "";
   const msgEl = document.getElementById("cslCombinedMsgPreview");
-  const shareText = (msgEl && msgEl.value.trim()) ? msgEl.value.trim() : buildPoliteClientSignShareText(ref, url);
-  if (_cslCurrentInvId) {
+  const shareText = (msgEl && msgEl.value.trim())
+    ? msgEl.value.trim()
+    : ((_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildPoliteClientReportShareText(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, url)
+      : buildPoliteClientSignShareText(ref, url));
+  if (_cslModalMode === "report" && _cslCurrentRptMeta) {
+    const { refNo, inspNo } = _cslCurrentRptMeta;
+    appendReportAuditLog(refNo, inspNo, {
+      actor: "職員",
+      action: "📤 一鍵發送加密報告連結及密碼提示給客戶",
+      detail: `已發送專屬報告連結及密碼規則提示（${refNo} 第 ${inspNo} 期，不含明文密碼）`
+    }, true);
+  } else if (_cslCurrentInvId) {
     appendInvoiceAuditLog(_cslCurrentInvId, {
       actor: "職員",
       action: "📤 一鍵發送加密簽署連結及密碼提示給客戶",
@@ -18069,7 +18229,11 @@ async function shareCombinedClientSignMessage() {
     }, true);
   }
   const subjInp = document.getElementById("cslEmailSubjectInput");
-  const shareTitle = (subjInp && subjInp.value.trim()) ? subjInp.value.trim() : buildClientSignEmailSubject(ref, _cslShareLang);
+  const shareTitle = (subjInp && subjInp.value.trim())
+    ? subjInp.value.trim()
+    : ((_cslModalMode === "report" && _cslCurrentRptMeta)
+      ? buildClientReportEmailSubject(_cslCurrentRptMeta.refNo, _cslCurrentRptMeta.inspNo, _cslShareLang)
+      : buildClientSignEmailSubject(ref, _cslShareLang));
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({
@@ -18176,10 +18340,370 @@ function fitRemoteInvoiceDocToViewport() {
   pageEl.style.transform = `scale(${scale})`;
 }
 
+let _remoteViewReportDoc = null;
+
+function buildClientViewUrlForReport(refNo, inspNo) {
+  const token = `${String(refNo || "").trim()}__${String(inspNo || "1").trim()}`;
+  let base = "";
+  if (/^https?:$/i.test(window.location.protocol)) {
+    base = window.location.origin + window.location.pathname;
+  } else {
+    base = (localStorage.getItem("manity_hosted_app_url") || "").trim();
+  }
+  if (!base) {
+    return `?view_rpt=${encodeURIComponent(token)}`;
+  }
+  const sep = base.includes("?") ? "&" : "?";
+  return `${base}${sep}view_rpt=${encodeURIComponent(token)}`;
+}
+
+function appendReportAuditLog(refNo, inspNo, entryObj, syncCloudNow = true) {
+  const r = String(refNo || "").trim();
+  const n = String(inspNo || "").trim();
+  if (!r || !n || !entryObj) return;
+  const hist = getReportsHistory();
+  if (!hist[r] || !hist[r][n]) return;
+  const rec = hist[r][n];
+  const logs = Array.isArray(rec.auditLogs) ? [...rec.auditLogs] : [];
+  logs.push({
+    time: entryObj.time || formatAuditTimestampNow(),
+    timeMs: entryObj.timeMs || Date.now(),
+    actor: entryObj.actor || "職員",
+    action: entryObj.action || "",
+    detail: entryObj.detail || ""
+  });
+  rec.auditLogs = logs;
+  hist[r][n] = rec;
+  setReportsHistory(hist);
+  if (syncCloudNow && fbDb) {
+    const baseId = `${encodeFbId(r)}__${n}`;
+    fbDb.collection("reports").doc(baseId).set({ auditLogs: logs }, { merge: true }).catch(() => {});
+  }
+  const curRef = (document.getElementById("refNo")?.value || "").trim();
+  const curNo = String(document.getElementById("inspNo")?.value || "").trim();
+  if (curRef === r && curNo === n) {
+    renderReportAuditLogsUI(rec);
+  }
+}
+
+function renderReportAuditLogsUI(recData) {
+  const listEl = document.getElementById("rptAuditLogList");
+  const badgeEl = document.getElementById("rptAuditLogCountBadge");
+  if (!listEl) return;
+  const logs = Array.isArray(recData?.auditLogs) ? recData.auditLogs : [];
+  if (badgeEl) badgeEl.textContent = `${logs.length} 筆紀錄`;
+  if (logs.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center; padding:14px 8px; font-size:11.5px; color:#94A3B8; background:#fff; border:1px dashed #CBD5E1; border-radius:8px;">暫無外發或閱覽紀錄（產生連結或客戶打開報告後會自動留底）</div>`;
+    return;
+  }
+  const reversed = [...logs].reverse();
+  listEl.innerHTML = reversed.map((lg, idx) => {
+    const seqNo = logs.length - idx;
+    const isClientOpen = String(lg.action || "").includes("通過密碼驗證") || String(lg.action || "").includes("解鎖閱覽");
+    const bg = isClientOpen ? "#EFF6FF" : "#FFFFFF";
+    const borderCol = isClientOpen ? "#BFDBFE" : "#E2E8F0";
+    return `
+      <div style="background:${bg}; border:1px solid ${borderCol}; border-radius:8px; padding:7px 9px; font-size:11.5px; line-height:1.4;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px;">
+          <strong style="color:var(--navy); font-size:11.5px;">#${seqNo} ${escapeHtmlSafe(lg.action || "")}</strong>
+          <span style="font-size:10px; font-weight:700; color:#64748B; white-space:nowrap;">${escapeHtmlSafe(lg.time || "")}</span>
+        </div>
+        ${lg.detail ? `<div style="font-size:10.5px; color:#475569;">${escapeHtmlSafe(lg.detail)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function openClientViewLinkForCurrentReport() {
+  const refNo = (document.getElementById("refNo")?.value || "").trim();
+  const inspNo = parseInt(document.getElementById("inspNo")?.value || "0", 10);
+  if (!refNo || !inspNo || inspNo < 1) {
+    showToast("⚠️ 請先填妥參考編號 (Ref no.) 及檢查次數！");
+    return;
+  }
+  const missingCust = typeof getMissingCustomerFields === "function" ? getMissingCustomerFields() : [];
+  if (missingCust.length > 0) {
+    const first = missingCust[0];
+    const listHtml = missingCust.map(m => `• ${m.label}`).join("<br>");
+    showStepIncompletePrompt(
+      `⚠️ 客戶資料尚欠 ${missingCust.length} 項未填妥`,
+      listHtml,
+      () => {
+        switchTab(0);
+        setTimeout(() => {
+          const el = document.getElementById(first.id);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (typeof el.focus === "function") el.focus();
+          }
+        }, 120);
+      }
+    );
+    return;
+  }
+
+  // 確保報告紀錄已儲存並同步至雲端（包含 8 張相片）
+  const custPhone = formatSmartContactPhone(document.getElementById("custPhone")?.value || (getCustomers()[refNo]?.custPhone || ""));
+  const accessPwd = buildInvoiceClientAccessPassword(custPhone);
+  performAutoSave();
+
+  const hist = getReportsHistory();
+  if (!hist[refNo]) hist[refNo] = {};
+  if (!hist[refNo][String(inspNo)]) {
+    // 強制建立該期報告紀錄
+    syncPeriodString();
+    hist[refNo][String(inspNo)] = {
+      inspNo: inspNo,
+      inspTotal: parseInt(document.getElementById("inspTotal")?.value || "0", 10) || "",
+      inspDate: document.getElementById("inspDate")?.value || "",
+      custTitle: document.getElementById("custTitle")?.value || "",
+      custName: formatTitleCaseName(document.getElementById("custName")?.value || ""),
+      custPhone: custPhone,
+      custEmail: (document.getElementById("custEmail")?.value || "").trim().toLowerCase(),
+      roomNo: document.getElementById("roomNo")?.value || "",
+      floorNo: document.getElementById("floorNo")?.value || "",
+      blockNo: document.getElementById("blockNo")?.value || "",
+      address: document.getElementById("address")?.value || "",
+      program: document.getElementById("program")?.value || "",
+      period: document.getElementById("period")?.value || "",
+      periodStart: document.getElementById("periodStart")?.value || "",
+      periodEnd: document.getElementById("periodEnd")?.value || "",
+      generalNotes: document.getElementById("generalNotes")?.value || "",
+      specialNotes: document.getElementById("specialNotes")?.value || "",
+      notesSaved: !!notesSaved,
+      specialNotesSaved: !!specialNotesSaved,
+      includePage3: !!document.getElementById("includePage3")?.checked,
+      checkState: JSON.parse(JSON.stringify(checkState)),
+      photosState: JSON.parse(JSON.stringify(photosState)),
+      workflowState: JSON.parse(JSON.stringify(workflowState)),
+      workflowSaved: !!workflowSaved,
+      photosConfirmed: !!photosConfirmed,
+      sigDataUrl: sigDataUrl || "",
+      accessPassword: accessPwd,
+      auditLogs: [],
+      updatedAt: formatDateTimeDeviceLocal(Date.now()),
+      updatedAtMs: Date.now()
+    };
+  } else {
+    hist[refNo][String(inspNo)].accessPassword = accessPwd;
+    hist[refNo][String(inspNo)].custPhone = custPhone;
+  }
+  setReportsHistory(hist);
+  syncReportAndPhotosToCloud(refNo, hist[refNo][String(inspNo)]);
+
+  appendReportAuditLog(
+    refNo,
+    inspNo,
+    {
+      actor: "職員",
+      action: "🔗 產生客戶加密報告閱覽連結",
+      detail: `第 ${inspNo} 期報告 ｜ 已啟用密碼保護（客戶電話末 6 位）`
+    },
+    true
+  );
+
+  _cslModalMode = "report";
+  _cslCurrentInvId = null;
+  _cslCurrentRptMeta = { refNo, inspNo: String(inspNo) };
+
+  const modalTitleSpan = document.querySelector("#clientSignLinkModal .pwd-modal-title > span:first-child");
+  if (modalTitleSpan) modalTitleSpan.textContent = "🔐 客戶加密報告連結";
+  const urlFieldLabel = document.querySelector("#cslGeneratedUrlInput")?.previousElementSibling?.querySelector("span:first-child");
+  if (urlFieldLabel) urlFieldLabel.textContent = "專屬報告網址：";
+
+  const refBadge = document.getElementById("cslModalRefBadge");
+  if (refBadge) refBadge.textContent = `${refNo}｜第 ${inspNo} 期`;
+
+  const isHttp = /^https?:$/i.test(window.location.protocol);
+  const warnBox = document.getElementById("cslLocalFileWarn");
+  if (warnBox) {
+    warnBox.style.display = isHttp ? "none" : "block";
+    if (!isHttp) {
+      const savedBase = (localStorage.getItem("manity_hosted_app_url") || "").trim();
+      const baseInp = document.getElementById("cslHostedBaseInput");
+      if (baseInp && savedBase) baseInp.value = savedBase;
+    }
+  }
+
+  const generatedUrl = buildClientViewUrlForReport(refNo, inspNo);
+  const urlInp = document.getElementById("cslGeneratedUrlInput");
+  if (urlInp) urlInp.value = generatedUrl;
+
+  const pwdInp = document.getElementById("cslGeneratedPwdInput");
+  if (pwdInp) pwdInp.value = accessPwd;
+
+  const staffPwdPrev = document.getElementById("cslStaffPwdPreview");
+  if (staffPwdPrev) staffPwdPrev.textContent = accessPwd;
+
+  const subjInputEl = document.getElementById("cslEmailSubjectInput");
+  if (subjInputEl) {
+    subjInputEl.value = buildClientReportEmailSubject(refNo, inspNo, _cslShareLang);
+  }
+  const msgPreviewEl = document.getElementById("cslCombinedMsgPreview");
+  if (msgPreviewEl) {
+    msgPreviewEl.value = buildPoliteClientReportShareText(refNo, inspNo, generatedUrl, _cslShareLang);
+  }
+
+  const phoneDigits = String(custPhone || "").replace(/\D/g, "");
+  const pwdHint = document.getElementById("cslPwdPhoneHint");
+  if (pwdHint) {
+    if (phoneDigits.length < 6) {
+      pwdHint.style.display = "block";
+      pwdHint.textContent = `⚠️ 提示：客戶電話數字不足 6 位，目前密碼為「${accessPwd}」，建議先補全客戶電話號碼。`;
+    } else {
+      pwdHint.style.display = "none";
+    }
+  }
+
+  document.getElementById("clientSignLinkModal")?.classList.add("active");
+}
+
+function fitRemoteReportDocsToViewport() {
+  const mount = document.getElementById("remoteInvoiceDocMount");
+  if (!mount) return;
+  const availW = Math.max(280, mount.clientWidth - 14);
+  const a4PxW = 794;
+  const a4PxH = 1123;
+  const scale = Math.min(1, availW / a4PxW);
+  ["remoteRptSlot1", "remoteRptSlot2"].forEach(slotId => {
+    const slot = document.getElementById(slotId);
+    if (!slot) return;
+    const pageEl = slot.firstElementChild;
+    slot.style.width = Math.round(a4PxW * scale) + "px";
+    slot.style.height = Math.round(a4PxH * scale) + "px";
+    if (pageEl) {
+      pageEl.style.margin = "0";
+      pageEl.style.transformOrigin = "top left";
+      pageEl.style.transform = `scale(${scale})`;
+    }
+  });
+}
+
+async function revealRemoteReportAfterPasswordVerified(recordUnlockLog) {
+  const rptDoc = _remoteViewReportDoc;
+  if (!rptDoc) return;
+
+  if (recordUnlockLog) {
+    const nowStr = formatAuditTimestampNow();
+    const prevLogs = Array.isArray(rptDoc.auditLogs) ? [...rptDoc.auditLogs] : [];
+    prevLogs.push({
+      time: nowStr,
+      timeMs: Date.now(),
+      actor: "客戶",
+      action: "🔓 客戶通過密碼驗證並打開報告",
+      detail: `已驗證閱覽密碼並進入巡查報告檢視頁（${rptDoc.refNo || ""} 第 ${rptDoc.inspNo || 1} 期）`
+    });
+    rptDoc.auditLogs = prevLogs;
+    try {
+      const baseId = `${encodeFbId(rptDoc.refNo)}__${rptDoc.inspNo}`;
+      if (fbDb) {
+        await fbDb.collection("reports").doc(baseId).set({ auditLogs: prevLogs }, { merge: true });
+      }
+      const localHist = getReportsHistory();
+      if (localHist[rptDoc.refNo] && localHist[rptDoc.refNo][String(rptDoc.inspNo)]) {
+        localHist[rptDoc.refNo][String(rptDoc.inspNo)].auditLogs = prevLogs;
+        setReportsHistory(localHist);
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("remoteMainContent").style.display = "block";
+  const step1Title = document.getElementById("remoteStep1Title");
+  if (step1Title) step1Title.textContent = `📄 物業巡查報告（第 ${rptDoc.inspNo || 1} 期）`;
+  const step1Desc = document.getElementById("remoteStep1Desc");
+  if (step1Desc) step1Desc.textContent = "以下為本次物業巡查之詳細檢查結果及現場相片附件，您可雙指放大細閱或於頁底下載 PDF 副本：";
+
+  const signFormCard = document.getElementById("remoteSignFormCard");
+  if (signFormCard) signFormCard.style.display = "none";
+  const signedSuccessCard = document.getElementById("remoteSignedSuccessCard");
+  if (signedSuccessCard) signedSuccessCard.style.display = "none";
+  const rptActionCard = document.getElementById("remoteReportActionCard");
+  if (rptActionCard) rptActionCard.style.display = "block";
+
+  // 渲染正式巡查報告第 1 頁與第 2 頁，並移入客戶檢視容器
+  renderReportPages(rptDoc);
+  const p1 = document.getElementById("a4-page-1");
+  const p2 = document.getElementById("a4-page-2");
+  const mount = document.getElementById("remoteInvoiceDocMount");
+  if (mount && p1 && p2) {
+    mount.style.flexDirection = "column";
+    mount.style.alignItems = "center";
+    mount.style.gap = "12px";
+    mount.innerHTML = "";
+
+    const slot1 = document.createElement("div");
+    slot1.id = "remoteRptSlot1";
+    slot1.style.position = "relative";
+    slot1.style.overflow = "hidden";
+    slot1.style.background = "#fff";
+    slot1.style.boxShadow = "0 4px 16px rgba(0,0,0,0.35)";
+    p1.style.display = "flex";
+    slot1.appendChild(p1);
+
+    const slot2 = document.createElement("div");
+    slot2.id = "remoteRptSlot2";
+    slot2.style.position = "relative";
+    slot2.style.overflow = "hidden";
+    slot2.style.background = "#fff";
+    slot2.style.boxShadow = "0 4px 16px rgba(0,0,0,0.35)";
+    p2.style.display = "flex";
+    slot2.appendChild(p2);
+
+    mount.appendChild(slot1);
+    mount.appendChild(slot2);
+    requestAnimationFrame(() => fitRemoteReportDocsToViewport());
+    window.addEventListener("resize", fitRemoteReportDocsToViewport);
+  }
+}
+
+async function downloadRemoteInspectionReportPdf() {
+  if (!_remoteViewReportDoc) return;
+  const btn = document.getElementById("btnRemoteDownloadRptPdf");
+  const orig = btn ? btn.textContent : "📥 儲存巡查報告 (PDF)";
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ 正在生成 PDF...";
+  }
+  try {
+    const blob = await generateMobileVectorPdfBlob(false, _remoteViewReportDoc);
+    const filename = buildExportPdfFilename(_remoteViewReportDoc) + ".pdf";
+    downloadBlobDirectly(blob, filename);
+    showToast("✓ 已下載 " + filename);
+  } catch (e) {
+    console.error("downloadRemoteInspectionReportPdf error:", e);
+    showToast("⚠️ PDF 生成失敗，請稍後再試");
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  }
+}
+
+function contactStaffViaWhatsAppFromReport() {
+  if (!_remoteViewReportDoc) return;
+  const ref = _remoteViewReportDoc.refNo || "";
+  const inspNo = _remoteViewReportDoc.inspNo || "1";
+  const msg = `您好 Manity，已收到並閱覽物業巡查報告 [${ref}｜第 ${inspNo} 期]。謝謝！`;
+  const waUrl = `https://wa.me/85253353053?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, "_blank");
+}
+
+function contactStaffViaEmailFromReport() {
+  if (!_remoteViewReportDoc) return;
+  const ref = _remoteViewReportDoc.refNo || "";
+  const inspNo = _remoteViewReportDoc.inspNo || "1";
+  const clientName = [_remoteViewReportDoc.custTitle, _remoteViewReportDoc.custName].filter(Boolean).join(" ") || "Client";
+  const subject = `[Inspection Report Enquiry] ${ref} (Visit ${inspNo}) - ${clientName}`;
+  const body = `您好 Manity\n\n本人 (${clientName}) 已閱覽物業巡查報告 [${ref}｜第 ${inspNo} 期]。\n\n查詢內容：\n\n此致\n${clientName}`;
+  window.location.href = `mailto:manity.propertycare@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 async function initClientRemoteSignModeIfRequested() {
   const params = new URLSearchParams(window.location.search || "");
+  const viewRptToken = (params.get("view_rpt") || "").trim();
   const signInvId = (params.get("sign_inv") || "").trim();
-  if (!signInvId) return false;
+  if (!signInvId && !viewRptToken) return false;
 
   window._isClientRemoteSignMode = true;
   document.getElementById("appTopbar").style.display = "none";
@@ -18195,6 +18719,89 @@ async function initClientRemoteSignModeIfRequested() {
   const rLogo = document.getElementById("remoteLogoImg");
   if (rLogo) rLogo.src = EXACT_COMPANY_LOGO;
 
+  // 模式 B：純物業巡查報告加密閱覽 (?view_rpt=REF__INSPNO)
+  if (viewRptToken) {
+    const topBadge = document.getElementById("remoteTopBadge");
+    if (topBadge) topBadge.textContent = "物業巡查報告閱覽";
+    const loadingBox = document.getElementById("remoteLoadingBox");
+    if (loadingBox) {
+      loadingBox.innerHTML = `<div style="font-size:15px; font-weight:800; color:var(--navy); margin-bottom:6px;">⏳ 正在載入您的專屬物業巡查報告...</div><div style="font-size:12.5px; color:#64748B;">請稍候片刻，正在從雲端同步最新報告與現場相片</div>`;
+    }
+
+    const parts = viewRptToken.split("__");
+    const refNo = (parts[0] || "").trim();
+    const inspNo = (parts[1] || "1").trim();
+    let rptDoc = null;
+
+    if (fbDb && refNo && inspNo) {
+      try {
+        const baseId = `${encodeFbId(refNo)}__${inspNo}`;
+        const snap = await fbDb.collection("reports").doc(baseId).get();
+        if (snap.exists && snap.data()) {
+          rptDoc = snap.data();
+          // 同步讀取 8 張現場高清相片及客戶聯絡電話
+          const photoFetches = [];
+          for (let i = 0; i < 8; i++) {
+            photoFetches.push(fbDb.collection("report_photos").doc(`${baseId}__${i}`).get().catch(() => null));
+          }
+          const custFetch = fbDb.collection("customers").doc(encodeFbId(refNo)).get().catch(() => null);
+          const [photoDocs, custSnap] = await Promise.all([Promise.all(photoFetches), custFetch]);
+          const captions = Array.isArray(rptDoc.photoCaptions) ? rptDoc.photoCaptions : [];
+          rptDoc.photosState = Array(8).fill(null).map((_, idx) => {
+            const pDoc = photoDocs[idx];
+            return {
+              img: (pDoc && pDoc.exists && pDoc.data() && pDoc.data().img) ? pDoc.data().img : "",
+              caption: captions[idx] || ""
+            };
+          });
+          if (custSnap && custSnap.exists && custSnap.data()) {
+            const cData = custSnap.data();
+            if (!rptDoc.custPhone && cData.custPhone) rptDoc.custPhone = cData.custPhone;
+            if (!rptDoc.floorNo && cData.floorNo) rptDoc.floorNo = cData.floorNo;
+            if (!rptDoc.blockNo && cData.blockNo) rptDoc.blockNo = cData.blockNo;
+          }
+        }
+      } catch (e) {
+        console.warn("Remote fetch report error:", e);
+      }
+    }
+
+    if (!rptDoc && refNo && inspNo) {
+      const localHist = getReportsHistory();
+      if (localHist[refNo] && localHist[refNo][inspNo]) {
+        rptDoc = JSON.parse(JSON.stringify(localHist[refNo][inspNo]));
+        rptDoc.refNo = refNo;
+        const localCust = getCustomers()[refNo] || {};
+        if (!rptDoc.custPhone && localCust.custPhone) rptDoc.custPhone = localCust.custPhone;
+      }
+    }
+
+    document.getElementById("remoteLoadingBox").style.display = "none";
+    if (!rptDoc) {
+      const errBox = document.getElementById("remoteErrorBox");
+      if (errBox) {
+        errBox.style.display = "block";
+        const errTitle = errBox.querySelector("div:first-child");
+        if (errTitle) errTitle.textContent = "⚠️ 找不到此物業巡查報告";
+      }
+      return true;
+    }
+
+    _remoteViewReportDoc = rptDoc;
+    const expectedPwd = (rptDoc.accessPassword || buildInvoiceClientAccessPassword(rptDoc.custPhone || "")).trim();
+    if (expectedPwd && expectedPwd.length > 6) {
+      const gateCard = document.getElementById("remotePasswordGateCard");
+      const unlockBtn = document.getElementById("btnUnlockRemoteDoc");
+      if (unlockBtn) unlockBtn.textContent = "🔓 解鎖並閱覽巡查報告";
+      if (gateCard) gateCard.style.display = "block";
+      setTimeout(() => document.getElementById("remoteAccessPwdInput")?.focus(), 120);
+    } else {
+      await revealRemoteReportAfterPasswordVerified(false);
+    }
+    return true;
+  }
+
+  // 模式 A：發票閱覽及電子簽署 (?sign_inv=...)
   let invDoc = null;
   // 1. 優先從 Firebase Firestore 讀取最新發票文件
   if (fbDb) {
@@ -18223,6 +18830,8 @@ async function initClientRemoteSignModeIfRequested() {
   const expectedPwd = (invDoc.accessPassword || buildInvoiceClientAccessPassword(invDoc.custPhone || "")).trim();
   if (expectedPwd && expectedPwd.length > 6) {
     const gateCard = document.getElementById("remotePasswordGateCard");
+    const unlockBtn = document.getElementById("btnUnlockRemoteDoc");
+    if (unlockBtn) unlockBtn.textContent = "🔓 解鎖並閱覽發票文件";
     if (gateCard) gateCard.style.display = "block";
     setTimeout(() => document.getElementById("remoteAccessPwdInput")?.focus(), 120);
   } else {
@@ -18232,6 +18841,22 @@ async function initClientRemoteSignModeIfRequested() {
 }
 
 async function verifyRemoteClientPassword() {
+  if (_remoteViewReportDoc) {
+    const inp = document.getElementById("remoteAccessPwdInput");
+    const errEl = document.getElementById("remoteAccessPwdErr");
+    const entered = (inp?.value || "").trim().toLowerCase();
+    const expected = (_remoteViewReportDoc.accessPassword || buildInvoiceClientAccessPassword(_remoteViewReportDoc.custPhone || "")).trim().toLowerCase();
+    if (!entered || entered !== expected) {
+      if (errEl) errEl.style.display = "block";
+      if (inp) inp.focus();
+      return;
+    }
+    if (errEl) errEl.style.display = "none";
+    const gateCard = document.getElementById("remotePasswordGateCard");
+    if (gateCard) gateCard.style.display = "none";
+    await revealRemoteReportAfterPasswordVerified(true);
+    return;
+  }
   if (!_remoteSignInvoiceDoc) return;
   const inp = document.getElementById("remoteAccessPwdInput");
   const errEl = document.getElementById("remoteAccessPwdErr");
@@ -18437,9 +19062,18 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.7.19",
+    version: "v2.7.20",
     date: "2026-11-29",
     isLatest: true,
+    title: "新增房間巡查報告「🔐 發送加密報告連結」及外發與閱覽完整紀錄 (Audit Log)",
+    highlights: [
+      "於房間檢查第 4 欄「離場核對」加入「🔐 發送加密報告連結」按鈕及唯讀「📋 外發與閱覽完整紀錄 (Audit Log)」卡片，支援中文 / English / 雙語一鍵切換、複製訊息、發送電郵及分享發送。",
+      "客戶專屬報告網頁採用相同密碼保護規則（manity + 客戶電話末 6 位數字），解鎖後可直接細閱完整 A4 巡查報告及下載 PDF 副本（無需客戶簽名），並自動回傳解鎖閱覽時間紀錄。"
+    ]
+  },
+  {
+    version: "v2.7.19",
+    date: "2026-11-29",
     title: "改用純前端自訂浮動聯想選單取代原生 datalist，杜絕 iOS Safari 系統誤判提示",
     highlights: [
       "將發票「Other 其他」由瀏覽器原生 datalist 升級為純前端無感浮動聯想選單（並加入 autocomplete=\"off\"），避免 iOS Safari 鍵盤列觸發系統自動填寫或第三方安全服務干擾提示。"
@@ -18831,7 +19465,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.33",
+  buildNumber: "Build 20261129.34",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -19008,6 +19642,12 @@ async function forceCloudReconcileNow(showFeedback = false) {
         workflowState: data.workflowState || {},
         workflowSaved: !!data.workflowSaved,
         photosConfirmed: !!data.photosConfirmed,
+        custPhone: data.custPhone || existing.custPhone || "",
+        custEmail: data.custEmail || existing.custEmail || "",
+        floorNo: data.floorNo || existing.floorNo || "",
+        blockNo: data.blockNo || existing.blockNo || "",
+        accessPassword: data.accessPassword || existing.accessPassword || "",
+        auditLogs: Array.isArray(data.auditLogs) ? data.auditLogs : (Array.isArray(existing.auditLogs) ? existing.auditLogs : []),
         isLocked: data.isLocked !== undefined ? !!data.isLocked : !!data.workflowSaved,
         sigDataUrl: data.sigDataUrl || "",
         updatedAt: data.updatedAt || "",
@@ -19053,7 +19693,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.19) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.20) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
