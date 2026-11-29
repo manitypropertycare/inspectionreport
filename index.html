@@ -1472,7 +1472,8 @@
     background: #16A34A;
   }
 
-  /* ================= iPhone 14 尺寸專屬全站自適應微調 (不影響 iPhone 16 / 17 大螢幕) ================= */
+
+  /* ================= iPhone 14 尺寸專屬自適應微調 (嚴格限定螢幕寬度 ≤ 396px，絕不影響 iPhone 16 / 17 Pro Max) ================= */
   @media screen and (max-width: 396px) {
     .container {
       padding-left: 8px;
@@ -1484,11 +1485,9 @@
     .card-title {
       font-size: 14px;
     }
-    /* 主頁頂部標題與按鈕防擠壓（維持單行） */
     #homeScreen > .card:first-child > div:first-child > div:first-child {
       font-size: 18px !important;
     }
-    /* 主頁卡片內增值/緊急服務名稱維持單行並微縮字級以完整顯示 */
     .addon-track-row {
       padding: 4px 6px !important;
       gap: 5px !important;
@@ -1498,7 +1497,6 @@
       letter-spacing: -0.25px !important;
       white-space: nowrap !important;
     }
-    /* 分頁導航標籤微調 */
     .tab-btn {
       font-size: 11px;
       padding-left: 1px;
@@ -1515,7 +1513,6 @@
       font-size: 11.5px;
       letter-spacing: 0;
     }
-    /* 發票套餐三顆按鈕文字完整顯示 */
     .inv-pkg-pill .pkg-en {
       font-size: 10.5px !important;
       letter-spacing: 0 !important;
@@ -1523,7 +1520,6 @@
     .inv-pkg-pill .pkg-zh {
       font-size: 13.5px !important;
     }
-    /* 預付款項、增值服務 & 其他項目：全部維持單行並排（不換行），僅按比例微縮字級與右側間距以完整呈現全名 */
     #invAdvItemCard,
     #invOtherItemCard,
     #invAddonCatalogContainer .addon-item-card {
@@ -1549,6 +1545,10 @@
       font-size: 9.8px !important;
       letter-spacing: -0.25px !important;
     }
+    #invOtherItemCard #invOtherDescCounter {
+      font-size: 9px !important;
+      padding: 1px 4px !important;
+    }
     #invOtherItemCard input#invOtherAmount {
       width: 50px !important;
       font-size: 10.5px !important;
@@ -1570,12 +1570,10 @@
       height: 17px !important;
       font-size: 11px !important;
     }
-    /* 發票總額欄標籤比例微調，避免右側金額與左側標籤迫貼 */
     #invTab2 span[style*="grid-template-columns:105px 10px 84px 12px"] {
       grid-template-columns: 90px 8px 74px 10px !important;
       font-size: 11px !important;
     }
-    /* 簽名區 4 顆操作按鈕字級微調，避免「上傳簽名圖 / 套用預設簽名 / 設為預設簽名」被裁切 */
     #tab1 div[style*="grid-template-columns:1fr 1fr 1fr 34px"] .btn-sm,
     #invTab3 div[style*="grid-template-columns:1fr 1fr 1fr 34px"] .btn-sm {
       font-size: 10px !important;
@@ -1583,7 +1581,6 @@
       padding-left: 1px !important;
       padding-right: 1px !important;
     }
-    /* 底部進度條與「預覽報告」按鈕比例微調，確保「清單 / 相片 / 離場」數字完整不重疊 */
     .bottom-bar {
       padding-left: 7px;
       padding-right: 7px;
@@ -1598,14 +1595,12 @@
       font-size: 8.5px !important;
       letter-spacing: -0.45px !important;
     }
-    /* 彈出視窗內距微調 */
     .pwd-modal-box {
       padding: 15px 12px;
     }
   }
 
-  @media screen and (max-height: 855px) {
-    /* 報告分頁一 & 發票分頁一「客戶資料」：一屏過完整呈現底部「儲存」及「下一步」按鈕，無需滾動 */
+  @media screen and (max-width: 396px) and (max-height: 855px) {
     #tab0 .card,
     #invTab0 .card {
       padding: 10px 11px;
@@ -1684,7 +1679,6 @@
       margin-top: 5px;
       font-size: 10px;
     }
-    /* 發票分頁二「服務套餐」預覽框高度於矮螢幕微調，減少滾動 */
     #invPkgContentsPreview {
       min-height: 275px !important;
     }
@@ -3008,7 +3002,7 @@
       <div style="border:1px dashed #CBD5E1; border-radius:8px; background:#FAFBFC; height:74px; display:flex; align-items:center; justify-content:center; margin-bottom:10px; padding:4px;">
         <img id="savePresetSigPreviewImg" src="" alt="簽名預覽" style="max-height:64px; max-width:92%; object-fit:contain; filter:brightness(0);">
       </div>
-      <input type="text" id="presetSigNameInput" maxlength="30" placeholder="例如：Chan Tai Man / 首席檢查員..." onkeydown="if(event.key==='Enter') confirmSavePresetSignature()">
+      <input type="text" id="presetSigNameInput" maxlength="30" style="text-transform:capitalize;" autocapitalize="words" placeholder="例如：Chan Tai Man / 首席檢查員..." oninput="handleNameTitleCaseInput(this)" onblur="handleNameTitleCaseInput(this)" onkeydown="if(event.key==='Enter') confirmSavePresetSignature()">
       <div id="savePresetSigErr" class="pwd-modal-err">請輸入簽名名稱！</div>
       <div style="display:flex; gap:8px; margin-top:14px;">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeSavePresetSigModal()">取消</button>
@@ -3103,7 +3097,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.10</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.7.19</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3124,11 +3118,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.10</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.7.19</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.24</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261129.33</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -3459,7 +3453,7 @@
           <div class="form-grid" style="margin-top:10px;">
             <div class="form-group">
               <label>客戶姓名 Name</label>
-              <input type="text" id="remoteCustSignName" placeholder="請輸入您的姓名">
+              <input type="text" id="remoteCustSignName" style="text-transform:capitalize;" autocapitalize="words" placeholder="請輸入您的姓名" oninput="handleNameTitleCaseInput(this)" onblur="handleNameTitleCaseInput(this)">
             </div>
             <div class="form-group">
               <label>簽署日期 Date (可點日曆修改)</label>
@@ -3507,7 +3501,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.10</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.7.19</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -3615,7 +3609,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.10)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.7.19)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -3759,7 +3753,7 @@
                 <option value="Ms.">Ms.</option>
                 <option value="Mrs.">Mrs.</option>
               </select>
-              <input type="text" id="custName" style="flex:1; min-width:0;" placeholder="Chan Tai Man / John Chan" oninput="updateCustomerFieldHighlights()">
+              <input type="text" id="custName" style="flex:1; min-width:0; text-transform:capitalize;" autocapitalize="words" placeholder="Chan Tai Man / John Chan" oninput="handleNameTitleCaseInput(this); updateCustomerFieldHighlights();" onblur="handleNameTitleCaseInput(this)">
             </div>
           </div>
           <div class="form-group full" style="display:grid; grid-template-columns:1.45fr 0.95fr; gap:8px;">
@@ -3784,7 +3778,7 @@
             </div>
             <div class="form-group" style="min-width:0;">
               <label>Block 座數</label>
-              <input type="text" id="blockNo" placeholder="Block A / 1座" oninput="handleRptAddressWysiwygInput()" onblur="handleRptBlockNoBlur(this)">
+              <input type="text" id="blockNo" placeholder="例如: Block A / 1座" oninput="handleRptAddressWysiwygInput()" onblur="handleRptBlockNoBlur(this)">
             </div>
           </div>
           <div class="form-group full">
@@ -4010,7 +4004,7 @@
                 <option value="Ms.">Ms.</option>
                 <option value="Mrs.">Mrs.</option>
               </select>
-              <input type="text" id="invCustName" style="flex:1; min-width:0;" placeholder="Chan Tai Man / John Chan" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invCustName" style="flex:1; min-width:0; text-transform:capitalize;" autocapitalize="words" placeholder="Chan Tai Man / John Chan" oninput="handleNameTitleCaseInput(this); handleInvoiceFieldChange();" onblur="handleNameTitleCaseInput(this)">
             </div>
           </div>
           <div class="form-group full" style="display:grid; grid-template-columns:1.45fr 0.95fr; gap:8px;">
@@ -4035,7 +4029,7 @@
             </div>
             <div class="form-group" style="min-width:0;">
               <label>Block 座數</label>
-              <input type="text" id="invBlockNo" placeholder="Block A / 1座" oninput="handleInvAddressWysiwygInput()" onblur="handleInvBlockNoBlur(this)">
+              <input type="text" id="invBlockNo" placeholder="例如: Block A / 1座" oninput="handleInvAddressWysiwygInput()" onblur="handleInvBlockNoBlur(this)">
             </div>
           </div>
           <div class="form-group full">
@@ -4069,7 +4063,7 @@
                 <option value="Ms.">Ms.</option>
                 <option value="Mrs.">Mrs.</option>
               </select>
-              <input type="text" id="invIssuer" style="flex:1; min-width:0;" placeholder="輸入發件人名字（如 Namthip）" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invIssuer" style="flex:1; min-width:0; text-transform:capitalize;" autocapitalize="words" placeholder="輸入發件人名字（如 Namthip）" oninput="handleNameTitleCaseInput(this); handleInvoiceFieldChange();" onblur="handleNameTitleCaseInput(this)">
             </div>
           </div>
         </div>
@@ -4176,8 +4170,8 @@
           <!-- 項目 2：Advance Payment 預繳款項 (簡潔純白卡片 + 統一金邊小細項金額列) -->
           <div class="form-group full" style="margin-top:2px; padding-top:6px; border-top:1px dashed #E2E8F0; gap:3px;">
             <label style="font-size:11px;">Advance Payment 預繳款項</label>
-            <div id="invAdvItemCard" class="addon-item-card" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 6px; min-height:32px; gap:4px;">
-              <input type="text" id="invAdvDesc" value="Utility & Miscellaneous Fees 水電及雜項預繳" placeholder="預繳款項目名稱" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 1px; font-size:10.5px; letter-spacing:-0.2px; font-weight:700; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
+            <div id="invAdvItemCard" class="addon-item-card" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 7px; min-height:32px; gap:5px;">
+              <input type="text" id="invAdvDesc" value="Utility & Misc. Deposit / 水電雜項按金" placeholder="預繳款項目名稱" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 2px; font-size:11.5px; font-weight:700; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
               <div style="display:inline-flex; align-items:center; gap:1px; flex-shrink:0; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:5px; padding:0 4px; height:22px;">
                 <span style="font-size:11px; font-weight:700; color:#8C6D23;">$</span>
                 <input type="number" id="invAdvPrice" value="500" min="0" style="width:46px; height:20px; min-height:20px; border:none; background:transparent; padding:0 1px; font-size:11px; font-weight:700; color:#8C6D23; text-align:right; box-shadow:none;" oninput="handleInvoiceFieldChange()">
@@ -4197,9 +4191,11 @@
 
           <!-- 項目 3：Other 其他 (簡潔純白卡片 + 暖金色小細項金額列) -->
           <div class="form-group full" style="margin-top:2px; padding-top:6px; border-top:1px dashed #E2E8F0; gap:3px;">
-            <label style="font-size:11px;">Other 其他 (可輸入正數附加費或負數折扣)</label>
-            <div class="addon-item-card" id="invOtherItemCard" style="background:#FFFFFF; border-color:#DCE1E8; padding:4px 6px; min-height:32px; gap:5px;">
-              <input type="text" id="invOtherDesc" value="" placeholder="輸入其他項目說明（例如：特別折扣 / 額外雜費）" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 1px; font-size:11px; letter-spacing:-0.15px; font-weight:600; color:var(--navy); box-shadow:none;" oninput="handleInvoiceFieldChange()">
+            <label style="font-size:11px;">Other 其他 (可輸入正數或負數)</label>
+            <div class="addon-item-card" id="invOtherItemCard" style="position:relative; background:#FFFFFF; border-color:#DCE1E8; padding:4px 7px; min-height:32px; gap:5px; overflow:visible;">
+              <input type="text" id="invOtherDesc" autocomplete="off" autocorrect="off" spellcheck="false" value="" placeholder="點擊或輸入其他項目（自動聯想常用雙語）" style="flex:1; min-width:0; height:24px; min-height:24px; border:none; background:transparent; padding:0 2px; font-size:11.5px; font-weight:600; color:var(--navy); box-shadow:none;" onfocus="openInvOtherSuggestMenu()" oninput="handleInvOtherDescInput(this)" onblur="setTimeout(closeInvOtherSuggestMenu, 180)">
+              <div id="invOtherSuggestMenu" style="display:none; position:absolute; left:0; right:0; top:calc(100% + 4px); background:#FFFFFF; border:1.2px solid #D5C49A; border-radius:9px; box-shadow:0 8px 22px rgba(15,23,42,0.16); max-height:195px; overflow-y:auto; z-index:260;"></div>
+              <span id="invOtherDescCounter" style="font-size:10px; font-weight:700; color:#64748B; background:#F1F5F9; border-radius:4px; padding:1px 5px; white-space:nowrap; flex-shrink:0; pointer-events:none;">剩 18 字</span>
               <div style="display:inline-flex; align-items:center; gap:2px; flex-shrink:0; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:0 6px; height:23px;">
                 <span style="font-size:11px; font-weight:700; color:#8C6D23;">$</span>
                 <input type="number" id="invOtherAmount" value="0" step="any" placeholder="0" style="width:62px; height:21px; min-height:21px; border:none; background:transparent; padding:0 1px; font-size:11.5px; font-weight:800; color:var(--navy); text-align:right; box-shadow:none;" oninput="handleInvoiceFieldChange()">
@@ -4266,7 +4262,7 @@
           <div class="form-grid" style="margin-top:6px;">
             <div class="form-group">
               <label>客戶名稱</label>
-              <input type="text" id="invCustSignName" placeholder="自動帶入客戶姓名" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invCustSignName" style="text-transform:capitalize;" autocapitalize="words" placeholder="自動帶入客戶姓名" oninput="handleNameTitleCaseInput(this); handleInvoiceFieldChange();" onblur="handleNameTitleCaseInput(this)">
             </div>
             <div class="form-group">
               <label>簽署日期</label>
@@ -4291,11 +4287,11 @@
           <div class="form-grid" style="margin-top:6px;">
             <div class="form-group">
               <label>受托人名稱</label>
-              <input type="text" id="invAuthSignName" value="Ms. Namthip" placeholder="Ms. Namthip" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invAuthSignName" value="Ms. Namthip" style="text-transform:capitalize;" autocapitalize="words" placeholder="Ms. Namthip" oninput="handleNameTitleCaseInput(this); handleInvoiceFieldChange();" onblur="handleNameTitleCaseInput(this)">
             </div>
             <div class="form-group">
               <label>簽署日期</label>
-              <input type="text" id="invAuthSignDate" placeholder="例如: 18-Nov-2026" oninput="handleInvoiceFieldChange()">
+              <input type="text" id="invAuthSignDate" placeholder="例如: 18 Nov 2026" oninput="handleInvoiceFieldChange()">
             </div>
           </div>
         </div>
@@ -5577,21 +5573,40 @@ function setReportsHistory(hist) {
   }
 }
 
+function formatTitleCaseName(rawStr) {
+  const s = String(rawStr || "");
+  if (!s) return "";
+  return s.replace(/(^|[\s\/\-\(（])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+}
+
+function handleNameTitleCaseInput(el) {
+  if (!el) return;
+  const val = el.value || "";
+  const formatted = formatTitleCaseName(val);
+  if (formatted !== val) {
+    const pos = el.selectionStart;
+    el.value = formatted;
+    if (typeof pos === "number") {
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+  }
+}
+
 function getFormattedCustomerName(title, name) {
   const t = (title || "").trim();
-  const n = (name || "").trim();
+  const n = formatTitleCaseName((name || "").trim());
   if (t && n) return `${t} ${n}`;
   return n || t || "";
 }
 
 function splitCustTitleAndName(rawTitle, rawName) {
   const t = (rawTitle || "").trim();
-  const n = (rawName || "").trim();
+  const n = formatTitleCaseName((rawName || "").trim());
   if (t) return { title: t, name: n };
   const m = /^(Mr\.|Ms\.|Mrs\.)\s*(.*)$/i.exec(n);
   if (m) {
     const normTitle = m[1].toLowerCase() === "mr." ? "Mr." : (m[1].toLowerCase() === "ms." ? "Ms." : "Mrs.");
-    return { title: normTitle, name: (m[2] || "").trim() };
+    return { title: normTitle, name: formatTitleCaseName((m[2] || "").trim()) };
   }
   return { title: "", name: n };
 }
@@ -5618,7 +5633,7 @@ function saveCurrentReportToHistory() {
     inspTotal: parseInt(document.getElementById("inspTotal")?.value || "0", 10) || "",
     inspDate: document.getElementById("inspDate")?.value || "",
     custTitle: document.getElementById("custTitle")?.value || "",
-    custName: document.getElementById("custName")?.value || "",
+    custName: formatTitleCaseName(document.getElementById("custName")?.value || ""),
     roomNo: document.getElementById("roomNo")?.value || "",
       floorNo: document.getElementById("floorNo")?.value || "",
       blockNo: document.getElementById("blockNo")?.value || "",
@@ -5846,7 +5861,7 @@ function performAutoSave() {
       activeCustomerKey: _activeCustomerKey,
       refNo: document.getElementById("refNo")?.value || "",
       custTitle: document.getElementById("custTitle")?.value || "",
-      custName: document.getElementById("custName")?.value || "",
+      custName: formatTitleCaseName(document.getElementById("custName")?.value || ""),
       custPhone: document.getElementById("custPhone")?.value || "",
       custEmail: document.getElementById("custEmail")?.value || "",
       roomNo: document.getElementById("roomNo")?.value || "",
@@ -5941,7 +5956,7 @@ function performAutoSave() {
         isEditorOpen: document.getElementById("editorContainer")?.style.display !== "none",
         refNo: document.getElementById("refNo")?.value || "",
         custTitle: document.getElementById("custTitle")?.value || "",
-    custName: document.getElementById("custName")?.value || "",
+    custName: formatTitleCaseName(document.getElementById("custName")?.value || ""),
         roomNo: document.getElementById("roomNo")?.value || "",
         program: document.getElementById("program")?.value || "",
         address: document.getElementById("address")?.value || "",
@@ -7474,10 +7489,10 @@ function executeClearAllFormInputs() {
     const otherDesc = document.getElementById("invOtherDesc");
     const otherAmt = document.getElementById("invOtherAmount");
     const curEl = document.getElementById("invCurrency");
-    if (advDesc) advDesc.value = "Utility & Miscellaneous Fees 水電及雜項預繳";
+    if (advDesc) advDesc.value = "Utility & Misc. Deposit / 水電雜項按金";
     if (advQty) advQty.value = "1";
     if (advPrice) advPrice.value = "500";
-    if (otherDesc) otherDesc.value = "";
+    if (otherDesc) { otherDesc.value = ""; updateInvOtherDescCounterUI(""); }
     if (otherAmt) otherAmt.value = "0";
     if (curEl) curEl.value = "HKD";
     _invTotalsConfirmed = false;
@@ -8744,7 +8759,7 @@ function saveCustomerProfile(silentToast = false) {
   db[ref] = {
     refNo: ref,
     custTitle: document.getElementById("custTitle").value,
-    custName: document.getElementById("custName").value,
+    custName: formatTitleCaseName(document.getElementById("custName").value),
     custPhone: formatSmartContactPhone(document.getElementById("custPhone").value),
     custEmail: document.getElementById("custEmail").value.trim().toLowerCase(),
     roomNo: document.getElementById("roomNo").value,
@@ -12908,7 +12923,7 @@ function handleInvDMYTextInput(el) {
     const custSignDateEl = document.getElementById("invCustSignDate");
     const authSignDateEl = document.getElementById("invAuthSignDate");
     if (custSignDateEl && !custSignDateEl.dataset.manualEdited) custSignDateEl.value = engDate;
-    if (authSignDateEl && !authSignDateEl.dataset.manualEdited) authSignDateEl.value = engDate.replace(/\s+/g, "-");
+    if (authSignDateEl && !authSignDateEl.dataset.manualEdited) authSignDateEl.value = engDate;
   }
   updateInvoiceFieldHighlights();
   scheduleInvoiceAutoSave();
@@ -15465,11 +15480,11 @@ function resetInvoiceForm(showNotify) {
   document.getElementById("invAddonDesc").value = "Nil";
   document.getElementById("invAddonQty").value = "0";
   document.getElementById("invAddonPrice").value = "0";
-  document.getElementById("invAdvDesc").value = "Utility & Miscellaneous Fees 水電及雜項預繳";
+  document.getElementById("invAdvDesc").value = "Utility & Misc. Deposit / 水電雜項按金";
   document.getElementById("invAdvQty").value = "1";
   document.getElementById("invAdvPrice").value = "500";
   const resetOtherDesc = document.getElementById("invOtherDesc");
-  if (resetOtherDesc) resetOtherDesc.value = "";
+  if (resetOtherDesc) { resetOtherDesc.value = ""; updateInvOtherDescCounterUI(""); }
   document.getElementById("invOtherAmount").value = "0";
   document.getElementById("invCurrency").value = "HKD";
 
@@ -15486,7 +15501,7 @@ function resetInvoiceForm(showNotify) {
   const authSignDateEl = document.getElementById("invAuthSignDate");
   if (authSignDateEl) {
     delete authSignDateEl.dataset.manualEdited;
-    authSignDateEl.value = todayEng.replace(/\s+/g, "-");
+    authSignDateEl.value = todayEng;
   }
   document.getElementById("invAuthSignName").value = "";
 
@@ -15790,7 +15805,7 @@ function handleInvoiceDatePicked(isoVal) {
     custSignDateEl.value = engStr;
   }
   if (authSignDateEl && !authSignDateEl.dataset.manualEdited) {
-    authSignDateEl.value = engStr.replace(/\s+/g, "-");
+    authSignDateEl.value = engStr;
   }
   updateInvoiceFieldHighlights();
   scheduleInvoiceAutoSave();
@@ -15827,6 +15842,137 @@ function adjustInvoiceAdvQty(delta) {
   qtyEl.value = String(nextQty);
   handleInvoiceFieldChange();
 }
+
+const INV_OTHER_DESC_MAX_UNITS = 36; // 相當於 18 個全形中文字 或 36 個半形英文字母，確保手機單行及 A4 發票雙語欄位完整顯示
+
+function clampInvOtherDescText(rawText) {
+  const s = String(rawText || "").replace(/[\r\n]+/g, " ");
+  let usedUnits = 0;
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    const w = (ch.charCodeAt(0) > 255) ? 2 : 1;
+    if (usedUnits + w > INV_OTHER_DESC_MAX_UNITS) {
+      break;
+    }
+    out += ch;
+    usedUnits += w;
+  }
+  const remZh = Math.max(0, Math.floor((INV_OTHER_DESC_MAX_UNITS - usedUnits) / 2));
+  return { text: out, usedUnits, remZh };
+}
+
+function updateInvOtherDescCounterUI(rawText) {
+  const { text, remZh } = clampInvOtherDescText(rawText);
+  const cntEl = document.getElementById("invOtherDescCounter");
+  if (cntEl) {
+    cntEl.textContent = remZh === 0 ? "已滿" : `剩 ${remZh} 字`;
+    cntEl.style.color = remZh === 0 ? "#DC2626" : (remZh <= 4 ? "#D97706" : "#64748B");
+    cntEl.style.background = remZh === 0 ? "#FEE2E2" : (remZh <= 4 ? "#FEF3C7" : "#F1F5F9");
+  }
+  return text;
+}
+
+const INV_OTHER_DISCOUNT_PRESETS = new Set([
+  "Early Bird Discount / 早鳥優惠",
+  "Renewal Discount / 續約優惠",
+  "Referral Discount / 推薦優惠",
+  "Multi-Unit Discount / 多單位優惠",
+  "Long-Term Discount / 長期合約優惠",
+  "Promo Discount / 推廣優惠"
+]);
+
+const INV_OTHER_SURCHARGE_PRESETS = new Set([
+  "Express Service Fee / 特急服務費",
+  "Remote Area Fee / 偏遠地區附加費",
+  "Admin & Handling Fee / 行政手續費"
+]);
+
+function handleInvOtherDescInput(el) {
+  if (!el) return;
+  const clamped = updateInvOtherDescCounterUI(el.value);
+  if (el.value !== clamped) {
+    const pos = el.selectionStart;
+    el.value = clamped;
+    if (typeof pos === "number") {
+      try { el.setSelectionRange(Math.min(pos, clamped.length), Math.min(pos, clamped.length)); } catch (e) {}
+    }
+  }
+  const amtEl = document.getElementById("invOtherAmount");
+  if (amtEl) {
+    const curVal = Number(amtEl.value || 0);
+    if (INV_OTHER_DISCOUNT_PRESETS.has(clamped) && curVal > 0) {
+      amtEl.value = String(-Math.abs(curVal));
+    } else if (INV_OTHER_SURCHARGE_PRESETS.has(clamped) && curVal < 0) {
+      amtEl.value = String(Math.abs(curVal));
+    }
+  }
+  if (document.activeElement === el) renderInvOtherSuggestMenu(clamped);
+  handleInvoiceFieldChange();
+}
+
+const INV_OTHER_PRESET_OPTIONS = [
+  { text: "Early Bird Discount / 早鳥優惠", type: "discount" },
+  { text: "Renewal Discount / 續約優惠", type: "discount" },
+  { text: "Referral Discount / 推薦優惠", type: "discount" },
+  { text: "Multi-Unit Discount / 多單位優惠", type: "discount" },
+  { text: "Long-Term Discount / 長期合約優惠", type: "discount" },
+  { text: "Promo Discount / 推廣優惠", type: "discount" },
+  { text: "Special Adjustment / 特別調整", type: "neutral" },
+  { text: "Express Service Fee / 特急服務費", type: "surcharge" },
+  { text: "Remote Area Fee / 偏遠地區附加費", type: "surcharge" },
+  { text: "Admin & Handling Fee / 行政手續費", type: "surcharge" }
+];
+
+function renderInvOtherSuggestMenu(filterQuery) {
+  const menu = document.getElementById("invOtherSuggestMenu");
+  if (!menu) return;
+  const q = String(filterQuery || "").trim().toLowerCase();
+  const matched = INV_OTHER_PRESET_OPTIONS.filter(item => !q || item.text.toLowerCase().includes(q));
+  if (!matched.length) {
+    menu.style.display = "none";
+    return;
+  }
+  menu.innerHTML = matched.map(item => {
+    const badge = item.type === "discount"
+      ? '<span style="font-size:10px; font-weight:700; color:#15803D; background:#F0FDF4; border:1px solid #BBF7D0; padding:1px 6px; border-radius:999px; flex-shrink:0;">折扣 -</span>'
+      : (item.type === "surcharge"
+        ? '<span style="font-size:10px; font-weight:700; color:#B45309; background:#FFFBEB; border:1px solid #FDE68A; padding:1px 6px; border-radius:999px; flex-shrink:0;">附加 +</span>'
+        : '<span style="font-size:10px; font-weight:700; color:#64748B; background:#F1F5F9; border:1px solid #E2E8F0; padding:1px 6px; border-radius:999px; flex-shrink:0;">調整</span>');
+    const safeVal = item.text.replace(/'/g, "\\'");
+    return `<div onmousedown="event.preventDefault(); selectInvOtherSuggestItem('${safeVal}')" onclick="selectInvOtherSuggestItem('${safeVal}')" style="padding:7.5px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; border-bottom:1px solid #F1F5F9; font-size:11.5px; font-weight:600; color:var(--navy);">
+      <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.text}</span>
+      ${badge}
+    </div>`;
+  }).join("");
+  menu.style.display = "block";
+}
+
+function openInvOtherSuggestMenu() {
+  const el = document.getElementById("invOtherDesc");
+  if (el && el.disabled) return;
+  renderInvOtherSuggestMenu(el ? el.value : "");
+}
+
+function closeInvOtherSuggestMenu() {
+  const menu = document.getElementById("invOtherSuggestMenu");
+  if (menu) menu.style.display = "none";
+}
+
+function selectInvOtherSuggestItem(val) {
+  const descEl = document.getElementById("invOtherDesc");
+  if (descEl) {
+    descEl.value = val;
+    handleInvOtherDescInput(descEl);
+  }
+  closeInvOtherSuggestMenu();
+  const amtEl = document.getElementById("invOtherAmount");
+  if (amtEl) {
+    amtEl.focus();
+    amtEl.select();
+  }
+}
+
 
 function recalculateInvoiceTotals() {
   const cur = document.getElementById("invCurrency")?.value || "HKD";
@@ -15966,7 +16112,7 @@ function collectCurrentInvoiceData() {
     refNo: refNo,
     invDate: (document.getElementById("invDateDisplay")?.value || "").trim(),
     custTitle: (document.getElementById("invCustTitle")?.value || "").trim(),
-    custName: (document.getElementById("invCustName")?.value || "").trim(),
+    custName: formatTitleCaseName((document.getElementById("invCustName")?.value || "").trim()),
     custPhone: (document.getElementById("invCustPhone")?.value || "").trim(),
     custEmail: (document.getElementById("invCustEmail")?.value || "").trim().toLowerCase(),
     roomNo: (document.getElementById("invRoomNo")?.value || "").trim(),
@@ -15974,7 +16120,7 @@ function collectCurrentInvoiceData() {
     blockNo: formatSmartBlockNo(document.getElementById("invBlockNo")?.value || ""),
     address: (document.getElementById("invAddress")?.value || "").trim(),
     issuerTitle: (document.getElementById("invIssuerTitle")?.value || "").trim(),
-    issuerName: (document.getElementById("invIssuer")?.value || "").trim(),
+    issuerName: formatTitleCaseName((document.getElementById("invIssuer")?.value || "").trim()),
     issuer: [
       (document.getElementById("invIssuerTitle")?.value || "").trim(),
       (document.getElementById("invIssuer")?.value || "").trim()
@@ -15999,11 +16145,11 @@ function collectCurrentInvoiceData() {
     subtotal: totals.subtotal,
     grandTotal: totals.grandTotal,
     custSigDataUrl: _invCustSigDataUrl || "",
-    custSignName: (document.getElementById("invCustSignName")?.value || "").trim(),
+    custSignName: formatTitleCaseName((document.getElementById("invCustSignName")?.value || "").trim()),
     custSignDate: (document.getElementById("invCustSignDate")?.value || "").trim(),
     authSigDataUrl: _invAuthSigDataUrl || "",
-    authSignName: (document.getElementById("invAuthSignName")?.value || "").trim(),
-    authSignDate: (document.getElementById("invAuthSignDate")?.value || "").trim(),
+    authSignName: formatTitleCaseName((document.getElementById("invAuthSignName")?.value || "").trim()),
+    authSignDate: (document.getElementById("invAuthSignDate")?.value || "").trim().replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, "$1 $2 $3"),
     updatedAt: formatDateTimeDeviceLocal(Date.now()),
     updatedAtMs: Date.now()
   };
@@ -16152,18 +16298,20 @@ function loadInvoiceIntoEditor(invId) {
   document.getElementById("invAddonQty").value = data.addonQty || 0;
   document.getElementById("invAddonPrice").value = data.addonPrice || 0;
   renderInvoiceAddonCatalog();
-  document.getElementById("invAdvDesc").value = data.advDesc || "Utility & Miscellaneous Fees 水電及雜項預繳";
+  document.getElementById("invAdvDesc").value = data.advDesc || "Utility & Misc. Deposit / 水電雜項按金";
   document.getElementById("invAdvQty").value = data.advQty !== undefined ? data.advQty : 1;
   document.getElementById("invAdvPrice").value = data.advPrice !== undefined ? data.advPrice : 500;
   const otherDescEl = document.getElementById("invOtherDesc");
-  if (otherDescEl) otherDescEl.value = data.otherDesc || "";
+  if (otherDescEl) {
+    otherDescEl.value = updateInvOtherDescCounterUI(data.otherDesc || "");
+  }
   document.getElementById("invOtherAmount").value = data.otherAmount || 0;
   document.getElementById("invCurrency").value = data.currency || "HKD";
 
   document.getElementById("invCustSignName").value = data.custSignName || "";
   document.getElementById("invCustSignDate").value = data.custSignDate || "";
   document.getElementById("invAuthSignName").value = data.authSignName || "";
-  document.getElementById("invAuthSignDate").value = data.authSignDate || "";
+  document.getElementById("invAuthSignDate").value = String(data.authSignDate || "").replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, "$1 $2 $3");
 
   setInvSignatureImage("cust", data.custSigDataUrl || "");
   setInvSignatureImage("auth", data.authSigDataUrl || "");
@@ -16750,7 +16898,7 @@ function splitBilingualEnZh(str) {
   if (cjkIdx === -1) return { en: s, zh: "" };
   if (cjkIdx === 0) return { en: "", zh: s };
   return {
-    en: s.slice(0, cjkIdx).trim(),
+    en: s.slice(0, cjkIdx).replace(/[\/／\s]+$/, "").trim(),
     zh: s.slice(cjkIdx).trim()
   };
 }
@@ -16832,7 +16980,7 @@ function renderInvoiceA4Page(overrideData = null) {
     </div>`;
   }
 
-  const advRaw = data.advDesc || "Utility & Miscellaneous Fees 水電及雜項預繳";
+  const advRaw = data.advDesc || "Utility & Misc. Deposit / 水電雜項按金";
   const splitAdv = splitBilingualEnZh(advRaw);
   const advBlock = `
     <div class="inv-a4-sec-block">
@@ -17306,7 +17454,7 @@ async function generateMobileInvoiceVectorPdfBlob(overrideData = null) {
   const sAdvTitle = createCrispTextStamp("Advance Payment 預付款項", { fontSizePt: 9.0, bold: true, color: "#1E3250", maxWidthMm: 80, lineHeightMm: 4.5 });
   if (sAdvTitle) doc.addImage(sAdvTitle.dataUrl, "PNG", innerL, ty - 0.4, sAdvTitle.wMm, sAdvTitle.hMm);
   ty += 4.5;
-  const splitAdv = splitBilingualEnZh(data.advDesc || "Utility & Miscellaneous Fees 水電及雜項預繳");
+  const splitAdv = splitBilingualEnZh(data.advDesc || "Utility & Misc. Deposit / 水電雜項按金");
   const sAdvEn = createCrispTextStamp(splitAdv.en, { fontSizePt: 8.2, bold: false, color: "#111111", maxWidthMm: 46, lineHeightMm: 4.3 });
   if (sAdvEn) doc.addImage(sAdvEn.dataUrl, "PNG", innerL + 4, ty - 0.3, sAdvEn.wMm, sAdvEn.hMm);
   const sAdvZh = createCrispTextStamp(splitAdv.zh, { fontSizePt: 8.2, bold: false, color: "#111111", maxWidthMm: 54, lineHeightMm: 4.3 });
@@ -18170,7 +18318,7 @@ async function submitRemoteClientSignature() {
     showToast("⚠️ 請先於簽名框內簽署後再提交！");
     return;
   }
-  const signName = (document.getElementById("remoteCustSignName")?.value || "").trim();
+  const signName = formatTitleCaseName((document.getElementById("remoteCustSignName")?.value || "").trim());
   if (!signName) {
     showToast("⚠️ 請輸入您的姓名 (Name)！");
     document.getElementById("remoteCustSignName")?.focus();
@@ -18289,39 +18437,69 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.7.10",
+    version: "v2.7.19",
     date: "2026-11-29",
     isLatest: true,
-    title: "修正預付款項「Utility & Miscellaneous Fees 水電及雜項預繳」於 iPhone 17 Pro Max 單行完整顯示",
+    title: "改用純前端自訂浮動聯想選單取代原生 datalist，杜絕 iOS Safari 系統誤判提示",
     highlights: [
-      "微調預付款項及「其他」項目輸入框於大螢幕（iPhone 16 / 17 Pro Max）下的字級至 10.5px，確保「Utility & Miscellaneous Fees 水電及雜項預繳」全句於單行內完整顯示，不再於「預」字位置裁切。"
+      "將發票「Other 其他」由瀏覽器原生 datalist 升級為純前端無感浮動聯想選單（並加入 autocomplete=\"off\"），避免 iOS Safari 鍵盤列觸發系統自動填寫或第三方安全服務干擾提示。"
     ]
   },
   {
-    version: "v2.7.9",
+    version: "v2.7.18",
     date: "2026-11-29",
-    title: "取消 iPhone 14 雙行換行，改以單行等比例字級微縮完整顯示（iPhone 16 / 17 維持完全不變）",
+    title: "精簡發票「Other 其他」欄位標題為「Other 其他 (可輸入正數或負數)」",
     highlights: [
-      "移除窄螢幕下的自動換行設計，所有項目列（包含預付款項「Utility & Miscellaneous Fees 水電及雜項預繳」、增值服務、其他項目及主頁服務紀錄）均維持原本單行並排設計，僅透過按比例微縮字級與控制項寬度完整呈現全句，絕不換行亦不截斷。"
+      "將發票「3. 增值及總額」的「Other 其他」標題精簡為「Other 其他 (可輸入正數或負數)」，版面更簡潔清晰（同時保留智能字數上限保護及剩餘字數提示）。"
     ]
   },
   {
-    version: "v2.7.8",
+    version: "v2.7.17",
     date: "2026-11-29",
-    title: "全站 iPhone 14 尺寸自適應優化（保持 iPhone 16 / 17 原始大螢幕設定不變）",
+    title: "將發票「Other 其他」升級為零額外按鈕的原生智能聯想單行輸入框",
     highlights: [
-      "全面檢查並優化主頁卡片、報告分頁（客戶資料、檢查清單、簽名區、底部進度列）及發票分頁（客戶資料、服務套餐、預付款項、其他項目、簽署按鈕）於 iPhone 14 窄螢幕的文字顯示，杜絕文字截斷或重疊。",
-      "巡查報告與發票的「1. 客戶資料」分頁在 iPhone 14 螢幕高度下皆可一屏過直接看到底部「儲存」及「下一步」按鈕，無需手動滾動；iPhone 16 / 17 螢幕排版維持完全不變。"
+      "移除「Other 其他」欄目上方的 10 粒圓角膠囊按鈕，還原清爽單行設計，並內建原生 HTML5 datalist 智能聯想清單（點擊或輸入任何中英關鍵字即於鍵盤上方／輸入框旁浮現 10 款常用雙語選項）。"
     ]
   },
   {
-    version: "v2.7.7",
+    version: "v2.7.15",
     date: "2026-11-29",
-    title: "新增 iPhone 14 尺寸專屬自適應佈局（不影響 iPhone 16 / 17 大螢幕顯示）",
+    title: "統一發票「受托人簽署日期」為空格格式（如 29 Nov 2026），與發票日期及客戶簽署日期完全一致",
     highlights: [
-      "針對 iPhone 14 螢幕高度微調「1. 客戶資料」表單垂直間距，無需向下滾動即可直接看到底部的「儲存客戶資料」及「下一步：檢查清單 →」按鈕。",
-      "針對窄螢幕優化發票「預付款項（水電及雜項預繳）」雙行自動換行顯示，完整呈現中英文項目名稱不被截斷。",
-      "精簡「Block 座數」提示字樣為「Block A / 1座」，確保三欄並排時完整清晰。"
+      "修正發票分頁四「受托人簽署日期」自動填入時帶有橫線（如 29-Nov-2026）的問題，全面統一為「29 Nov 2026」格式，並於載入舊有發票時自動規範顯示。"
+    ]
+  },
+  {
+    version: "v2.7.14",
+    date: "2026-11-29",
+    title: "為發票「Other 其他」項目說明加入智能字數上限（18 中文字 / 36 英文字）及即時剩餘字數提示",
+    highlights: [
+      "於發票「3. 增值及總額」的「Other 其他」說明欄位加入智能字數限制（最多 18 個全形中文字或 36 個半形英文字母）與即時「剩 X 字」徽章，確保在 iPhone 14、iPhone 17 Pro Max 單行輸入框及 A4 發票／PDF 雙語欄位均完整顯示不超格。"
+    ]
+  },
+  {
+    version: "v2.7.13",
+    date: "2026-11-29",
+    title: "更新發票預繳款項名稱為「Utility & Misc. Deposit / 水電雜項按金」",
+    highlights: [
+      "將發票預設預繳款項名稱由「Utility & Miscellaneous Fees 水電及雜項預繳」更新為「Utility & Misc. Deposit / 水電雜項按金」，並確保於 A4 發票及匯出 PDF 雙語欄位整齊對齊。"
+    ]
+  },
+  {
+    version: "v2.7.12",
+    date: "2026-11-29",
+    title: "完全還原 iPhone 17 Pro Max 原始版面與尺寸（將 iPhone 14 適配嚴格鎖定於 ≤396px 寬度）",
+    highlights: [
+      "修正先前高度媒體查詢在 iPhone 17 Pro Max 瀏覽器工具列展開時誤觸發的問題，將所有高度微調嚴格限定於寬度 ≤396px 條件內，確保 iPhone 17 Pro Max 版面與原始基準完全一致、無需額外捲動。",
+      "保留全站所有姓名欄位「每個詞組首字母大楷」自動規範及「🛡️ 備份與還原」收合選單。"
+    ]
+  },
+  {
+    version: "v2.7.11",
+    date: "2026-11-29",
+    title: "全站所有姓名輸入欄位自動規範「每個詞組首字母大楷」",
+    highlights: [
+      "為全站所有姓名／名稱欄位（包括巡查報告客戶姓名、發票客戶姓名、發件人、客戶簽署名稱、受托人名稱、遠端客戶簽署姓名及預設簽名名稱）加入即時格式規範，輸入時自動將每個詞組的第一個英文字母轉為大楷。"
     ]
   },
   {
@@ -18329,7 +18507,7 @@ const APP_CHANGELOG_ENTRIES = [
     date: "2026-11-29",
     title: "設定選單新增「🛡️ 備份與還原」主收合層級，點擊後展開「匯出備份」及「匯入還原」",
     highlights: [
-      "於設定選單頂層設立「🛡️ 備份與還原」主入口，點擊後即時展開「📤 匯出備份」及「📥 匯入還原」兩大分類與各項操作，層次更簡潔清晰。"
+      "於設定選單頂層設立「🛡️ 備份與還原」主入口，點擊後即時展開「📤 匯出備份」及「📥 匯入還原」兩大分類與各項操作。"
     ]
   },
   {
@@ -18653,7 +18831,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261129.24",
+  buildNumber: "Build 20261129.33",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -18875,7 +19053,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.10) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.7.19) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
