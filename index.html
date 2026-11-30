@@ -665,14 +665,19 @@
     transform: translateX(-50%);
     background: rgba(30, 50, 80, 0.96);
     color: #fff;
-    padding: 9px 18px;
-    border-radius: 20px;
-    font-size: 13px;
+    padding: 8px 15px;
+    border-radius: 16px;
+    font-size: 12.5px;
     font-weight: 600;
+    line-height: 1.35;
+    max-width: min(92vw, 420px);
+    width: max-content;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
     z-index: 9999;
     box-shadow: 0 4px 12px rgba(0,0,0,0.22);
     display: none;
-    white-space: nowrap;
   }
 
 
@@ -3681,7 +3686,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.9.31</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v2.9.34</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -3702,11 +3707,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.9.31</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v2.9.34</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261130.103</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261130.106</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -4197,7 +4202,7 @@
 
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.9.31</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 3px rgba(30, 50, 80, 0.08);">v2.9.34</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -4307,7 +4312,7 @@
             </div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('version', event)">
               <span>🏷️</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.9.31)</strong></span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--navy);">版本 <strong id="dropdownMenuVersionText" style="color:#8C6D23; font-weight:800;">(v2.9.34)</strong></span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -4491,7 +4496,7 @@
               </div>
             </div>
             <div class="bkk-addr-ac-wrap">
-              <textarea id="address" rows="3" maxlength="300" placeholder="輸入屋苑名（如 A Space Mega / Ideo）或大路小巷（如 Sukhumvit 23），自動補全分區、區及郵編" style="resize:none; height:68px; min-height:68px; max-height:68px; line-height:19px; font-size:13px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;" oninput="handleRptAddressWysiwygInput(this)" onfocus="openBkkAddressAutocomplete('rpt')" onblur="scheduleCloseBkkAddressAutocomplete('rpt')"></textarea>
+              <textarea id="address" rows="3" maxlength="300" placeholder="輸入屋苑名（如 The Base / Life Asoke）或大路小巷（如 Sukhumvit 23），自動補全分區、區及郵編" style="resize:none; height:68px; min-height:68px; max-height:68px; line-height:19px; font-size:13px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;" oninput="handleRptAddressWysiwygInput(this)" onfocus="openBkkAddressAutocomplete('rpt')" onblur="handleAddressFieldBlur('rpt')"></textarea>
               <div id="rptAddrAcDropdown" class="bkk-addr-ac-dropdown"></div>
             </div>
             <div class="addr-live-preview-box">
@@ -4764,7 +4769,7 @@
               </div>
             </div>
             <div class="bkk-addr-ac-wrap">
-              <textarea id="invAddress" rows="3" maxlength="300" placeholder="輸入屋苑名（如 A Space Mega / Ideo）或大路小巷（如 Sukhumvit 23），自動補全分區、區及郵編" style="resize:none; height:68px; min-height:68px; max-height:68px; line-height:19px; font-size:13px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;" oninput="handleInvAddressWysiwygInput(this)" onfocus="openBkkAddressAutocomplete('inv')" onblur="scheduleCloseBkkAddressAutocomplete('inv')"></textarea>
+              <textarea id="invAddress" rows="3" maxlength="300" placeholder="輸入屋苑名（如 The Base / Life Asoke）或大路小巷（如 Sukhumvit 23），自動補全分區、區及郵編" style="resize:none; height:68px; min-height:68px; max-height:68px; line-height:19px; font-size:13px; overflow-y:auto; white-space:pre-wrap; word-break:break-word;" oninput="handleInvAddressWysiwygInput(this)" onfocus="openBkkAddressAutocomplete('inv')" onblur="handleAddressFieldBlur('inv')"></textarea>
               <div id="invAddrAcDropdown" class="bkk-addr-ac-dropdown"></div>
             </div>
             <div class="addr-live-preview-box">
@@ -9984,6 +9989,7 @@ function setCustomers(db) {
 
 function saveCustomerProfile(silentToast = false) {
   if (!silentToast && guardLockedEditAction()) return false;
+  applyAutoCaseToAddressField("rpt", true);
   updateCustomerFieldHighlights();
   const missing = getMissingCustomerFields();
   if (missing.length > 0) {
@@ -15119,6 +15125,9 @@ function updateRptAddressLivePreviewBox() {
 // ================= 大曼谷都會區 4 府（Bangkok / Samut Prakan / Nonthaburi / Pathum Thani）智能地址引擎 =================
 // 結構：[屋苑/路名/地標關鍵詞, 顯示名稱, 街道/巷號(選填), 分區(Khwaeng/Tambon), 區/縣(Khet/Amphoe), 府(Province), 郵編(PostalCode), 類型('condo'|'road'|'district')]
 const GREATER_BKK_ADDRESS_RECORDS = [
+  ["burlington suksawat phutthabucha", "Burlington Suksawat-Phutthabucha", "Phutthabucha Rd", "Bang Mot", "Thung Khru", "Bangkok", "10140", "condo"],
+  ["phutthabucha", "Phutthabucha Rd", "", "Bang Mot", "Thung Khru", "Bangkok", "10140", "road"],
+  ["suksawat", "Suksawat Rd", "", "Bang Pakok", "Rat Burana", "Bangkok", "10140", "road"],
   ["the line sukhumvit 71", "The Line Sukhumvit 71", "Soi Sukhumvit 71", "Phra Khanong Nuea", "Watthana", "Bangkok", "10110", "condo"],
   ["the line sukhumvit 101", "The Line Sukhumvit 101", "Sukhumvit Rd", "Bang Chak", "Phra Khanong", "Bangkok", "10260", "condo"],
   ["the line ratchathewi", "The Line Ratchathewi", "Phetchaburi Rd", "Thanon Phetchaburi", "Ratchathewi", "Bangkok", "10400", "condo"],
@@ -16304,6 +16313,99 @@ function closeBkkAddressAutocomplete(targetType) {
   }
 }
 
+
+function autoFormatAddressStandardCase(rawStr) {
+  const str = String(rawStr || "");
+  if (!str.trim()) return str;
+
+  // 常見英文介詞／連接詞（在非句首／非段落首字時保留小寫，例如 "at", "by", "of", "the", "and", "in", "on"）
+  const minorLowerWords = new Set(["of", "the", "and", "in", "on", "at", "by", "to", "for", "with", "de", "la", "le", "du"]);
+  // 常見縮寫與特殊品牌大細楷
+  const specialTokens = {
+    bts: "BTS", mrt: "MRT", arl: "ARL", srt: "SRT", bkk: "BKK", cbd: "CBD",
+    rd: "Rd", st: "St", ave: "Ave", soi: "Soi", no: "No", fl: "Fl", rm: "Rm", blk: "Blk",
+    id: "ID", ii: "II", iii: "III", iv: "IV",
+    icondo: "iCondo", eresidence: "eResidence",
+    tc: "TC", pg: "PG", ds: "DS", qh: "QH", lpn: "LPN", mqdc: "MQDC", cmc: "CMC", rml: "RML", sc: "SC", ap: "AP"
+  };
+
+  // 逐段（以逗號分隔）處理
+  const segments = str.split(",");
+  const formattedSegments = segments.map((seg, segIdx) => {
+    // 保留前後空白，只整理內部英文單字大小寫
+    const leadingWs = (seg.match(/^\s*/) || [""])[0];
+    const trailingWs = (seg.match(/\s*$/) || [""])[0];
+    const core = seg.trim();
+    if (!core) return seg;
+
+    let wordIndexInSeg = 0;
+    const transformed = core.replace(/[A-Za-z]+/g, (word, offset) => {
+      const lower = word.toLowerCase();
+      const prevChar = offset > 0 ? core[offset - 1] : "";
+      const isFirstWord = (wordIndexInSeg === 0) || prevChar === "-" || prevChar === "/" || prevChar === "(";
+      wordIndexInSeg++;
+
+      // 若用戶已經刻意輸入合法的混合大細楷（如 McDonald、iCondo、Phrom、BTS 等）或標準首字大寫（如 Sukhumvit），保留原樣
+      const isAlreadyValid =
+        /^[A-Z][a-z]+$/.test(word) ||
+        /^[A-Z]{2,3}$/.test(word) ||
+        /^(Mc|Mac)[A-Z][a-z]+$/.test(word) ||
+        /^[ie][A-Z][a-z]{2,}$/.test(word) ||
+        (typeof ADDRESS_ALLOWED_ACRONYMS !== "undefined" && ADDRESS_ALLOWED_ACRONYMS.has(word));
+
+      if (isAlreadyValid && word !== lower) {
+        return word;
+      }
+
+      if (specialTokens[lower]) {
+        return specialTokens[lower];
+      }
+      if (typeof ADDRESS_PROPER_NOUN_MAP !== "undefined" && ADDRESS_PROPER_NOUN_MAP[lower]) {
+        return ADDRESS_PROPER_NOUN_MAP[lower];
+      }
+      if (!isFirstWord && minorLowerWords.has(lower)) {
+        return lower;
+      }
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    });
+
+    return leadingWs + transformed + trailingWs;
+  });
+
+  return formattedSegments.join(",");
+}
+
+function applyAutoCaseToAddressField(targetType, silent = false) {
+  const inputId = targetType === "inv" ? "invAddress" : "address";
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const orig = String(inp.value || "");
+  if (!orig.trim()) return;
+  const formatted = autoFormatAddressStandardCase(orig);
+  if (formatted !== orig) {
+    inp.value = formatted;
+    if (typeof _skippedAddrProofreadKeys !== "undefined" && _skippedAddrProofreadKeys[targetType]) {
+      _skippedAddrProofreadKeys[targetType].clear();
+    }
+    if (targetType === "inv") {
+      updateInvAddressLivePreviewBox();
+      updateInvoiceFieldHighlights();
+    } else {
+      updateRptAddressLivePreviewBox();
+      updateCustomerFieldHighlights();
+    }
+    if (!silent) {
+      showToast("✓ 已自動轉為標準英文大細楷");
+    }
+  }
+}
+
+function handleAddressFieldBlur(targetType) {
+  scheduleCloseBkkAddressAutocomplete(targetType);
+  applyAutoCaseToAddressField(targetType, false);
+  scheduleAutoSave(true);
+}
+
 function scheduleCloseBkkAddressAutocomplete(targetType) {
   if (_bkkAcCloseTimers[targetType]) clearTimeout(_bkkAcCloseTimers[targetType]);
   _bkkAcCloseTimers[targetType] = setTimeout(() => {
@@ -16324,7 +16426,7 @@ async function lookupBangkokAddressOnline(targetType) {
   const raw = String(inp.value || "").trim();
   const firstSeg = raw.split(",")[0].trim();
   if (firstSeg.length < 2) {
-    showToast("⚠️ 請先輸入屋苑名稱或路名，再按「🔍 網上查區」");
+    showToast("⚠️ 請先輸入屋苑名或路名");
     inp.focus();
     return;
   }
@@ -16343,78 +16445,114 @@ async function lookupBangkokAddressOnline(targetType) {
     btn.textContent = "⏳ 查詢中...";
   }
 
-  try {
-    const searchQ = encodeURIComponent(`${queryCore}, Thailand`);
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&accept-language=en&countrycodes=th&limit=6&q=${searchQ}`;
+  const stripThai = (str) => String(str || "")
+    .replace(/[\u0E00-\u0E7F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const cleanAdmin = (str) => stripThai(str)
+    .replace(/^(Khwaeng|Tambon|Subdistrict|Khet|Amphoe|District|Changwat|Province)\s+/i, "")
+    .replace(/\s+(Subdistrict|District|Province)$/i, "")
+    .trim();
+
+  const mapProvince = (provRaw) => {
+    if (/samut\s*prakan/i.test(provRaw)) return "Samut Prakan";
+    if (/nonthaburi/i.test(provRaw)) return "Nonthaburi";
+    if (/pathum\s*thani/i.test(provRaw)) return "Pathum Thani";
+    if (/nakhon\s*pathom/i.test(provRaw)) return "Nakhon Pathom";
+    if (/samut\s*sakhon/i.test(provRaw)) return "Samut Sakhon";
+    if (/bangkok|krung\s*thep/i.test(provRaw)) return "Bangkok";
+    return provRaw || "Bangkok";
+  };
+
+  const queryNominatim = async (qStr) => {
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&accept-language=en&countrycodes=th&limit=6&q=${encodeURIComponent(qStr + ", Thailand")}`;
     const resp = await fetch(url, { headers: { "Accept": "application/json" } });
-    if (!resp.ok) throw new Error("Network response error");
+    if (!resp.ok) return [];
     const data = await resp.json();
-
-    const stripThai = (str) => String(str || "")
-      .replace(/[\u0E00-\u0E7F]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    const cleanAdmin = (str) => stripThai(str)
-      .replace(/^(Khwaeng|Tambon|Subdistrict|Khet|Amphoe|District|Changwat|Province)\s+/i, "")
-      .replace(/\s+(Subdistrict|District|Province)$/i, "")
-      .trim();
-
-    const parsedItems = [];
-    const seen = new Set();
-
+    const out = [];
     (Array.isArray(data) ? data : []).forEach(hit => {
       const addr = hit.address || {};
-      const provRaw = cleanAdmin(addr.province || addr.state || addr.city || "");
-      let province = "Bangkok";
-      if (/samut\s*prakan/i.test(provRaw)) province = "Samut Prakan";
-      else if (/nonthaburi/i.test(provRaw)) province = "Nonthaburi";
-      else if (/pathum\s*thani/i.test(provRaw)) province = "Pathum Thani";
-      else if (/nakhon\s*pathom/i.test(provRaw)) province = "Nakhon Pathom";
-      else if (/samut\s*sakhon/i.test(provRaw)) province = "Samut Sakhon";
-      else if (/bangkok|krung\s*thep/i.test(provRaw)) province = "Bangkok";
-      else if (provRaw) province = provRaw;
-
+      const province = mapProvince(cleanAdmin(addr.province || addr.state || addr.city || ""));
       const district = cleanAdmin(addr.city_district || addr.district || addr.county || addr.borough || "");
       const subdistrict = cleanAdmin(addr.suburb || addr.quarter || addr.neighbourhood || addr.village || "");
       const road = cleanAdmin(addr.road || addr.pedestrian || "");
       const postal = String(addr.postcode || "").replace(/[^0-9]/g, "").slice(0, 5);
       const hitName = cleanAdmin(hit.name || "") || queryCore;
-
       if (!district && !subdistrict && !postal) return;
+      out.push({ score: 99, name: hitName, road, subdistrict, district, province, postal, type: "cloud", housePrefix });
+    });
+    return out;
+  };
 
-      const item = {
-        score: 99,
-        name: hitName,
-        road,
-        subdistrict,
-        district,
-        province,
-        postal,
-        type: "cloud",
-        housePrefix
-      };
+  const queryPhoton = async (qStr) => {
+    // Bangkok center bias lat=13.7563, lon=100.5018
+    const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(qStr + " Thailand")}&lat=13.7563&lon=100.5018&limit=6&lang=en`;
+    const resp = await fetch(url, { headers: { "Accept": "application/json" } });
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const out = [];
+    const feats = data && Array.isArray(data.features) ? data.features : [];
+    feats.forEach(f => {
+      const p = f.properties || {};
+      if (p.countrycode && String(p.countrycode).toUpperCase() !== "TH") return;
+      const province = mapProvince(cleanAdmin(p.state || p.city || ""));
+      const district = cleanAdmin(p.district || p.county || "");
+      const subdistrict = cleanAdmin(p.locality || p.suburb || "");
+      const road = cleanAdmin(p.street || "");
+      const postal = String(p.postcode || "").replace(/[^0-9]/g, "").slice(0, 5);
+      const hitName = cleanAdmin(p.name || "") || queryCore;
+      if (!district && !subdistrict && !postal) return;
+      out.push({ score: 95, name: hitName, road, subdistrict, district, province, postal, type: "cloud", housePrefix });
+    });
+    return out;
+  };
+
+  try {
+    let parsedItems = await queryNominatim(queryCore);
+    if (parsedItems.length === 0) {
+      parsedItems = await queryPhoton(queryCore);
+    }
+    // 若連完整屋苑名都未有精準地標，自動拆出後半段路名（如 "Burlington Suksawat-Phutthabucha" -> "Suksawat Phutthabucha"）再查一次！
+    if (parsedItems.length === 0) {
+      const words = queryCore.replace(/[-/]/g, " ").split(/\s+/).filter(Boolean);
+      if (words.length >= 2) {
+        const tailRoad = words.slice(1).join(" ");
+        const tailHits = await queryNominatim(tailRoad);
+        if (tailHits.length > 0) {
+          parsedItems = tailHits.map(h => ({
+            ...h,
+            name: queryCore,
+            road: h.road || tailRoad
+          }));
+        }
+      }
+    }
+
+    const seen = new Set();
+    const deduped = [];
+    parsedItems.forEach(item => {
       const sig = `${item.name.toLowerCase()}|${item.subdistrict.toLowerCase()}|${item.district.toLowerCase()}|${item.postal}`;
       if (seen.has(sig)) return;
       seen.add(sig);
-      parsedItems.push(item);
+      deduped.push(item);
     });
 
-    if (parsedItems.length === 0) {
-      showToast("⚠️ 網上資料庫暫未找到此屋苑，請手動輸入分區及區名（儲存後系統會自動記住）");
+    if (deduped.length === 0) {
+      showToast("⚠️ 網上暫無此盤，請手填分區（儲存後自動記住）");
       return;
     }
 
-    _bkkAcLastMatches[targetType] = parsedItems;
+    _bkkAcLastMatches[targetType] = deduped;
     if (drop) {
-      const rowsHtml = parsedItems.map((item, idx) => {
+      const rowsHtml = deduped.map((item, idx) => {
         const fullStr = formatSuggestedFullAddress(item);
         const dispTitle = item.housePrefix ? `${item.housePrefix} ${item.name}` : item.name;
         return `
           <div class="bkk-addr-ac-item" onmousedown="event.preventDefault(); applyBkkAddressSuggestion('${targetType}', ${idx});">
             <div class="bkk-addr-ac-title">
               <span>${escapeHtmlSafe(dispTitle)}</span>
-              <span class="bkk-addr-ac-tag cloud">🌐 網上匹配 · ${escapeHtmlSafe(item.province)}</span>
+              <span class="bkk-addr-ac-tag cloud">🌐 ${escapeHtmlSafe(item.province)}</span>
             </div>
             <div class="bkk-addr-ac-sub">${escapeHtmlSafe(fullStr)}</div>
           </div>
@@ -16422,16 +16560,17 @@ async function lookupBangkokAddressOnline(targetType) {
       }).join("");
       drop.innerHTML = `
         <div class="bkk-addr-ac-hdr">
-          <span>🌐 網上地理資料庫查詢結果（已過濾泰文並統一英文格式）</span>
+          <span>🌐 網上查區結果（點擊帶入）</span>
           <span style="cursor:pointer; padding:0 4px;" onmousedown="event.preventDefault(); closeBkkAddressAutocomplete('${targetType}');">✕</span>
         </div>
         ${rowsHtml}
       `;
       drop.classList.add("open");
     }
+    showToast(`✓ 找到 ${deduped.length} 筆結果，請點選`);
   } catch (err) {
     console.warn("Online address lookup failed:", err);
-    showToast("⚠️ 網上查區連線逾時，請檢查網絡或直接輸入分區名稱");
+    showToast("⚠️ 網絡連線逾時，請直接輸入分區");
   } finally {
     if (btn) {
       btn.disabled = false;
@@ -16459,7 +16598,7 @@ function applyBkkAddressSuggestion(targetType, idx) {
   if (typeof learnCondoFromCompletedAddress === "function") {
     learnCondoFromCompletedAddress(fullAddr);
   }
-  showToast(`✓ 已自動帶出 ${item.subdistrict}, ${item.district}, ${item.province} ${item.postal}`);
+  showToast(`✓ 已帶入 ${item.subdistrict || item.district} (${item.postal || item.province})`);
 }
 
 function handleRptAddressWysiwygInput(el) {
@@ -19486,6 +19625,7 @@ function scheduleInvoiceAutoSave() {
 
 function saveCurrentInvoiceRecord(silent = false, exportActivated = false, suppressSaveToast = false) {
   if (!silent && guardLockedInvoiceAction()) return false;
+  if (!silent) applyAutoCaseToAddressField("inv", true);
   const data = collectCurrentInvoiceData();
   const db = getInvoicesDb();
   const prevInv = db[data.invId] || {};
@@ -22538,9 +22678,36 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v2.9.31",
+    version: "v2.9.34",
     date: "2026-11-30",
     isLatest: true,
+    title: "地址欄離開輸入框及儲存時自動將全細楷屋苑名與路名轉為標準大細楷",
+    highlights: [
+      "於「客戶資料頁」及「新客戶發票頁」之詳細地址欄，當手動輸入全細楷屋苑名、路名或行政區並離開輸入框（onblur）或按下「儲存」時，系統自動轉換為標準英文大細楷（如 The Base Sukhumvit 77、Phutthabucha Rd、BTS / MRT）。",
+      "自動轉換後之標準大細楷地址將同步寫入團隊雲端學習字典，確保全公司共享紀錄格式整齊一致。"
+    ]
+  },
+  {
+    version: "v2.9.33",
+    date: "2026-11-30",
+    title: "更新屋苑詳細地址欄示範名稱（The Base / Life Asoke）",
+    highlights: [
+      "將客戶資料頁及新客戶發票頁之「屋苑名／詳細地址」預設提示（Placeholder）示範名稱更新為 The Base / Life Asoke。"
+    ]
+  },
+  {
+    version: "v2.9.32",
+    date: "2026-11-30",
+    title: "升級「🔍 網上查區」雙引擎路名回退檢索、收錄 Burlington Suksawat-Phutthabucha 及優化頂部提示條",
+    highlights: [
+      "內建字典新增 Burlington Suksawat-Phutthabucha（Thung Khru 10140）及 Suksawat / Phutthabucha 主幹道，並且不論輸入大細楷（大小寫）皆可即時匹配。",
+      "升級「🔍 網上查區」雙引擎檢索（Nominatim ＋ Photon 雙資料庫），若遇冷門獨立屋苑名稱未單獨建檔，系統會自動擷取後半段路名回退推算正確分區、區及郵編。",
+      "精簡頂部提示條（Toast）文字並解除單行截斷限制，確保手機螢幕完整清晰閱讀所有提示訊息。"
+    ]
+  },
+  {
+    version: "v2.9.31",
+    date: "2026-11-30",
     title: "補齊 4 大類中小型、精品低密度、近郊別墅及外資合資發展商屋苑庫（接近 1,000 條零誤差校對）",
     highlights: [
       "在既有 18 大一線上市發展商基礎上，進一步以零誤差標準行政區劃字典補齊 4 類中小型及特色發展商屋苑（共 915 條校驗記錄）：包括中小型上市商（Chewathai、All Inspire / The Excel、Richy Place / The Rich、CMC / Bangkok Horizon、Charn Issara、Areeya、Frasers Property / Golden Land）、精品豪宅與低密度發展商（Risland / Artisan / Skyrise、Habitat Group / Walden、Grand Unity、Pace、Nusasiri）、近郊大型別墅區（Britania、Grand Britania、Sammakorn、Lalin Property、Prinsiri）及外資合資／Thonglor-Ekkamai-Phrom Phong 精品低密度屋苑。",
@@ -22570,8 +22737,8 @@ const APP_CHANGELOG_ENTRIES = [
     date: "2026-11-30",
     title: "新增大曼谷 4 府智能地址自動補全與團隊雲端學習屋苑庫",
     highlights: [
-      "支援曼谷（Bangkok 全部 50 區）、北欖府（Samut Prakan，含 A Space Mega 等跨府熱盤）、暖武里府（Nonthaburi）及巴吞他尼府（Pathum Thani），輸入屋苑名或大路／小巷（如 Sukhumvit Soi 1-130、Thonglor、Ekkamai）即刻自動推算並帶出標準英文分區、區、府及郵政編碼。",
-      "支援門牌前綴自動保留（如輸入 99/12 A Space Mega 自動組合成完整地址），並自動學習團隊已儲存嘅新屋苑地址至雲端共享字典，越用越齊全。"
+      "支援曼谷（Bangkok 全部 50 區）、北欖府（Samut Prakan，含 Bangna-Samrong 跨府熱盤）、暖武里府（Nonthaburi）及巴吞他尼府（Pathum Thani），輸入屋苑名或大路／小巷（如 Sukhumvit Soi 1-130、Thonglor、Ekkamai）即刻自動推算並帶出標準英文分區、區、府及郵政編碼。",
+      "支援門牌前綴自動保留（如輸入 99/12 The Base Sukhumvit 77 自動組合成完整地址），並自動學習團隊已儲存嘅新屋苑地址至雲端共享字典，越用越齊全。"
     ]
   },
   {
@@ -23519,7 +23686,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261130.103",
+  buildNumber: "Build 20261130.106",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -23751,7 +23918,7 @@ window.addEventListener("online", () => {
 });
 
 
-// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.9.31) =================
+// ================= 頂部版本標籤自動同步 & 雲端發票雙重徹底清除 (v2.9.34) =================
 function syncAppVersionDisplays() {
   try {
     const v = APP_VERSION_INFO.version;
