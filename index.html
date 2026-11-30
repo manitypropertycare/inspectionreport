@@ -4578,18 +4578,18 @@
     </div>
   </div>
 
-  <!-- 員工專區確認彈窗（測試期間暫時免密碼，按確認直接進入） -->
+  <!-- 專區切換驗證彈窗（由員工工作台進入「對客展示版」需輸入密碼 000000；對客返回員工免密碼） -->
   <div id="staffPortalPwdModal" class="pwd-modal-backdrop" onclick="if(event.target===this) closeStaffPortalPwdModal()">
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 360px;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center;">
-        <span>🛠️ 進入員工專區</span>
-        <span style="font-size:11px; font-weight:700; color:#15803D; background:#F0FDF4; padding:2px 7px; border-radius:5px; border:1px solid #86EFAC;">測試免密碼模式</span>
+        <span id="staffPortalPwdTitle">🔐 進入對客展示主頁</span>
+        <span id="staffPortalPwdBadge" style="font-size:11px; font-weight:700; color:#8C6D23; background:#FBF6EA; padding:2px 7px; border-radius:5px; border:1px solid #E5D4A8;">密碼驗證</span>
       </div>
       <div class="pwd-modal-desc" id="staffPortalPwdDesc" style="margin-bottom:10px;">
-        目前處於測試模式，已暫時免除密碼驗證。點擊下方「確認進入」即可切換至員工工作台：
+        由員工工作台切換至「對客展示主頁」請輸入密碼（暫定密碼：<code>000000</code>）：
       </div>
-      <input type="password" id="staffPortalPwdInput" autocomplete="off" placeholder="（測試期間免填密碼，直接按確認即可）" onkeydown="if(event.key==='Enter') verifyStaffPortalPassword()">
-      <div id="staffPortalPwdErr" class="pwd-modal-err" style="display:none;"></div>
+      <input type="password" id="staffPortalPwdInput" inputmode="numeric" autocomplete="off" placeholder="請輸入密碼（000000）..." onkeydown="if(event.key==='Enter') verifyStaffPortalPassword()">
+      <div id="staffPortalPwdErr" class="pwd-modal-err" style="display:none;">密碼錯誤，請重新輸入（暫定密碼：000000）</div>
       <div style="display:flex; gap:8px; margin-top:12px;">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeStaffPortalPwdModal()">取消</button>
         <button type="button" class="btn btn-navy" style="flex:1.3;" onclick="verifyStaffPortalPassword()">✅ 確認進入</button>
@@ -4679,7 +4679,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
         <button type="button" id="topPortalSwitchBtn" class="topbar-action-pill lock-locked" style="height:27px; padding:0 9px; font-size:11px;" onclick="enterStaffWorkspaceDirectly()">🔐 員工專區</button>
-        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; height:26px; padding:0 8px; border-radius:5px; background:#FBF6EA; border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 2px rgba(30, 50, 80, 0.06);">v3.4</span>
+        <span id="topbarVersionBadge" onclick="openAboutChangelogModal('version')" title="點擊查看版本資訊與更新日誌" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; height:26px; padding:0 8px; border-radius:5px; background:#FBF6EA; border:1px solid var(--gold-light); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:0.4px; box-shadow:0 1px 2px rgba(30, 50, 80, 0.06);">v3.5</span>
         <span id="cloudSyncBadge" onclick="forceCloudReconcileNow(true)" class="cloud-status-orb syncing" style="cursor:pointer;" title="點擊立即與雲端強制同步" aria-label="點擊立即與雲端強制同步">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
@@ -24727,9 +24727,10 @@ setTimeout(() => {
 <script>
 
 // ================= 四步遞進式奢華官網（簡介 ➔ 服務FAB與增值護理 ➔ 三大套餐 ➔ 聯絡）+ 密碼鎖 + 客戶記帳 =================
-const STAFF_PORTAL_TEST_PWD = "manity888";
-let _staffPortalUnlocked = false;
-let _pendingStaffAction = null;
+const PUBLIC_SHOWCASE_PWD = "000000";
+let _staffPortalUnlocked = true;
+let _pendingPortalAction = null;
+let _requirePortalPwd = false;
 let _activeLedgerRef = "";
 let _activeFabList = [];
 let _activeFabIndex = 0;
@@ -25202,49 +25203,97 @@ function selectPubPlanTier(tierKey) {
   `;
 }
 
-function requestStaffAccess(actionFn, customDesc) {
-  _pendingStaffAction = actionFn;
-  const descEl = document.getElementById("staffPortalPwdDesc");
-  if (descEl) {
-    descEl.innerHTML = customDesc || "目前處於測試模式，已暫時免除密碼驗證。點擊下方「確認進入」即可切換至員工工作台：";
+function openPortalConfirmModal({ title, badge, desc, requirePwd, placeholder, actionFn }) {
+  _pendingPortalAction = actionFn;
+  _requirePortalPwd = !!requirePwd;
+  const titleEl = document.getElementById("staffPortalPwdTitle");
+  if (titleEl) titleEl.textContent = title || "確認切換畫面";
+  const badgeEl = document.getElementById("staffPortalPwdBadge");
+  if (badgeEl) {
+    badgeEl.textContent = badge || (requirePwd ? "密碼驗證" : "測試免密碼");
+    badgeEl.style.color = requirePwd ? "#8C6D23" : "#15803D";
+    badgeEl.style.background = requirePwd ? "#FBF6EA" : "#F0FDF4";
+    badgeEl.style.borderColor = requirePwd ? "#E5D4A8" : "#86EFAC";
   }
+  const descEl = document.getElementById("staffPortalPwdDesc");
+  if (descEl) descEl.innerHTML = desc || "";
   const inp = document.getElementById("staffPortalPwdInput");
-  if (inp) inp.value = "";
+  if (inp) {
+    inp.value = "";
+    inp.placeholder = placeholder || (requirePwd ? "請輸入密碼（000000）..." : "（暫時免填密碼，直接按確認即可）");
+    inp.style.display = requirePwd ? "block" : "none";
+  }
   const err = document.getElementById("staffPortalPwdErr");
   if (err) err.style.display = "none";
   document.getElementById("staffPortalPwdModal").classList.add("active");
+  if (requirePwd && inp) {
+    setTimeout(() => inp.focus(), 80);
+  }
 }
 
 function closeStaffPortalPwdModal() {
   document.getElementById("staffPortalPwdModal").classList.remove("active");
-  _pendingStaffAction = null;
+  _pendingPortalAction = null;
+  _requirePortalPwd = false;
 }
 
 function verifyStaffPortalPassword() {
-  // 測試期間暫時取消密碼校驗，按確認即直接進入
+  if (_requirePortalPwd) {
+    const val = (document.getElementById("staffPortalPwdInput")?.value || "").trim();
+    if (val !== PUBLIC_SHOWCASE_PWD) {
+      const err = document.getElementById("staffPortalPwdErr");
+      if (err) {
+        err.textContent = "密碼錯誤，請重新輸入（暫定密碼：000000）";
+        err.style.display = "block";
+      }
+      return;
+    }
+  }
   _staffPortalUnlocked = true;
-  const fn = _pendingStaffAction;
+  const fn = _pendingPortalAction;
+  const wasPwd = _requirePortalPwd;
   closeStaffPortalPwdModal();
-  showToast("✓ 已進入員工專區");
+  showToast(wasPwd ? "🔓 已進入對客展示主頁" : "✓ 已進入員工工作台");
   if (typeof fn === "function") fn();
 }
 
+function enterPublicShowcaseWithPwd() {
+  openPortalConfirmModal({
+    title: "🔐 進入對客展示主頁",
+    badge: "密碼驗證",
+    desc: "由員工工作台切換至「對客展示主頁」請輸入密碼（暫定密碼：<code>000000</code>）：",
+    requirePwd: true,
+    placeholder: "請輸入密碼 000000...",
+    actionFn: () => showPublicShowcaseView()
+  });
+}
+
 function enterStaffWorkspaceDirectly() {
-  requestStaffAccess(() => {
-    showStaffWorkspaceView();
-  }, "目前處於測試模式，已暫時免除密碼驗證。點擊下方「確認進入」即可切換至員工工作台：");
+  openPortalConfirmModal({
+    title: "🛠️ 返回員工工作台",
+    badge: "測試免密碼",
+    desc: "目前處於測試模式，返回員工工作台無需密碼。點擊「確認進入」即可返回：",
+    requirePwd: false,
+    actionFn: () => showStaffWorkspaceView()
+  });
 }
 
 function requestStaffRegisterWithPlan(pkgKey) {
   const planNames = { essential: "基礎方案 Essential Care", plus: "全面方案 Plus Care", premium: "尊貴方案 Premium Care" };
-  requestStaffAccess(() => {
-    showStaffWorkspaceView();
-    startNewInvoiceFromHome();
-    if (typeof selectInvoicePackage === "function") {
-      selectInvoicePackage(pkgKey);
+  openPortalConfirmModal({
+    title: "🛠️ 選用方案並登記",
+    badge: "測試免密碼",
+    desc: `客戶已選取 <strong>${planNames[pkgKey] || pkgKey}</strong>，點擊下方「確認進入」即可跳轉至登記開單畫面：`,
+    requirePwd: false,
+    actionFn: () => {
+      showStaffWorkspaceView();
+      startNewInvoiceFromHome();
+      if (typeof selectInvoicePackage === "function") {
+        selectInvoicePackage(pkgKey);
+      }
+      showToast(`✓ 已為客戶預選「${planNames[pkgKey] || pkgKey}」`);
     }
-    showToast(`✓ 已為客戶預選「${planNames[pkgKey] || pkgKey}」`);
-  }, `客戶已選取 <strong>${planNames[pkgKey] || pkgKey}</strong>，點擊下方「確認進入」即可直接跳轉至登記開單畫面（測試免密碼）：`);
+  });
 }
 
 function showPublicShowcaseView() {
@@ -25263,7 +25312,7 @@ function showPublicShowcaseView() {
   if (actRow) actRow.classList.remove("active");
   const modePill = document.getElementById("topPortalSwitchBtn");
   if (modePill) {
-    modePill.innerHTML = _staffPortalUnlocked ? "🛠️ 進入員工工作台" : "🔐 員工專區";
+    modePill.innerHTML = "🛠️ 進入員工工作台";
     modePill.onclick = () => enterStaffWorkspaceDirectly();
   }
   window.scrollTo(0, 0);
@@ -25279,7 +25328,7 @@ function showStaffWorkspaceView() {
   const modePill = document.getElementById("topPortalSwitchBtn");
   if (modePill) {
     modePill.innerHTML = "🌐 對客展示主頁";
-    modePill.onclick = () => showPublicShowcaseView();
+    modePill.onclick = () => enterPublicShowcaseWithPwd();
   }
   window.scrollTo(0, 0);
 }
