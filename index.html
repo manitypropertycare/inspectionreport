@@ -87,10 +87,13 @@
   .app-topbar {
     background: #ffffff;
     color: var(--navy);
-    padding: 9px 14px;
-    position: sticky;
+    padding: calc(9px + env(safe-area-inset-top, 0px)) 14px 9px 14px;
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 120;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -176,9 +179,12 @@
     display: flex;
     background: #fff;
     border-bottom: 1px solid #ddd;
-    position: sticky;
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
     top: 86px;
-    z-index: 99;
+    z-index: 115;
   }
   .tab-btn {
     flex: 1;
@@ -3581,7 +3587,7 @@
     border: 1.5px solid var(--gold-light);
     margin-bottom: 12px;
     position: sticky;
-    top: 52px;
+    top: var(--topbar-offset, 52px);
     z-index: 90;
     box-shadow: 0 4px 16px rgba(30, 50, 80, 0.10);
   }
@@ -25698,6 +25704,105 @@ switchServiceFabCategory("core");
 selectPubPlanTier("plus");
 _staffPortalUnlocked = true;
 showStaffWorkspaceView();
+
+
+// ================= 固定頂部 Logo 列與分頁列高度動態鎖定（防止手機切換巡房／過往報告時頂欄走位消失） =================
+function syncFixedHeaderLayoutOffsets() {
+  try {
+    if (window._isClientRemoteSignMode) {
+      document.body.style.paddingTop = "0px";
+      return;
+    }
+    const topbar = document.getElementById("appTopbar");
+    const mainTabs = document.getElementById("mainTabs");
+    const invTabs = document.getElementById("invoiceTabs");
+    const topH = (topbar && topbar.style.display !== "none") ? Math.ceil(topbar.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--topbar-offset", topH + "px");
+
+    let activeTabsH = 0;
+    if (mainTabs && mainTabs.style.display !== "none") {
+      mainTabs.style.top = topH + "px";
+      activeTabsH = Math.ceil(mainTabs.getBoundingClientRect().height);
+    }
+    if (invTabs && invTabs.style.display !== "none") {
+      invTabs.style.top = topH + "px";
+      activeTabsH = Math.max(activeTabsH, Math.ceil(invTabs.getBoundingClientRect().height));
+    }
+    document.body.style.paddingTop = (topH + activeTabsH) + "px";
+  } catch (e) {}
+}
+
+function resetMobileViewportToTop() {
+  syncFixedHeaderLayoutOffsets();
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  requestAnimationFrame(() => {
+    syncFixedHeaderLayoutOffsets();
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  });
+  setTimeout(() => {
+    syncFixedHeaderLayoutOffsets();
+    window.scrollTo(0, 0);
+  }, 60);
+}
+
+(function initFixedHeaderLayoutObserver() {
+  const runSync = () => syncFixedHeaderLayoutOffsets();
+  window.addEventListener("resize", runSync, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(runSync, 120), { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", runSync, { passive: true });
+  }
+  const topbar = document.getElementById("appTopbar");
+  const mainTabs = document.getElementById("mainTabs");
+  const invTabs = document.getElementById("invoiceTabs");
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(runSync);
+    if (topbar) ro.observe(topbar);
+    if (mainTabs) ro.observe(mainTabs);
+    if (invTabs) ro.observe(invTabs);
+  }
+  if (typeof MutationObserver !== "undefined") {
+    const mo = new MutationObserver(runSync);
+    [topbar, mainTabs, invTabs].forEach(el => {
+      if (el) mo.observe(el, { attributes: true, attributeFilter: ["style", "class"] });
+    });
+  }
+  runSync();
+})();
+
+
+(function hookNavigationHeaderReset() {
+  const fnNames = [
+    "openEditor",
+    "openHistoricalReport",
+    "openExistingCustomerInspectionSession",
+    "switchTab",
+    "goHome",
+    "startNewInvoiceFromHome",
+    "openExistingInvoice",
+    "switchInvoiceTab",
+    "togglePreview",
+    "showPublicShowcaseView",
+    "showStaffWorkspaceView"
+  ];
+  fnNames.forEach(name => {
+    const orig = window[name];
+    if (typeof orig === "function" && !orig.__headerHooked) {
+      const wrapped = function(...args) {
+        const res = orig.apply(this, args);
+        resetMobileViewportToTop();
+        return res;
+      };
+      wrapped.__headerHooked = true;
+      window[name] = wrapped;
+    }
+  });
+  resetMobileViewportToTop();
+})();
 
 </script>
 </body>
