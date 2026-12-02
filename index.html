@@ -3620,10 +3620,10 @@
   }
   .pub-nav-btn {
     border: none;
-    border-radius: 9px;
-    padding: 8px 2px;
-    font-size: 11.5px;
-    font-weight: 800;
+    border-radius: 10px;
+    padding: 11px 4px;
+    font-size: 15.5px;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -3633,11 +3633,27 @@
     background: transparent;
     color: var(--navy);
     transition: all 0.18s ease;
+    white-space: nowrap;
   }
+  .pub-nav-btn span {
+    font-size: inherit !important;
+    line-height: 1.25 !important;
+    font-weight: inherit !important;
+  }
+  .pub-nav-btn:hover:not(.active) {
+    background: rgba(182, 154, 88, 0.10);
+  }
+  .pub-nav-btn:active,
   .pub-nav-btn.active {
-    background: linear-gradient(135deg, #1E3250 0%, #2B4872 100%);
-    color: #FFFFFF;
-    box-shadow: 0 3px 9px rgba(30, 50, 80, 0.25);
+    background: linear-gradient(135deg, #C9AC68 0%, #9E7E36 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(158, 126, 54, 0.32) !important;
+  }
+  @media screen and (min-width: 768px) {
+    .pub-nav-btn {
+      font-size: 17px !important;
+      padding: 12px 6px !important;
+    }
   }
   .pub-nav-btn .nav-step {
     font-size: 9px;
@@ -4091,6 +4107,618 @@
     text-align: right !important;
     margin-top: clamp(3px, 0.75cqw, 8px) !important;
   }
+
+  /* ========== v3.2.1 旗艦物業管家版面美學升級 ========== */
+  .pub-section-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9E803A;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pub-section-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 1.5px;
+    background: #B69A58;
+  }
+  .pub-luxury-lead-quote {
+    position: relative;
+    padding: 13px 15px 13px 16px;
+    background: linear-gradient(135deg, #FCFBF7 0%, #F7F1E1 100%);
+    border-radius: 12px;
+    border: 1px solid #EAE0C8;
+    border-left: 3.5px solid #B69A58;
+    color: #334155;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.78;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(30, 50, 80, 0.03);
+  }
+  .pub-pillars-grid-v2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .pub-pillar-card-v2 {
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%);
+    border: 1px solid #E8DEC4;
+    border-radius: 13px;
+    padding: 15px 11px 14px 11px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(30, 50, 80, 0.045);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    overflow: hidden;
+  }
+  .pub-pillar-card-v2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2.5px;
+    background: linear-gradient(90deg, transparent, #B69A58, transparent);
+    border-radius: 0 0 3px 3px;
+  }
+  .pub-pillar-card-v2:hover {
+    transform: translateY(-2px);
+    border-color: #C7AE72;
+    box-shadow: 0 8px 18px rgba(30, 50, 80, 0.08);
+  }
+  .pub-pillar-num {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #C4AA6C;
+    font-family: 'ManityElegantSong', 'Noto Serif TC', serif;
+  }
+  .pub-pillar-icon-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F7EED8 100%);
+    border: 1.2px solid #D4BC82;
+    box-shadow: 0 2px 6px rgba(182, 154, 88, 0.16);
+    color: #1E3250;
+    font-size: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .pub-promise-banner {
+    position: relative;
+    padding: 15px 16px;
+    background: linear-gradient(135deg, #1E3250 0%, #274066 100%);
+    color: #FFFFFF;
+    border-radius: 13px;
+    border: 1px solid #355380;
+    box-shadow: 0 6px 18px rgba(30, 50, 80, 0.14);
+    overflow: hidden;
+  }
+  .pub-promise-banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, #B69A58, #E8D5A3, #B69A58);
+  }
+  .pub-cta-next-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 11px;
+    border: 1px solid #C6A864;
+    background: linear-gradient(135deg, #FBF6EA 0%, #F1E3C2 100%);
+    color: #1E3250;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(182, 154, 88, 0.18);
+    transition: all 0.16s ease;
+  }
+  .pub-cta-next-btn:hover {
+    background: linear-gradient(135deg, #F5EBD3 0%, #EAD6A8 100%);
+    transform: translateY(-1px);
+  }
+  .pub-cta-next-btn:active {
+    transform: scale(0.98);
+  }
+  .pub-cta-prev-btn {
+    padding: 13px 14px;
+    border-radius: 11px;
+    border: 1.2px solid #CBD5E1;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+    color: #1E3250;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(30, 50, 80, 0.08);
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .pub-cta-prev-btn:hover {
+    background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+    border-color: #94A3B8;
+    transform: translateY(-1px);
+  }
+  .pub-cta-prev-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* 第 2 版服務卡片升級 */
+  .svc-cat-switch-v2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #F4F1EA;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid #E5D9BC;
+    margin-bottom: 14px;
+  }
+  .svc-cat-btn-v2 {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    background: transparent;
+    color: #475569;
+    transition: all 0.18s ease;
+  }
+  .svc-cat-btn-v2.active {
+    background: #FFFFFF;
+    color: #1E3250;
+    box-shadow: 0 2px 8px rgba(30, 50, 80, 0.12);
+    border: 1px solid #E5D4A8;
+  }
+  .svc-fab-card-v2 {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(30, 50, 80, 0.05);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+  .svc-fab-card-v2:hover {
+    border-color: #B69A58;
+    box-shadow: 0 8px 20px rgba(30, 50, 80, 0.09);
+    transform: translateY(-1px);
+  }
+  .svc-fab-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 13px 11px 13px;
+  }
+  .svc-fab-thumb-v2 {
+    width: 78px;
+    height: 78px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid #E5D9BC;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+  .svc-fab-summary-box {
+    margin: 0 12px 12px 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #FAF8F3;
+    border: 1px solid #EDE5D2;
+    font-size: 13px;
+    line-height: 1.62;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .svc-fab-card-foot {
+    margin-top: auto;
+    padding: 8px 13px;
+    background: #F8FAFC;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8C6D23;
+  }
+
+  /* 第 3 版套餐選擇膠囊與卡片升級 */
+  .plan-tier-selector-v2 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+    background: #F4F1EA;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid #E5D9BC;
+  }
+  .plan-tier-pill-v2 {
+    border-radius: 9px;
+    padding: 9px 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s ease;
+  }
+  .plan-tier-pill-v2.active-essential {
+    background: #965A38;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(150, 90, 56, 0.28);
+  }
+  .plan-tier-pill-v2.active-plus {
+    background: #1E3250;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(30, 50, 80, 0.28);
+  }
+  .plan-tier-pill-v2.active-premium {
+    background: #1E4D3B;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(30, 77, 59, 0.28);
+  }
+  .plan-tier-pill-v2.active-compare {
+    background: #8C6D23;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(140, 109, 35, 0.28);
+  }
+  .plan-detail-item-card-v2 {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: #FFFFFF;
+    border: 1px solid #E5DFD0;
+    border-radius: 11px;
+    padding: 10px 11px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(30, 50, 80, 0.04);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .plan-detail-item-card-v2:hover {
+    border-color: #B69A58;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(30, 50, 80, 0.08);
+  }
+  .plan-detail-photo-v2 {
+    width: 68px;
+    height: 68px;
+    border-radius: 9px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid #E5D9BC;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pub-pillars-grid-v2 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pub-items-grid-desktop .plan-detail-item-card-v2 {
+      margin-bottom: 0;
+    }
+    #publicShowcaseScreen .svc-cat-btn-v2 {
+      font-size: 14.5px !important;
+      padding: 11px 10px !important;
+    }
+    #publicShowcaseScreen .svc-fab-summary-box {
+      font-size: 14px !important;
+      line-height: 1.68 !important;
+    }
+  }
+
+
+  /* ================= 黃金比例（1 : 1.618）字級與行高系統（#publicShowcaseScreen 對客展示主頁） ================= */
+  /* 嚴格保留：頂部雙色主視覺標題（.pub-intro-title-block / .manity-hero-slogan-box）、頂部四格導航列（.pub-nav-bar）、套餐四格切換鍵（.plan-tier-selector-v2） */
+
+  /* 層級 1：輔助小標籤／角標（÷ 1.272 ➔ 手機 12px / 桌面 13px，行高 1.45） */
+  #publicShowcaseScreen .pub-section-eyebrow,
+  #publicShowcaseScreen .pub-pillar-num,
+  #publicShowcaseScreen .pub-card-item-tag,
+  #publicShowcaseScreen .pub-card-item-meta,
+  #publicShowcaseScreen .fab-badge,
+  #publicShowcaseScreen .svc-fab-card-foot,
+  #publicShowcaseScreen .pub-promise-banner > div:first-child,
+  #publicShowcaseScreen .card-title > span:last-child:not(.pub-serif) {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* 層級 2（基準 1.0）：標準內文（手機 15px / 桌面 16.5px，黃金閱讀行高 1.62） */
+  #publicShowcaseScreen .pub-body-lead,
+  #publicShowcaseScreen .pub-luxury-lead-quote,
+  #publicShowcaseScreen .pub-body-callout,
+  #publicShowcaseScreen .pub-pillar-sub,
+  #publicShowcaseScreen .pub-card-item-sub,
+  #publicShowcaseScreen .svc-fab-summary-box,
+  #publicShowcaseScreen .svc-fab-inline-box,
+  #publicShowcaseScreen .pub-plan-subtitle,
+  #publicShowcaseScreen .pub-compare-table {
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+  }
+
+  /* 層級 2.5：通訊與社交媒體分類及平台名稱（保留單行不折行，適度提升至 13px / 14.5px） */
+  #publicShowcaseScreen .pub-03-category-label {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+  #publicShowcaseScreen .pub-03-label {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 層級 3（× 1.2 過渡階）：卡片／區塊中標題（手機 18px / 桌面 20px，行高 1.35） */
+  #publicShowcaseScreen .pub-pillar-title,
+  #publicShowcaseScreen .pub-card-item-title {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 層級 4（× 1.618 黃金比例）：分頁區塊大標題（手機 24px / 桌面 27px，行高 1.25） */
+  #publicShowcaseScreen .card-title > span.pub-serif,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif[style*="font-size:20px"],
+  #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* 服務詳情彈窗（#serviceFabDetailModal）同步套用黃金比例字級 */
+  #serviceFabDetailModal #fabModalCatBadge {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:first-child {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+  #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:last-child {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  #serviceFabDetailModal #fabModalBodyScroll > div:nth-child(2) {
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+  }
+  #serviceFabDetailModal #fabModalBodyScroll > div:nth-child(2) > div > div:first-child {
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 桌面版（≥ 768px）黃金比例階梯（13px / 16.5px / 20px / 27px） */
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen .pub-section-eyebrow,
+    #publicShowcaseScreen .pub-pillar-num,
+    #publicShowcaseScreen .pub-card-item-tag,
+    #publicShowcaseScreen .pub-card-item-meta,
+    #publicShowcaseScreen .fab-badge,
+    #publicShowcaseScreen .svc-fab-card-foot,
+    #publicShowcaseScreen .pub-promise-banner > div:first-child,
+    #publicShowcaseScreen .card-title > span:last-child:not(.pub-serif) {
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+    }
+
+    #publicShowcaseScreen .pub-body-lead,
+    #publicShowcaseScreen .pub-luxury-lead-quote,
+    #publicShowcaseScreen .pub-body-callout,
+    #publicShowcaseScreen .pub-pillar-sub,
+    #publicShowcaseScreen .pub-card-item-sub,
+    #publicShowcaseScreen .svc-fab-summary-box,
+    #publicShowcaseScreen .svc-fab-inline-box,
+    #publicShowcaseScreen .pub-plan-subtitle,
+    #publicShowcaseScreen .pub-compare-table {
+      font-size: 16.5px !important;
+      line-height: 1.62 !important;
+    }
+
+    #publicShowcaseScreen .pub-03-category-label {
+      font-size: 15.5px !important;
+      line-height: 1.45 !important;
+    }
+    #publicShowcaseScreen .pub-03-label {
+      font-size: 14.5px !important;
+      line-height: 1.35 !important;
+    }
+
+    #publicShowcaseScreen .pub-pillar-title,
+    #publicShowcaseScreen .pub-card-item-title {
+      font-size: 20px !important;
+      line-height: 1.35 !important;
+    }
+
+    #publicShowcaseScreen .card-title > span.pub-serif,
+    #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif[style*="font-size:20px"],
+    #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+      font-size: 27px !important;
+      line-height: 1.25 !important;
+    }
+
+    #serviceFabDetailModal #fabModalBodyScroll > div:nth-child(2) {
+      font-size: 16.5px !important;
+      line-height: 1.62 !important;
+    }
+  }
+
+  /* ================= 字體功能分類系統（v3.2.2 · 雙字體角色分工：襯線主標 ＋ 無襯線功能／內文） ================= */
+  /* 角色 1：品牌形象與主標題（襯線體明體 Noto Serif TC / ManityElegantSong）
+     - 業務簡介與免費諮詢頂部主視覺雙色標題
+     - 各分頁區塊大標題（全方位的專業支援、四大核心承諾、服務細節與 FAB 價值解析、三大年度託管套餐、聯絡團隊）
+     - 三大套餐方案名稱（基礎方案、全面方案、尊貴方案） */
+  #publicShowcaseScreen .pub-intro-title-l1,
+  #publicShowcaseScreen .pub-intro-title-l1 span,
+  #publicShowcaseScreen .pub-intro-title-l2,
+  #publicShowcaseScreen .pub-intro-title-l2 span,
+  #publicShowcaseScreen .card-title > span.pub-serif,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif:not(.pub-card-item-title),
+  #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif !important;
+  }
+
+  /* 角色 2：導航列與所有操作按鈕（無襯線黑體 Noto Sans TC + Plus Jakarta Sans，字距微調增強點擊辨識） */
+  #publicShowcaseScreen .pub-nav-bar,
+  #publicShowcaseScreen .pub-nav-btn,
+  #publicShowcaseScreen .pub-nav-btn span,
+  #publicShowcaseScreen .svc-cat-btn-v2,
+  #publicShowcaseScreen .plan-tier-pill-v2,
+  #publicShowcaseScreen .plan-tier-pill-v2 div,
+  #publicShowcaseScreen .pub-cta-next-btn,
+  #publicShowcaseScreen .pub-cta-prev-btn {
+    font-weight: 800 !important;
+  }
+  #publicShowcaseScreen .btn,
+  #serviceFabDetailModal .btn {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif !important;
+    letter-spacing: 0.3px;
+  }
+
+  /* 角色 3：卡片中標題與重點數據（無襯線粗體，收斂過度襯線並凸顯掃讀秩序與等寬數字） */
+  #publicShowcaseScreen .pub-pillar-title,
+  #publicShowcaseScreen .pub-card-item-title,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title,
+  #publicShowcaseScreen .pub-compare-table th,
+  #publicShowcaseScreen .pub-compare-table td,
+  #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:first-child {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 角色 4：導言段落、FAB 詳解、英文副標與輔助角標（清雅無襯線體，長文閱讀零疲勞） */
+  #publicShowcaseScreen .pub-intro-brand-en,
+  #publicShowcaseScreen .pub-intro-sub-1,
+  #publicShowcaseScreen .pub-intro-sub-2,
+  #publicShowcaseScreen .pub-section-eyebrow,
+  #publicShowcaseScreen .pub-body-lead,
+  #publicShowcaseScreen .pub-luxury-lead-quote,
+  #publicShowcaseScreen .pub-body-callout,
+  #publicShowcaseScreen .pub-pillar-sub,
+  #publicShowcaseScreen .pub-card-item-sub,
+  #publicShowcaseScreen .pub-card-item-tag,
+  #publicShowcaseScreen .pub-card-item-meta,
+  #publicShowcaseScreen .svc-fab-summary-box,
+  #publicShowcaseScreen .svc-fab-inline-box,
+  #publicShowcaseScreen .svc-fab-card-foot,
+  #publicShowcaseScreen .fab-badge,
+  #publicShowcaseScreen .pub-plan-subtitle,
+  #publicShowcaseScreen .pub-03-category-label,
+  #publicShowcaseScreen .pub-03-label,
+  #serviceFabDetailModal #fabModalBodyScroll > div:nth-child(2) {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif !important;
+  }
+  #publicShowcaseScreen .pub-section-eyebrow {
+    letter-spacing: 0.14em !important;
+  }
+
+  /* ================= 字重（Font-Weight）黃金配比系統（v3.2.4 · 400 / 600 / 700 三段式克制階層） ================= */
+  /* 1. 主視覺口號與分頁大標題（恢復飽滿粗體 800 ExtraBold，拉開與幼體內文的層次反差） */
+  #publicShowcaseScreen .pub-intro-title-l1,
+  #publicShowcaseScreen .pub-intro-title-l1 span,
+  #publicShowcaseScreen .pub-intro-title-l2,
+  #publicShowcaseScreen .pub-intro-title-l2 span,
+  #publicShowcaseScreen .card-title > span.pub-serif,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif:not(.pub-card-item-title),
+  #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+    font-weight: 800 !important;
+  }
+
+  /* 2. 卡片中標題與套餐名（維持厚實粗體 700–800，穩固視覺錨點） */
+  #publicShowcaseScreen .pub-pillar-title,
+  #publicShowcaseScreen .pub-card-item-title,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title,
+  #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:first-child {
+    font-weight: 700 !important;
+  }
+
+  /* 3. 導言段落與說明內文（統一為 400 Regular 清雅幼體，僅關鍵詞設為 600 SemiBold） */
+  #publicShowcaseScreen .pub-body-lead,
+  #publicShowcaseScreen .pub-luxury-lead-quote,
+  #publicShowcaseScreen .pub-body-callout,
+  #publicShowcaseScreen .pub-pillar-sub,
+  #publicShowcaseScreen .pub-card-item-sub,
+  #publicShowcaseScreen .svc-fab-summary-box,
+  #publicShowcaseScreen .svc-fab-inline-box,
+  #publicShowcaseScreen .pub-plan-subtitle,
+  #serviceFabDetailModal #fabModalBodyScroll > div:nth-child(2) {
+    font-weight: 400 !important;
+  }
+  #publicShowcaseScreen .pub-body-lead strong,
+  #publicShowcaseScreen .pub-luxury-lead-quote strong,
+  #publicShowcaseScreen .pub-body-callout strong,
+  #publicShowcaseScreen .svc-fab-summary-box strong,
+  #publicShowcaseScreen .svc-fab-inline-box strong,
+  #serviceFabDetailModal #fabModalBodyScroll > div:nth-child(2) strong {
+    font-weight: 600 !important;
+  }
+
+  /* 4. 導航按鈕維持 700 Bold 放大清晰，切換鍵與小標籤／角標維持 600 SemiBold */
+  #publicShowcaseScreen .pub-nav-btn,
+  #publicShowcaseScreen .pub-nav-btn span {
+    font-weight: 700 !important;
+  }
+  #publicShowcaseScreen .svc-cat-btn-v2,
+  #publicShowcaseScreen .svc-cat-btn-v2,
+  #publicShowcaseScreen .plan-tier-pill-v2,
+  #publicShowcaseScreen .plan-tier-pill-v2 div,
+  #publicShowcaseScreen .pub-cta-next-btn,
+  #publicShowcaseScreen .btn,
+  #publicShowcaseScreen .pub-section-eyebrow,
+  #publicShowcaseScreen .pub-pillar-num,
+  #publicShowcaseScreen .pub-card-item-tag,
+  #publicShowcaseScreen .pub-card-item-meta,
+  #publicShowcaseScreen .fab-badge,
+  #publicShowcaseScreen .svc-fab-card-foot,
+  #publicShowcaseScreen .pub-promise-banner > div:first-child,
+  #publicShowcaseScreen .card-title > span:last-child:not(.pub-serif),
+  #publicShowcaseScreen .pub-03-category-label,
+  #publicShowcaseScreen .pub-03-label,
+  #serviceFabDetailModal #fabModalCatBadge,
+  #serviceFabDetailModal .btn {
+    font-weight: 600 !important;
+  }
+  #publicShowcaseScreen .pub-compare-table th {
+    font-weight: 600 !important;
+  }
+  #publicShowcaseScreen .pub-compare-table td:first-child {
+    font-weight: 600 !important;
+    color: var(--navy);
+  }
+  #publicShowcaseScreen .pub-compare-table td:not(:first-child),
+  #publicShowcaseScreen .pub-compare-table td:not(:first-child) strong {
+    font-weight: 400 !important;
+  }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 </head>
@@ -4241,7 +4869,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.2.0</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.2.10</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -4262,7 +4890,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.2.0</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.2.10</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
@@ -4844,9 +5472,9 @@
       </div>
       <div id="fabModalBodyScroll" style="overflow-y:auto; flex:1; padding-right:2px;"></div>
       <div style="display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:6px; margin-top:12px; padding-top:9px; border-top:1px solid #E2E8F0;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="navigateServiceFabModal(-1)">⬅ 上一項</button>
-        <button type="button" class="btn btn-navy btn-sm" onclick="closeServiceFabDetailModal(); switchPubExplorePage('plans');">查看對應套餐</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="navigateServiceFabModal(1)">下一項 ➔</button>
+        <button type="button" id="fabModalPrevBtn" class="btn btn-outline btn-sm" onclick="navigateServiceFabModal(-1)">⬅ 上一項</button>
+        <button type="button" id="fabModalPlansBtn" class="btn btn-navy btn-sm" onclick="closeServiceFabDetailModal(); switchPubExplorePage('plans');">查看對應套餐</button>
+        <button type="button" id="fabModalNextBtn" class="btn btn-outline btn-sm" onclick="navigateServiceFabModal(1)">下一項 ➔</button>
       </div>
     </div>
   </div>
@@ -4964,8 +5592,19 @@
               </div>
             </div>
 
+            <!-- 二.五、語言設定（Language Settings） -->
+            <div style="padding:6px 12px; font-size:11px; font-weight:800; color:var(--navy); background:#EEF2F6; border-bottom:1px solid #DCE3EC; display:flex; align-items:center; justify-content:space-between;">
+              <span id="menuLangHeaderLabel">🌐 語言設定 / Language</span>
+            </div>
+            <div style="padding:8px 10px; background:#FFFFFF; border-bottom:1.5px solid #DCE3EC;" onclick="event.stopPropagation()">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#F4F1EA; padding:3.5px; border-radius:9px; border:1px solid #E5D9BC;">
+                <button type="button" id="langOptBtn_zh" onclick="setAppUiLanguage('zh')" style="border:none; border-radius:7px; padding:6.5px 6px; font-size:12px; font-weight:800; cursor:pointer; background:var(--navy); color:#FFFFFF; box-shadow:0 2px 5px rgba(30,50,80,0.18); transition:all 0.16s ease;">繁體中文</button>
+                <button type="button" id="langOptBtn_en" onclick="setAppUiLanguage('en')" style="border:none; border-radius:7px; padding:6.5px 6px; font-size:12px; font-weight:800; cursor:pointer; background:transparent; color:var(--navy); transition:all 0.16s ease;">English</button>
+              </div>
+            </div>
+
             <!-- 三、關於系統（About） -->
-            <div style="padding:6px 12px; font-size:11px; font-weight:800; color:var(--navy); background:#EEF2F6; border-bottom:1px solid #DCE3EC;">ℹ️ 關於系統</div>
+            <div id="menuAboutHeaderLabel" style="padding:6px 12px; font-size:11px; font-weight:800; color:var(--navy); background:#EEF2F6; border-bottom:1px solid #DCE3EC;">ℹ️ 關於系統</div>
             <div class="cust-dropdown-item" style="padding:8px 12px; gap:7px;" onclick="openAboutChangelogModal('changelog', event)">
               <span>📜</span>
               <span style="font-size:12.5px; font-weight:700; color:var(--navy);">更新日誌</span>
@@ -4998,17 +5637,17 @@
 
       <!-- 頂部四步探索導航列 -->
       <div class="pub-nav-bar">
-        <button type="button" id="pubNavBtn_intro" class="pub-nav-btn pub-serif active" style="font-size:13.5px; padding:10px 4px; letter-spacing:0.5px;" onclick="switchPubExplorePage('intro')">
-          <span class="pub-serif">業務簡介</span>
+        <button type="button" id="pubNavBtn_intro" class="pub-nav-btn active" style="letter-spacing:0.5px;" onclick="switchPubExplorePage('intro')">
+          <span id="pubNavLbl_intro">業務簡介</span>
         </button>
-        <button type="button" id="pubNavBtn_services" class="pub-nav-btn pub-serif" style="font-size:13.5px; padding:10px 4px; letter-spacing:0.5px;" onclick="switchPubExplorePage('services')">
-          <span class="pub-serif">服務項目</span>
+        <button type="button" id="pubNavBtn_services" class="pub-nav-btn" style="letter-spacing:0.5px;" onclick="switchPubExplorePage('services')">
+          <span id="pubNavLbl_services">服務項目</span>
         </button>
-        <button type="button" id="pubNavBtn_plans" class="pub-nav-btn pub-serif" style="font-size:13.5px; padding:10px 4px; letter-spacing:0.5px;" onclick="switchPubExplorePage('plans')">
-          <span class="pub-serif">套餐方案</span>
+        <button type="button" id="pubNavBtn_plans" class="pub-nav-btn" style="letter-spacing:0.5px;" onclick="switchPubExplorePage('plans')">
+          <span id="pubNavLbl_plans">套餐方案</span>
         </button>
-        <button type="button" id="pubNavBtn_contact" class="pub-nav-btn pub-serif" style="font-size:13.5px; padding:10px 4px; letter-spacing:0.5px;" onclick="switchPubExplorePage('contact')">
-          <span class="pub-serif">聯絡我們</span>
+        <button type="button" id="pubNavBtn_contact" class="pub-nav-btn" style="letter-spacing:0.5px;" onclick="switchPubExplorePage('contact')">
+          <span id="pubNavLbl_contact">聯絡我們</span>
         </button>
       </div>
 
@@ -5072,21 +5711,23 @@
           <!-- 上半部：獨立純白區塊，大字級、垂直左右齊頭對齊、隨畫面寬度等比平滑放大 -->
           <div style="position:relative; z-index:3; background:#FFFFFF; padding:22px 16px 14px 16px; text-align:left;">
             <div class="pub-intro-hero-stage">
-              <div class="pub-intro-title-block">
-                <div class="pub-serif pub-intro-title-l1" aria-label="專業託管泰國物業">
-                  <span class="pub-serif">專</span><span class="pub-serif">業</span><span class="pub-serif">託</span><span class="pub-serif">管</span><span class="pub-serif" style="color:#B69A58;">泰</span><span class="pub-serif" style="color:#B69A58;">國</span><span class="pub-serif" style="color:#B69A58;">物</span><span class="pub-serif" style="color:#B69A58;">業</span>
-                </div>
-                <div class="pub-serif pub-intro-title-l2" aria-label="讓海外業主真正省心無憂">
-                  <span class="pub-serif">讓</span><span class="pub-serif">海</span><span class="pub-serif">外</span><span class="pub-serif">業</span><span class="pub-serif">主</span><span class="pub-serif">真</span><span class="pub-serif">正</span><span class="pub-serif">省</span><span class="pub-serif">心</span><span class="pub-serif">無</span><span class="pub-serif">憂</span>
+              <div id="pubIntroHeroTitleMount">
+                <div class="pub-intro-title-block">
+                  <div class="pub-serif pub-intro-title-l1" aria-label="專業託管泰國物業">
+                    <span class="pub-serif">專</span><span class="pub-serif">業</span><span class="pub-serif">託</span><span class="pub-serif">管</span><span class="pub-serif" style="color:#B69A58;">泰</span><span class="pub-serif" style="color:#B69A58;">國</span><span class="pub-serif" style="color:#B69A58;">物</span><span class="pub-serif" style="color:#B69A58;">業</span>
+                  </div>
+                  <div class="pub-serif pub-intro-title-l2" aria-label="讓海外業主真正省心無憂">
+                    <span class="pub-serif">讓</span><span class="pub-serif">海</span><span class="pub-serif">外</span><span class="pub-serif">業</span><span class="pub-serif">主</span><span class="pub-serif">真</span><span class="pub-serif">正</span><span class="pub-serif">省</span><span class="pub-serif">心</span><span class="pub-serif">無</span><span class="pub-serif">憂</span>
+                  </div>
                 </div>
               </div>
               <div class="pub-intro-brand-en">
                 Manity Property Care
               </div>
-              <div class="pub-intro-sub-1">
+              <div id="pubIntroSub1" class="pub-intro-sub-1">
                 至誠為您提供一站式泰國物業維護與託管服務
               </div>
-              <div class="pub-intro-sub-2">
+              <div id="pubIntroSub2" class="pub-intro-sub-2">
                 我們是一支專注於泰國物業管理的在地團隊，深耕泰國市場，<br>致力為您提供可靠、透明、貼心的一站式物業託管服務。
               </div>
             </div>
@@ -5107,53 +5748,62 @@
           </div>
 
           <!-- 緊接下方曼谷實景圖：全方位的專業支援 + 四大核心承諾 -->
-          <div style="position:relative; z-index:3; background:#FFFFFF; padding:16px 13px 16px 13px; border-top:1px solid #EFE6CF;">
-            <div class="card-title" style="margin-bottom:10px;">
-              <span class="pub-serif" style="font-size:16px;">🛡️ 全方位的專業支援</span>
-              <span style="font-size:11px; font-weight:700; color:#8C6D23;">專屬物業管家</span>
+          <div style="position:relative; z-index:3; background:#FFFFFF; padding:18px 14px 18px 14px; border-top:1px solid #EFE6CF;">
+            <div class="pub-section-eyebrow">DEDICATED PROPERTY CONCIERGE</div>
+            <div class="card-title" style="margin-bottom:12px; border-bottom:1px solid #EFE6CF; padding-bottom:8px;">
+              <span id="pubIntroSec1Title" class="pub-serif" style="font-size:17px; color:#1E3250;">全方位的專業支援</span>
+              <span id="pubIntroSec1Badge" style="font-size:11.5px; font-weight:700; color:#8C6D23; background:#FBF6EA; border:1px solid #E5D4A8; padding:2px 8px; border-radius:20px;">專屬物業管家</span>
             </div>
-            <div class="pub-body-lead" style="font-size:14.5px; font-weight:500; color:#475569; line-height:1.75; margin-bottom:14px;">
-              您在遠距離置業時，是否也曾面臨語言溝通障礙、遙距監管困難、突發維修無人跟進，或是繁雜帳單不知如何處理的煩惱？作為您在泰國最值得信賴的「專屬物業管家」，從接手物業的第一天起，即為您提供全方位的專業支援：
+            <div id="pubIntroLeadQuote" class="pub-body-lead pub-luxury-lead-quote">
+              您在遠距離置業時，是否也曾面臨語言溝通障礙、遙距監管困難、突發維修無人跟進，或是繁雜帳單不知如何處理的煩惱？作為您在泰國最值得信賴的<strong style="color:#1E3250;">「專屬物業管家」</strong>，從接手物業的第一天起，即為您提供全方位的專業支援：
             </div>
 
-            <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px;">
-              <span style="height:1px; flex:1; max-width:48px; background:linear-gradient(90deg, transparent, #B69A58);"></span>
-              <span class="pub-serif" style="font-size:14.5px; font-weight:800; color:#8C6D23; letter-spacing:0.12em;">四大核心承諾</span>
-              <span style="height:1px; flex:1; max-width:48px; background:linear-gradient(90deg, #B69A58, transparent);"></span>
+            <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin:16px 0 12px 0;">
+              <span style="height:1px; flex:1; max-width:56px; background:linear-gradient(90deg, transparent, #B69A58);"></span>
+              <span id="pubIntroPillarsTitle" class="pub-serif" style="font-size:15px; font-weight:800; color:#8C6D23; letter-spacing:0.16em;">四大核心承諾</span>
+              <span style="height:1px; flex:1; max-width:56px; background:linear-gradient(90deg, #B69A58, transparent);"></span>
             </div>
-            <div class="pub-pillars-grid" style="margin-top:0;">
-              <div class="pub-pillar-card">
-                <div class="pub-pillar-icon-badge">🔍</div>
-                <div class="pub-pillar-title" style="font-size:15px; font-weight:800; color:var(--navy);">定期巡查</div>
-                <div class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:4px; line-height:1.5;">定期巡查與單位維護<br>確保物業狀況很好</div>
+            <div class="pub-pillars-grid-v2">
+              <div class="pub-pillar-card-v2">
+                <span class="pub-pillar-num">01</span>
+                <div class="pub-pillar-icon-ring">🔍</div>
+                <div id="pubPillarTitle_1" class="pub-pillar-title pub-serif" style="font-size:15.5px; font-weight:800; color:var(--navy);">定期巡查</div>
+                <div id="pubPillarSub_1" class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:5px; line-height:1.55;">定期巡查與單位維護<br>確保物業狀況很好</div>
               </div>
-              <div class="pub-pillar-card">
-                <div class="pub-pillar-icon-badge">🧾</div>
-                <div class="pub-pillar-title" style="font-size:15px; font-weight:800; color:var(--navy);">代辦雜費</div>
-                <div class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:4px; line-height:1.5;">水電費、管理費代繳<br>帳目清晰透明</div>
+              <div class="pub-pillar-card-v2">
+                <span class="pub-pillar-num">02</span>
+                <div class="pub-pillar-icon-ring">🧾</div>
+                <div id="pubPillarTitle_2" class="pub-pillar-title pub-serif" style="font-size:15.5px; font-weight:800; color:var(--navy);">代辦雜費</div>
+                <div id="pubPillarSub_2" class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:5px; line-height:1.55;">水電費、管理費代繳<br>帳目清晰透明</div>
               </div>
-              <div class="pub-pillar-card">
-                <div class="pub-pillar-icon-badge">🔧</div>
-                <div class="pub-pillar-title" style="font-size:15px; font-weight:800; color:var(--navy);">維修支援</div>
-                <div class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:4px; line-height:1.5;">突發及即時處理<br>保障單位安全</div>
+              <div class="pub-pillar-card-v2">
+                <span class="pub-pillar-num">03</span>
+                <div class="pub-pillar-icon-ring">🔧</div>
+                <div id="pubPillarTitle_3" class="pub-pillar-title pub-serif" style="font-size:15.5px; font-weight:800; color:var(--navy);">維修支援</div>
+                <div id="pubPillarSub_3" class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:5px; line-height:1.55;">突發及即時處理<br>保障單位安全</div>
               </div>
-              <div class="pub-pillar-card">
-                <div class="pub-pillar-icon-badge">💬</div>
-                <div class="pub-pillar-title" style="font-size:15px; font-weight:800; color:var(--navy);">溝通匯報</div>
-                <div class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:4px; line-height:1.5;">定期匯報物業狀況<br>隨時掌握最新動態</div>
+              <div class="pub-pillar-card-v2">
+                <span class="pub-pillar-num">04</span>
+                <div class="pub-pillar-icon-ring">💬</div>
+                <div id="pubPillarTitle_4" class="pub-pillar-title pub-serif" style="font-size:15.5px; font-weight:800; color:var(--navy);">溝通匯報</div>
+                <div id="pubPillarSub_4" class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:5px; line-height:1.55;">定期匯報物業狀況<br>隨時掌握最新動態</div>
               </div>
             </div>
           </div>
 
         </div>
 
-        <div class="card" style="padding:15px 13px;">
-          <div class="pub-body-callout" style="font-size:14px; font-weight:500; color:#334155; line-height:1.72; margin-top:0; padding:12px 14px; background:#FAF7F0; border-radius:9px; border-left:3.5px solid var(--gold);">
-            我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的「輕鬆託管，安心無憂」。
+        <div class="card" style="padding:15px 14px; border:1.2px solid #E5D4A8;">
+          <div class="pub-promise-banner">
+            <div id="pubPromiseEyebrow" style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:#E5D4A8; margin-bottom:5px;">OUR SERVICE STANDARD · 服務宗旨</div>
+            <div id="pubPromiseCallout" class="pub-body-callout" style="font-size:14px; font-weight:400; color:#F8FAFC; line-height:1.76; margin:0;">
+              我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#F3E7CA;">「輕鬆託管，安心無憂」</strong>。
+            </div>
           </div>
 
-          <button type="button" class="btn btn-navy" style="width:100%; margin-top:14px; padding:12px; font-size:14px;" onclick="switchPubExplorePage('services')">
-            下一步：了解各項託管細節與增值服務 (FAB 詳解) ➔
+          <button type="button" class="pub-cta-next-btn" onclick="switchPubExplorePage('services')">
+            <span id="pubIntroNextBtnText">下一步：了解各項託管細節與增值服務 (FAB 詳解)</span>
+            <span style="font-size:16px;">➔</span>
           </button>
           <div class="pub-skyline-footer"></div>
         </div>
@@ -5161,65 +5811,67 @@
 
       <!-- ================= 第 2 版：服務細節 FAB 深度介紹 + 增值服務 ================= -->
       <div id="pubPage_services" class="pub-page-view">
-        <div class="card" style="padding:14px 12px;">
-          <div class="card-title">
-            <span class="pub-serif" style="font-size:16px;">🔍 服務細節與 FAB 價值解析</span>
-            <span style="font-size:11px; font-weight:700; color:#8C6D23;">點擊任意項目細閱詳情</span>
+        <div class="card" style="padding:16px 13px; border:1.2px solid #E5D4A8; border-top:4px solid var(--navy);">
+          <div class="pub-section-eyebrow">TAILORED PROPERTY CARE · FAB VALUE</div>
+          <div class="card-title" style="margin-bottom:10px; border-bottom:1px solid #EFE6CF; padding-bottom:8px;">
+            <span id="pubSvcTitle" class="pub-serif" style="font-size:17px; color:var(--navy);">服務細節與 FAB 價值解析</span>
+            <span id="pubSvcBadge" style="font-size:11.5px; font-weight:700; color:#8C6D23; background:#FBF6EA; border:1px solid #E5D4A8; padding:2px 8px; border-radius:20px;">點擊卡片細閱全解析</span>
           </div>
-          <div class="pub-body-lead" style="font-size:14.5px; color:#475569; line-height:1.72; margin-bottom:12px;">
-            泰國氣候長年炎熱潮濕，空置或遙距物業需要針對性保養。以下為您逐項拆解<strong>11 項核心託管服務</strong>及<strong>4 項彈性增值服務</strong>為何如此重要，以及為您帶來的實際保障：
+          <div id="pubSvcLeadQuote" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:14px;">
+            泰國氣候長年炎熱潮濕，空置或遙距物業需要針對性保養。以下為您逐項拆解<strong style="color:#1E3250;">11 項核心託管服務</strong>及<strong style="color:#1E3250;">4 項彈性增值服務</strong>為何如此重要，以及為您帶來的實際保障：
           </div>
 
-          <div class="svc-cat-switch">
-            <button type="button" id="svcCatBtn_core" class="svc-cat-btn active" onclick="switchServiceFabCategory('core')">
+          <div class="svc-cat-switch-v2">
+            <button type="button" id="svcCatBtn_core" class="svc-cat-btn-v2 active" onclick="switchServiceFabCategory('core')">
               🛡️ 核心託管服務 (11 項)
             </button>
-            <button type="button" id="svcCatBtn_addon" class="svc-cat-btn" onclick="switchServiceFabCategory('addon')">
+            <button type="button" id="svcCatBtn_addon" class="svc-cat-btn-v2" onclick="switchServiceFabCategory('addon')">
               ✨ 彈性增值服務 (4 項)
             </button>
           </div>
 
           <div id="serviceFabGridMount" class="svc-fab-grid"></div>
 
-          <div style="display:flex; gap:8px; margin-top:14px;">
-            <button type="button" class="btn btn-outline" style="flex:1;" onclick="switchPubExplorePage('intro')">⬅ 業務簡介</button>
-            <button type="button" class="btn btn-gold" style="flex:1.4;" onclick="switchPubExplorePage('plans')">下一步：查看三大年度套餐 ➔</button>
+          <div style="display:flex; gap:8px; margin-top:16px;">
+            <button type="button" id="pubSvcPrevBtn" class="pub-cta-prev-btn" style="flex:1;" onclick="switchPubExplorePage('intro')">⬅ 業務簡介</button>
+            <button type="button" id="pubSvcNextBtn" class="pub-cta-next-btn" style="flex:1.45; margin-top:0;" onclick="switchPubExplorePage('plans')">下一步：查看三大年度套餐 ➔</button>
           </div>
         </div>
       </div>
 
       <!-- ================= 第 3 版：三大服務套餐（基礎 / 全面 / 尊貴 / 對比表） ================= -->
       <div id="pubPage_plans" class="pub-page-view">
-        <div class="card" style="padding:13px 12px;">
-          <div class="card-title">
-            <span class="pub-serif" style="font-size:16px;">📋 三大年度託管套餐</span>
-            <span style="font-size:11px; font-weight:700; color:#8C6D23;">自由切換比較次數與組合</span>
+        <div class="card" style="padding:16px 13px; border:1.2px solid #E5D4A8; border-top:4px solid var(--gold);">
+          <div class="pub-section-eyebrow">ANNUAL CARE PACKAGES</div>
+          <div class="card-title" style="margin-bottom:12px; border-bottom:1px solid #EFE6CF; padding-bottom:8px;">
+            <span id="pubPlansTitle" class="pub-serif" style="font-size:17px; color:var(--navy);">三大年度託管套餐</span>
+            <span id="pubPlansBadge" style="font-size:11.5px; font-weight:700; color:#8C6D23; background:#FBF6EA; border:1px solid #E5D4A8; padding:2px 8px; border-radius:20px;">自由切換比較組合</span>
           </div>
 
-          <div class="plan-tier-selector">
-            <button type="button" id="tierPill_essential" class="plan-tier-pill" onclick="selectPubPlanTier('essential')">
-              <div style="font-size:13.5px; font-weight:800;">基礎方案</div>
-              <div style="font-size:11px; opacity:0.9; margin-top:1px;">Essential</div>
+          <div class="plan-tier-selector-v2">
+            <button type="button" id="tierPill_essential" class="plan-tier-pill-v2" onclick="selectPubPlanTier('essential')">
+              <div id="tierPillMain_essential" style="font-size:13.5px; font-weight:800;">基礎方案</div>
+              <div id="tierPillSub_essential" style="font-size:11px; opacity:0.88; margin-top:2px;">Essential</div>
             </button>
-            <button type="button" id="tierPill_plus" class="plan-tier-pill active-plus" onclick="selectPubPlanTier('plus')">
-              <div style="font-size:13.5px; font-weight:800;">⭐ 全面方案</div>
-              <div style="font-size:11px; opacity:0.9; margin-top:1px;">Plus Care</div>
+            <button type="button" id="tierPill_plus" class="plan-tier-pill-v2 active-plus" onclick="selectPubPlanTier('plus')">
+              <div id="tierPillMain_plus" style="font-size:13.5px; font-weight:800;">⭐ 全面方案</div>
+              <div id="tierPillSub_plus" style="font-size:11px; opacity:0.88; margin-top:2px;">Plus Care</div>
             </button>
-            <button type="button" id="tierPill_premium" class="plan-tier-pill" onclick="selectPubPlanTier('premium')">
-              <div style="font-size:13.5px; font-weight:800;">尊貴方案</div>
-              <div style="font-size:11px; opacity:0.9; margin-top:1px;">Premium</div>
+            <button type="button" id="tierPill_premium" class="plan-tier-pill-v2" onclick="selectPubPlanTier('premium')">
+              <div id="tierPillMain_premium" style="font-size:13.5px; font-weight:800;">尊貴方案</div>
+              <div id="tierPillSub_premium" style="font-size:11px; opacity:0.88; margin-top:2px;">Premium</div>
             </button>
-            <button type="button" id="tierPill_compare" class="plan-tier-pill" onclick="selectPubPlanTier('compare')">
-              <div style="font-size:13.5px; font-weight:800;">📊 方案對比</div>
-              <div style="font-size:11px; opacity:0.9; margin-top:1px;">一表總覽</div>
+            <button type="button" id="tierPill_compare" class="plan-tier-pill-v2" onclick="selectPubPlanTier('compare')">
+              <div id="tierPillMain_compare" style="font-size:13.5px; font-weight:800;">📊 方案對比</div>
+              <div id="tierPillSub_compare" style="font-size:11px; opacity:0.88; margin-top:2px;">一表總覽</div>
             </button>
           </div>
 
           <div id="pubSinglePlanShowcaseMount"></div>
 
-          <div style="display:flex; gap:8px; margin-top:12px;">
-            <button type="button" class="btn btn-outline" style="flex:1;" onclick="switchPubExplorePage('services')">⬅ 服務項目</button>
-            <button type="button" class="btn btn-navy" style="flex:1.3;" onclick="switchPubExplorePage('contact')">下一步：聯絡我們 ➔</button>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button type="button" id="pubPlansPrevBtn" class="pub-cta-prev-btn" style="flex:1;" onclick="switchPubExplorePage('services')">⬅ 服務項目</button>
+            <button type="button" id="pubPlansNextBtn" class="pub-cta-next-btn" style="flex:1.35; margin-top:0;" onclick="switchPubExplorePage('contact')">下一步：聯絡我們 ➔</button>
           </div>
         </div>
       </div>
@@ -5311,11 +5963,11 @@
         <!-- 第二個 Subject：保留第一版標題設計與小句 ＋ 外框設置 ＋ 5 大純正官方原色無框 Logo -->
         <div class="card" style="padding:16px 14px 18px 14px; border:1.3px solid #E5D4A8; border-top:4px solid var(--navy); background:linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%); box-shadow:0 4px 16px rgba(30, 50, 80, 0.06);">
           <div class="card-title" style="margin-bottom:10px;">
-            <span class="pub-serif" style="font-size:16px; color:var(--navy);">📞 聯絡 Manity Property Care 團隊</span>
+            <span id="pubContactTitle" class="pub-serif" style="font-size:16px; color:var(--navy);">📞 聯絡 Manity Property Care 團隊</span>
 
           </div>
 
-          <div class="pub-body-lead" style="font-size:14.5px; font-weight:500; color:#1E3250; line-height:1.75; letter-spacing:0.2px; margin-bottom:16px; padding:11px 13px; border-left:3.5px solid var(--gold); background:linear-gradient(90deg, rgba(251,246,234,0.85) 0%, rgba(255,255,255,0) 100%); border-radius:0 8px 8px 0;">
+          <div id="pubContactLead" class="pub-body-lead" style="font-size:14.5px; font-weight:500; color:#1E3250; line-height:1.75; letter-spacing:0.2px; margin-bottom:16px; padding:11px 13px; border-left:3.5px solid var(--gold); background:linear-gradient(90deg, rgba(251,246,234,0.85) 0%, rgba(255,255,255,0) 100%); border-radius:0 8px 8px 0;">
             歡迎聯絡我們團隊作<span style="color:#8C6D23; font-weight:700;">免費諮詢</span>，為您的泰國物業訂造最合適的託管方案！您可透過 <span style="color:#8C6D23; font-weight:700;">WhatsApp</span> 或以下官方社群平台即時與我們聯絡：
           </div>
 
@@ -5413,7 +6065,7 @@
 
           <!-- 第一行：通訊媒體（Email、WhatsApp、LINE、WeChat） -->
           <div class="pub-03-category-group">
-            <div class="pub-03-category-label">通訊媒體</div>
+            <div id="pubContactCat1" class="pub-03-category-label">通訊媒體</div>
             <div class="pub-03-row-grid-4">
 
               <!-- 1. Email -->
@@ -5464,7 +6116,7 @@
 
           <!-- 第二行：社交媒體（Facebook、Instagram、Threads） -->
           <div class="pub-03-category-group" style="margin-bottom:0;">
-            <div class="pub-03-category-label">社交媒體</div>
+            <div id="pubContactCat2" class="pub-03-category-label">社交媒體</div>
             <div class="pub-03-row-grid-3">
 
               <!-- 1. Facebook -->
@@ -5504,8 +6156,8 @@
 
 
 
-          <div style="margin-top:12px;">
-            <button type="button" class="btn btn-outline" style="width:100%;" onclick="switchPubExplorePage('intro')">返回業務簡介</button>
+          <div style="margin-top:14px;">
+            <button type="button" id="pubContactBackBtn" class="pub-cta-prev-btn" style="width:100%;" onclick="switchPubExplorePage('intro')">⬅ 返回業務簡介</button>
           </div>
           <div class="pub-skyline-footer"></div>
         </div>
@@ -23874,9 +24526,120 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.2.0",
+    version: "v3.2.10",
     date: "2026-12-02",
     isLatest: true,
+    title: "統一官網四大分頁底部導航按鈕視覺與清透漸層質感",
+    highlights: [
+      "將「服務項目」及「套餐方案」分頁底部的「下一步」按鈕統一升級為業務簡介同款香檳金暖米漸層（#FBF6EA → #F1E3C2）配深藍字體與金框陰影。",
+      "為「服務項目」、「套餐方案」及「聯絡我們」底部的「返回前一版」按鈕配置純白至淡霧藍灰微漸層（#FFFFFF → #F1F5F9）配深藍字體與細膩懸停過渡，保持清透輕盈不深色。",
+      "系統版本標籤、選單抽屜與更新日誌同步更新至 v3.2.10。"
+    ]
+  },
+  {
+    version: "v3.2.9",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "新增「繁體中文 / English」雙語切換設定及全站對客官網英文版",
+    highlights: [
+      "右上角系統設定選單新增「🌐 語言設定 / Language」，支援「繁體中文」與「English」一鍵無縫切換並自動記憶用戶偏好。",
+      "對客展示官網四大分頁（業務簡介與四大核心承諾、11 項核心與 4 項增值服務 FAB 深度解析、三大年度套餐與一表對比、聯絡我們）完整支援地道專業物業管家英文版。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.9。"
+    ]
+  },
+  {
+    version: "v3.2.8",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "精簡套餐對比表數字呈現並新增底部「每年計算」備註",
+    highlights: [
+      "將三大套餐對比表中重複的「每年 X 次」精簡為俐落的「X 次」，大幅減少橫向視覺擁擠感，數字對比一目了然。",
+      "於對比表下方新增雅緻香檳金底框備註：「※ 註：以上各項服務次數均以每年（12 個月合約期）計算。」",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.8。"
+    ]
+  },
+  {
+    version: "v3.2.7",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "統一三大套餐對比表字重（解決各欄粗幼不一問題）",
+    highlights: [
+      "移除套餐對比表中各方案次數格的零散加粗（<strong>），使基礎方案、全面方案與尊貴方案所有次數數據統一為整齊的 400 Regular 幼體。",
+      "左側「服務項目」欄統一為 600 SemiBold 品牌深藍字重，直向與橫向掃讀皆整齊一致。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.7。"
+    ]
+  },
+  {
+    version: "v3.2.6",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "放大頂部四格導航列字級並改為品牌尊貴金色選中效果",
+    highlights: [
+      "將「業務簡介」、「服務項目」、「套餐方案」、「聯絡我們」四個頂部導航按鈕字級放大（手機 15.5px / 桌面 17px，Bold 700），手機單行不折行且更醒目易點。",
+      "將導航按鈕按壓（:active）與選中（.active）狀態由原本深藍色改為尊貴品牌香檳金漸層（#C9AC68 至 #9E7E36 配白字），與頁面深藍主標題形成高級金藍呼應。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.6。"
+    ]
+  },
+  {
+    version: "v3.2.5",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "定稿「粗體主標 ＋ 幼體內文」高對比排版配比",
+    highlights: [
+      "將主視覺標題、各分頁大標題與三大套餐方案名稱恢復為飽滿粗體（800 ExtraBold），與 400 Regular 清雅內文拉開鮮明強弱對比，建立穩重視覺錨點。",
+      "保留卡片中標題 700 Bold、導言與 FAB 詳解 400 Regular（關鍵詞 600 SemiBold）及導航按鈕／小角標 600 SemiBold 之黃金字重配比。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.5。"
+    ]
+  },
+  {
+    version: "v3.2.4",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "優化「對客展示主頁」字重（Font-Weight）三段式黃金配比",
+    highlights: [
+      "建立 400 / 600 / 700 克制字重階層：主視覺口號與卡片中標題收斂至 700 Bold，分頁大標題與套餐名稱採用優雅 600 SemiBold，呈現高級精品酒店質感。",
+      "導言段落、FAB 詳解與承諾副文統一還原為清雅 400 Regular，句中核心承諾關鍵詞設為 600 SemiBold，拉出閱讀呼吸感與輕重對比。",
+      "頂部導航列、分類與套餐切換鍵及輔助角標統一調整為 600 SemiBold，清晰可點而不搶主標風頭。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.4。"
+    ]
+  },
+  {
+    version: "v3.2.3",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "統一「套餐方案」與「服務項目」內所有服務項目標題字體",
+    highlights: [
+      "修正「套餐方案」內服務項目卡片標題（如「鎖匙保管」、「房間檢查」等）因容器選擇器權重被誤套用襯線體的問題，使其與「服務項目」頁面完全統一為無襯線黑體（Plus Jakarta Sans + Noto Sans TC）。",
+      "「套餐方案」頂部之三大方案名稱（基礎方案、全面方案、尊貴方案）繼續保留襯線明體，視覺層級更分明一致。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.3。"
+    ]
+  },
+  {
+    version: "v3.2.2",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "導入四大字體功能分類系統（襯線主標 ＋ 無襯線功能與內文）",
+    highlights: [
+      "建立清晰的雙字體角色分工：襯線體（Noto Serif TC / ManityElegantSong）專責主視覺雙色口號、分頁區塊大標題與三大套餐名稱，建立精品管家儀式感。",
+      "無襯線體（Plus Jakarta Sans + Noto Sans TC）專責頂部四格導航列、套餐與分類切換鍵、所有操作按鈕、卡片中標題、對比表數據及長段落說明，提升掃讀清晰度與階層秩序。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.2。"
+    ]
+  },
+  {
+    version: "v3.2.1",
+    date: "2026-12-02",
+    isLatest: false,
+    title: "套用 1 : 1.618 黃金比例字級與行高系統（對客展示主頁）",
+    highlights: [
+      "導入黃金比例（1 : 1.618）字級階梯：手機端輔助小標籤 12px、標準內文 15px（黃金閱讀行高 1.62）、卡片中標題 18px、分頁大標題 24px；桌面端等比提升至 13px / 16.5px / 20px / 27px。",
+      "嚴格保留「業務簡介」與「免費諮詢」頂部雙色主視覺標題、頂部四格導航列及套餐四格切換鍵之單行等比縮放保護，確保全裝置零跑版。",
+      "全站版本標籤、選單版本號、更新日誌與匯出檔案名稱同步更新至 v3.2.1。"
+    ]
+  },
+  {
+    version: "v3.2.0",
+    date: "2026-12-02",
+    isLatest: false,
     title: "統一「業務簡介」導言段落字重為 500",
     highlights: [
       "將「業務簡介」中「全方位的專業支援」導言段落之字重（font-weight）調整為 500，與「免費諮詢」引導句保持一致的視覺質感。",
@@ -25139,7 +25902,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261202.21",
+  buildNumber: "Build 20261202.31",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -25706,7 +26469,479 @@ const PLAN_SHOWCASE_DATA = {
   }
 };
 
+let _currentAppLang = "zh";
+try {
+  const savedLang = localStorage.getItem("manity_ui_lang");
+  if (savedLang === "en" || savedLang === "zh") _currentAppLang = savedLang;
+} catch (e) {}
+
+const PUB_EN_TEXT = {
+  nav: {
+    intro: "Overview",
+    services: "Services",
+    plans: "Packages",
+    contact: "Contact Us"
+  },
+  intro: {
+    heroHtml: `
+      <div style="max-width:460px;">
+        <div class="pub-serif" style="font-size:clamp(22px, 5.8vw, 38px); font-weight:800; line-height:1.22; color:#1E3250; margin-bottom:6px;">
+          Dedicated <span class="pub-serif" style="color:#B69A58;">Thailand Property</span> Stewardship
+        </div>
+        <div class="pub-serif" style="font-size:clamp(16px, 4.2vw, 25px); font-weight:700; line-height:1.3; color:#1E3250; margin-bottom:10px;">
+          Peace of Mind for Overseas Homeowners
+        </div>
+      </div>
+    `,
+    sub1: "Your one-stop Thailand property maintenance & stewardship partner",
+    sub2: "We are a dedicated on-the-ground property management team rooted in Thailand,<br>committed to delivering reliable, transparent, and attentive end-to-end care.",
+    sec1Title: "Comprehensive Professional Support",
+    sec1Badge: "Dedicated Steward",
+    leadQuote: 'Managing a property from afar often brings language barriers, oversight challenges, unattended urgent repairs, and complex utility bills. As your trusted <strong style="color:#1E3250;">"Dedicated Property Steward"</strong> in Thailand, we provide complete support from day one:',
+    pillarsTitle: "FOUR CORE COMMITMENTS",
+    pillars: [
+      { title: "Regular Inspections", sub: "Scheduled checks & upkeep<br>keeping your unit in prime shape" },
+      { title: "Bill & Utility Payment", sub: "MCST fees & utility settlement<br>with clear itemized statements" },
+      { title: "Repair Support", sub: "Prompt & emergency response<br>protecting your home's safety" },
+      { title: "Transparent Updates", sub: "Periodic photo reports<br>stay informed wherever you are" }
+    ],
+    promiseEyebrow: "OUR SERVICE STANDARD",
+    promiseCallout: 'We care for your property to the highest standard through transparent workflows and timely reporting, freeing you from every hassle of remote ownership. Wherever you are in the world, enjoy true <strong style="color:#F3E7CA;">"Effortless Stewardship, Complete Peace of Mind"</strong>.',
+    nextBtn: "Next: Explore Service Details & Add-Ons (FAB Breakdown)"
+  },
+  services: {
+    title: "Service Details & FAB Value",
+    badge: "Tap any card for full details",
+    leadQuote: 'Thailand’s tropical heat and humidity require proactive care for vacant or overseas-owned homes. Explore why our <strong style="color:#1E3250;">11 Core Stewardship Services</strong> and <strong style="color:#1E3250;">4 Flexible Add-Ons</strong> matter and how they protect your asset:',
+    catCore: "🛡️ Core Services (11)",
+    catAddon: "✨ Flexible Add-Ons (4)",
+    prevBtn: "⬅ Overview",
+    nextBtn: "Next: View Annual Packages ➔",
+    badgeWhy: "Why Needed",
+    badgeBen: "Key Benefit",
+    cardFoot: "Tap to view full F · A · B standards",
+    cardDetail: "Details ➔"
+  },
+  plans: {
+    title: "Annual Care Packages",
+    badge: "Switch tabs to compare",
+    tiers: {
+      essential: { main: "Essential", sub: "Core Care" },
+      plus: { main: "⭐ Plus Care", sub: "Most Popular" },
+      premium: { main: "Premium", sub: "All-Inclusive" },
+      compare: { main: "📊 Compare", sub: "At a Glance" }
+    },
+    prevBtn: "⬅ Services",
+    nextBtn: "Next: Contact Us ➔"
+  },
+  contact: {
+    title: "📞 Contact Manity Property Care",
+    lead: 'Reach out to our team for a <span style="color:#8C6D23; font-weight:700;">complimentary consultation</span> tailored to your Thailand property! Connect with us instantly via <span style="color:#8C6D23; font-weight:700;">WhatsApp</span> or our official channels below:',
+    cat1: "Direct Messaging",
+    cat2: "Social Media",
+    backBtn: "⬅ Back to Overview"
+  },
+  fabEn: {
+    key_custody: {
+      name: "Key Custody",
+      tagline: "Encrypted key logging · Zero unauthorized entry",
+      plansTag: "Essential · Plus · Premium (Year-Round)",
+      why: "Leaving keys with unverified agents or third parties while overseas exposes your property to unauthorized access and security risks.",
+      feature: "Dedicated coded key pouches and strict sign-out/sign-in logs requiring dual verification for every access.",
+      advantage: "Managed exclusively in-house by Manity’s core stewardship team—never outsourced—ensuring only owner-authorized personnel enter.",
+      benefit: "Highest-level protection for your privacy and assets, giving you total confidence whenever you or your guests visit Thailand."
+    },
+    room_inspection: {
+      name: "Room Inspection",
+      tagline: "360° full-unit check · Early leak & humidity prevention",
+      plansTag: "Essential 4x / Plus 6x / Premium 8x",
+      why: "Thailand’s year-round heat and humidity can cause wall dampness, clogged AC drain pipes, dry floor traps, and pest intrusion in vacant units.",
+      feature: "Standardized digital checklist covering doors, locks, ceilings, walls, water pressure, trap flushing, appliances, and balcony drainage.",
+      advantage: "Minor issues such as micro-leaks or loose locks are flagged and resolved early before escalating into costly repairs.",
+      benefit: "Keeps your residence in pristine move-in or rental-ready condition while extending interior and appliance lifespan."
+    },
+    mailbox_check: {
+      name: "Mailbox Check",
+      tagline: "Prompt alerts on bills & official notices · Zero late penalties",
+      plansTag: "Essential 4x / Plus 6x / Premium 8x",
+      why: "Condo juristic notices, utility bills, bank letters, and tax documents arrive physically; uncollected mail risks utility disconnection or late fees.",
+      feature: "Scheduled mailbox clearance removing flyers, sorting official correspondence and bills, and uploading clear photos for your review.",
+      advantage: "Urgent Thai notices are translated and summarized immediately via WhatsApp / LINE so language is never a barrier.",
+      benefit: "Never miss an important notice—eliminating late payment penalties or unexpected utility shutoffs."
+    },
+    bill_payment: {
+      name: "Bill Payment (MCST / Utilities)",
+      tagline: "On-time monthly payments · Transparent expense ledger",
+      plansTag: "Essential · Plus · Premium (12x / Year)",
+      why: "Overseas owners often lack local Thai bank accounts or e-wallets, making small monthly cross-border bill payments costly and tedious.",
+      feature: "Monthly verification of water/electricity meters and condo management fees, settled promptly with official receipts archived.",
+      advantage: "Meter readings are checked for anomalies before payment, preventing unnoticed leaks or abnormal power usage.",
+      benefit: "12 months of hassle-free bill management with crystal-clear accounting accessible anytime."
+    },
+    room_cleaning: {
+      name: "Room Cleaning",
+      tagline: "Scheduled full-home dusting & sanitization · Ready upon arrival",
+      plansTag: "Essential 2x / Plus 4x / Premium 6x",
+      why: "Even unoccupied apartments in Bangkok accumulate fine dust, limescale, and stale air over a few months.",
+      feature: "Professional housekeeping covering full vacuuming, mopping, bathroom sanitization, kitchen countertops, and balcony cleaning.",
+      advantage: "Surface-safe gentle cleaning agents protect marble tops and wood flooring, backed by post-cleaning photo verification.",
+      benefit: "Arrive in Thailand to a spotless, fresh home—no need to spend your first holiday hours cleaning."
+    },
+    photo_report: {
+      name: "Photo Report",
+      tagline: "Timestamped HD visual reports · Full remote visibility",
+      plansTag: "Essential 4x / Plus 6x / Premium 8x",
+      why: "Traditional caretakers rarely provide proof of visits, leaving overseas owners uncertain about their unit’s true condition.",
+      feature: "Detailed digital report after every visit featuring HD photos of living areas, bedrooms, kitchen, baths, balcony, meters, and checklist status.",
+      advantage: "Bilingual visual documentation with clear inspector remarks and maintenance recommendations permanently stored in the cloud.",
+      benefit: "Inspect your property from anywhere in the world on your phone as if you were there in person."
+    },
+    ac_cleaning: {
+      name: "Aircon Cleaning",
+      tagline: "Deep high-pressure wash & sanitization · Prevent leaks & odors",
+      plansTag: "Plus 1x / Premium 2x",
+      why: "Heavy AC usage in Thailand builds up mold and dust that clog drain lines—the #1 cause of indoor water leaks damaging walls and floors.",
+      feature: "Certified AC technicians dismantle filters, pressure-wash evaporator coils, flush drain pipes, and apply antibacterial treatment.",
+      advantage: "Pre- and post-service cooling temperature and drainage tests ensure quiet, leak-free performance.",
+      benefit: "Prevents water damage, boosts cooling efficiency, lowers electricity bills, and ensures clean indoor air."
+    },
+    key_handover: {
+      name: "Key Pick-Up / Handover",
+      tagline: "Verified in-person key exchange · Safe & convenient",
+      plansTag: "Plus 1x / Premium 2x",
+      why: "When family, new tenants, or contractors need entry, overseas owners cannot easily attend in person to hand over keys.",
+      feature: "Our steward meets authorized parties at the lobby or unit door, verifies ID against your approval list, and logs the key handover.",
+      advantage: "Photo confirmation is sent immediately upon handover and return, maintaining strict unit security.",
+      benefit: "Saves costly flights or favors from friends—smooth, documented, and secure access every time."
+    },
+    parcel_handling: {
+      name: "Parcel Handling",
+      tagline: "Verified receipt & safe in-unit placement · Worry-free deliveries",
+      plansTag: "Plus 2x / Premium 4x",
+      why: "Condo management offices enforce strict storage limits on parcels, risking returns or loss if uncollected.",
+      feature: "We sign for your online orders or home supplies, inspect outer packaging with photos, and place items safely inside your apartment.",
+      advantage: "Deliveries can be staged inside your home prior to your arrival without relying on juristic office hours.",
+      benefit: "Shop online or ship essentials to your Thailand residence anytime with zero delivery stress."
+    },
+    washer_cleaning: {
+      name: "Washing Machine Cleaning",
+      tagline: "Deep drum descaling & sanitization · Hygienic laundry care",
+      plansTag: "Premium Exclusive (1x / Year)",
+      why: "In humid climates, hidden mold and detergent buildup accumulate behind washer drums, causing odors and skin irritation.",
+      feature: "Specialized descaling and antibacterial cleaning of inner/outer drums, drain filters, and rubber door seals.",
+      advantage: "Eliminates stubborn biofilm and residue while testing drain pump and spin performance.",
+      benefit: "Fresher, cleaner laundry for your family and extended washing machine lifespan."
+    },
+    airport_transfer: {
+      name: "Airport Transfer",
+      tagline: "Dedicated private chauffeur · Seamless airport-to-home arrival",
+      plansTag: "Premium Exclusive (2x / Year)",
+      why: "Queuing for taxis with luggage or explaining condo directions in Thai after a flight can be tiring—especially late at night.",
+      feature: "Private chauffeur transfer between Suvarnabhumi (BKK) or Don Mueang (DMK) Airport and your residence with meet-and-greet service.",
+      advantage: "Experienced drivers familiar with Bangkok condominiums ensure a comfortable, direct ride with zero language barriers.",
+      benefit: "Every trip to and from Thailand starts and ends effortlessly in true VIP comfort."
+    },
+    addon_bedding: {
+      name: "Bedding Set Cleaning",
+      tagline: "Deep wash & high-heat sanitization · Hotel-fresh sleep",
+      plansTag: "Flexible Add-On · Per Session",
+      why: "After months of vacancy, sheets, duvet covers, and pillowcases absorb humidity and dust mites that trigger allergies.",
+      feature: "In-home stripping, professional laundering, high-temperature anti-mite drying, and crisp bed making.",
+      advantage: "Ideal to schedule 1–2 days before you or your guests arrive so the bedroom feels sun-fresh.",
+      benefit: "Wake up refreshed in five-star hotel cleanliness from your very first night back."
+    },
+    addon_fabric: {
+      name: "Fabric Cleaning (Curtains / Sofa / Cushions)",
+      tagline: "Deep extraction stain & allergen removal · Restore showroom freshness",
+      plansTag: "Flexible Add-On · Per Session",
+      why: "Fabric sofas, full-height curtains, and cushions trap deep-seated dust, sweat, and allergens that routine vacuuming cannot reach.",
+      feature: "Commercial spray-extraction upholstery cleaning with eco-safe solutions for curtains, fabric sofas, and cushions.",
+      advantage: "Deep-cleans heavy curtains in place without removal—fast drying and gentle on delicate weaves and colors.",
+      benefit: "Eliminates allergens and revives living room upholstery for an elevated home atmosphere."
+    },
+    addon_pest: {
+      name: "Professional Pest Control",
+      tagline: "Targeted protection against roaches, ants, woodborers & bedbugs",
+      plansTag: "Flexible Add-On · Per Session",
+      why: "Tropical climates encourage cockroaches, ants, spiders, woodborers, and bedbugs to breed along drains and built-in cabinetry.",
+      feature: "Odorless, non-irritating targeted treatment across kitchen drains, cabinet bases, woodwork edges, and bed frames.",
+      advantage: "Compliant eco-safe formulations engineered for common Thai household pests with zero harsh chemical smell.",
+      benefit: "Stops pest damage to custom woodwork and furnishings before it starts, safeguarding property value."
+    },
+    addon_more: {
+      name: "More Bespoke Concierge Services",
+      tagline: "Deep home care · Smart home setup · Tailored requests",
+      plansTag: "Continuously Expanding · Inquire Anytime",
+      why: "Every overseas homeowner has unique lifestyle and property needs beyond standard annual packages.",
+      feature: "Expanding bespoke support including deep household care, smart lock/AC remote setup assistance, furniture sourcing, and custom errands.",
+      advantage: "Flexible one-on-one tailoring matched to your unit and budget with no rigid lock-in.",
+      benefit: '"More to come, tailored around you." Whatever your Thailand home needs, one message gets it done.'
+    }
+  },
+  plansEn: {
+    essential: {
+      title: "Essential Care",
+      subtitle: "Core Stewardship · Simple & Worry-Free",
+      badge: "Bronze · Ideal for Essential Property Oversight",
+      desc: "Designed for owners seeking dependable core oversight—covering essential inspections, bill payments, and routine upkeep to keep your property safe and well-cared-for.",
+      highlights: ["Core Oversight Focus", "Scheduled Peace of Mind", "In-House Professional Team"],
+      freqs: {
+        key_custody: "Year-Round Custody",
+        room_inspection: "4x / Year",
+        mailbox_check: "4x / Year",
+        bill_payment: "12x / Year",
+        room_cleaning: "2x / Year",
+        photo_report: "4x / Year"
+      }
+    },
+    plus: {
+      title: "Plus Care",
+      subtitle: "All-Round Care · Time-Saving & Effortless",
+      badge: "⭐ Signature Navy · Most Popular Choice for Homeowners",
+      desc: "Handles all day-to-day property care with balanced, comprehensive coverage—adding aircon cleaning, key handovers, and parcel handling so you save maximum time and effort.",
+      highlights: ["All-Round Property Care", "Effortless & Time-Saving", "Flexible Coverage"],
+      freqs: {
+        key_custody: "Year-Round Custody",
+        room_inspection: "6x / Year",
+        mailbox_check: "6x / Year",
+        bill_payment: "12x / Year",
+        room_cleaning: "4x / Year",
+        photo_report: "6x / Year",
+        ac_cleaning: "1x / Year",
+        key_handover: "1x / Year",
+        parcel_handling: "2x / Year"
+      }
+    },
+    premium: {
+      title: "Premium Care",
+      subtitle: "VIP Experience · Complete 360° Protection",
+      badge: "Luxury Emerald · Tailored for Discerning Homeowners",
+      desc: "Our highest tier of white-glove property stewardship—attending to every detail including washing machine sanitization and private airport transfers for effortless VIP living.",
+      highlights: ["White-Glove Experience", "Dedicated VIP Attention", "Complete 360° Protection"],
+      freqs: {
+        key_custody: "Year-Round Custody",
+        room_inspection: "8x / Year",
+        mailbox_check: "8x / Year",
+        bill_payment: "12x / Year",
+        room_cleaning: "6x / Year",
+        photo_report: "8x / Year",
+        ac_cleaning: "2x / Year",
+        key_handover: "2x / Year",
+        parcel_handling: "4x / Year",
+        washer_cleaning: "1x / Year",
+        airport_transfer: "2x / Year"
+      }
+    }
+  }
+};
+
+let _activePubPageKey = "intro";
+let _activeFabCatKey = "core";
+let _activePlanTierKey = "plus";
+
+function getLocalizedFabItem(item) {
+  if (_currentAppLang === "en" && PUB_EN_TEXT.fabEn[item.id]) {
+    return Object.assign({}, item, PUB_EN_TEXT.fabEn[item.id]);
+  }
+  return item;
+}
+
+function getLocalizedPlanData(tierKey) {
+  const base = PLAN_SHOWCASE_DATA[tierKey] || PLAN_SHOWCASE_DATA.plus;
+  if (_currentAppLang !== "en") return base;
+  const enMeta = PUB_EN_TEXT.plansEn[tierKey] || PUB_EN_TEXT.plansEn.plus;
+  return Object.assign({}, base, {
+    title: enMeta.title,
+    subtitle: enMeta.subtitle,
+    badge: enMeta.badge,
+    desc: enMeta.desc,
+    highlights: enMeta.highlights,
+    items: base.items.map(it => {
+      const fabEn = PUB_EN_TEXT.fabEn[it.fabId] || {};
+      return {
+        fabId: it.fabId,
+        photo: it.photo,
+        name: fabEn.name || it.name,
+        freq: (enMeta.freqs && enMeta.freqs[it.fabId]) || it.freq,
+        detail: fabEn.feature || it.detail
+      };
+    })
+  });
+}
+
+function setAppUiLanguage(lang) {
+  _currentAppLang = (lang === "en") ? "en" : "zh";
+  try { localStorage.setItem("manity_ui_lang", _currentAppLang); } catch (e) {}
+  applyAppUiLanguage();
+  if (typeof showToast === "function") {
+    showToast(_currentAppLang === "en" ? "✓ Language switched to English" : "✓ 語言已切換為繁體中文");
+  }
+}
+
+function applyAppUiLanguage() {
+  const isEn = _currentAppLang === "en";
+  const btnZh = document.getElementById("langOptBtn_zh");
+  const btnEn = document.getElementById("langOptBtn_en");
+  if (btnZh) {
+    btnZh.style.background = !isEn ? "var(--navy)" : "transparent";
+    btnZh.style.color = !isEn ? "#FFFFFF" : "var(--navy)";
+    btnZh.style.boxShadow = !isEn ? "0 2px 5px rgba(30,50,80,0.18)" : "none";
+  }
+  if (btnEn) {
+    btnEn.style.background = isEn ? "var(--navy)" : "transparent";
+    btnEn.style.color = isEn ? "#FFFFFF" : "var(--navy)";
+    btnEn.style.boxShadow = isEn ? "0 2px 5px rgba(30,50,80,0.18)" : "none";
+  }
+
+  // 1. Top Nav Bar
+  const navMap = isEn ? PUB_EN_TEXT.nav : { intro: "業務簡介", services: "服務項目", plans: "套餐方案", contact: "聯絡我們" };
+  ["intro", "services", "plans", "contact"].forEach(k => {
+    const el = document.getElementById("pubNavLbl_" + k);
+    if (el) el.textContent = navMap[k];
+  });
+
+  // 2. Page 1: Intro
+  const heroMount = document.getElementById("pubIntroHeroTitleMount");
+  if (heroMount) {
+    heroMount.innerHTML = isEn
+      ? PUB_EN_TEXT.intro.heroHtml
+      : `<div class="pub-intro-title-block">
+          <div class="pub-serif pub-intro-title-l1" aria-label="專業託管泰國物業">
+            <span class="pub-serif">專</span><span class="pub-serif">業</span><span class="pub-serif">託</span><span class="pub-serif">管</span><span class="pub-serif" style="color:#B69A58;">泰</span><span class="pub-serif" style="color:#B69A58;">國</span><span class="pub-serif" style="color:#B69A58;">物</span><span class="pub-serif" style="color:#B69A58;">業</span>
+          </div>
+          <div class="pub-serif pub-intro-title-l2" aria-label="讓海外業主真正省心無憂">
+            <span class="pub-serif">讓</span><span class="pub-serif">海</span><span class="pub-serif">外</span><span class="pub-serif">業</span><span class="pub-serif">主</span><span class="pub-serif">真</span><span class="pub-serif">正</span><span class="pub-serif">省</span><span class="pub-serif">心</span><span class="pub-serif">無</span><span class="pub-serif">憂</span>
+          </div>
+        </div>`;
+  }
+  const sub1 = document.getElementById("pubIntroSub1");
+  if (sub1) sub1.textContent = isEn ? PUB_EN_TEXT.intro.sub1 : "至誠為您提供一站式泰國物業維護與託管服務";
+  const sub2 = document.getElementById("pubIntroSub2");
+  if (sub2) sub2.innerHTML = isEn ? PUB_EN_TEXT.intro.sub2 : "我們是一支專注於泰國物業管理的在地團隊，深耕泰國市場，<br>致力為您提供可靠、透明、貼心的一站式物業託管服務。";
+
+  const sec1T = document.getElementById("pubIntroSec1Title");
+  if (sec1T) sec1T.textContent = isEn ? PUB_EN_TEXT.intro.sec1Title : "全方位的專業支援";
+  const sec1B = document.getElementById("pubIntroSec1Badge");
+  if (sec1B) sec1B.textContent = isEn ? PUB_EN_TEXT.intro.sec1Badge : "專屬物業管家";
+  const leadQ = document.getElementById("pubIntroLeadQuote");
+  if (leadQ) {
+    leadQ.innerHTML = isEn
+      ? PUB_EN_TEXT.intro.leadQuote
+      : '您在遠距離置業時，是否也曾面臨語言溝通障礙、遙距監管困難、突發維修無人跟進，或是繁雜帳單不知如何處理的煩惱？作為您在泰國最值得信賴的<strong style="color:#1E3250;">「專屬物業管家」</strong>，從接手物業的第一天起，即為您提供全方位的專業支援：';
+  }
+  const pilT = document.getElementById("pubIntroPillarsTitle");
+  if (pilT) pilT.textContent = isEn ? PUB_EN_TEXT.intro.pillarsTitle : "四大核心承諾";
+
+  const zhPillars = [
+    { title: "定期巡查", sub: "定期巡查與單位維護<br>確保物業狀況很好" },
+    { title: "代辦雜費", sub: "水電費、管理費代繳<br>帳目清晰透明" },
+    { title: "維修支援", sub: "突發及即時處理<br>保障單位安全" },
+    { title: "溝通匯報", sub: "定期匯報物業狀況<br>隨時掌握最新動態" }
+  ];
+  const pArr = isEn ? PUB_EN_TEXT.intro.pillars : zhPillars;
+  pArr.forEach((p, i) => {
+    const tEl = document.getElementById("pubPillarTitle_" + (i + 1));
+    const sEl = document.getElementById("pubPillarSub_" + (i + 1));
+    if (tEl) tEl.textContent = p.title;
+    if (sEl) sEl.innerHTML = p.sub;
+  });
+
+  const promEye = document.getElementById("pubPromiseEyebrow");
+  if (promEye) promEye.textContent = isEn ? PUB_EN_TEXT.intro.promiseEyebrow : "OUR SERVICE STANDARD · 服務宗旨";
+  const promCal = document.getElementById("pubPromiseCallout");
+  if (promCal) {
+    promCal.innerHTML = isEn
+      ? PUB_EN_TEXT.intro.promiseCallout
+      : '我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#F3E7CA;">「輕鬆託管，安心無憂」</strong>。';
+  }
+  const introNext = document.getElementById("pubIntroNextBtnText");
+  if (introNext) introNext.textContent = isEn ? PUB_EN_TEXT.intro.nextBtn : "下一步：了解各項託管細節與增值服務 (FAB 詳解)";
+
+  // 3. Page 2: Services
+  const svcT = document.getElementById("pubSvcTitle");
+  if (svcT) svcT.textContent = isEn ? PUB_EN_TEXT.services.title : "服務細節與 FAB 價值解析";
+  const svcB = document.getElementById("pubSvcBadge");
+  if (svcB) svcB.textContent = isEn ? PUB_EN_TEXT.services.badge : "點擊卡片細閱全解析";
+  const svcL = document.getElementById("pubSvcLeadQuote");
+  if (svcL) {
+    svcL.innerHTML = isEn
+      ? PUB_EN_TEXT.services.leadQuote
+      : '泰國氣候長年炎熱潮濕，空置或遙距物業需要針對性保養。以下為您逐項拆解<strong style="color:#1E3250;">11 項核心託管服務</strong>及<strong style="color:#1E3250;">4 項彈性增值服務</strong>為何如此重要，以及為您帶來的實際保障：';
+  }
+  const btnCore = document.getElementById("svcCatBtn_core");
+  if (btnCore) btnCore.textContent = isEn ? PUB_EN_TEXT.services.catCore : "🛡️ 核心託管服務 (11 項)";
+  const btnAddon = document.getElementById("svcCatBtn_addon");
+  if (btnAddon) btnAddon.textContent = isEn ? PUB_EN_TEXT.services.catAddon : "✨ 彈性增值服務 (4 項)";
+  const svcPrev = document.getElementById("pubSvcPrevBtn");
+  if (svcPrev) svcPrev.textContent = isEn ? PUB_EN_TEXT.services.prevBtn : "⬅ 業務簡介";
+  const svcNext = document.getElementById("pubSvcNextBtn");
+  if (svcNext) svcNext.textContent = isEn ? PUB_EN_TEXT.services.nextBtn : "下一步：查看三大年度套餐 ➔";
+
+  // 4. Page 3: Plans
+  const plT = document.getElementById("pubPlansTitle");
+  if (plT) plT.textContent = isEn ? PUB_EN_TEXT.plans.title : "三大年度託管套餐";
+  const plB = document.getElementById("pubPlansBadge");
+  if (plB) plB.textContent = isEn ? PUB_EN_TEXT.plans.badge : "自由切換比較組合";
+  const zhTiers = {
+    essential: { main: "基礎方案", sub: "Essential" },
+    plus: { main: "⭐ 全面方案", sub: "Plus Care" },
+    premium: { main: "尊貴方案", sub: "Premium" },
+    compare: { main: "📊 方案對比", sub: "一表總覽" }
+  };
+  const tierObj = isEn ? PUB_EN_TEXT.plans.tiers : zhTiers;
+  ["essential", "plus", "premium", "compare"].forEach(k => {
+    const mEl = document.getElementById("tierPillMain_" + k);
+    const sEl = document.getElementById("tierPillSub_" + k);
+    if (mEl) mEl.textContent = tierObj[k].main;
+    if (sEl) sEl.textContent = tierObj[k].sub;
+  });
+  const plPrev = document.getElementById("pubPlansPrevBtn");
+  if (plPrev) plPrev.textContent = isEn ? PUB_EN_TEXT.plans.prevBtn : "⬅ 服務項目";
+  const plNext = document.getElementById("pubPlansNextBtn");
+  if (plNext) plNext.textContent = isEn ? PUB_EN_TEXT.plans.nextBtn : "下一步：聯絡我們 ➔";
+
+  // 5. Page 4: Contact
+  const ctT = document.getElementById("pubContactTitle");
+  if (ctT) ctT.textContent = isEn ? PUB_EN_TEXT.contact.title : "📞 聯絡 Manity Property Care 團隊";
+  const ctL = document.getElementById("pubContactLead");
+  if (ctL) {
+    ctL.innerHTML = isEn
+      ? PUB_EN_TEXT.contact.lead
+      : '歡迎聯絡我們團隊作<span style="color:#8C6D23; font-weight:700;">免費諮詢</span>，為您的泰國物業訂造最合適的託管方案！您可透過 <span style="color:#8C6D23; font-weight:700;">WhatsApp</span> 或以下官方社群平台即時與我們聯絡：';
+  }
+  const ct1 = document.getElementById("pubContactCat1");
+  if (ct1) ct1.textContent = isEn ? PUB_EN_TEXT.contact.cat1 : "通訊媒體";
+  const ct2 = document.getElementById("pubContactCat2");
+  if (ct2) ct2.textContent = isEn ? PUB_EN_TEXT.contact.cat2 : "社交媒體";
+  const ctBack = document.getElementById("pubContactBackBtn");
+  if (ctBack) ctBack.textContent = isEn ? PUB_EN_TEXT.contact.backBtn : "⬅ 返回業務簡介";
+
+  // 6. FAB Modal footer buttons
+  const mPrev = document.getElementById("fabModalPrevBtn");
+  if (mPrev) mPrev.textContent = isEn ? "⬅ Previous" : "⬅ 上一項";
+  const mPlans = document.getElementById("fabModalPlansBtn");
+  if (mPlans) mPlans.textContent = isEn ? "View Packages" : "查看對應套餐";
+  const mNext = document.getElementById("fabModalNextBtn");
+  if (mNext) mNext.textContent = isEn ? "Next ➔" : "下一項 ➔";
+
+  // Re-render dynamic grids & modal if open
+  switchServiceFabCategory(_activeFabCatKey);
+  selectPubPlanTier(_activePlanTierKey);
+  const fabModal = document.getElementById("serviceFabDetailModal");
+  if (fabModal && fabModal.classList.contains("active")) {
+    const isAddon = _activeFabList === FAB_SERVICES_DATA.addon;
+    const badge = document.getElementById("fabModalCatBadge");
+    if (badge) {
+      badge.textContent = isEn
+        ? (isAddon ? `Flexible Add-On (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB Breakdown` : `Core Service (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB Breakdown`)
+        : (isAddon ? `彈性增值服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析` : `核心託管服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`);
+    }
+    renderServiceFabModalBody();
+  }
+}
+
 function switchPubExplorePage(pageKey) {
+  _activePubPageKey = pageKey;
   if (typeof window.resetPubNavScrollState === "function") window.resetPubNavScrollState();
   ["intro", "services", "plans", "contact"].forEach(k => {
     const view = document.getElementById("pubPage_" + k);
@@ -25718,6 +26953,8 @@ function switchPubExplorePage(pageKey) {
 }
 
 function switchServiceFabCategory(catKey) {
+  _activeFabCatKey = catKey;
+  const isEn = _currentAppLang === "en";
   const btnCore = document.getElementById("svcCatBtn_core");
   const btnAddon = document.getElementById("svcCatBtn_addon");
   if (btnCore) btnCore.classList.toggle("active", catKey === "core");
@@ -25727,39 +26964,50 @@ function switchServiceFabCategory(catKey) {
   const mount = document.getElementById("serviceFabGridMount");
   if (!mount) return;
 
-  mount.innerHTML = list.map((item, idx) => `
-    <div class="svc-fab-card" onclick="openServiceFabDetailModal('${catKey}', ${idx})">
-      <div class="svc-fab-card-top">
-        <img src="${item.photo}" alt="${item.name}" class="svc-fab-thumb">
-        <div style="flex:1; min-width:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <strong class="pub-card-item-title" style="font-size:15.5px; color:var(--navy);">${item.icon} ${item.name}</strong>
-            <span class="pub-card-item-meta" style="font-size:11.5px; font-weight:800; color:#8C6D23; white-space:nowrap;">FAB 詳解 ➔</span>
-          </div>
-          <div class="pub-card-item-sub" style="font-size:13px; color:#64748B; margin-top:3px; font-weight:600; line-height:1.45;">${item.tagline}</div>
-          <div class="pub-card-item-tag" style="display:inline-block; margin-top:5px; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:5px; background:#F1F5F9; color:var(--navy);">
-            ${item.plansTag}
+  const badgeWhyTxt = isEn ? PUB_EN_TEXT.services.badgeWhy : "點解需要";
+  const badgeBenTxt = isEn ? PUB_EN_TEXT.services.badgeBen : "業主好處";
+  const cardFootTxt = isEn ? PUB_EN_TEXT.services.cardFoot : "點擊展開 F · A · B 完整執行標準";
+  const cardDetTxt = isEn ? PUB_EN_TEXT.services.cardDetail : "詳情 ➔";
+
+  mount.innerHTML = list.map((rawItem, idx) => {
+    const item = getLocalizedFabItem(rawItem);
+    return `
+      <div class="svc-fab-card-v2" onclick="openServiceFabDetailModal('${catKey}', ${idx})">
+        <div class="svc-fab-card-head">
+          <img src="${item.photo}" alt="${item.name}" class="svc-fab-thumb-v2">
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:11px; font-weight:800; color:#9E803A; letter-spacing:0.06em;">${String(idx + 1).padStart(2, '0')}</span>
+              <strong class="pub-card-item-title pub-serif" style="font-size:16px; color:var(--navy);">${item.icon} ${item.name}</strong>
+            </div>
+            <div class="pub-card-item-sub" style="font-size:13px; color:#64748B; margin-top:3px; font-weight:600; line-height:1.45;">${item.tagline}</div>
+            <div class="pub-card-item-tag" style="display:inline-block; margin-top:6px; font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; background:#F1F5F9; color:#1E3250; border:1px solid #E2E8F0;">
+              ${item.plansTag}
+            </div>
           </div>
         </div>
-      </div>
-      <div class="svc-fab-inline-box">
-        <div class="fab-pill-row">
-          <div class="fab-tag-line"><span class="fab-badge why">點解需要</span><span>${item.why}</span></div>
-          <div class="fab-tag-line"><span class="fab-badge ben">業主好處</span><span><strong>${item.benefit}</strong></span></div>
+        <div class="svc-fab-summary-box">
+          <div class="fab-tag-line"><span class="fab-badge why">${badgeWhyTxt}</span><span>${item.why}</span></div>
+          <div class="fab-tag-line"><span class="fab-badge ben">${badgeBenTxt}</span><span><strong style="color:#1E3250;">${item.benefit}</strong></span></div>
+        </div>
+        <div class="svc-fab-card-foot">
+          <span>${cardFootTxt}</span>
+          <span>${cardDetTxt}</span>
         </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function openServiceFabDetailModal(catKey, index) {
+  const isEn = _currentAppLang === "en";
   _activeFabList = FAB_SERVICES_DATA[catKey] || FAB_SERVICES_DATA.core;
   _activeFabIndex = Math.max(0, Math.min(index, _activeFabList.length - 1));
   const badge = document.getElementById("fabModalCatBadge");
   if (badge) {
-    badge.textContent = catKey === "addon"
-      ? `彈性增值服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`
-      : `核心託管服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`;
+    badge.textContent = isEn
+      ? (catKey === "addon" ? `Flexible Add-On (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB Breakdown` : `Core Service (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB Breakdown`)
+      : (catKey === "addon" ? `彈性增值服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析` : `核心託管服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`);
   }
   renderServiceFabModalBody();
   document.getElementById("serviceFabDetailModal").classList.add("active");
@@ -25779,13 +27027,14 @@ function openServiceFabById(fabId) {
 
 function navigateServiceFabModal(step) {
   if (!_activeFabList.length) return;
+  const isEn = _currentAppLang === "en";
   _activeFabIndex = (_activeFabIndex + step + _activeFabList.length) % _activeFabList.length;
   const isAddon = _activeFabList === FAB_SERVICES_DATA.addon;
   const badge = document.getElementById("fabModalCatBadge");
   if (badge) {
-    badge.textContent = isAddon
-      ? `彈性增值服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`
-      : `核心託管服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`;
+    badge.textContent = isEn
+      ? (isAddon ? `Flexible Add-On (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB Breakdown` : `Core Service (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB Breakdown`)
+      : (isAddon ? `彈性增值服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析` : `核心託管服務 (${_activeFabIndex + 1}/${_activeFabList.length}) · FAB 解析`);
   }
   renderServiceFabModalBody();
 }
@@ -25795,9 +27044,16 @@ function closeServiceFabDetailModal() {
 }
 
 function renderServiceFabModalBody() {
-  const item = _activeFabList[_activeFabIndex];
+  const rawItem = _activeFabList[_activeFabIndex];
   const body = document.getElementById("fabModalBodyScroll");
-  if (!item || !body) return;
+  if (!rawItem || !body) return;
+  const item = getLocalizedFabItem(rawItem);
+  const isEn = _currentAppLang === "en";
+
+  const lblWhy = isEn ? "⚠️ Why Essential for Thailand Properties? (Pain Point)" : "⚠️ 點解泰國物業特別需要？ (Pain Point)";
+  const lblFeat = isEn ? "🛠️ F · Service Scope & Execution Standard (Feature)" : "🛠️ F · 服務內容與執行標準 (Feature)";
+  const lblAdv = isEn ? "🏅 A · The Manity Steward Advantage (Advantage)" : "🏅 A · Manity 專業管家優勢 (Advantage)";
+  const lblBen = isEn ? "💎 B · Tangible Homeowner Value (Benefit)" : "💎 B · 業主獲得的實際好處 (Benefit)";
 
   body.innerHTML = `
     <div style="border-radius:11px; overflow:hidden; border:1px solid #E2E8F0; margin-bottom:10px;">
@@ -25810,22 +27066,22 @@ function renderServiceFabModalBody() {
 
     <div style="display:flex; flex-direction:column; gap:9px; font-size:14px; line-height:1.68; color:#1E293B;">
       <div style="background:#FFFBEB; border:1px solid #FDE68A; border-left:4px solid #D97706; border-radius:8px; padding:10px 12px;">
-        <div style="font-size:12.5px; font-weight:800; color:#92400E; margin-bottom:3px;">⚠️ 點解泰國物業特別需要？ (Pain Point)</div>
+        <div style="font-size:12.5px; font-weight:800; color:#92400E; margin-bottom:3px;">${lblWhy}</div>
         <div>${item.why}</div>
       </div>
 
       <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-left:4px solid var(--navy); border-radius:8px; padding:10px 12px;">
-        <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:3px;">🛠️ F · 服務內容與執行標準 (Feature)</div>
+        <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:3px;">${lblFeat}</div>
         <div>${item.feature}</div>
       </div>
 
       <div style="background:#FBF6EA; border:1px solid #E5D4A8; border-left:4px solid var(--gold); border-radius:8px; padding:10px 12px;">
-        <div style="font-size:12.5px; font-weight:800; color:#8C6D23; margin-bottom:3px;">🏅 A · Manity 專業管家優勢 (Advantage)</div>
+        <div style="font-size:12.5px; font-weight:800; color:#8C6D23; margin-bottom:3px;">${lblAdv}</div>
         <div>${item.advantage}</div>
       </div>
 
       <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-left:4px solid #16A34A; border-radius:8px; padding:10px 12px;">
-        <div style="font-size:12.5px; font-weight:800; color:#15803D; margin-bottom:3px;">💎 B · 業主獲得的實際好處 (Benefit)</div>
+        <div style="font-size:12.5px; font-weight:800; color:#15803D; margin-bottom:3px;">${lblBen}</div>
         <div><strong>${item.benefit}</strong></div>
       </div>
     </div>
@@ -25833,84 +27089,125 @@ function renderServiceFabModalBody() {
 }
 
 function selectPubPlanTier(tierKey) {
+  _activePlanTierKey = tierKey;
+  const isEn = _currentAppLang === "en";
   ["essential", "plus", "premium", "compare"].forEach(k => {
     const pill = document.getElementById("tierPill_" + k);
     if (!pill) return;
-    pill.className = "plan-tier-pill" + (k === tierKey ? (" active-" + k) : "");
+    pill.className = "plan-tier-pill-v2" + (k === tierKey ? (" active-" + k) : "");
   });
   const mount = document.getElementById("pubSinglePlanShowcaseMount");
   if (!mount) return;
 
   if (tierKey === "compare") {
-    mount.innerHTML = `
-      <div style="overflow-x:auto; border-radius:11px; border:1.3px solid #D5C49A; background:#fff; box-shadow:0 2px 8px rgba(30,50,80,0.06);">
-        <table class="pub-compare-table" style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:center;">
-          <thead>
-            <tr style="background:#1E3250; color:#fff;">
-              <th style="padding:9px 8px; text-align:left;">服務項目</th>
-              <th style="padding:9px 4px; background:#965A38;">基礎方案</th>
-              <th style="padding:9px 4px; background:#1E3250;">⭐ 全面方案</th>
-              <th style="padding:9px 4px; background:#1E4D3B;">尊貴方案</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:8px; text-align:left; font-weight:700;">🔑 鎖匙保管</td><td>✓ 全年</td><td>✓ 全年</td><td>✓ 全年</td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0; background:#F8FAFC;"><td style="padding:8px; text-align:left; font-weight:700;">🏠 房間檢查</td><td>每年 4 次</td><td><strong>每年 6 次</strong></td><td><strong>每年 8 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:8px; text-align:left; font-weight:700;">✉️ 信箱檢查</td><td>每年 4 次</td><td><strong>每年 6 次</strong></td><td><strong>每年 8 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0; background:#F8FAFC;"><td style="padding:8px; text-align:left; font-weight:700;">🧾 繳費代繳</td><td>每年 12 次</td><td>每年 12 次</td><td>每年 12 次</td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:8px; text-align:left; font-weight:700;">🧹 房間清潔</td><td>每年 2 次</td><td><strong>每年 4 次</strong></td><td><strong>每年 6 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0; background:#F8FAFC;"><td style="padding:8px; text-align:left; font-weight:700;">📷 照片報告</td><td>每年 4 次</td><td><strong>每年 6 次</strong></td><td><strong>每年 8 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:8px; text-align:left; font-weight:700;">❄️ 冷氣清潔</td><td style="color:#CBD5E1;">—</td><td><strong>每年 1 次</strong></td><td><strong>每年 2 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0; background:#F8FAFC;"><td style="padding:8px; text-align:left; font-weight:700;">🤝 鎖匙代取/交還</td><td style="color:#CBD5E1;">—</td><td><strong>每年 1 次</strong></td><td><strong>每年 2 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:8px; text-align:left; font-weight:700;">📦 代收包裹</td><td style="color:#CBD5E1;">—</td><td><strong>每年 2 次</strong></td><td><strong>每年 4 次</strong></td></tr>
-            <tr style="border-bottom:1px solid #E2E8F0; background:#F8FAFC;"><td style="padding:8px; text-align:left; font-weight:700;">🧺 洗衣機清洗</td><td style="color:#CBD5E1;">—</td><td style="color:#CBD5E1;">—</td><td><strong>每年 1 次</strong></td></tr>
-            <tr><td style="padding:8px; text-align:left; font-weight:700;">✈️ 機場接送</td><td style="color:#CBD5E1;">—</td><td style="color:#CBD5E1;">—</td><td><strong>每年 2 次</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-    `;
+    if (isEn) {
+      mount.innerHTML = `
+        <div style="overflow-x:auto; border-radius:12px; border:1.3px solid #D5C49A; background:#fff; box-shadow:0 4px 14px rgba(30,50,80,0.06);">
+          <table class="pub-compare-table" style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:center;">
+            <thead>
+              <tr style="background:#1E3250; color:#fff;">
+                <th style="padding:10px 9px; text-align:left;">Service Item</th>
+                <th style="padding:10px 4px; background:#965A38;">Essential</th>
+                <th style="padding:10px 4px; background:#1E3250;">⭐ Plus Care</th>
+                <th style="padding:10px 4px; background:#1E4D3B;">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">🔑 Key Custody</td><td>✓ Full Year</td><td>✓ Full Year</td><td>✓ Full Year</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🏠 Room Inspection</td><td>4x</td><td>6x</td><td>8x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">✉️ Mailbox Check</td><td>4x</td><td>6x</td><td>8x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🧾 Bill Payment</td><td>12x</td><td>12x</td><td>12x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">🧹 Room Cleaning</td><td>2x</td><td>4x</td><td>6x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">📷 Photo Report</td><td>4x</td><td>6x</td><td>8x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">❄️ Aircon Cleaning</td><td style="color:#CBD5E1;">—</td><td>1x</td><td>2x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🤝 Key Handover</td><td style="color:#CBD5E1;">—</td><td>1x</td><td>2x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">📦 Parcel Handling</td><td style="color:#CBD5E1;">—</td><td>2x</td><td>4x</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🧺 Washer Cleaning</td><td style="color:#CBD5E1;">—</td><td style="color:#CBD5E1;">—</td><td>1x</td></tr>
+              <tr><td style="padding:9px 8px; text-align:left;">✈️ Airport Transfer</td><td style="color:#CBD5E1;">—</td><td style="color:#CBD5E1;">—</td><td>2x</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pub-compare-footnote" style="margin-top:8px; padding:7px 12px; border-radius:8px; background:#FAF8F3; border:1px solid #E5D4A8; font-size:12.5px; color:#64748B; text-align:right; letter-spacing:0.2px;">
+          ※ Note: All service frequencies above are calculated <span style="color:#1E3250; font-weight:600;">per year (12-month contract)</span>.
+        </div>
+      `;
+    } else {
+      mount.innerHTML = `
+        <div style="overflow-x:auto; border-radius:12px; border:1.3px solid #D5C49A; background:#fff; box-shadow:0 4px 14px rgba(30,50,80,0.06);">
+          <table class="pub-compare-table" style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:center;">
+            <thead>
+              <tr style="background:#1E3250; color:#fff;">
+                <th style="padding:10px 9px; text-align:left;">服務項目</th>
+                <th style="padding:10px 4px; background:#965A38;">基礎方案</th>
+                <th style="padding:10px 4px; background:#1E3250;">⭐ 全面方案</th>
+                <th style="padding:10px 4px; background:#1E4D3B;">尊貴方案</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">🔑 鎖匙保管</td><td>✓ 全年</td><td>✓ 全年</td><td>✓ 全年</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🏠 房間檢查</td><td>4 次</td><td>6 次</td><td>8 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">✉️ 信箱檢查</td><td>4 次</td><td>6 次</td><td>8 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🧾 繳費代繳</td><td>12 次</td><td>12 次</td><td>12 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">🧹 房間清潔</td><td>2 次</td><td>4 次</td><td>6 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">📷 照片報告</td><td>4 次</td><td>6 次</td><td>8 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">❄️ 冷氣清潔</td><td style="color:#CBD5E1;">—</td><td>1 次</td><td>2 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🤝 鎖匙代取/交還</td><td style="color:#CBD5E1;">—</td><td>1 次</td><td>2 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:9px 8px; text-align:left;">📦 代收包裹</td><td style="color:#CBD5E1;">—</td><td>2 次</td><td>4 次</td></tr>
+              <tr style="border-bottom:1px solid #E2E8F0; background:#FAF8F3;"><td style="padding:9px 8px; text-align:left;">🧺 洗衣機清洗</td><td style="color:#CBD5E1;">—</td><td style="color:#CBD5E1;">—</td><td>1 次</td></tr>
+              <tr><td style="padding:9px 8px; text-align:left;">✈️ 機場接送</td><td style="color:#CBD5E1;">—</td><td style="color:#CBD5E1;">—</td><td>2 次</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pub-compare-footnote" style="margin-top:8px; padding:7px 12px; border-radius:8px; background:#FAF8F3; border:1px solid #E5D4A8; font-size:12.5px; color:#64748B; text-align:right; letter-spacing:0.2px;">
+          ※ 註：以上各項服務次數均以<span style="color:#1E3250; font-weight:600;">每年（12 個月合約期）</span>計算。
+        </div>
+      `;
+    }
     return;
   }
 
-  const p = PLAN_SHOWCASE_DATA[tierKey] || PLAN_SHOWCASE_DATA.plus;
+  const p = getLocalizedPlanData(tierKey);
   const highlightsHtml = p.highlights.map(h => `
-    <span style="display:inline-block; padding:4px 10px; border-radius:6px; background:#FFFFFF; border:1px solid ${p.borderCol}; color:${p.color}; font-size:12.5px; font-weight:800;">✓ ${h}</span>
+    <span style="display:inline-block; padding:4px 10px; border-radius:20px; background:#FFFFFF; border:1px solid ${p.borderCol}; color:${p.color}; font-size:12px; font-weight:800;">✓ ${h}</span>
   `).join("");
 
+  const fabMetaTxt = isEn ? "View FAB Breakdown ➔" : "查看 FAB 深度解析 ➔";
+  const ctaBtnTxt = isEn ? `🔐 Select "${p.title}" & Enter Staff Portal` : `🔐 選用「${p.title}」並進入員工登記`;
+
   const itemsHtml = p.items.map(it => `
-    <div class="plan-detail-item-card" style="border-left: 3.5px solid ${p.color};" onclick="openServiceFabById('${it.fabId}')">
-      <img src="${it.photo}" alt="${it.name}" class="plan-detail-photo">
+    <div class="plan-detail-item-card-v2" style="border-left: 3.5px solid ${p.color};" onclick="openServiceFabById('${it.fabId}')">
+      <img src="${it.photo}" alt="${it.name}" class="plan-detail-photo-v2">
       <div style="flex:1; min-width:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <strong class="pub-card-item-title" style="font-size:14.5px; color:var(--navy);">${it.name}</strong>
-          <span class="pub-card-item-tag" style="font-size:12px; font-weight:800; color:${p.color}; background:${p.bgSoft}; border:1px solid ${p.borderCol}; padding:2px 8px; border-radius:5px;">${it.freq}</span>
+          <strong class="pub-card-item-title pub-serif" style="font-size:15px; color:var(--navy);">${it.name}</strong>
+          <span class="pub-card-item-tag" style="font-size:11.5px; font-weight:800; color:${p.color}; background:${p.bgSoft}; border:1px solid ${p.borderCol}; padding:2px 8px; border-radius:20px;">${it.freq}</span>
         </div>
-        <div class="pub-card-item-sub" style="font-size:13px; color:#475569; margin-top:4px; line-height:1.55;">${it.detail}</div>
-        <div class="pub-card-item-meta" style="font-size:11.5px; font-weight:700; color:#8C6D23; margin-top:4px;">點擊查看 FAB 深度解析 ➔</div>
+        <div class="pub-card-item-sub" style="font-size:13px; color:#475569; margin-top:4px; line-height:1.58;">${it.detail}</div>
+        <div class="pub-card-item-meta" style="font-size:11.5px; font-weight:700; color:#8C6D23; margin-top:5px;">${fabMetaTxt}</div>
       </div>
     </div>
   `).join("");
 
   mount.innerHTML = `
-    <div style="border-radius:13px; overflow:hidden; border:1.5px solid ${p.borderCol}; background:${p.bgSoft}; margin-bottom:10px;">
-      <img src="${p.heroImg}" alt="${p.title}" style="width:100%; height:145px; object-fit:cover; display:block;">
-      <div style="background:${p.color}; color:#FFFFFF; padding:13px 14px;">
-        <div style="display:inline-block; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:5px; background:rgba(255,255,255,0.20); margin-bottom:5px;">${p.badge}</div>
-        <div class="pub-serif" style="font-size:19px; font-weight:700;">${p.title}</div>
+    <div style="border-radius:14px; overflow:hidden; border:1.5px solid ${p.borderCol}; background:${p.bgSoft}; margin-bottom:10px; box-shadow:0 4px 14px rgba(30,50,80,0.06);">
+      <img src="${p.heroImg}" alt="${p.title}" style="width:100%; height:155px; object-fit:cover; display:block;">
+      <div style="background:${p.color}; color:#FFFFFF; padding:14px 15px;">
+        <div style="display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.06em; padding:3px 10px; border-radius:20px; background:rgba(255,255,255,0.20); margin-bottom:6px;">${p.badge}</div>
+        <div class="pub-serif" style="font-size:20px; font-weight:700; letter-spacing:0.4px;">${p.title}</div>
         <div class="pub-plan-subtitle" style="font-size:13.5px; opacity:0.94; margin-top:3px;">${p.subtitle}</div>
       </div>
-      <div style="padding:12px;">
-        <div class="pub-body-callout" style="font-size:14px; color:#334155; line-height:1.68; margin-bottom:10px; background:#FFFFFF; padding:10px 12px; border-radius:8px; border:1px solid ${p.borderCol};">
+      <div style="padding:13px;">
+        <div class="pub-body-callout" style="font-size:14px; color:#334155; line-height:1.72; margin-bottom:11px; background:#FFFFFF; padding:11px 13px; border-radius:10px; border:1px solid ${p.borderCol};">
           ${p.desc}
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
           ${highlightsHtml}
         </div>
         <div class="pub-items-grid-desktop">
           ${itemsHtml}
         </div>
-        <button type="button" class="btn" style="width:100%; margin-top:10px; padding:12px; background:${p.color}; color:#FFFFFF; font-size:14px; font-weight:800;" onclick="requestStaffRegisterWithPlan('${p.key}')">
-          🔐 選用「${p.title}」並進入員工登記
+        <button type="button" class="btn" style="width:100%; margin-top:10px; padding:13px; border-radius:10px; background:${p.color}; color:#FFFFFF; font-size:14px; font-weight:800; letter-spacing:0.3px; box-shadow:0 4px 12px rgba(30,50,80,0.18);" onclick="requestStaffRegisterWithPlan('${p.key}')">
+          ${ctaBtnTxt}
         </button>
       </div>
     </div>
@@ -26206,8 +27503,7 @@ function deleteClientLedgerEntry(entryId) {
 }
 
 // 初始化四步探索官網資料，並於測試期間預設直接開啟「員工工作台」主畫面
-switchServiceFabCategory("core");
-selectPubPlanTier("plus");
+applyAppUiLanguage();
 _staffPortalUnlocked = true;
 showStaffWorkspaceView();
 
