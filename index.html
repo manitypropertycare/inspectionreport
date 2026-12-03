@@ -4080,10 +4080,12 @@
     margin-bottom: 12px;
   }
   .pub-intro-sub-2 {
-    font-size: 14.5px !important;
+    font-size: clamp(11px, 3.75cqw, 16px) !important;
     font-weight: 400 !important;
     color: #334155;
-    line-height: 1.68;
+    line-height: 1.72;
+    white-space: nowrap !important;
+    letter-spacing: -0.01em;
     margin-bottom: 4px;
   }
   @media screen and (min-width: 768px) {
@@ -4093,7 +4095,8 @@
     }
     .pub-intro-sub-2 {
       font-size: 16px !important;
-      line-height: 1.72;
+      line-height: 1.75;
+      letter-spacing: 0;
     }
   }
 
