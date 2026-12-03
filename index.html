@@ -4234,11 +4234,11 @@
   .pub-promise-banner {
     position: relative;
     padding: 13px 15px 13px 16px;
-    background: linear-gradient(135deg, #FAF3E3 0%, #F2E4C4 100%);
+    background: linear-gradient(135deg, #F6F8FB 0%, #EBF0F6 100%);
     color: #1E3250;
     border-radius: 12px;
-    border: 1px solid #E2CE9E;
-    border-left: 3.5px solid #B69A58;
+    border: 1px solid #D3DCE8;
+    border-left: 3.5px solid #1E3250;
     box-shadow: 0 2px 8px rgba(30, 50, 80, 0.04);
     overflow: hidden;
   }
@@ -5905,12 +5905,13 @@
 
         </div>
 
-        <div class="card" style="padding:15px 14px; border:1.2px solid #E5D4A8;">
-          <div class="pub-promise-banner">
-            <div id="pubPromiseEyebrow" style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:#8C6D23; margin-bottom:5px;">OUR SERVICE STANDARD · 服務宗旨</div>
-            <div id="pubPromiseCallout" class="pub-body-callout" style="font-size:14px; font-weight:400; color:#334155; line-height:1.76; margin:0;">
-              我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。
-            </div>
+        <div class="card" style="padding:18px 14px 15px 14px; border:1.2px solid #E5D4A8;">
+          <div id="pubPromiseEyebrow" class="pub-section-eyebrow">Our Service Standard</div>
+          <div class="card-title" style="margin-bottom:12px; border-bottom:1px solid #EFE6CF; padding-bottom:8px;">
+            <span id="pubPromiseTitle" class="pub-serif" style="font-size:17px; color:#1E3250;">服務宗旨</span>
+          </div>
+          <div id="pubPromiseCallout" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:0;">
+            我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。
           </div>
 
           <button type="button" class="pub-cta-next-btn" onclick="switchPubExplorePage('services')">
@@ -26656,8 +26657,9 @@ const PUB_EN_TEXT = {
       { title: "Repair Support", sub: "Prompt & emergency response<br>protecting your home's safety" },
       { title: "Transparent Updates", sub: "Periodic photo reports<br>stay informed wherever you are" }
     ],
-    promiseEyebrow: "OUR SERVICE STANDARD",
-    promiseCallout: 'We care for your property to the highest standard through transparent workflows and timely reporting, freeing you from every hassle of remote ownership. Wherever you are in the world, enjoy true <strong style="color:#F3E7CA;">"Effortless Stewardship, Complete Peace of Mind"</strong>.',
+    promiseEyebrow: "Our Service Standard",
+    promiseTitle: "Service Philosophy",
+    promiseCallout: 'We care for your property to the highest standard through transparent workflows and timely reporting, freeing you from every hassle of remote ownership. Wherever you are in the world, enjoy true <strong style="color:#1E3250;">"Effortless Stewardship, Complete Peace of Mind"</strong>.',
     nextBtn: "Next: Explore Service Details & Add-Ons (FAB Breakdown)"
   },
   services: {
@@ -26998,12 +27000,14 @@ function applyAppUiLanguage() {
   });
 
   const promEye = document.getElementById("pubPromiseEyebrow");
-  if (promEye) promEye.textContent = isEn ? PUB_EN_TEXT.intro.promiseEyebrow : "OUR SERVICE STANDARD · 服務宗旨";
+  if (promEye) promEye.textContent = isEn ? PUB_EN_TEXT.intro.promiseEyebrow : "Our Service Standard";
+  const promTit = document.getElementById("pubPromiseTitle");
+  if (promTit) promTit.textContent = isEn ? PUB_EN_TEXT.intro.promiseTitle : "服務宗旨";
   const promCal = document.getElementById("pubPromiseCallout");
   if (promCal) {
     promCal.innerHTML = isEn
       ? PUB_EN_TEXT.intro.promiseCallout
-      : '我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#F3E7CA;">「輕鬆託管，安心無憂」</strong>。';
+      : '我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。';
   }
   const introNext = document.getElementById("pubIntroNextBtnText");
   if (introNext) introNext.textContent = isEn ? PUB_EN_TEXT.intro.nextBtn : "下一步：了解各項託管細節與增值服務 (FAB 詳解)";
