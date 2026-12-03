@@ -4751,6 +4751,105 @@
   }
 
 
+
+  /* 管理員主視覺設定面板：半屏即時預覽模式（手機下半部操作、上半部同步即時預覽） */
+  #manityHeroTunerDrawer,
+  #manityContactTunerDrawer {
+    bottom: max(8px, env(safe-area-inset-bottom, 8px)) !important;
+    max-height: 44vh !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    transition: max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease !important;
+  }
+  #manityHeroTunerDrawer.tuner-expanded,
+  #manityContactTunerDrawer.tuner-expanded {
+    max-height: 76vh !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+  }
+  .tuner-height-toggle-btn {
+    border: 1px solid #D5C49A;
+    background: #FAF7F0;
+    color: #8C6D23;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+  .tuner-height-toggle-btn:active {
+    transform: scale(0.95);
+  }
+
+
+  /* 套餐方案頂部主視覺：圖片右上角完全隱形設定觸發區 + 半屏預覽抽屜支援 */
+  #manitySecretPlanHotspot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 68px;
+    height: 68px;
+    z-index: 30;
+    background: transparent;
+    border: none;
+    outline: none;
+    opacity: 0;
+    cursor: default;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  #manityPlanTunerDrawer {
+    bottom: max(8px, env(safe-area-inset-bottom, 8px)) !important;
+    max-height: 44vh !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    transition: max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease !important;
+  }
+  #manityPlanTunerDrawer.tuner-expanded {
+    max-height: 76vh !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+  }
+  .plan-hero-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+    container-type: inline-size;
+  }
+  .plan-hero-img-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .plan-hero-img-mover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .plan-hero-fade-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .plan-hero-extra-lines {
+    margin-top: clamp(8px, 2.0cqw, 18px);
+    padding-top: 0;
+    border-top: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3px, 0.8cqw, 7px);
+  }
+  .plan-hero-extra-item {
+    text-shadow: 0 1px 8px rgba(255,255,255,0.98), 0 0 2px rgba(255,255,255,0.98);
+    line-height: 1.35;
+  }
+
   /* 套餐方案頂部圖片左上角疊加三行資訊（第1行：中文方案名＋英文名；第2行：核心副題；第3行：主題色膠囊標籤） */
   .plan-hero-stage {
     position: relative;
@@ -4759,13 +4858,7 @@
     background: #FFFFFF;
     container-type: inline-size;
   }
-  .plan-hero-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(108deg, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.78) 38%, rgba(255,255,255,0.22) 60%, rgba(255,255,255,0.0) 76%);
-    pointer-events: none;
-  }
+
   .plan-hero-overlay-tl {
     position: absolute;
     top: clamp(9px, 3.0cqw, 26px);
@@ -5848,53 +5941,53 @@
         <!-- 頂部主視覺卡片：純白清晰公司簡介區 ➔ 下方七幅曼谷實景圖每 5 秒柔和彈入淡出輪播（與「免費諮詢」同款擺位與過渡） -->
         <style>
           @keyframes manityIntroSlide7_1 {
-            0% { opacity: 1; transform: scale(1.00); }
-            12.00% { opacity: 1; transform: scale(1.024); }
-            14.29% { opacity: 0; transform: scale(1.030); }
-            97.71% { opacity: 0; transform: scale(0.985); }
-            100% { opacity: 1; transform: scale(1.00); }
+            0% { opacity: 1; transform: scale(1.015); }
+            12.00% { opacity: 1; transform: scale(1.035); }
+            14.29% { opacity: 0; transform: scale(1.042); }
+            97.71% { opacity: 0; transform: scale(1.015); }
+            100% { opacity: 1; transform: scale(1.015); }
           }
           .manity-intro7-slide-1 { animation: manityIntroSlide7_1 35s ease-in-out infinite; }
           @keyframes manityIntroSlide7_2 {
-            0%, 12.00% { opacity: 0; transform: scale(0.985); }
-            14.29% { opacity: 1; transform: scale(1.00); }
-            26.29% { opacity: 1; transform: scale(1.024); }
-            28.57%, 100% { opacity: 0; transform: scale(1.030); }
+            0%, 12.00% { opacity: 0; transform: scale(1.015); }
+            14.29% { opacity: 1; transform: scale(1.015); }
+            26.29% { opacity: 1; transform: scale(1.035); }
+            28.57%, 100% { opacity: 0; transform: scale(1.042); }
           }
           .manity-intro7-slide-2 { animation: manityIntroSlide7_2 35s ease-in-out infinite; }
           @keyframes manityIntroSlide7_3 {
-            0%, 26.29% { opacity: 0; transform: scale(0.985); }
-            28.57% { opacity: 1; transform: scale(1.00); }
-            40.57% { opacity: 1; transform: scale(1.024); }
-            42.86%, 100% { opacity: 0; transform: scale(1.030); }
+            0%, 26.29% { opacity: 0; transform: scale(1.015); }
+            28.57% { opacity: 1; transform: scale(1.015); }
+            40.57% { opacity: 1; transform: scale(1.035); }
+            42.86%, 100% { opacity: 0; transform: scale(1.042); }
           }
           .manity-intro7-slide-3 { animation: manityIntroSlide7_3 35s ease-in-out infinite; }
           @keyframes manityIntroSlide7_4 {
-            0%, 40.57% { opacity: 0; transform: scale(0.985); }
-            42.86% { opacity: 1; transform: scale(1.00); }
-            54.86% { opacity: 1; transform: scale(1.024); }
-            57.14%, 100% { opacity: 0; transform: scale(1.030); }
+            0%, 40.57% { opacity: 0; transform: scale(1.015); }
+            42.86% { opacity: 1; transform: scale(1.015); }
+            54.86% { opacity: 1; transform: scale(1.035); }
+            57.14%, 100% { opacity: 0; transform: scale(1.042); }
           }
           .manity-intro7-slide-4 { animation: manityIntroSlide7_4 35s ease-in-out infinite; }
           @keyframes manityIntroSlide7_5 {
-            0%, 54.86% { opacity: 0; transform: scale(0.985); }
-            57.14% { opacity: 1; transform: scale(1.00); }
-            69.14% { opacity: 1; transform: scale(1.024); }
-            71.43%, 100% { opacity: 0; transform: scale(1.030); }
+            0%, 54.86% { opacity: 0; transform: scale(1.015); }
+            57.14% { opacity: 1; transform: scale(1.015); }
+            69.14% { opacity: 1; transform: scale(1.035); }
+            71.43%, 100% { opacity: 0; transform: scale(1.042); }
           }
           .manity-intro7-slide-5 { animation: manityIntroSlide7_5 35s ease-in-out infinite; }
           @keyframes manityIntroSlide7_6 {
-            0%, 69.14% { opacity: 0; transform: scale(0.985); }
-            71.43% { opacity: 1; transform: scale(1.00); }
-            83.43% { opacity: 1; transform: scale(1.024); }
-            85.71%, 100% { opacity: 0; transform: scale(1.030); }
+            0%, 69.14% { opacity: 0; transform: scale(1.015); }
+            71.43% { opacity: 1; transform: scale(1.015); }
+            83.43% { opacity: 1; transform: scale(1.035); }
+            85.71%, 100% { opacity: 0; transform: scale(1.042); }
           }
           .manity-intro7-slide-6 { animation: manityIntroSlide7_6 35s ease-in-out infinite; }
           @keyframes manityIntroSlide7_7 {
-            0%, 83.43% { opacity: 0; transform: scale(0.985); }
-            85.71% { opacity: 1; transform: scale(1.00); }
-            97.71% { opacity: 1; transform: scale(1.024); }
-            100% { opacity: 0; transform: scale(1.030); }
+            0%, 83.43% { opacity: 0; transform: scale(1.015); }
+            85.71% { opacity: 1; transform: scale(1.015); }
+            97.71% { opacity: 1; transform: scale(1.035); }
+            100% { opacity: 0; transform: scale(1.042); }
           }
           .manity-intro7-slide-7 { animation: manityIntroSlide7_7 35s ease-in-out infinite; }
         </style>
@@ -5920,8 +6013,14 @@
               margin-top: -102px;
               overflow: hidden;
               z-index: 1;
-              background: #FFFFFF;
+              background: #1E3250;
               transition: height 0.15s ease, margin-top 0.15s ease;
+            }
+            #manityIntroSlidesContainer img {
+              top: -1px !important;
+              left: -1px !important;
+              width: calc(100% + 2px) !important;
+              height: calc(100% + 2px) !important;
             }
             @media (min-width: 768px) {
               .manity-intro-bg-layer {
@@ -6131,7 +6230,10 @@
               <strong style="font-size:13.5px; color:#1E3250;">👑 首頁頂部主視覺管理員設定</strong>
               <span id="tunerCloudSyncTag" style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:#E6F4EA; color:#15803D; border:1px solid #A7F3D0;">雲端同步</span>
             </div>
-            <button type="button" onclick="closeManityHeroTuner()" style="border:1px solid #CBD5E1; background:#F8FAFC; color:#1E3250; border-radius:50%; width:26px; height:26px; font-weight:800; cursor:pointer;">✕</button>
+            <div style="display:flex; align-items:center; gap:2px;">
+              <button type="button" id="btnToggleHeroTunerHeight" class="tuner-height-toggle-btn" onclick="toggleManityTunerHeight('manityHeroTunerDrawer', 'btnToggleHeroTunerHeight')">🔼 展開</button>
+              <button type="button" onclick="closeManityHeroTuner()" style="border:1px solid #CBD5E1; background:#F8FAFC; color:#1E3250; border-radius:50%; width:26px; height:26px; font-weight:800; cursor:pointer;">✕</button>
+            </div>
           </div>
 
           <!-- 三大設定分頁切換 -->
@@ -6557,13 +6659,13 @@
               const end = ((i + 1) * seg).toFixed(2);
               const name = `manityDynSlide_${count}_${i + 1}`;
 
-              let tStart = 'scale(1.00)', tIn = 'scale(1.00)', tOut = 'scale(1.00)', tEnd = 'scale(1.00)';
+              let tStart = 'scale(1.015)', tIn = 'scale(1.015)', tOut = 'scale(1.015)', tEnd = 'scale(1.015)';
               if (mode === 'soft') {
-                tStart = 'scale(1.03)'; tIn = 'scale(1.00)'; tOut = 'scale(1.00)'; tEnd = 'scale(1.02)';
+                tStart = 'scale(1.035)'; tIn = 'scale(1.015)'; tOut = 'scale(1.015)'; tEnd = 'scale(1.025)';
               } else if (mode === 'pop') {
-                tStart = 'scale(0.94)'; tIn = 'scale(1.035)'; tOut = 'scale(1.015)'; tEnd = 'scale(0.95)';
+                tStart = 'scale(1.015)'; tIn = 'scale(1.045)'; tOut = 'scale(1.025)'; tEnd = 'scale(1.015)';
               } else if (mode === 'kenburns') {
-                tStart = 'scale(1.00) translate(0, 0)'; tIn = 'scale(1.01) translate(0, 0)'; tOut = 'scale(1.07) translate(-1%, -1%)'; tEnd = 'scale(1.08)';
+                tStart = 'scale(1.015) translate(0, 0)'; tIn = 'scale(1.025) translate(0, 0)'; tOut = 'scale(1.075) translate(-1%, -1%)'; tEnd = 'scale(1.085)';
               }
 
               if (i === 0) {
@@ -6787,21 +6889,33 @@
             renderTunerPhotoGrid();
           }
 
+          window.toggleManityTunerHeight = function(drawerId, btnId) {
+            const d = document.getElementById(drawerId);
+            const b = document.getElementById(btnId);
+            if (!d) return;
+            const expanded = d.classList.toggle('tuner-expanded');
+            if (b) b.textContent = expanded ? '👁️ 半屏預覽' : '🔼 展開';
+            if (!expanded) window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+
           window.openManityHeroTuner = function() {
             const openDrawerFn = () => {
               const drawer = document.getElementById('manityHeroTunerDrawer');
               if (!drawer) return;
               syncInputsFromState();
+              drawer.classList.remove('tuner-expanded');
+              const tBtn = document.getElementById('btnToggleHeroTunerHeight');
+              if (tBtn) tBtn.textContent = '🔼 展開';
               drawer.style.display = 'block';
+              window.scrollTo({ top: 0, behavior: 'smooth' });
               attachCloudHeroListener();
             };
 
-            if (typeof requireAdminPwd === 'function' && !window._manityHeroAdminUnlocked) {
+            if (typeof requireAdminPwd === 'function') {
               requireAdminPwd(
                 '👑 首頁頂部主視覺設定驗證',
                 '此面板僅針對首頁最頂主視覺圖片及文字進行全域設定，發布後所有訪客將會即時見到新畫面：',
                 function() {
-                  window._manityHeroAdminUnlocked = true;
                   openDrawerFn();
                 }
               );
@@ -7106,6 +7220,1005 @@
 
           <div id="pubSinglePlanShowcaseMount"></div>
 
+          <style id="manityPlanHeroDynamicKeyframes"></style>
+
+          <!-- 管理員專屬：三大套餐方案主視覺雲端全域設定面板（基礎 / 全面 / 尊貴 各自獨立記憶並雲端同步） -->
+          <div id="manityPlanTunerDrawer" style="display:none; position:fixed; left:50%; bottom:12px; transform:translateX(-50%); width:min(95vw, 465px); max-height:44vh; overflow-y:auto; background:rgba(255,255,255,0.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1.5px solid #B69A58; border-radius:16px; padding:13px 15px; z-index:99999; box-shadow:0 16px 42px rgba(15,23,42,0.34); font-size:12px; color:#1E3250;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:7px; margin-bottom:8px; border-bottom:1px solid #E5D4A8; gap:6px;">
+              <div style="display:flex; align-items:center; gap:5px; min-width:0; flex-wrap:wrap;">
+                <strong id="pTunerDrawerTitle" style="font-size:13px; color:#1E3250;">👑 套餐主視覺管理員設定</strong>
+                <span id="pTunerCloudSyncTag" style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:#E6F4EA; color:#15803D; border:1px solid #A7F3D0;">雲端同步</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
+                <button type="button" id="btnTogglePlanTunerHeight" class="tuner-height-toggle-btn" onclick="toggleManityTunerHeight('manityPlanTunerDrawer', 'btnTogglePlanTunerHeight')">🔼 展開</button>
+                <button type="button" onclick="closeManityPlanTuner()" style="border:1px solid #CBD5E1; background:#F8FAFC; color:#1E3250; border-radius:50%; width:26px; height:26px; font-weight:800; cursor:pointer;">✕</button>
+              </div>
+            </div>
+
+            <!-- 三大設定分頁切換 -->
+            <div class="tuner-tab-bar">
+              <button type="button" id="pTunerTabBtn_text" class="tuner-tab-btn active" onclick="switchPlanTunerTab('text')">✍️ 文字與字型 (3+3行)</button>
+              <button type="button" id="pTunerTabBtn_photos" class="tuner-tab-btn" onclick="switchPlanTunerTab('photos')">🖼️ 相片增減 (<span id="pTunerPhotoCountBadge">1</span>)</button>
+              <button type="button" id="pTunerTabBtn_layout" class="tuner-tab-btn" onclick="switchPlanTunerTab('layout')">🎨 自由漸白與縮放</button>
+            </div>
+
+            <!-- 分頁一：原有 3 行獨立設定 ＋ 隔一行後再提供 3 行獨立自訂文字設定 -->
+            <div id="pTunerPanel_text">
+              <!-- 第 1 行：中文方案名 ＋ 英文名 -->
+              <div class="tuner-line-box">
+                <div class="tuner-line-hdr">
+                  <span>第 1 行主標（中文方案名 ＋ 英文名）</span>
+                  <strong id="pTunerValSize1">100%</strong>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                  <input type="text" id="pTunerTxt1Zh" placeholder="中文方案名" style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                  <input type="text" id="pTunerTxt1En" placeholder="英文方案名" style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-size-row">
+                  <span>字體大細</span>
+                  <input type="range" id="pTunerSize1" min="65" max="155" value="100" step="2" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-font-row">
+                  <select id="pTunerFont1" onchange="applyManityPlanTuner()">
+                    <option value="noto_serif" selected>Noto Serif 明體 / 宋體（預設）</option>
+                    <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    <option value="jakarta_sans">Plus Jakarta / Noto Sans 現代黑體</option>
+                    <option value="playfair">Playfair Display 經典英文襯線</option>
+                    <option value="cormorant">Cormorant Garamond 奢華英文襯線</option>
+                    <option value="kai">典雅楷體 (Kaiti)</option>
+                  </select>
+                  <select id="pTunerWeight1" onchange="applyManityPlanTuner()">
+                    <option value="bold" selected>粗體 (Bold)</option>
+                    <option value="light">幼體 (Light)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 第 2 行：核心副題 -->
+              <div class="tuner-line-box">
+                <div class="tuner-line-hdr">
+                  <span>第 2 行核心副題（如：基本管理 · 簡單無憂）</span>
+                  <strong id="pTunerValSize2">100%</strong>
+                </div>
+                <input type="text" id="pTunerTxt2" placeholder="輸入核心副題..." style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                <div class="tuner-size-row">
+                  <span>字體大細</span>
+                  <input type="range" id="pTunerSize2" min="65" max="155" value="100" step="2" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-font-row">
+                  <select id="pTunerFont2" onchange="applyManityPlanTuner()">
+                    <option value="jakarta_sans" selected>Plus Jakarta / Noto Sans 現代黑體（預設）</option>
+                    <option value="noto_serif">Noto Serif 明體 / 宋體</option>
+                    <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    <option value="playfair">Playfair Display 經典英文襯線</option>
+                    <option value="cormorant">Cormorant Garamond 奢華英文襯線</option>
+                    <option value="kai">典雅楷體 (Kaiti)</option>
+                  </select>
+                  <select id="pTunerWeight2" onchange="applyManityPlanTuner()">
+                    <option value="bold" selected>粗體 (Bold)</option>
+                    <option value="light">幼體 (Light)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 第 3 行：主題色膠囊標籤 -->
+              <div class="tuner-line-box">
+                <div class="tuner-line-hdr">
+                  <span>第 3 行膠囊標籤文字</span>
+                  <strong id="pTunerValSize3">100%</strong>
+                </div>
+                <input type="text" id="pTunerTxt3" placeholder="輸入膠囊內文字..." style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                <div class="tuner-size-row">
+                  <span>字體大細</span>
+                  <input type="range" id="pTunerSize3" min="65" max="155" value="100" step="2" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-font-row">
+                  <select id="pTunerFont3" onchange="applyManityPlanTuner()">
+                    <option value="jakarta_sans" selected>Plus Jakarta / Noto Sans 現代黑體（預設）</option>
+                    <option value="noto_serif">Noto Serif 明體 / 宋體</option>
+                    <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    <option value="playfair">Playfair Display 經典英文襯線</option>
+                    <option value="cormorant">Cormorant Garamond 奢華英文襯線</option>
+                    <option value="kai">典雅楷體 (Kaiti)</option>
+                  </select>
+                  <select id="pTunerWeight3" onchange="applyManityPlanTuner()">
+                    <option value="bold" selected>粗體 (Bold)</option>
+                    <option value="light">幼體 (Light)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 隔一行自訂擴充文字（無虛線） -->
+              <div style="margin:14px 0 8px 0; display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:11px; font-weight:800; color:#8C6D23;">➕ 隔一行自訂擴充文字（以下 3 行留空則自動隱藏）</span>
+              </div>
+
+              <!-- 擴充第 1 行（總第 4 行） -->
+              <div class="tuner-line-box" style="background:#F8FAFC; border-color:#CBD5E1;">
+                <div class="tuner-line-hdr" style="color:#1E3250;">
+                  <span>擴充第 1 行文字</span>
+                  <strong id="pTunerValSize4">14 px</strong>
+                </div>
+                <input type="text" id="pTunerTxt4" value="" placeholder="輸入擴充第 1 行文字（中英文皆可）..." style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                <div class="tuner-size-row">
+                  <span>字體大細</span>
+                  <input type="range" id="pTunerSize4" min="10" max="32" value="14" step="1" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-font-row">
+                  <select id="pTunerFont4" onchange="applyManityPlanTuner()">
+                    <option value="jakarta_sans" selected>Plus Jakarta / Noto Sans 現代黑體</option>
+                    <option value="noto_serif">Noto Serif 明體 / 宋體</option>
+                    <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    <option value="playfair">Playfair Display 經典英文襯線</option>
+                    <option value="cormorant">Cormorant Garamond 奢華英文襯線</option>
+                    <option value="kai">典雅楷體 (Kaiti)</option>
+                  </select>
+                  <select id="pTunerWeight4" onchange="applyManityPlanTuner()">
+                    <option value="bold" selected>粗體 (Bold)</option>
+                    <option value="light">幼體 (Light)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 擴充第 2 行（總第 5 行） -->
+              <div class="tuner-line-box" style="background:#F8FAFC; border-color:#CBD5E1;">
+                <div class="tuner-line-hdr" style="color:#1E3250;">
+                  <span>擴充第 2 行文字</span>
+                  <strong id="pTunerValSize5">13 px</strong>
+                </div>
+                <input type="text" id="pTunerTxt5" value="" placeholder="輸入擴充第 2 行文字（中英文皆可）..." style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                <div class="tuner-size-row">
+                  <span>字體大細</span>
+                  <input type="range" id="pTunerSize5" min="10" max="30" value="13" step="1" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-font-row">
+                  <select id="pTunerFont5" onchange="applyManityPlanTuner()">
+                    <option value="jakarta_sans" selected>Plus Jakarta / Noto Sans 現代黑體</option>
+                    <option value="noto_serif">Noto Serif 明體 / 宋體</option>
+                    <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    <option value="playfair">Playfair Display 經典英文襯線</option>
+                    <option value="cormorant">Cormorant Garamond 奢華英文襯線</option>
+                    <option value="kai">典雅楷體 (Kaiti)</option>
+                  </select>
+                  <select id="pTunerWeight5" onchange="applyManityPlanTuner()">
+                    <option value="light" selected>幼體 (Light)</option>
+                    <option value="bold">粗體 (Bold)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 擴充第 3 行（總第 6 行） -->
+              <div class="tuner-line-box" style="background:#F8FAFC; border-color:#CBD5E1;">
+                <div class="tuner-line-hdr" style="color:#1E3250;">
+                  <span>擴充第 3 行文字</span>
+                  <strong id="pTunerValSize6">12 px</strong>
+                </div>
+                <input type="text" id="pTunerTxt6" value="" placeholder="輸入擴充第 3 行文字（中英文皆可）..." style="height:28px; min-height:28px; font-size:12px;" oninput="applyManityPlanTuner()">
+                <div class="tuner-size-row">
+                  <span>字體大細</span>
+                  <input type="range" id="pTunerSize6" min="10" max="28" value="12" step="1" oninput="applyManityPlanTuner()">
+                </div>
+                <div class="tuner-font-row">
+                  <select id="pTunerFont6" onchange="applyManityPlanTuner()">
+                    <option value="jakarta_sans" selected>Plus Jakarta / Noto Sans 現代黑體</option>
+                    <option value="noto_serif">Noto Serif 明體 / 宋體</option>
+                    <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    <option value="playfair">Playfair Display 經典英文襯線</option>
+                    <option value="cormorant">Cormorant Garamond 奢華英文襯線</option>
+                    <option value="kai">典雅楷體 (Kaiti)</option>
+                  </select>
+                  <select id="pTunerWeight6" onchange="applyManityPlanTuner()">
+                    <option value="light" selected>幼體 (Light)</option>
+                    <option value="bold">粗體 (Bold)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 分頁二：目前套餐相片縮圖一覽與增減 -->
+            <div id="pTunerPanel_photos" style="display:none;">
+              <div style="background:#FAF8F3; border:1px solid #EDE5D2; border-radius:10px; padding:9px 10px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+                  <span style="font-weight:800; color:#8C6D23;">🖼️ 本方案相片縮圖（點擊紅色 ✕ 可刪除）</span>
+                  <button type="button" onclick="document.getElementById('pTunerAddPhotoInput').click()" style="border:none; border-radius:7px; background:#1E3250; color:#fff; font-size:11px; font-weight:800; padding:5px 10px; cursor:pointer;">＋ 新增相片</button>
+                  <input type="file" id="pTunerAddPhotoInput" accept="image/*" multiple style="display:none;" onchange="handlePlanTunerAddPhotos(event)">
+                </div>
+                <div id="pTunerPhotoThumbGrid" class="tuner-photo-grid"></div>
+                <div style="font-size:10.5px; color:#64748B; margin-top:6px; line-height:1.4;">
+                  💡 支援單張靜態展示或多張輪播切換；新增相片自動最佳化壓縮（至少保留 1 張）。
+                </div>
+              </div>
+            </div>
+
+            <!-- 分頁三：自由漸白方向/位置 ＋ 圖片自由放大縮細 ＋ 超越範圍自由擺位 ＋ 文字微調 -->
+            <div id="pTunerPanel_layout" style="display:none;">
+              <!-- 1. 多元化自由漸白方向與位置 -->
+              <div style="background:#FAF8F3; border:1px solid #EDE5D2; border-radius:10px; padding:8px 10px; margin-bottom:8px;">
+                <div style="font-weight:800; color:#8C6D23; margin-bottom:6px;">🌫️ 自由漸白方向、覆蓋範圍與純白濃度</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+                  <div>
+                    <div style="font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">漸白方向</div>
+                    <select id="pTunerFadeDir" onchange="applyManityPlanTuner()" style="height:28px; min-height:28px; font-size:11.5px; padding:2px 6px;">
+                      <option value="108deg" selected>左上斜向漸白（預設）</option>
+                      <option value="to right">由左至右水平漸白 (→)</option>
+                      <option value="to left">由右至左水平漸白 (←)</option>
+                      <option value="to bottom">由上至下垂直漸白 (↓)</option>
+                      <option value="to top">由下至上垂直漸白 (↑)</option>
+                      <option value="135deg">左上對角線漸白 (↘)</option>
+                      <option value="45deg">左下對角線漸白 (↗)</option>
+                      <option value="225deg">右上對角線漸白 (↙)</option>
+                      <option value="315deg">右下對角線漸白 (↖)</option>
+                      <option value="radial_tl">左上圓形聚光漸白 (◉)</option>
+                      <option value="radial_center">四周邊緣柔白暗角 (◎)</option>
+                      <option value="none">關閉漸白遮罩（純原圖）</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; color:#475569; margin-bottom:2px;">
+                      <span>漸白起點位置</span>
+                      <strong id="pTunerValFadeStart">0 %</strong>
+                    </div>
+                    <input type="range" id="pTunerFadeStart" min="0" max="65" value="0" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>漸白延伸範圍</span>
+                      <strong id="pTunerValFadeSpan">76 %</strong>
+                    </div>
+                    <input type="range" id="pTunerFadeSpan" min="15" max="100" value="76" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>純白遮罩濃度</span>
+                      <strong id="pTunerValFadeOpacity">93 %</strong>
+                    </div>
+                    <input type="range" id="pTunerFadeOpacity" min="0" max="100" value="93" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. 圖片自由放大縮細 ＋ 超越範圍自由擺放位置 -->
+              <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:8px 10px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-weight:800; color:#1E3250;">🔍 圖片自由縮放與擺位（超出框線自動裁切）</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>圖片放大／縮細</span>
+                      <strong id="pTunerValImgScale">100 %</strong>
+                    </div>
+                    <input type="range" id="pTunerImgScale" min="40" max="250" value="100" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>圖片區高度</span>
+                      <strong id="pTunerValImgHeight">原裝比例</strong>
+                    </div>
+                    <input type="range" id="pTunerImgHeight" min="0" max="420" value="0" step="5" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>圖片左右位移 (X)</span>
+                      <strong id="pTunerValImgX">0 px</strong>
+                    </div>
+                    <input type="range" id="pTunerImgX" min="-240" max="240" value="0" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>圖片上下位移 (Y)</span>
+                      <strong id="pTunerValImgY">0 px</strong>
+                    </div>
+                    <input type="range" id="pTunerImgY" min="-240" max="240" value="0" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. 文字位置微調與輪播動畫 -->
+              <div style="background:#FAF8F3; border:1px solid #EDE5D2; border-radius:10px; padding:8px 10px; margin-bottom:8px;">
+                <div style="font-weight:800; color:#8C6D23; margin-bottom:6px;">📐 文字擺放位置與輪播動畫</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>文字左右 (X)</span>
+                      <strong id="pTunerValTextX">0 px</strong>
+                    </div>
+                    <input type="range" id="pTunerTextX" min="-30" max="120" value="0" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-bottom:2px;">
+                      <span>文字上下 (Y)</span>
+                      <strong id="pTunerValTextY">0 px</strong>
+                    </div>
+                    <input type="range" id="pTunerTextY" min="-20" max="120" value="0" step="2" style="width:100%;" oninput="applyManityPlanTuner()">
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:6px;">
+                  <select id="pTunerAnimMode" onchange="applyManityPlanTuner()" style="height:28px; min-height:28px; font-size:11.5px; padding:2px 6px;">
+                    <option value="soft" selected>柔和微縮放淡入（預設）</option>
+                    <option value="pop">彈性彈出縮放 (Pop Bounce)</option>
+                    <option value="fade">純淨平滑淡入淡出</option>
+                    <option value="kenburns">電影感緩慢推鏡</option>
+                    <option value="static">靜止展示（固定第一張）</option>
+                  </select>
+                  <select id="pTunerAnimSec" onchange="applyManityPlanTuner()" style="height:28px; min-height:28px; font-size:11.5px; padding:2px 6px;">
+                    <option value="3">每張 3 秒</option>
+                    <option value="4">每張 4 秒</option>
+                    <option value="5" selected>每張 5 秒</option>
+                    <option value="7">每張 7 秒</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="pTunerLastPublishedInfo" style="font-size:10.5px; color:#64748B; text-align:right; margin-bottom:7px;">目前使用系統預設版面</div>
+
+            <div style="display:flex; gap:7px;">
+              <button type="button" onclick="resetManityPlanTuner()" style="flex:1; padding:8px 8px; border-radius:8px; border:1px solid #CBD5E1; background:#fff; color:#475569; font-weight:700; cursor:pointer;">↺ 還原此方案預設</button>
+              <button type="button" id="btnPublishPlanHeroToCloud" onclick="publishManityPlanHeroToCloud()" style="flex:1.6; padding:8px 10px; border-radius:8px; border:none; background:linear-gradient(135deg, #1E3250 0%, #2B4872 100%); color:#fff; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(30,50,80,0.22);">☁️ 發布畀所有訪客</button>
+            </div>
+          </div>
+
+          <script>
+          (function() {
+            const STORAGE_KEY = 'manity_plan_heroes_global_cache_v1';
+            const PLAN_NAMES = {
+              essential: '基礎方案 Essential Care',
+              plus: '全面方案 Plus Care',
+              premium: '尊貴方案 Premium Care'
+            };
+
+            function getBuiltinPlanDefaults(tierKey) {
+              const base = (typeof PLAN_SHOWCASE_DATA !== 'undefined' && PLAN_SHOWCASE_DATA[tierKey]) ? PLAN_SHOWCASE_DATA[tierKey] : {};
+              const splitMap = {
+                essential: { zh: '基礎方案', en: 'Essential Care' },
+                plus: { zh: '全面方案', en: 'Plus Care' },
+                premium: { zh: '尊貴方案', en: 'Premium Care' }
+              };
+              const sp = splitMap[tierKey] || { zh: base.title || '', en: '' };
+              return {
+                txt1Zh: sp.zh,
+                txt1En: sp.en,
+                size1: 100,
+                font1: 'noto_serif',
+                weight1: 'bold',
+
+                txt2: base.subtitle || '',
+                size2: 100,
+                font2: 'jakarta_sans',
+                weight2: 'bold',
+
+                txt3: base.badge || '',
+                size3: 100,
+                font3: 'jakarta_sans',
+                weight3: 'bold',
+
+                txt4: '',
+                size4: 14,
+                font4: 'jakarta_sans',
+                weight4: 'bold',
+
+                txt5: '',
+                size5: 13,
+                font5: 'jakarta_sans',
+                weight5: 'light',
+
+                txt6: '',
+                size6: 12,
+                font6: 'jakarta_sans',
+                weight6: 'light',
+
+                fadeDir: '108deg',
+                fadeStart: 0,
+                fadeSpan: 76,
+                fadeOpacity: 93,
+
+                imgScale: 100,
+                imgHeight: 0,
+                imgX: 0,
+                imgY: 0,
+                imgOverflow: false,
+
+                textX: 0,
+                textY: 0,
+                animMode: 'soft',
+                animSec: '5',
+                photoList: [{ type: 'builtin', idx: 0 }],
+                updatedAt: ''
+              };
+            }
+
+            let allPlanStates = {};
+            try {
+              allPlanStates = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+            } catch (e) {
+              allPlanStates = {};
+            }
+
+            window.getPlanHeroState = function(tierKey) {
+              const k = ['essential', 'plus', 'premium'].includes(tierKey) ? tierKey : 'plus';
+              const def = getBuiltinPlanDefaults(k);
+              const saved = allPlanStates[k] || {};
+              const merged = Object.assign({}, def, saved);
+              if (!Array.isArray(merged.photoList) || merged.photoList.length === 0) {
+                merged.photoList = [{ type: 'builtin', idx: 0 }];
+              }
+              return merged;
+            };
+
+            function saveAllPlanStatesLocal() {
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(allPlanStates));
+              } catch (e) {}
+            }
+
+            function getActiveTier() {
+              const k = (typeof _activePlanTierKey !== 'undefined') ? _activePlanTierKey : 'plus';
+              return ['essential', 'plus', 'premium'].includes(k) ? k : 'plus';
+            }
+
+            window.getPlanFontCss = function(key) {
+              switch (key) {
+                case 'noto_serif':
+                  return '"Noto Serif TC", "Songti TC", "PMingLiU", serif';
+                case 'elegant_song':
+                  return "'ManityElegantSong', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif";
+                case 'playfair':
+                  return '"Playfair Display", "Noto Serif TC", Georgia, serif';
+                case 'cormorant':
+                  return '"Cormorant Garamond", "Noto Serif TC", Georgia, serif';
+                case 'kai':
+                  return '"Kaiti TC", "STKaiti", "DFKai-SB", "BiauKai", "Noto Serif TC", serif';
+                case 'jakarta_sans':
+                default:
+                  return '"Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif';
+              }
+            };
+
+            window.buildPlanFadeCss = function(cfg) {
+              const dir = cfg.fadeDir || '108deg';
+              if (dir === 'none') return 'none';
+              const start = Math.max(0, Math.min(80, Number(cfg.fadeStart) || 0));
+              const span = Math.max(10, Math.min(100, Number(cfg.fadeSpan) || 76));
+              const end = Math.min(100, start + span);
+              const mid1 = Math.min(end, start + span * 0.45).toFixed(1);
+              const mid2 = Math.min(end, start + span * 0.78).toFixed(1);
+              const op = Math.max(0, Math.min(1, (Number(cfg.fadeOpacity) ?? 93) / 100));
+              const opMid1 = (op * 0.84).toFixed(3);
+              const opMid2 = (op * 0.28).toFixed(3);
+
+              if (dir === 'radial_tl') {
+                return `radial-gradient(circle at 14% 22%, rgba(255,255,255,${op.toFixed(3)}) ${start}%, rgba(255,255,255,${opMid1}) ${mid1}%, rgba(255,255,255,${opMid2}) ${mid2}%, rgba(255,255,255,0) ${end}%)`;
+              }
+              if (dir === 'radial_center') {
+                const innerClear = Math.max(15, 100 - span);
+                return `radial-gradient(circle at 50% 50%, rgba(255,255,255,0) ${innerClear}%, rgba(255,255,255,${opMid1}) ${Math.min(96, innerClear + (100 - innerClear) * 0.55).toFixed(1)}%, rgba(255,255,255,${op.toFixed(3)}) 100%)`;
+              }
+              return `linear-gradient(${dir}, rgba(255,255,255,${op.toFixed(3)}) 0%, rgba(255,255,255,${op.toFixed(3)}) ${start}%, rgba(255,255,255,${opMid1}) ${mid1}%, rgba(255,255,255,${opMid2}) ${mid2}%, rgba(255,255,255,0) ${end}%)`;
+            };
+
+            window.buildPlanHeroKeyframes = function(tierKey, count, mode) {
+              const styleEl = document.getElementById('manityPlanHeroDynamicKeyframes');
+              if (!styleEl || count <= 1 || mode === 'static') {
+                if (styleEl) styleEl.textContent = '';
+                return;
+              }
+              const seg = 100 / count;
+              const trans = Math.min(2.6, seg * 0.22);
+              let css = '';
+              for (let i = 0; i < count; i++) {
+                const start = (i * seg).toFixed(2);
+                const inEnd = (i * seg + trans).toFixed(2);
+                const outStart = ((i + 1) * seg - trans).toFixed(2);
+                const end = ((i + 1) * seg).toFixed(2);
+                const name = `manityPlanSlide_${tierKey}_${count}_${i + 1}`;
+
+                let tStart = 'scale(1.00)', tIn = 'scale(1.00)', tOut = 'scale(1.00)', tEnd = 'scale(1.00)';
+                if (mode === 'soft') {
+                  tStart = 'scale(1.03)'; tIn = 'scale(1.00)'; tOut = 'scale(1.00)'; tEnd = 'scale(1.02)';
+                } else if (mode === 'pop') {
+                  tStart = 'scale(0.95)'; tIn = 'scale(1.03)'; tOut = 'scale(1.015)'; tEnd = 'scale(0.96)';
+                } else if (mode === 'kenburns') {
+                  tStart = 'scale(1.00) translate(0, 0)'; tIn = 'scale(1.01) translate(0, 0)'; tOut = 'scale(1.06) translate(-1%, -1%)'; tEnd = 'scale(1.07)';
+                }
+
+                if (i === 0) {
+                  const wrapStart = (100 - trans).toFixed(2);
+                  css += `@keyframes ${name} {
+                    0% { opacity: 1; transform: ${tIn}; }
+                    ${outStart}% { opacity: 1; transform: ${tOut}; }
+                    ${end}%, ${wrapStart}% { opacity: 0; transform: ${tEnd}; }
+                    100% { opacity: 1; transform: ${tIn}; }
+                  }
+`;
+                } else {
+                  css += `@keyframes ${name} {
+                    0%, ${start}% { opacity: 0; transform: ${tStart}; }
+                    ${inEnd}% { opacity: 1; transform: ${tIn}; }
+                    ${outStart}% { opacity: 1; transform: ${tOut}; }
+                    ${end}%, 100% { opacity: 0; transform: ${tEnd}; }
+                  }
+`;
+                }
+              }
+              styleEl.textContent = css;
+            };
+
+            function getFirestoreRef() {
+              try {
+                if (typeof fbDb !== 'undefined' && fbDb) {
+                  return fbDb.collection('site_settings').doc('plan_heroes_config');
+                }
+                if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) {
+                  return firebase.firestore().collection('site_settings').doc('plan_heroes_config');
+                }
+              } catch (e) {}
+              return null;
+            }
+
+            function updateSyncBadge(text, ok) {
+              const tag = document.getElementById('pTunerCloudSyncTag');
+              if (!tag) return;
+              tag.textContent = text;
+              tag.style.background = ok ? '#E6F4EA' : '#FEF3C7';
+              tag.style.color = ok ? '#15803D' : '#92400E';
+              tag.style.borderColor = ok ? '#A7F3D0' : '#FDE68A';
+            }
+
+            window.switchPlanTunerTab = function(tabName) {
+              ['text', 'photos', 'layout'].forEach(t => {
+                const btn = document.getElementById('pTunerTabBtn_' + t);
+                const panel = document.getElementById('pTunerPanel_' + t);
+                if (btn) btn.classList.toggle('active', t === tabName);
+                if (panel) panel.style.display = (t === tabName) ? 'block' : 'none';
+              });
+              if (tabName === 'photos') renderPlanTunerPhotoGrid();
+            };
+
+            function resolvePlanPhotoSrc(tierKey, item) {
+              const base = (typeof PLAN_SHOWCASE_DATA !== 'undefined' && PLAN_SHOWCASE_DATA[tierKey]) ? PLAN_SHOWCASE_DATA[tierKey] : {};
+              if (!item || item.type === 'builtin') return base.heroImg || '';
+              return item.src || base.heroImg || '';
+            }
+
+            function renderPlanTunerPhotoGrid() {
+              const tierKey = getActiveTier();
+              const st = window.getPlanHeroState(tierKey);
+              const grid = document.getElementById('pTunerPhotoThumbGrid');
+              const badge = document.getElementById('pTunerPhotoCountBadge');
+              if (badge) badge.textContent = st.photoList.length;
+              if (!grid) return;
+              grid.innerHTML = '';
+              st.photoList.forEach((item, index) => {
+                const src = resolvePlanPhotoSrc(tierKey, item);
+                const card = document.createElement('div');
+                card.className = 'tuner-photo-thumb-card';
+                card.innerHTML = `
+                  <img src="${src}" alt="相片 ${index + 1}">
+                  <span class="tuner-photo-idx">#${index + 1} ${item.type === 'custom' ? '新增' : '預設'}</span>
+                  <button type="button" class="tuner-photo-del" title="刪除此相片" onclick="removePlanTunerPhoto(${index})">✕</button>
+                `;
+                grid.appendChild(card);
+              });
+            }
+
+            window.removePlanTunerPhoto = function(index) {
+              const tierKey = getActiveTier();
+              const st = window.getPlanHeroState(tierKey);
+              if (st.photoList.length <= 1) {
+                alert('至少需要保留 1 張實景圖片！');
+                return;
+              }
+              st.photoList.splice(index, 1);
+              allPlanStates[tierKey] = st;
+              renderPlanTunerPhotoGrid();
+              if (typeof selectPubPlanTier === 'function') selectPubPlanTier(tierKey);
+            };
+
+            function compressPlanImageFile(file) {
+              return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                  const img = new Image();
+                  img.onload = function() {
+                    const maxW = 1080;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW) {
+                      h = Math.round(h * (maxW / w));
+                      w = maxW;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(canvas.toDataURL('image/jpeg', 0.78));
+                  };
+                  img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+              });
+            }
+
+            window.handlePlanTunerAddPhotos = async function(ev) {
+              const files = Array.from(ev.target.files || []);
+              if (!files.length) return;
+              const tierKey = getActiveTier();
+              const st = window.getPlanHeroState(tierKey);
+              for (const f of files) {
+                if (st.photoList.length >= 10) {
+                  alert('為確保雲端載入流暢，每個方案最多可設定 10 張相片。');
+                  break;
+                }
+                const dataUrl = await compressPlanImageFile(f);
+                st.photoList.push({ type: 'custom', src: dataUrl });
+              }
+              ev.target.value = '';
+              allPlanStates[tierKey] = st;
+              renderPlanTunerPhotoGrid();
+              if (typeof selectPubPlanTier === 'function') selectPubPlanTier(tierKey);
+            };
+
+            window.syncPlanTunerInputsFromState = function(tierKey) {
+              const k = tierKey || getActiveTier();
+              const st = window.getPlanHeroState(k);
+              const titleEl = document.getElementById('pTunerDrawerTitle');
+              if (titleEl) titleEl.textContent = '👑 ' + (PLAN_NAMES[k] || k) + ' 主視覺設定';
+
+              if (!document.getElementById('pTunerTxt1Zh')) return;
+              document.getElementById('pTunerTxt1Zh').value = st.txt1Zh || '';
+              document.getElementById('pTunerTxt1En').value = st.txt1En || '';
+              document.getElementById('pTunerSize1').value = st.size1 || 100;
+              document.getElementById('pTunerValSize1').textContent = (st.size1 || 100) + '%';
+              document.getElementById('pTunerFont1').value = st.font1 || 'noto_serif';
+              document.getElementById('pTunerWeight1').value = st.weight1 || 'bold';
+
+              document.getElementById('pTunerTxt2').value = st.txt2 || '';
+              document.getElementById('pTunerSize2').value = st.size2 || 100;
+              document.getElementById('pTunerValSize2').textContent = (st.size2 || 100) + '%';
+              document.getElementById('pTunerFont2').value = st.font2 || 'jakarta_sans';
+              document.getElementById('pTunerWeight2').value = st.weight2 || 'bold';
+
+              document.getElementById('pTunerTxt3').value = st.txt3 || '';
+              document.getElementById('pTunerSize3').value = st.size3 || 100;
+              document.getElementById('pTunerValSize3').textContent = (st.size3 || 100) + '%';
+              document.getElementById('pTunerFont3').value = st.font3 || 'jakarta_sans';
+              document.getElementById('pTunerWeight3').value = st.weight3 || 'bold';
+
+              [4, 5, 6].forEach(num => {
+                const defSz = (num === 4) ? 14 : ((num === 5) ? 13 : 12);
+                const defW = (num === 4) ? 'bold' : 'light';
+                document.getElementById('pTunerTxt' + num).value = st['txt' + num] || '';
+                document.getElementById('pTunerSize' + num).value = st['size' + num] || defSz;
+                document.getElementById('pTunerValSize' + num).textContent = (st['size' + num] || defSz) + ' px';
+                document.getElementById('pTunerFont' + num).value = st['font' + num] || 'jakarta_sans';
+                document.getElementById('pTunerWeight' + num).value = st['weight' + num] || defW;
+              });
+
+              document.getElementById('pTunerFadeDir').value = st.fadeDir || '108deg';
+              document.getElementById('pTunerFadeStart').value = st.fadeStart ?? 0;
+              document.getElementById('pTunerValFadeStart').textContent = (st.fadeStart ?? 0) + ' %';
+              document.getElementById('pTunerFadeSpan').value = st.fadeSpan ?? 76;
+              document.getElementById('pTunerValFadeSpan').textContent = (st.fadeSpan ?? 76) + ' %';
+              document.getElementById('pTunerFadeOpacity').value = st.fadeOpacity ?? 93;
+              document.getElementById('pTunerValFadeOpacity').textContent = (st.fadeOpacity ?? 93) + ' %';
+
+              document.getElementById('pTunerImgScale').value = st.imgScale || 100;
+              document.getElementById('pTunerValImgScale').textContent = (st.imgScale || 100) + ' %';
+              document.getElementById('pTunerImgHeight').value = st.imgHeight || 0;
+              document.getElementById('pTunerValImgHeight').textContent = (st.imgHeight > 0) ? (st.imgHeight + ' px') : '原裝比例';
+              document.getElementById('pTunerImgX').value = st.imgX || 0;
+              document.getElementById('pTunerValImgX').textContent = (st.imgX || 0) + ' px';
+              document.getElementById('pTunerImgY').value = st.imgY || 0;
+              document.getElementById('pTunerValImgY').textContent = (st.imgY || 0) + ' px';
+
+              document.getElementById('pTunerTextX').value = st.textX || 0;
+              document.getElementById('pTunerValTextX').textContent = (st.textX || 0) + ' px';
+              document.getElementById('pTunerTextY').value = st.textY || 0;
+              document.getElementById('pTunerValTextY').textContent = (st.textY || 0) + ' px';
+              document.getElementById('pTunerAnimMode').value = st.animMode || 'soft';
+              document.getElementById('pTunerAnimSec').value = st.animSec || '5';
+
+              const pubInfo = document.getElementById('pTunerLastPublishedInfo');
+              if (pubInfo) {
+                pubInfo.textContent = st.updatedAt ? ('最近雲端發布：' + st.updatedAt) : '目前使用系統預設版面';
+              }
+              renderPlanTunerPhotoGrid();
+            };
+
+            let _cloudPlanListenerAttached = false;
+            function attachCloudPlanHeroListener() {
+              if (_cloudPlanListenerAttached) return;
+              const ref = getFirestoreRef();
+              if (!ref) return;
+              _cloudPlanListenerAttached = true;
+              ref.onSnapshot(doc => {
+                if (doc.exists && doc.data()) {
+                  const remoteData = doc.data();
+                  ['essential', 'plus', 'premium'].forEach(k => {
+                    if (remoteData[k]) {
+                      allPlanStates[k] = Object.assign(getBuiltinPlanDefaults(k), remoteData[k]);
+                    }
+                  });
+                  saveAllPlanStatesLocal();
+                  const curTier = getActiveTier();
+                  if (typeof selectPubPlanTier === 'function' && _activePlanTierKey !== 'compare') {
+                    selectPubPlanTier(curTier);
+                  }
+                  const drawer = document.getElementById('manityPlanTunerDrawer');
+                  if (drawer && drawer.style.display === 'block') {
+                    window.syncPlanTunerInputsFromState(curTier);
+                  }
+                  updateSyncBadge('✓ 雲端已同步', true);
+                } else {
+                  updateSyncBadge('預設版面', true);
+                }
+              }, () => {
+                updateSyncBadge('本機快取', false);
+              });
+            }
+
+            window.openManityPlanTuner = function() {
+              const openDrawerFn = () => {
+                const drawer = document.getElementById('manityPlanTunerDrawer');
+                if (!drawer) return;
+                window.syncPlanTunerInputsFromState(getActiveTier());
+                drawer.classList.remove('tuner-expanded');
+                const tBtn = document.getElementById('btnTogglePlanTunerHeight');
+                if (tBtn) tBtn.textContent = '🔼 展開';
+                drawer.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                attachCloudPlanHeroListener();
+              };
+
+              if (typeof requireAdminPwd === 'function') {
+                requireAdminPwd(
+                  '👑 套餐方案主視覺設定驗證',
+                  '此面板可獨立設定「基礎 / 全面 / 尊貴」三個方案頂部圖文與自由漸白效果，發布後所有訪客將會即時見到新畫面：',
+                  function() {
+                      openDrawerFn();
+                  }
+                );
+                const confirmBtn = document.querySelector('#adminPwdModal button[onclick*="submitAdminPwdModal"]');
+                if (confirmBtn) confirmBtn.textContent = '確認進入設定';
+              } else {
+                openDrawerFn();
+              }
+            };
+
+            window.closeManityPlanTuner = function() {
+              const drawer = document.getElementById('manityPlanTunerDrawer');
+              if (drawer) drawer.style.display = 'none';
+              const confirmBtn = document.querySelector('#adminPwdModal button[onclick*="submitAdminPwdModal"]');
+              if (confirmBtn) confirmBtn.textContent = '確認刪除';
+            };
+
+            window.applyManityPlanTuner = function() {
+              const tierKey = getActiveTier();
+              const st = window.getPlanHeroState(tierKey);
+
+              st.txt1Zh = document.getElementById('pTunerTxt1Zh').value;
+              st.txt1En = document.getElementById('pTunerTxt1En').value;
+              st.size1 = parseInt(document.getElementById('pTunerSize1').value, 10) || 100;
+              st.font1 = document.getElementById('pTunerFont1').value;
+              st.weight1 = document.getElementById('pTunerWeight1').value;
+
+              st.txt2 = document.getElementById('pTunerTxt2').value;
+              st.size2 = parseInt(document.getElementById('pTunerSize2').value, 10) || 100;
+              st.font2 = document.getElementById('pTunerFont2').value;
+              st.weight2 = document.getElementById('pTunerWeight2').value;
+
+              st.txt3 = document.getElementById('pTunerTxt3').value;
+              st.size3 = parseInt(document.getElementById('pTunerSize3').value, 10) || 100;
+              st.font3 = document.getElementById('pTunerFont3').value;
+              st.weight3 = document.getElementById('pTunerWeight3').value;
+
+              document.getElementById('pTunerValSize1').textContent = st.size1 + '%';
+              document.getElementById('pTunerValSize2').textContent = st.size2 + '%';
+              document.getElementById('pTunerValSize3').textContent = st.size3 + '%';
+
+              [4, 5, 6].forEach(num => {
+                st['txt' + num] = document.getElementById('pTunerTxt' + num).value;
+                st['size' + num] = parseInt(document.getElementById('pTunerSize' + num).value, 10) || 13;
+                st['font' + num] = document.getElementById('pTunerFont' + num).value;
+                st['weight' + num] = document.getElementById('pTunerWeight' + num).value;
+                document.getElementById('pTunerValSize' + num).textContent = st['size' + num] + ' px';
+              });
+
+              st.fadeDir = document.getElementById('pTunerFadeDir').value || '108deg';
+              st.fadeStart = parseInt(document.getElementById('pTunerFadeStart').value, 10) || 0;
+              st.fadeSpan = parseInt(document.getElementById('pTunerFadeSpan').value, 10) || 76;
+              const rawOp = parseInt(document.getElementById('pTunerFadeOpacity').value, 10);
+              st.fadeOpacity = isNaN(rawOp) ? 93 : rawOp;
+
+              document.getElementById('pTunerValFadeStart').textContent = st.fadeStart + ' %';
+              document.getElementById('pTunerValFadeSpan').textContent = st.fadeSpan + ' %';
+              document.getElementById('pTunerValFadeOpacity').textContent = st.fadeOpacity + ' %';
+
+              st.imgScale = parseInt(document.getElementById('pTunerImgScale').value, 10) || 100;
+              st.imgHeight = parseInt(document.getElementById('pTunerImgHeight').value, 10) || 0;
+              st.imgX = parseInt(document.getElementById('pTunerImgX').value, 10) || 0;
+              st.imgY = parseInt(document.getElementById('pTunerImgY').value, 10) || 0;
+
+              document.getElementById('pTunerValImgScale').textContent = st.imgScale + ' %';
+              document.getElementById('pTunerValImgHeight').textContent = (st.imgHeight > 0) ? (st.imgHeight + ' px') : '原裝比例';
+              document.getElementById('pTunerValImgX').textContent = st.imgX + ' px';
+              document.getElementById('pTunerValImgY').textContent = st.imgY + ' px';
+
+              st.textX = parseInt(document.getElementById('pTunerTextX').value, 10) || 0;
+              st.textY = parseInt(document.getElementById('pTunerTextY').value, 10) || 0;
+              st.animMode = document.getElementById('pTunerAnimMode').value || 'soft';
+              st.animSec = document.getElementById('pTunerAnimSec').value || '5';
+
+              document.getElementById('pTunerValTextX').textContent = st.textX + ' px';
+              document.getElementById('pTunerValTextY').textContent = st.textY + ' px';
+
+              allPlanStates[tierKey] = st;
+              if (typeof selectPubPlanTier === 'function') selectPubPlanTier(tierKey);
+            };
+
+            window.publishManityPlanHeroToCloud = async function() {
+              const btn = document.getElementById('btnPublishPlanHeroToCloud');
+              const origText = btn ? btn.textContent : '☁️ 發布畀所有訪客';
+              if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ 正在發布至雲端...';
+              }
+              const tierKey = getActiveTier();
+              const st = window.getPlanHeroState(tierKey);
+              const nowStr = new Date().toLocaleString('zh-HK', { hour12: false });
+              st.updatedAt = nowStr;
+              allPlanStates[tierKey] = st;
+              saveAllPlanStatesLocal();
+
+              const ref = getFirestoreRef();
+              if (ref) {
+                try {
+                  await ref.set(Object.assign({}, allPlanStates), { merge: true });
+                  updateSyncBadge('✓ 雲端已發布', true);
+                  const pubInfo = document.getElementById('pTunerLastPublishedInfo');
+                  if (pubInfo) pubInfo.textContent = '最近雲端發布：' + nowStr;
+                  if (typeof showToast === 'function') {
+                    showToast('✓ 已發布「' + (PLAN_NAMES[tierKey] || tierKey) + '」設定至雲端！');
+                  }
+                } catch (err) {
+                  updateSyncBadge('⚠️ 雲端儲存失敗', false);
+                  alert('雲端發布失敗（可能自訂相片總容量過大，請減少幾張相片後再試）：\n' + (err && err.message ? err.message : err));
+                }
+              } else {
+                updateSyncBadge('本機模式已儲存', false);
+                if (typeof showToast === 'function') {
+                  showToast('✓ 已儲存設定於目前裝置。');
+                }
+              }
+
+              if (btn) {
+                btn.disabled = false;
+                btn.textContent = origText;
+              }
+            };
+
+            window.resetManityPlanTuner = async function() {
+              const tierKey = getActiveTier();
+              allPlanStates[tierKey] = getBuiltinPlanDefaults(tierKey);
+              saveAllPlanStatesLocal();
+              window.syncPlanTunerInputsFromState(tierKey);
+              if (typeof selectPubPlanTier === 'function') selectPubPlanTier(tierKey);
+              const ref = getFirestoreRef();
+              if (ref) {
+                try {
+                  await ref.set({ [tierKey]: Object.assign({}, allPlanStates[tierKey], { updatedAt: '預設版面 (' + new Date().toLocaleString('zh-HK', { hour12: false }) + ')' }) }, { merge: true });
+                  updateSyncBadge('✓ 已重設雲端', true);
+                } catch (e) {}
+              }
+              if (typeof showToast === 'function') {
+                showToast('↺ 已還原「' + (PLAN_NAMES[tierKey] || tierKey) + '」預設版面！');
+              }
+            };
+
+            let _planPressTimer = null;
+            let _planLastTapTime = 0;
+
+            window._startPlanHotspotPress = function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              clearTimeout(_planPressTimer);
+              _planPressTimer = setTimeout(() => {
+                _planPressTimer = null;
+                if (typeof window.openManityPlanTuner === 'function') window.openManityPlanTuner();
+              }, 550);
+            };
+
+            window._cancelPlanHotspotPress = function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              clearTimeout(_planPressTimer);
+              _planPressTimer = null;
+            };
+
+            window._handlePlanHotspotTap = function(e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              const now = Date.now();
+              if (now - _planLastTapTime < 420) {
+                _planLastTapTime = 0;
+                if (typeof window.openManityPlanTuner === 'function') window.openManityPlanTuner();
+              } else {
+                _planLastTapTime = now;
+              }
+            };
+
+            window.bindPlanHeroSecretHotspot = function() {
+              const hotspot = document.getElementById('manitySecretPlanHotspot');
+              if (!hotspot || hotspot.dataset.bound === '1') return;
+              hotspot.dataset.bound = '1';
+              let pressTimer = null;
+              let lastTapTime = 0;
+
+              hotspot.addEventListener('dblclick', function(e) {
+                e.stopPropagation();
+                openManityPlanTuner();
+              });
+              hotspot.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const now = Date.now();
+                if (now - lastTapTime < 380) {
+                  lastTapTime = 0;
+                  openManityPlanTuner();
+                } else {
+                  lastTapTime = now;
+                }
+              });
+              hotspot.addEventListener('touchstart', function(e) {
+                e.stopPropagation();
+                clearTimeout(pressTimer);
+                pressTimer = setTimeout(() => {
+                  pressTimer = null;
+                  openManityPlanTuner();
+                }, 550);
+              }, { passive: true });
+              hotspot.addEventListener('touchend', function(e) {
+                e.stopPropagation();
+                clearTimeout(pressTimer);
+              }, { passive: true });
+              hotspot.addEventListener('touchmove', function() {
+                clearTimeout(pressTimer);
+              }, { passive: true });
+              hotspot.addEventListener('mousedown', function(e) {
+                e.stopPropagation();
+                clearTimeout(pressTimer);
+                pressTimer = setTimeout(() => {
+                  pressTimer = null;
+                  openManityPlanTuner();
+                }, 550);
+              });
+              hotspot.addEventListener('mouseup', function() { clearTimeout(pressTimer); });
+              hotspot.addEventListener('mouseleave', function() { clearTimeout(pressTimer); });
+            };
+
+            // 確保首次載入即綁定一次
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', () => window.bindPlanHeroSecretHotspot());
+            } else {
+              setTimeout(() => window.bindPlanHeroSecretHotspot(), 120);
+            }
+
+            let retryFb = 0;
+            const fbTimer = setInterval(() => {
+              retryFb++;
+              if (getFirestoreRef()) {
+                attachCloudPlanHeroListener();
+                clearInterval(fbTimer);
+              } else if (retryFb > 40) {
+                clearInterval(fbTimer);
+              }
+            }, 250);
+          })();
+          </script>
+
+
           <div style="display:flex; gap:8px; margin-top:14px;">
             <button type="button" id="pubPlansPrevBtn" class="pub-cta-prev-btn" style="flex:1;" onclick="switchPubExplorePage('services')">⬅ 服務項目</button>
             <button type="button" id="pubPlansNextBtn" class="pub-cta-next-btn" style="flex:1.35; margin-top:0;" onclick="switchPubExplorePage('contact')">下一步：聯絡我們 ➔</button>
@@ -7182,7 +8295,10 @@
               <strong style="font-size:13.5px; color:#1E3250;">👑 聯絡我們主視覺管理員設定</strong>
               <span id="cTunerCloudSyncTag" style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:#E6F4EA; color:#15803D; border:1px solid #A7F3D0;">雲端同步</span>
             </div>
-            <button type="button" onclick="closeManityContactTuner()" style="border:1px solid #CBD5E1; background:#F8FAFC; color:#1E3250; border-radius:50%; width:26px; height:26px; font-weight:800; cursor:pointer;">✕</button>
+            <div style="display:flex; align-items:center; gap:2px;">
+              <button type="button" id="btnToggleContactTunerHeight" class="tuner-height-toggle-btn" onclick="toggleManityTunerHeight('manityContactTunerDrawer', 'btnToggleContactTunerHeight')">🔼 展開</button>
+              <button type="button" onclick="closeManityContactTuner()" style="border:1px solid #CBD5E1; background:#F8FAFC; color:#1E3250; border-radius:50%; width:26px; height:26px; font-weight:800; cursor:pointer;">✕</button>
+            </div>
           </div>
 
           <!-- 三大設定分頁切換 -->
@@ -7900,16 +9016,19 @@
               const drawer = document.getElementById('manityContactTunerDrawer');
               if (!drawer) return;
               syncContactInputsFromState();
+              drawer.classList.remove('tuner-expanded');
+              const tBtn = document.getElementById('btnToggleContactTunerHeight');
+              if (tBtn) tBtn.textContent = '🔼 展開';
               drawer.style.display = 'block';
+              window.scrollTo({ top: 0, behavior: 'smooth' });
               attachCloudContactHeroListener();
             };
 
-            if (typeof requireAdminPwd === 'function' && !window._manityHeroAdminUnlocked) {
+            if (typeof requireAdminPwd === 'function') {
               requireAdminPwd(
                 '👑 聯絡我們主視覺設定驗證',
                 '此面板僅針對聯絡我們頂部主視覺圖片及文字進行全域設定，發布後所有訪客將會即時見到新畫面：',
                 function() {
-                  window._manityHeroAdminUnlocked = true;
                   openDrawerFn();
                 }
               );
@@ -29356,6 +30475,7 @@ function selectPubPlanTier(tierKey) {
   if (!mount) return;
 
   if (tierKey === "compare") {
+    if (typeof window.closeManityPlanTuner === 'function') window.closeManityPlanTuner();
     if (isEn) {
       mount.innerHTML = `
         <div style="overflow-x:auto; border-radius:12px; border:1.3px solid #D5C49A; background:#fff; box-shadow:0 4px 14px rgba(30,50,80,0.06);">
@@ -29444,25 +30564,109 @@ function selectPubPlanTier(tierKey) {
     </div>
   `).join("");
 
+  const st = (typeof window.getPlanHeroState === 'function') ? window.getPlanHeroState(tierKey) : null;
+  const planDrawerEl = document.getElementById('manityPlanTunerDrawer');
+  if (planDrawerEl && planDrawerEl.style.display === 'block' && typeof window.syncPlanTunerInputsFromState === 'function') {
+    window.syncPlanTunerInputsFromState(tierKey);
+  }
+
   const planSplitMap = {
     essential: { zh: "基礎方案", en: "Essential Care" },
     plus:      { zh: "全面方案", en: "Plus Care" },
     premium:   { zh: "尊貴方案", en: "Premium Care" }
   };
   const splitInfo = planSplitMap[tierKey] || { zh: p.title, en: "" };
+  const zhTxt = (!isEn && st && st.txt1Zh !== undefined) ? st.txt1Zh : splitInfo.zh;
+  const enTxt = (!isEn && st && st.txt1En !== undefined) ? st.txt1En : splitInfo.en;
+  const subTxt = (!isEn && st && st.txt2 !== undefined) ? st.txt2 : p.subtitle;
+  const badgeTxt = (!isEn && st && st.txt3 !== undefined) ? st.txt3 : p.badge;
+
+  const s1 = st ? ((st.size1 || 100) / 100) : 1;
+  const s2 = st ? ((st.size2 || 100) / 100) : 1;
+  const s3 = st ? ((st.size3 || 100) / 100) : 1;
+  const f1 = (st && window.getPlanFontCss) ? window.getPlanFontCss(st.font1 || 'noto_serif') : '"Noto Serif TC", serif';
+  const f2 = (st && window.getPlanFontCss) ? window.getPlanFontCss(st.font2 || 'jakarta_sans') : 'inherit';
+  const f3 = (st && window.getPlanFontCss) ? window.getPlanFontCss(st.font3 || 'jakarta_sans') : 'inherit';
+  const w1 = (st && st.weight1 === 'light') ? '400' : '800';
+  const w2 = (st && st.weight2 === 'light') ? '400' : '700';
+  const w3 = (st && st.weight3 === 'light') ? '400' : '700';
+
   const row1Html = isEn
-    ? `<div class="plan-hero-row1"><span class="plan-hero-title-zh" style="color:${p.color};">${splitInfo.en}</span></div>`
-    : `<div class="plan-hero-row1"><span class="plan-hero-title-zh" style="color:${p.color};">${splitInfo.zh}</span><span class="plan-hero-title-en">${splitInfo.en}</span></div>`;
+    ? `<div class="plan-hero-row1"><span class="plan-hero-title-zh" style="color:${p.color}; font-size:calc(clamp(17.5px, 4.9cqw, 38px) * ${s1}) !important; font-family:${f1} !important; font-weight:${w1} !important;">${splitInfo.en}</span></div>`
+    : `<div class="plan-hero-row1"><span class="plan-hero-title-zh" style="color:${p.color}; font-size:calc(clamp(17.5px, 4.9cqw, 38px) * ${s1}) !important; font-family:${f1} !important; font-weight:${w1} !important;">${zhTxt}</span><span class="plan-hero-title-en" style="font-size:calc(clamp(11.5px, 2.85cqw, 22px) * ${s1}) !important; font-family:${f1} !important; font-weight:${w1} !important;">${enTxt}</span></div>`;
+
+  let extraLinesHtml = '';
+  if (st) {
+    const extras = [4, 5, 6].map(num => {
+      const val = (st['txt' + num] || '').trim();
+      if (!val) return '';
+      const fSize = st['size' + num] || 13;
+      const fCss = window.getPlanFontCss ? window.getPlanFontCss(st['font' + num] || 'jakarta_sans') : 'inherit';
+      const fW = (st['weight' + num] === 'bold') ? '800' : '500';
+      return `<div class="plan-hero-extra-item" style="font-size:${fSize}px; font-family:${fCss}; font-weight:${fW}; color:#1E3250;">${val}</div>`;
+    }).filter(Boolean);
+    if (extras.length > 0) {
+      extraLinesHtml = `<div class="plan-hero-extra-lines">${extras.join('')}</div>`;
+    }
+  }
+
+  const defaultAspect = (tierKey === 'essential') ? '1600 / 672' : ((tierKey === 'plus') ? '1607 / 656' : '3120 / 1344');
+  const customHeight = st ? (Number(st.imgHeight) || 0) : 0;
+  const imgViewportStyle = customHeight > 0
+    ? `height:${customHeight}px; aspect-ratio:auto;`
+    : `aspect-ratio:${defaultAspect}; height:auto;`;
+
+  const imgScaleVal = st ? ((Number(st.imgScale) || 100) / 100) : 1;
+  const imgXVal = st ? (Number(st.imgX) || 0) : 0;
+  const imgYVal = st ? (Number(st.imgY) || 0) : 0;
+  const allowOverflow = false;
+  const fadeBgCss = (st && window.buildPlanFadeCss) ? window.buildPlanFadeCss(st) : 'linear-gradient(108deg, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.78) 38%, rgba(255,255,255,0.22) 60%, rgba(255,255,255,0.0) 76%)';
+
+  const photoList = (st && Array.isArray(st.photoList) && st.photoList.length) ? st.photoList : [{ type: 'builtin', idx: 0 }];
+  const photoCount = photoList.length;
+  const animMode = (st && st.animMode) ? st.animMode : 'soft';
+  const perSec = (st && Number(st.animSec)) ? Number(st.animSec) : 5;
+  const totalDur = photoCount * perSec;
+  if (window.buildPlanHeroKeyframes) {
+    window.buildPlanHeroKeyframes(tierKey, photoCount, animMode);
+  }
+
+  const slidesHtml = photoList.map((item, idx) => {
+    const src = (!item || item.type === 'builtin') ? p.heroImg : (item.src || p.heroImg);
+    const animCss = (photoCount === 1 || animMode === 'static')
+      ? `opacity:${idx === 0 ? 1 : 0}; animation:none;`
+      : `opacity:${idx === 0 ? 1 : 0}; animation:manityPlanSlide_${tierKey}_${photoCount}_${idx + 1} ${totalDur}s ease-in-out infinite;`;
+    return `<img src="${src}" alt="${p.title} ${idx + 1}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:transparent; display:block; ${animCss}">`;
+  }).join('');
+
+  const textXVal = st ? (Number(st.textX) || 0) : 0;
+  const textYVal = st ? (Number(st.textY) || 0) : 0;
 
   mount.innerHTML = `
-    <div style="border-radius:14px; overflow:hidden; border:1.5px solid ${p.borderCol}; background:${p.bgSoft}; margin-bottom:10px; box-shadow:0 4px 14px rgba(30,50,80,0.06);">
-      <div class="plan-hero-stage">
-        <img src="${p.heroImg}" alt="${p.title}" style="${tierKey === 'essential' ? 'width:100%; height:auto; aspect-ratio:1600 / 672; object-fit:contain; background:#FFFFFF; display:block;' : (tierKey === 'plus' ? 'width:100%; height:auto; aspect-ratio:1607 / 656; object-fit:contain; background:#FFFFFF; display:block;' : 'width:100%; height:auto; aspect-ratio:3120 / 1344; object-fit:contain; background:#FFFFFF; display:block;')}">
-        <div class="plan-hero-overlay-tl">
-          ${row1Html}
-          <div class="plan-hero-row2">${p.subtitle}</div>
-          <div class="plan-hero-row3-pill" style="background:${p.color};">${p.badge}</div>
+    <div style="border-radius:14px; overflow:${allowOverflow ? 'visible' : 'hidden'}; border:1.5px solid ${p.borderCol}; background:${p.bgSoft}; margin-bottom:10px; box-shadow:0 4px 14px rgba(30,50,80,0.06);">
+      <div class="plan-hero-stage" style="overflow:${allowOverflow ? 'visible' : 'hidden'}; border-radius:12px 12px 0 0;">
+        <div class="plan-hero-img-viewport" style="${imgViewportStyle} overflow:${allowOverflow ? 'visible' : 'hidden'}; border-radius:12px 12px 0 0;">
+          <div class="plan-hero-img-mover" style="transform:translate(${imgXVal}px, ${imgYVal}px) scale(${imgScaleVal});">
+            ${slidesHtml}
+          </div>
+          <div class="plan-hero-fade-overlay" style="background:${fadeBgCss};"></div>
         </div>
+        <div class="plan-hero-overlay-tl" style="transform:translate(${textXVal}px, ${textYVal}px);">
+          ${row1Html}
+          <div class="plan-hero-row2" style="font-size:calc(clamp(11.5px, 2.75cqw, 20px) * ${s2}) !important; font-family:${f2} !important; font-weight:${w2} !important;">${subTxt}</div>
+          <div class="plan-hero-row3-pill" style="background:${p.color}; font-size:calc(clamp(9.5px, 2.15cqw, 15px) * ${s3}) !important; font-family:${f3} !important; font-weight:${w3} !important;">${badgeTxt}</div>
+          ${extraLinesHtml}
+        </div>
+        <!-- 圖片右上角完全隱形設定觸發區（連按兩下或長按 0.55 秒開啟管理員設定） -->
+        <div id="manitySecretPlanHotspot" aria-hidden="true"
+             ondblclick="event.stopPropagation(); if(window.openManityPlanTuner) window.openManityPlanTuner();"
+             onclick="if(window._handlePlanHotspotTap) window._handlePlanHotspotTap(event);"
+             ontouchstart="if(window._startPlanHotspotPress) window._startPlanHotspotPress(event);"
+             ontouchend="if(window._cancelPlanHotspotPress) window._cancelPlanHotspotPress(event);"
+             ontouchmove="if(window._cancelPlanHotspotPress) window._cancelPlanHotspotPress(event);"
+             onmousedown="if(window._startPlanHotspotPress) window._startPlanHotspotPress(event);"
+             onmouseup="if(window._cancelPlanHotspotPress) window._cancelPlanHotspotPress(event);"
+             onmouseleave="if(window._cancelPlanHotspotPress) window._cancelPlanHotspotPress(event);"></div>
       </div>
       <div style="padding:13px;">
         <div class="pub-body-callout" style="font-size:14px; color:#334155; line-height:1.72; margin-bottom:11px; background:#FFFFFF; padding:11px 13px; border-radius:10px; border:1px solid ${p.borderCol};">
@@ -29480,6 +30684,9 @@ function selectPubPlanTier(tierKey) {
       </div>
     </div>
   `;
+  if (typeof window.bindPlanHeroSecretHotspot === 'function') {
+    window.bindPlanHeroSecretHotspot();
+  }
 }
 
 function openPortalConfirmModal({ title, badge, desc, requirePwd, placeholder, actionFn }) {
