@@ -5167,9 +5167,9 @@
     white-space: nowrap;
   }
   .pub-compare-table tbody td.td-plus-highlight {
-    background-color: rgba(30, 50, 80, 0.035);
-    border-left: 1px dashed rgba(182, 154, 88, 0.45);
-    border-right: 1px dashed rgba(182, 154, 88, 0.45);
+    background-color: transparent;
+    border-left: none;
+    border-right: none;
   }
   .cmp-pill {
     display: inline-flex;
@@ -5208,18 +5208,14 @@
     font-size: 14px;
   }
   .pub-compare-footnote-v2 {
-    margin-top: 9px;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #FCFBF7 0%, #F7F1E1 100%);
-    border: 1px solid #E5D4A8;
-    border-left: 3.5px solid #B69A58;
+    margin-top: 8px;
+    padding: 2px 4px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     font-size: 12px !important;
-    color: #475569;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
+    color: #64748B;
+    text-align: right;
     line-height: 1.45;
   }
 
@@ -5372,7 +5368,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.3.0</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.3.3</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -5393,11 +5389,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.3.0</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.3.3</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261204.1</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261204.4</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -7456,7 +7452,7 @@
           </div>
 
           <button type="button" class="pub-cta-next-btn" onclick="switchPubExplorePage('services')">
-            <span id="pubIntroNextBtnText">下一步：了解各項託管細節與增值服務 (FAB 詳解)</span>
+            <span id="pubIntroNextBtnText">下一步：了解各項服務項目</span>
             <span style="font-size:16px;">➔</span>
           </button>
           <div class="pub-skyline-footer"></div>
@@ -7488,7 +7484,7 @@
 
           <div style="display:flex; gap:8px; margin-top:16px;">
             <button type="button" id="pubSvcPrevBtn" class="pub-cta-prev-btn" style="flex:1;" onclick="switchPubExplorePage('intro')">⬅ 業務簡介</button>
-            <button type="button" id="pubSvcNextBtn" class="pub-cta-next-btn" style="flex:1.45; margin-top:0;" onclick="switchPubExplorePage('plans')">下一步：查看三大年度套餐 ➔</button>
+            <button type="button" id="pubSvcNextBtn" class="pub-cta-next-btn" style="flex:1.45; margin-top:0;" onclick="switchPubExplorePage('plans')">下一步：套餐方案 ➔</button>
           </div>
         </div>
       </div>
@@ -28338,9 +28334,42 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.3.0",
+    version: "v3.3.3",
     date: "2026-12-04",
     isLatest: true,
+    title: "精簡「業務簡介」分頁底部下一步按鈕文字為「下一步：了解各項服務項目 ➔」",
+    highlights: [
+      "將「業務簡介」分頁底部的「下一步：了解各項託管細節與增值服務 (FAB 詳解) ➔」精簡為「下一步：了解各項服務項目 ➔」，版面更簡潔直觀。",
+      "英文介面按鈕同步更新為「Next: Explore Service Items ➔」。",
+      "系統版本標籤、選單抽屜與更新日誌同步更新至 v3.3.3。"
+    ]
+  },
+  {
+    version: "v3.3.2",
+    date: "2026-12-04",
+    isLatest: false,
+    title: "精簡「服務項目」分頁底部下一步按鈕文字為「下一步：套餐方案 ➔」",
+    highlights: [
+      "將「服務項目」分頁底部的「下一步：查看三大年度套餐 ➔」精簡為「下一步：套餐方案 ➔」，與導航列名稱及「下一步：聯絡我們 ➔」風格一致。",
+      "英文介面按鈕同步更新為「Next: Packages ➔」。",
+      "系統版本標籤、選單抽屜與更新日誌同步更新至 v3.3.2。"
+    ]
+  },
+  {
+    version: "v3.3.1",
+    date: "2026-12-04",
+    isLatest: false,
+    title: "精簡三大套餐方案對比表直欄與底部備註視覺樣式",
+    highlights: [
+      "移除對比表中「全面方案（Plus Care）」直欄兩側的金色虛線邊框及獨立底色，與左右兩側方案列保持一致純淨底色。",
+      "移除對比表底部「※ 註：以上各項服務次數均以 每年（12 個月合約期） 計算。」之底色及金色外框，改為簡潔灰色單行右對齊文字。",
+      "系統版本標籤、選單抽屜與更新日誌同步更新至 v3.3.1。"
+    ]
+  },
+  {
+    version: "v3.3.0",
+    date: "2026-12-04",
+    isLatest: false,
     title: "優化「套餐方案」分頁主視覺標題與雙語標示",
     highlights: [
       "將「套餐方案」分頁主標題由「三大年度託管套餐」精簡為「三大套餐方案」，英文版主標題同步更新為「Service Packages」。",
@@ -29758,7 +29787,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261204.1",
+  buildNumber: "Build 20261204.4",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -30364,7 +30393,7 @@ const PUB_EN_TEXT = {
     promiseEyebrow: "Our Service Standard",
     promiseTitle: "Service Philosophy",
     promiseCallout: 'We care for your property to the highest standard through transparent workflows and timely reporting, freeing you from every hassle of remote ownership. Wherever you are in the world, enjoy true <strong style="color:#1E3250;">"Effortless Stewardship, Complete Peace of Mind"</strong>.',
-    nextBtn: "Next: Explore Service Details & Add-Ons (FAB Breakdown)"
+    nextBtn: "Next: Explore Service Items"
   },
   services: {
     title: "Service Details & FAB Value",
@@ -30373,7 +30402,7 @@ const PUB_EN_TEXT = {
     catCore: "🛡️ Core Services (11)",
     catAddon: "✨ Flexible Add-Ons (4)",
     prevBtn: "⬅ Overview",
-    nextBtn: "Next: View Annual Packages ➔",
+    nextBtn: "Next: Packages ➔",
     badgeWhy: "Why Needed",
     badgeBen: "Key Benefit",
     cardFoot: "Tap to view full F · A · B standards",
@@ -30716,7 +30745,7 @@ function applyAppUiLanguage() {
       : '我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。';
   }
   const introNext = document.getElementById("pubIntroNextBtnText");
-  if (introNext) introNext.textContent = isEn ? PUB_EN_TEXT.intro.nextBtn : "下一步：了解各項託管細節與增值服務 (FAB 詳解)";
+  if (introNext) introNext.textContent = isEn ? PUB_EN_TEXT.intro.nextBtn : "下一步：了解各項服務項目";
 
   // 3. Page 2: Services
   const svcT = document.getElementById("pubSvcTitle");
@@ -30736,7 +30765,7 @@ function applyAppUiLanguage() {
   const svcPrev = document.getElementById("pubSvcPrevBtn");
   if (svcPrev) svcPrev.textContent = isEn ? PUB_EN_TEXT.services.prevBtn : "⬅ 業務簡介";
   const svcNext = document.getElementById("pubSvcNextBtn");
-  if (svcNext) svcNext.textContent = isEn ? PUB_EN_TEXT.services.nextBtn : "下一步：查看三大年度套餐 ➔";
+  if (svcNext) svcNext.textContent = isEn ? PUB_EN_TEXT.services.nextBtn : "下一步：套餐方案 ➔";
 
   // 4. Page 3: Plans
   const plT = document.getElementById("pubPlansTitle");
@@ -31087,7 +31116,7 @@ function selectPubPlanTier(tierKey) {
           </table>
         </div>
         <div class="pub-compare-footnote-v2">
-          <span>※ Note: All service frequencies above are calculated <strong style="color:#1E3250;">per year (12-month contract)</strong>.</span>
+          <span>※ Note: All service frequencies above are calculated per year (12-month contract).</span>
         </div>
       `;
     } else {
@@ -31136,7 +31165,7 @@ function selectPubPlanTier(tierKey) {
           </table>
         </div>
         <div class="pub-compare-footnote-v2">
-          <span>※ 註：以上各項服務次數均以 <strong style="color:#1E3250;">每年（12 個月合約期）</strong> 計算。</span>
+          <span>※ 註：以上各項服務次數均以 每年（12 個月合約期） 計算。</span>
         </div>
       `;
     }
