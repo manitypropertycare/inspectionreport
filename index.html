@@ -5368,7 +5368,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.3.3</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.3.4</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -5389,11 +5389,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.3.3</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.3.4</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261204.4</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261204.5</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -6228,7 +6228,7 @@
               margin-bottom: -1px;
               overflow: hidden;
               z-index: 1;
-              background: #1E3250;
+              background: #FFFFFF;
               transform: translateZ(0);
               transition: height 0.15s ease, margin-top 0.15s ease;
             }
@@ -6713,10 +6713,11 @@
               <div style="font-weight:800; color:#8C6D23; margin-bottom:6px;">🎬 圖片彈出彈入動畫效果</div>
               <div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:6px;">
                 <select id="tunerAnimMode" onchange="applyManityHeroTuner()" style="height:29px; min-height:29px; font-size:11.5px; padding:2px 6px;">
-                  <option value="soft">柔和微縮放淡入（預設）</option>
+                  <option value="soft">柔和呼吸縮放淡入（預設）</option>
                   <option value="pop">彈性彈出縮放 (Pop Bounce)</option>
-                  <option value="fade">純淨平滑淡入淡出</option>
-                  <option value="kenburns">電影感緩慢推鏡</option>
+                  <option value="kenburns">電影感推鏡平移 (Ken Burns)</option>
+                  <option value="slide">絲滑橫向推入 (Slide)</option>
+                  <option value="fade">純淨無縫交叉淡入 (Crossfade)</option>
                   <option value="static">靜止展示（固定第一張）</option>
                 </select>
                 <select id="tunerAnimSec" onchange="applyManityHeroTuner()" style="height:29px; min-height:29px; font-size:11.5px; padding:2px 6px;">
@@ -6947,38 +6948,83 @@
               return;
             }
             const seg = 100 / count;
-            const trans = Math.min(2.6, seg * 0.22);
+            const trans = Math.min(8.5, seg * 0.28);
+            const pre = 0.05;
             let css = '';
             for (let i = 0; i < count; i++) {
-              const start = (i * seg).toFixed(2);
-              const inEnd = (i * seg + trans).toFixed(2);
-              const outStart = ((i + 1) * seg - trans).toFixed(2);
-              const end = ((i + 1) * seg).toFixed(2);
               const name = `manityDynSlide_${count}_${i + 1}`;
-
-              let tStart = 'scale(1.015)', tIn = 'scale(1.015)', tOut = 'scale(1.015)', tEnd = 'scale(1.015)';
+              const dirSign = (i % 2 === 0) ? -1 : 1;
+              let tStart = 'scale(1.015)', tPeak = 'scale(1.015)', tIn = 'scale(1.015)', tHold = 'scale(1.015)', tEnd = 'scale(1.015)';
               if (mode === 'soft') {
-                tStart = 'scale(1.035)'; tIn = 'scale(1.015)'; tOut = 'scale(1.015)'; tEnd = 'scale(1.025)';
+                tStart = 'scale(1.10)';
+                tPeak  = 'scale(1.05)';
+                tIn    = 'scale(1.03)';
+                tHold  = 'scale(1.015)';
+                tEnd   = 'scale(1.015)';
               } else if (mode === 'pop') {
-                tStart = 'scale(1.015)'; tIn = 'scale(1.045)'; tOut = 'scale(1.025)'; tEnd = 'scale(1.015)';
+                tStart = 'scale(0.86)';
+                tPeak  = 'scale(1.06)';
+                tIn    = 'scale(1.015)';
+                tHold  = 'scale(1.015)';
+                tEnd   = 'scale(1.015)';
               } else if (mode === 'kenburns') {
-                tStart = 'scale(1.015) translate(0, 0)'; tIn = 'scale(1.025) translate(0, 0)'; tOut = 'scale(1.075) translate(-1%, -1%)'; tEnd = 'scale(1.085)';
+                tStart = `scale(1.015) translate(${dirSign * -1.8}%, -0.8%)`;
+                tPeak  = `scale(1.04) translate(${dirSign * -1.0}%, -0.4%)`;
+                tIn    = `scale(1.06) translate(${dirSign * -0.4}%, -0.1%)`;
+                tHold  = `scale(1.14) translate(${dirSign * 2.2}%, 1.2%)`;
+                tEnd   = `scale(1.15) translate(${dirSign * 2.4}%, 1.4%)`;
+              } else if (mode === 'slide') {
+                tStart = 'translateX(100%) scale(1.015)';
+                tPeak  = 'translateX(12%) scale(1.015)';
+                tIn    = 'translateX(0%) scale(1.015)';
+                tHold  = 'translateX(0%) scale(1.015)';
+                tEnd   = 'translateX(-18%) scale(1.015)';
               }
 
               if (i === 0) {
-                const wrapStart = (100 - trans).toFixed(2);
+                const s1End = (seg).toFixed(2);
+                const s1Under = Math.min(99.8, seg + trans + 0.4).toFixed(2);
+                const s1Hide = Math.min(99.85, seg + trans + 0.5).toFixed(2);
+                const wrapReady = Math.max(parseFloat(s1Hide) + 0.1, 100 - trans - 0.5).toFixed(2);
                 css += `@keyframes ${name} {
                   0% { opacity: 1; transform: ${tIn}; }
-                  ${outStart}% { opacity: 1; transform: ${tOut}; }
-                  ${end}%, ${wrapStart}% { opacity: 0; transform: ${tEnd}; }
-                  100% { opacity: 1; transform: ${tIn}; }
+                  ${s1End}% { opacity: 1; transform: ${tHold}; }
+                  ${s1Under}% { opacity: 1; transform: ${tEnd}; }
+                  ${s1Hide}%, ${wrapReady}% { opacity: 0; transform: ${tIn}; }
+                  ${(parseFloat(wrapReady) + 0.05).toFixed(2)}%, 100% { opacity: 1; transform: ${tIn}; }
+                }\n`;
+              } else if (i === count - 1) {
+                const start = (i * seg).toFixed(2);
+                const beforeStart = Math.max(0, i * seg - pre).toFixed(2);
+                const midIn = (i * seg + trans * 0.62).toFixed(2);
+                const inEnd = (i * seg + trans).toFixed(2);
+                const outStart = (100 - trans).toFixed(2);
+                const outMid = (100 - trans * 0.38).toFixed(2);
+                css += `@keyframes ${name} {
+                  0%, ${beforeStart}% { opacity: 0; transform: ${tStart}; }
+                  ${start}% { opacity: ${mode === 'slide' ? '1' : '0'}; transform: ${tStart}; }
+                  ${midIn}% { opacity: 1; transform: ${tPeak}; }
+                  ${inEnd}% { opacity: 1; transform: ${tIn}; }
+                  ${outStart}% { opacity: 1; transform: ${tHold}; }
+                  ${outMid}% { opacity: ${mode === 'slide' ? '1' : '0.45'}; transform: ${mode === 'slide' ? 'translateX(-62%) scale(1.015)' : tEnd}; }
+                  100% { opacity: 0; transform: ${mode === 'slide' ? 'translateX(-100%) scale(1.015)' : tEnd}; }
                 }\n`;
               } else {
+                const start = (i * seg).toFixed(2);
+                const beforeStart = Math.max(0, i * seg - pre).toFixed(2);
+                const midIn = (i * seg + trans * 0.62).toFixed(2);
+                const inEnd = (i * seg + trans).toFixed(2);
+                const nextEnd = ((i + 1) * seg).toFixed(2);
+                const underEnd = Math.min(99.8, (i + 1) * seg + trans + 0.4).toFixed(2);
+                const hideAt = Math.min(99.9, (i + 1) * seg + trans + 0.5).toFixed(2);
                 css += `@keyframes ${name} {
-                  0%, ${start}% { opacity: 0; transform: ${tStart}; }
+                  0%, ${beforeStart}% { opacity: 0; transform: ${tStart}; }
+                  ${start}% { opacity: ${mode === 'slide' ? '1' : '0'}; transform: ${tStart}; }
+                  ${midIn}% { opacity: 1; transform: ${tPeak}; }
                   ${inEnd}% { opacity: 1; transform: ${tIn}; }
-                  ${outStart}% { opacity: 1; transform: ${tOut}; }
-                  ${end}%, 100% { opacity: 0; transform: ${tEnd}; }
+                  ${nextEnd}% { opacity: 1; transform: ${tHold}; }
+                  ${underEnd}% { opacity: 1; transform: ${tEnd}; }
+                  ${hideAt}%, 100% { opacity: 0; transform: ${tStart}; }
                 }\n`;
               }
             }
@@ -7107,12 +7153,15 @@
                 img.src = src;
                 img.alt = `泰國曼谷實景 ${idx + 1}`;
                 img.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block;';
+                img.style.zIndex = String(idx + 2);
+                img.style.willChange = 'opacity, transform';
                 if (count === 1 || cfg.animMode === 'static') {
                   img.style.opacity = (idx === 0) ? '1' : '0';
                   img.style.animation = 'none';
                 } else {
+                  const timingFn = (cfg.animMode === 'kenburns' || cfg.animMode === 'fade') ? 'linear' : 'cubic-bezier(0.22, 1, 0.36, 1)';
                   img.style.opacity = (idx === 0) ? '1' : '0';
-                  img.style.animation = `manityDynSlide_${count}_${idx + 1} ${totalDur}s ease-in-out infinite`;
+                  img.style.animation = `manityDynSlide_${count}_${idx + 1} ${totalDur}s ${timingFn} infinite`;
                 }
                 container.appendChild(img);
               });
@@ -7932,10 +7981,11 @@
                 </div>
                 <div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:6px;">
                   <select id="pTunerAnimMode" onchange="applyManityPlanTuner()" style="height:28px; min-height:28px; font-size:11.5px; padding:2px 6px;">
-                    <option value="soft" selected>柔和微縮放淡入（預設）</option>
+                    <option value="soft" selected>柔和呼吸縮放淡入（預設）</option>
                     <option value="pop">彈性彈出縮放 (Pop Bounce)</option>
-                    <option value="fade">純淨平滑淡入淡出</option>
-                    <option value="kenburns">電影感緩慢推鏡</option>
+                    <option value="kenburns">電影感推鏡平移 (Ken Burns)</option>
+                    <option value="slide">絲滑橫向推入 (Slide)</option>
+                    <option value="fade">純淨無縫交叉淡入 (Crossfade)</option>
                     <option value="static">靜止展示（固定第一張）</option>
                   </select>
                   <select id="pTunerAnimSec" onchange="applyManityPlanTuner()" style="height:28px; min-height:28px; font-size:11.5px; padding:2px 6px;">
@@ -8136,38 +8186,83 @@
                 return;
               }
               const seg = 100 / count;
-              const trans = Math.min(2.6, seg * 0.22);
+              const trans = Math.min(8.5, seg * 0.28);
+              const pre = 0.05;
               let css = '';
               for (let i = 0; i < count; i++) {
-                const start = (i * seg).toFixed(2);
-                const inEnd = (i * seg + trans).toFixed(2);
-                const outStart = ((i + 1) * seg - trans).toFixed(2);
-                const end = ((i + 1) * seg).toFixed(2);
                 const name = `manityPlanSlide_${tierKey}_${count}_${i + 1}`;
-
-                let tStart = 'scale(1.00)', tIn = 'scale(1.00)', tOut = 'scale(1.00)', tEnd = 'scale(1.00)';
+                const dirSign = (i % 2 === 0) ? -1 : 1;
+                let tStart = 'scale(1.00)', tPeak = 'scale(1.00)', tIn = 'scale(1.00)', tHold = 'scale(1.00)', tEnd = 'scale(1.00)';
                 if (mode === 'soft') {
-                  tStart = 'scale(1.03)'; tIn = 'scale(1.00)'; tOut = 'scale(1.00)'; tEnd = 'scale(1.02)';
+                  tStart = 'scale(1.09)';
+                  tPeak  = 'scale(1.035)';
+                  tIn    = 'scale(1.015)';
+                  tHold  = 'scale(1.00)';
+                  tEnd   = 'scale(1.00)';
                 } else if (mode === 'pop') {
-                  tStart = 'scale(0.95)'; tIn = 'scale(1.03)'; tOut = 'scale(1.015)'; tEnd = 'scale(0.96)';
+                  tStart = 'scale(0.84)';
+                  tPeak  = 'scale(1.05)';
+                  tIn    = 'scale(1.00)';
+                  tHold  = 'scale(1.00)';
+                  tEnd   = 'scale(1.00)';
                 } else if (mode === 'kenburns') {
-                  tStart = 'scale(1.00) translate(0, 0)'; tIn = 'scale(1.01) translate(0, 0)'; tOut = 'scale(1.06) translate(-1%, -1%)'; tEnd = 'scale(1.07)';
+                  tStart = `scale(1.00) translate(${dirSign * -1.8}%, -0.8%)`;
+                  tPeak  = `scale(1.03) translate(${dirSign * -1.0}%, -0.4%)`;
+                  tIn    = `scale(1.05) translate(${dirSign * -0.4}%, -0.1%)`;
+                  tHold  = `scale(1.13) translate(${dirSign * 2.2}%, 1.2%)`;
+                  tEnd   = `scale(1.14) translate(${dirSign * 2.4}%, 1.4%)`;
+                } else if (mode === 'slide') {
+                  tStart = 'translateX(100%) scale(1.00)';
+                  tPeak  = 'translateX(12%) scale(1.00)';
+                  tIn    = 'translateX(0%) scale(1.00)';
+                  tHold  = 'translateX(0%) scale(1.00)';
+                  tEnd   = 'translateX(-18%) scale(1.00)';
                 }
 
                 if (i === 0) {
-                  const wrapStart = (100 - trans).toFixed(2);
+                  const s1End = (seg).toFixed(2);
+                  const s1Under = Math.min(99.8, seg + trans + 0.4).toFixed(2);
+                  const s1Hide = Math.min(99.85, seg + trans + 0.5).toFixed(2);
+                  const wrapReady = Math.max(parseFloat(s1Hide) + 0.1, 100 - trans - 0.5).toFixed(2);
                   css += `@keyframes ${name} {
                     0% { opacity: 1; transform: ${tIn}; }
-                    ${outStart}% { opacity: 1; transform: ${tOut}; }
-                    ${end}%, ${wrapStart}% { opacity: 0; transform: ${tEnd}; }
-                    100% { opacity: 1; transform: ${tIn}; }
+                    ${s1End}% { opacity: 1; transform: ${tHold}; }
+                    ${s1Under}% { opacity: 1; transform: ${tEnd}; }
+                    ${s1Hide}%, ${wrapReady}% { opacity: 0; transform: ${tIn}; }
+                    ${(parseFloat(wrapReady) + 0.05).toFixed(2)}%, 100% { opacity: 1; transform: ${tIn}; }
+                  }\n`;
+                } else if (i === count - 1) {
+                  const start = (i * seg).toFixed(2);
+                  const beforeStart = Math.max(0, i * seg - pre).toFixed(2);
+                  const midIn = (i * seg + trans * 0.62).toFixed(2);
+                  const inEnd = (i * seg + trans).toFixed(2);
+                  const outStart = (100 - trans).toFixed(2);
+                  const outMid = (100 - trans * 0.38).toFixed(2);
+                  css += `@keyframes ${name} {
+                    0%, ${beforeStart}% { opacity: 0; transform: ${tStart}; }
+                    ${start}% { opacity: ${mode === 'slide' ? '1' : '0'}; transform: ${tStart}; }
+                    ${midIn}% { opacity: 1; transform: ${tPeak}; }
+                    ${inEnd}% { opacity: 1; transform: ${tIn}; }
+                    ${outStart}% { opacity: 1; transform: ${tHold}; }
+                    ${outMid}% { opacity: ${mode === 'slide' ? '1' : '0.45'}; transform: ${mode === 'slide' ? 'translateX(-62%) scale(1.00)' : tEnd}; }
+                    100% { opacity: 0; transform: ${mode === 'slide' ? 'translateX(-100%) scale(1.00)' : tEnd}; }
                   }\n`;
                 } else {
+                  const start = (i * seg).toFixed(2);
+                  const beforeStart = Math.max(0, i * seg - pre).toFixed(2);
+                  const midIn = (i * seg + trans * 0.62).toFixed(2);
+                  const inEnd = (i * seg + trans).toFixed(2);
+                  const nextEnd = ((i + 1) * seg).toFixed(2);
+                  const underEnd = Math.min(99.8, (i + 1) * seg + trans + 0.4).toFixed(2);
+                  const hideAt = Math.min(99.9, (i + 1) * seg + trans + 0.5).toFixed(2);
                   css += `@keyframes ${name} {
-                    0%, ${start}% { opacity: 0; transform: ${tStart}; }
+                    0%, ${beforeStart}% { opacity: 0; transform: ${tStart}; }
+                    ${start}% { opacity: ${mode === 'slide' ? '1' : '0'}; transform: ${tStart}; }
+                    ${midIn}% { opacity: 1; transform: ${tPeak}; }
                     ${inEnd}% { opacity: 1; transform: ${tIn}; }
-                    ${outStart}% { opacity: 1; transform: ${tOut}; }
-                    ${end}%, 100% { opacity: 0; transform: ${tEnd}; }
+                    ${nextEnd}% { opacity: 1; transform: ${tHold}; }
+                    ${underEnd}% { opacity: 1; transform: ${tEnd}; }
+                    ${hideAt}%, 100% { opacity: 0; transform: ${tStart}; }
                   }\n`;
                 }
               }
@@ -9084,10 +9179,11 @@
               <div style="font-weight:800; color:#8C6D23; margin-bottom:6px;">🎬 圖片輪播切換動畫效果</div>
               <div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:6px;">
                 <select id="cTunerAnimMode" onchange="applyManityContactTuner()" style="height:29px; min-height:29px; font-size:11.5px; padding:2px 6px;">
-                  <option value="soft" selected>柔和微縮放淡入（預設）</option>
+                  <option value="soft" selected>柔和呼吸縮放淡入（預設）</option>
                   <option value="pop">彈性彈出縮放 (Pop Bounce)</option>
-                  <option value="fade">純淨平滑淡入淡出</option>
-                  <option value="kenburns">電影感緩慢推鏡</option>
+                  <option value="kenburns">電影感推鏡平移 (Ken Burns)</option>
+                  <option value="slide">絲滑橫向推入 (Slide)</option>
+                  <option value="fade">純淨無縫交叉淡入 (Crossfade)</option>
                   <option value="static">靜止展示（固定第一張）</option>
                 </select>
                 <select id="cTunerAnimSec" onchange="applyManityContactTuner()" style="height:29px; min-height:29px; font-size:11.5px; padding:2px 6px;">
@@ -9335,38 +9431,83 @@
               return;
             }
             const seg = 100 / count;
-            const trans = Math.min(2.6, seg * 0.22);
+            const trans = Math.min(8.5, seg * 0.28);
+            const pre = 0.05;
             let css = '';
             for (let i = 0; i < count; i++) {
-              const start = (i * seg).toFixed(2);
-              const inEnd = (i * seg + trans).toFixed(2);
-              const outStart = ((i + 1) * seg - trans).toFixed(2);
-              const end = ((i + 1) * seg).toFixed(2);
               const name = `manityContactSlide_${count}_${i + 1}`;
-
-              let tStart = 'scale(1.00)', tIn = 'scale(1.00)', tOut = 'scale(1.00)', tEnd = 'scale(1.00)';
+              const dirSign = (i % 2 === 0) ? -1 : 1;
+              let tStart = 'scale(1.00)', tPeak = 'scale(1.00)', tIn = 'scale(1.00)', tHold = 'scale(1.00)', tEnd = 'scale(1.00)';
               if (mode === 'soft') {
-                tStart = 'scale(0.985)'; tIn = 'scale(1.00)'; tOut = 'scale(1.024)'; tEnd = 'scale(1.030)';
+                tStart = 'scale(1.09)';
+                tPeak  = 'scale(1.035)';
+                tIn    = 'scale(1.015)';
+                tHold  = 'scale(1.00)';
+                tEnd   = 'scale(1.00)';
               } else if (mode === 'pop') {
-                tStart = 'scale(0.94)'; tIn = 'scale(1.035)'; tOut = 'scale(1.015)'; tEnd = 'scale(0.95)';
+                tStart = 'scale(0.84)';
+                tPeak  = 'scale(1.05)';
+                tIn    = 'scale(1.00)';
+                tHold  = 'scale(1.00)';
+                tEnd   = 'scale(1.00)';
               } else if (mode === 'kenburns') {
-                tStart = 'scale(1.00) translate(0, 0)'; tIn = 'scale(1.01) translate(0, 0)'; tOut = 'scale(1.07) translate(-1%, -1%)'; tEnd = 'scale(1.08)';
+                tStart = `scale(1.00) translate(${dirSign * -1.8}%, -0.8%)`;
+                tPeak  = `scale(1.03) translate(${dirSign * -1.0}%, -0.4%)`;
+                tIn    = `scale(1.05) translate(${dirSign * -0.4}%, -0.1%)`;
+                tHold  = `scale(1.13) translate(${dirSign * 2.2}%, 1.2%)`;
+                tEnd   = `scale(1.14) translate(${dirSign * 2.4}%, 1.4%)`;
+              } else if (mode === 'slide') {
+                tStart = 'translateX(100%) scale(1.00)';
+                tPeak  = 'translateX(12%) scale(1.00)';
+                tIn    = 'translateX(0%) scale(1.00)';
+                tHold  = 'translateX(0%) scale(1.00)';
+                tEnd   = 'translateX(-18%) scale(1.00)';
               }
 
               if (i === 0) {
-                const wrapStart = (100 - trans).toFixed(2);
+                const s1End = (seg).toFixed(2);
+                const s1Under = Math.min(99.8, seg + trans + 0.4).toFixed(2);
+                const s1Hide = Math.min(99.85, seg + trans + 0.5).toFixed(2);
+                const wrapReady = Math.max(parseFloat(s1Hide) + 0.1, 100 - trans - 0.5).toFixed(2);
                 css += `@keyframes ${name} {
                   0% { opacity: 1; transform: ${tIn}; }
-                  ${outStart}% { opacity: 1; transform: ${tOut}; }
-                  ${end}%, ${wrapStart}% { opacity: 0; transform: ${tEnd}; }
-                  100% { opacity: 1; transform: ${tIn}; }
+                  ${s1End}% { opacity: 1; transform: ${tHold}; }
+                  ${s1Under}% { opacity: 1; transform: ${tEnd}; }
+                  ${s1Hide}%, ${wrapReady}% { opacity: 0; transform: ${tIn}; }
+                  ${(parseFloat(wrapReady) + 0.05).toFixed(2)}%, 100% { opacity: 1; transform: ${tIn}; }
+                }\n`;
+              } else if (i === count - 1) {
+                const start = (i * seg).toFixed(2);
+                const beforeStart = Math.max(0, i * seg - pre).toFixed(2);
+                const midIn = (i * seg + trans * 0.62).toFixed(2);
+                const inEnd = (i * seg + trans).toFixed(2);
+                const outStart = (100 - trans).toFixed(2);
+                const outMid = (100 - trans * 0.38).toFixed(2);
+                css += `@keyframes ${name} {
+                  0%, ${beforeStart}% { opacity: 0; transform: ${tStart}; }
+                  ${start}% { opacity: ${mode === 'slide' ? '1' : '0'}; transform: ${tStart}; }
+                  ${midIn}% { opacity: 1; transform: ${tPeak}; }
+                  ${inEnd}% { opacity: 1; transform: ${tIn}; }
+                  ${outStart}% { opacity: 1; transform: ${tHold}; }
+                  ${outMid}% { opacity: ${mode === 'slide' ? '1' : '0.45'}; transform: ${mode === 'slide' ? 'translateX(-62%) scale(1.00)' : tEnd}; }
+                  100% { opacity: 0; transform: ${mode === 'slide' ? 'translateX(-100%) scale(1.00)' : tEnd}; }
                 }\n`;
               } else {
+                const start = (i * seg).toFixed(2);
+                const beforeStart = Math.max(0, i * seg - pre).toFixed(2);
+                const midIn = (i * seg + trans * 0.62).toFixed(2);
+                const inEnd = (i * seg + trans).toFixed(2);
+                const nextEnd = ((i + 1) * seg).toFixed(2);
+                const underEnd = Math.min(99.8, (i + 1) * seg + trans + 0.4).toFixed(2);
+                const hideAt = Math.min(99.9, (i + 1) * seg + trans + 0.5).toFixed(2);
                 css += `@keyframes ${name} {
-                  0%, ${start}% { opacity: 0; transform: ${tStart}; }
+                  0%, ${beforeStart}% { opacity: 0; transform: ${tStart}; }
+                  ${start}% { opacity: ${mode === 'slide' ? '1' : '0'}; transform: ${tStart}; }
+                  ${midIn}% { opacity: 1; transform: ${tPeak}; }
                   ${inEnd}% { opacity: 1; transform: ${tIn}; }
-                  ${outStart}% { opacity: 1; transform: ${tOut}; }
-                  ${end}%, 100% { opacity: 0; transform: ${tEnd}; }
+                  ${nextEnd}% { opacity: 1; transform: ${tHold}; }
+                  ${underEnd}% { opacity: 1; transform: ${tEnd}; }
+                  ${hideAt}%, 100% { opacity: 0; transform: ${tStart}; }
                 }\n`;
               }
             }
@@ -9487,12 +9628,15 @@
                 img.src = src;
                 img.alt = `曼谷都會實景 ${idx + 1}`;
                 img.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center; display:block;';
+                img.style.zIndex = String(idx + 2);
+                img.style.willChange = 'opacity, transform';
                 if (count === 1 || cfg.animMode === 'static') {
                   img.style.opacity = (idx === 0) ? '1' : '0';
                   img.style.animation = 'none';
                 } else {
+                  const cTimingFn = (cfg.animMode === 'kenburns' || cfg.animMode === 'fade') ? 'linear' : 'cubic-bezier(0.22, 1, 0.36, 1)';
                   img.style.opacity = (idx === 0) ? '1' : '0';
-                  img.style.animation = `manityContactSlide_${count}_${idx + 1} ${totalDur}s ease-in-out infinite`;
+                  img.style.animation = `manityContactSlide_${count}_${idx + 1} ${totalDur}s ${cTimingFn} infinite`;
                 }
                 container.appendChild(img);
               });
@@ -28334,9 +28478,20 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.3.3",
+    version: "v3.3.4",
     date: "2026-12-04",
     isLatest: true,
+    title: "升級首頁、套餐方案與聯絡我們主視覺輪播引擎（零閃底無縫交叉淡入 ＋ 五款鮮明過場特效）",
+    highlights: [
+      "修復相片切換時中間閃現深藍色背景（#1E3250）的斷層問題，改為純白無縫底層及真・重疊交叉淡入淡出（Zero-Gap Crossfade），相片過渡極致順滑。",
+      "全面拉開「柔和呼吸縮放淡入」、「彈性彈出縮放 (Pop Bounce)」、「電影感推鏡平移 (Ken Burns)」、「純淨無縫交叉淡入 (Crossfade)」四款過場視覺差異，並新增「絲滑橫向推入 (Slide)」特效選項。",
+      "首頁、三大套餐方案及聯絡我們主視覺管理員設定面板同步更新並遞增至 v3.3.4。"
+    ]
+  },
+  {
+    version: "v3.3.3",
+    date: "2026-12-04",
+    isLatest: false,
     title: "精簡「業務簡介」分頁底部下一步按鈕文字為「下一步：了解各項服務項目 ➔」",
     highlights: [
       "將「業務簡介」分頁底部的「下一步：了解各項託管細節與增值服務 (FAB 詳解) ➔」精簡為「下一步：了解各項服務項目 ➔」，版面更簡潔直觀。",
@@ -29787,7 +29942,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261204.4",
+  buildNumber: "Build 20261204.5",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -31274,11 +31429,12 @@ function selectPubPlanTier(tierKey) {
     window.buildPlanHeroKeyframes(tierKey, photoCount, animMode);
   }
 
+  const planTimingFn = (animMode === 'kenburns' || animMode === 'fade') ? 'linear' : 'cubic-bezier(0.22, 1, 0.36, 1)';
   const slidesHtml = photoList.map((item, idx) => {
     const src = (!item || item.type === 'builtin') ? p.heroImg : (item.src || p.heroImg);
     const animCss = (photoCount === 1 || animMode === 'static')
-      ? `opacity:${idx === 0 ? 1 : 0}; animation:none;`
-      : `opacity:${idx === 0 ? 1 : 0}; animation:manityPlanSlide_${tierKey}_${photoCount}_${idx + 1} ${totalDur}s ease-in-out infinite;`;
+      ? `z-index:${idx + 2}; opacity:${idx === 0 ? 1 : 0}; animation:none;`
+      : `z-index:${idx + 2}; will-change:opacity,transform; opacity:${idx === 0 ? 1 : 0}; animation:manityPlanSlide_${tierKey}_${photoCount}_${idx + 1} ${totalDur}s ${planTimingFn} infinite;`;
     return `<img src="${src}" alt="${p.title} ${idx + 1}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:transparent; display:block; ${animCss}">`;
   }).join('');
 
