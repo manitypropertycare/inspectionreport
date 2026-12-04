@@ -5372,7 +5372,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.2.13</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.3.0</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -5393,15 +5393,15 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.2.13</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.3.0</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261202.21</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261204.1</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
-            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-02</span>
+            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-04</span>
           </div>
           <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
             Manity+ 由 Manity Property Care 國際團隊自主研發，專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
@@ -7496,7 +7496,7 @@
       <!-- ================= 第 3 版：三大服務套餐（基礎 / 全面 / 尊貴 / 對比表） ================= -->
       <div id="pubPage_plans" class="pub-page-view">
         <div class="card" style="padding:16px 13px; border:1.2px solid #E5D4A8; border-top:4px solid var(--gold);">
-          <div class="pub-section-eyebrow">ANNUAL CARE PACKAGES</div>
+          <div class="pub-section-eyebrow">SERVICE PACKAGES</div>
           <div class="card-title" style="margin-bottom:12px; border-bottom:1px solid #EFE6CF; padding-bottom:8px;">
             <span id="pubPlansTitle" class="pub-serif" style="font-size:17px; color:var(--navy);">三大套餐方案</span>
           </div>
@@ -28338,9 +28338,21 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.3.0",
+    date: "2026-12-04",
+    isLatest: true,
+    title: "優化「套餐方案」分頁主視覺標題與雙語標示",
+    highlights: [
+      "將「套餐方案」分頁主標題由「三大年度託管套餐」精簡為「三大套餐方案」，英文版主標題同步更新為「Service Packages」。",
+      "將上方金色小標（Eyebrow）由「ANNUAL CARE PACKAGES」更新為「SERVICE PACKAGES」，使中英文標題語意一致。",
+      "移除主標題右側多餘的「自由切換比較組合」膠囊標籤，版面更簡潔俐落。",
+      "系統版本標籤、選單抽屜與更新日誌同步更新至 v3.3.0。"
+    ]
+  },
+  {
     version: "v3.2.13",
     date: "2026-12-02",
-    isLatest: true,
+    isLatest: false,
     title: "收斂分頁大標題與中標題字級比例（19px / 16px / 15px）",
     highlights: [
       "將分頁卡片大標題由手機 24px / 桌面 27px 收斂至手機 19px / 桌面 22px，消除繁體明體在卡片頂部的厚重壓迫感並避免窄螢幕折行。",
@@ -29746,7 +29758,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261202.34",
+  buildNumber: "Build 20261204.1",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -30368,7 +30380,7 @@ const PUB_EN_TEXT = {
     cardDetail: "Details ➔"
   },
   plans: {
-    title: "Three Care Plans",
+    title: "Service Packages",
     tiers: {
       essential: { main: "Essential Care", sub: "Core Plan" },
       plus: { main: "Plus Care", sub: "Most Popular" },
