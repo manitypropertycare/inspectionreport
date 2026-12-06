@@ -654,11 +654,11 @@
   .pwd-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.58);
+    background: rgba(15, 23, 42, 0.62);
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 10000;
+    z-index: 200000 !important;
     padding: 16px;
   }
   .pwd-modal-backdrop.active { display: flex; }
@@ -5373,7 +5373,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.4.5</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.5.5</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -5394,11 +5394,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.4.5</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.5.5</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261204.16</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261206.07</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -5508,7 +5508,7 @@
         <button type="button" id="btnAddonStandaloneDone" class="btn btn-gold" style="width:100%; padding:8px 10px; font-size:12.5px;" onclick="assignAddonExecutionStandalone()">🏠 獨立上門完成（非定期巡查）</button>
         <button type="button" id="btnPrintStandaloneServiceSheet" class="btn btn-navy" style="width:100%; padding:8.5px 10px; font-size:12.5px; display:none;" onclick="openStandaloneServiceSheetFromAssignModal()">📄 開立獨立服務單（預覽 / 匯出 PDF）</button>
         <button type="button" id="btnEditEmergencyItemInline" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:var(--navy); border-color:#CBD5E1; display:none;" onclick="editCurrentEmergencyServiceFromModal()">✏️ 修改緊急服務內容</button>
-        <button type="button" id="btnAddonResetPending" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="resetAddonExecutionToPending()">↺ 重設為「待安排」</button>
+        <button type="button" id="btnAddonResetPending" class="btn btn-outline" style="width:100%; padding:8px 10px; font-size:12.5px; font-weight:800; color:#DC2626; border-color:#FECACA; background:#FFF5F5; display:none;" onclick="resetAddonExecutionToPending()">✕ 取消此期排期（重設為「待安排」）</button>
         <button type="button" id="btnDeleteTopupAddonItem" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="deleteCurrentTopupAddonFromModal()">🗑️ 刪除此筆加購紀錄</button>
         <button type="button" id="btnDeleteEmergencyItem" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px; color:#DC2626; border-color:#FECACA; display:none;" onclick="deleteCurrentEmergencyServiceFromModal()">🗑️ 刪除此項緊急服務</button>
         <button type="button" class="btn btn-outline" style="width:100%; padding:7px 10px; font-size:12px;" onclick="closeAddonAssignModal()">關閉</button>
@@ -5794,11 +5794,11 @@
         <!-- 步驟 1：細閱完整文件 -->
         <div class="card" style="padding:12px; border-top:4px solid var(--navy);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--gold-light);">
-            <span id="remoteStep1Title" style="font-size:14.5px; font-weight:800; color:var(--navy);">📄 第一步：核對發票文件內容</span>
-            <span style="font-size:11px; font-weight:700; color:#8C6D23; background:#FAF7F0; border:1px solid #E5D4A8; padding:2px 8px; border-radius:5px;">可雙指放大檢視</span>
+            <span id="remoteStep1Title" style="font-size:14.5px; font-weight:800; color:var(--navy);">📄 Manity 發票 · Manity Invoice</span>
           </div>
           <div id="remoteStep1Desc" style="font-size:12px; color:#475569; margin-bottom:10px; line-height:1.45;">
-            請核對以下服務內容與金額明細，確認無誤後請滑動至頁底簽署。
+            請核對以下服務內容與金額明細，確認無誤後請滑動至頁底簽署。<br>
+            <span style="font-size:11.5px; color:#64748B;">Please review the service details and amount below, then scroll down to sign.</span>
           </div>
           <div id="remoteInvoiceDocMount" style="width:100%; overflow-x:auto; background:#525659; padding:10px 6px; border-radius:10px; display:flex; justify-content:center;"></div>
         </div>
@@ -5860,8 +5860,15 @@
         <!-- 完成簽署後顯示 -->
         <div id="remoteSignedSuccessCard" class="card" style="display:none; padding:18px 14px; border-top:4px solid var(--gold); text-align:center;">
           <div style="font-size:clamp(15px, 4.3vw, 17.5px); font-weight:800; color:var(--navy); margin-bottom:6px; white-space:nowrap;">感謝您選用 Manity Property Care</div>
-          <div id="remoteSignedSuccessDesc" style="font-size:13px; color:#334155; line-height:1.55; margin-bottom:14px;">
+          <div id="remoteSignedSuccessDesc" style="font-size:13px; color:#334155; line-height:1.55; margin-bottom:12px;">
             發票已完成電子簽署並安全存檔。我們將竭誠為您的物業提供貼心專業的管理服務。您可透過以下方式通知專員或下載發票副本：
+          </div>
+          <div style="display:flex; justify-content:center; align-items:center; gap:6px; margin-bottom:10px;">
+            <span style="font-size:11.5px; font-weight:700; color:#64748B;">電郵標題語言：</span>
+            <div style="display:inline-flex; gap:3px; background:#EFE6CF; padding:2px; border-radius:7px;">
+              <button type="button" id="remoteReplyLangBtn_zh" onclick="setRemoteReplyEmailLang('zh')" style="border:none; border-radius:6px; padding:3px 10px; font-size:11px; font-weight:800; cursor:pointer; background:var(--navy); color:#fff;">中文</button>
+              <button type="button" id="remoteReplyLangBtn_en" onclick="setRemoteReplyEmailLang('en')" style="border:none; border-radius:6px; padding:3px 10px; font-size:11px; font-weight:800; cursor:pointer; background:transparent; color:var(--navy);">English</button>
+            </div>
           </div>
           <div style="display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr); gap:6px; margin-bottom:10px;">
             <button type="button" class="btn" style="min-width:0; background:#16A34A; color:#fff; padding:10px 4px; font-size:clamp(10.5px, 3.1vw, 12.5px); font-weight:800; white-space:nowrap; letter-spacing:-0.2px;" onclick="notifyStaffViaWhatsAppAfterSign()">
@@ -7756,7 +7763,7 @@
 
             <!-- 三大設定分頁切換 -->
             <div class="tuner-tab-bar">
-              <button type="button" id="pTunerTabBtn_text" class="tuner-tab-btn active" onclick="switchPlanTunerTab('text')">✍️ 文字與字型 (3+3行)</button>
+              <button type="button" id="pTunerTabBtn_text" class="tuner-tab-btn active" onclick="switchPlanTunerTab('text')">✍️ 文字與字型 (3+4行)</button>
               <button type="button" id="pTunerTabBtn_photos" class="tuner-tab-btn" onclick="switchPlanTunerTab('photos')">🖼️ 相片增減 (<span id="pTunerPhotoCountBadge">1</span>)</button>
               <button type="button" id="pTunerTabBtn_layout" class="tuner-tab-btn" onclick="switchPlanTunerTab('layout')">🎨 自由漸白與縮放</button>
             </div>
@@ -8112,6 +8119,60 @@
                   </select>
                 </div>
               </div>
+
+              <!-- 第 7 行：圖片下方連接白色框簡介文字 -->
+              <div class="tuner-line-box" style="background:#FFFFFF; border-color:#D5C49A;">
+                <div class="tuner-line-hdr">
+                  <span style="color:#8C6D23;">第 7 行：圖片下方連接白色框簡介文字</span>
+                  <strong id="pTunerValSize7">14 px</strong>
+                </div>
+                <textarea id="pTunerTxt7" rows="3" placeholder="輸入圖片下方白色框內的套餐簡介文字（支援 &lt;strong&gt; 粗體強調）..." style="width:100%; font-size:12px; line-height:1.45; padding:6px 8px; border-radius:7px; border:1px solid #CBD5E1; resize:vertical;" oninput="applyManityPlanTuner()"></textarea>
+                <div class="tuner-size-row">
+                  <span>字體大細 (px)</span>
+                  <input type="range" id="pTunerSize7" min="11" max="22" value="14" step="1" oninput="applyManityPlanTuner()">
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:#F8FAFC; padding:3px 6px; border-radius:6px; border:1px solid #E2E8F0; margin-top:4px;">
+                  <span style="font-size:9.5px; font-weight:700; color:#475569; white-space:nowrap;">🎨 文字顏色</span>
+                  <div style="display:flex; align-items:center; gap:3px;">
+                    <button type="button" title="炭灰（預設）" onclick="const el=document.getElementById('pTunerColor7'); if(el){el.value='#334155'; applyManityPlanTuner();}" style="width:15px; height:15px; border-radius:50%; border:1.2px solid #94A3B8; background:#334155; padding:0; cursor:pointer; flex-shrink:0;"></button>
+                    <button type="button" title="深藍" onclick="const el=document.getElementById('pTunerColor7'); if(el){el.value='#1E3250'; applyManityPlanTuner();}" style="width:15px; height:15px; border-radius:50%; border:1.2px solid #94A3B8; background:#1E3250; padding:0; cursor:pointer; flex-shrink:0;"></button>
+                    <button type="button" title="香檳金" onclick="const el=document.getElementById('pTunerColor7'); if(el){el.value='#8C6D23'; applyManityPlanTuner();}" style="width:15px; height:15px; border-radius:50%; border:1.2px solid #94A3B8; background:#8C6D23; padding:0; cursor:pointer; flex-shrink:0;"></button>
+                    <button type="button" title="古銅棕" onclick="const el=document.getElementById('pTunerColor7'); if(el){el.value='#965A38'; applyManityPlanTuner();}" style="width:15px; height:15px; border-radius:50%; border:1.2px solid #94A3B8; background:#965A38; padding:0; cursor:pointer; flex-shrink:0;"></button>
+                    <button type="button" title="墨綠" onclick="const el=document.getElementById('pTunerColor7'); if(el){el.value='#1E4D3B'; applyManityPlanTuner();}" style="width:15px; height:15px; border-radius:50%; border:1.2px solid #94A3B8; background:#1E4D3B; padding:0; cursor:pointer; flex-shrink:0;"></button>
+                    <input type="color" id="pTunerColor7" value="#334155" oninput="applyManityPlanTuner()" onchange="applyManityPlanTuner()" style="width:22px; height:18px; padding:0; border:1px solid #CBD5E1; border-radius:4px; background:transparent; cursor:pointer;">
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:4px;">
+                  <div>
+                    <div style="font-size:9.5px; font-weight:700; color:#8C6D23; margin-bottom:2px;">中文字體</div>
+                    <select id="pTunerFontZh7" onchange="applyManityPlanTuner()" style="width:100%; height:27px; min-height:27px; font-size:11px; padding:1px 5px;">
+                      <option value="noto_sans" selected>思源黑體 (Noto Sans)</option>
+                      <option value="noto_serif">思源明體 / 宋體 (Noto Serif)</option>
+                      <option value="zen_maru">丸明圓體 (Zen Maru)</option>
+                      <option value="klee_one">手寫楷韻體 (Klee One)</option>
+                      <option value="yuji_syuku">書法明朝體 (Yuji Syuku)</option>
+                      <option value="elegant_song">Manity 典雅細明體 (Song)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div style="font-size:9.5px; font-weight:700; color:#1E3250; margin-bottom:2px;">英文字體</div>
+                    <select id="pTunerFontEn7" onchange="applyManityPlanTuner()" style="width:100%; height:27px; min-height:27px; font-size:11px; padding:1px 5px;">
+                      <option value="jakarta_sans" selected>Plus Jakarta Sans (現代無襯線)</option>
+                      <option value="playfair">Playfair Display (經典奢華襯線)</option>
+                      <option value="cormorant">Cormorant Garamond (歐陸精品襯線)</option>
+                      <option value="cinzel">Cinzel (羅馬銘文襯線)</option>
+                      <option value="montserrat">Montserrat (都會寬體無襯線)</option>
+                      <option value="noto_serif">Noto Serif / Georgia (經典襯線)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="tuner-font-row" style="grid-template-columns:1fr;">
+                  <select id="pTunerWeight7" onchange="applyManityPlanTuner()" style="height:27px; min-height:27px; font-size:11px;">
+                    <option value="light" selected>幼體 (Light / Regular)</option>
+                    <option value="bold">粗體 (Bold)</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div id="pTunerPanel_photos" style="display:none;">
@@ -8259,9 +8320,10 @@
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
                 <span style="font-size:11px; font-weight:800; color:#1E3250;">🔗 同步版面架構至其他方案：</span>
                 <select id="pTunerSyncScope" style="width:auto; min-width:168px; height:24px; min-height:24px; font-size:10.5px; font-weight:700; padding:1px 22px 1px 6px; border-color:#CBD5E1; color:#1E3250;">
-                  <option value="layout_and_typo" selected>版面參數（字體/字號/位置/漸白/縮放）</option>
+                  <option value="layout_and_typo" selected>版面參數（含第1-7行字體/字號/漸白/縮放）</option>
                   <option value="layout_only">僅視覺排版（漸白/圖片縮放/文字XY）</option>
                   <option value="layout_typo_and_extra">版面參數＋擴充第4-6行文案</option>
+                  <option value="layout_typo_and_all_extra">版面參數＋第4-7行文案（含白框簡介）</option>
                 </select>
               </div>
               <div style="font-size:10px; color:#64748B; margin-bottom:6px; line-height:1.35;">
@@ -8360,6 +8422,13 @@
                 fontZh6: 'noto_sans',
                 fontEn6: 'jakarta_sans',
                 weight6: 'light',
+
+                txt7: base.desc || '',
+                size7: 14,
+                color7: '#334155',
+                fontZh7: 'noto_sans',
+                fontEn7: 'jakarta_sans',
+                weight7: 'light',
 
                 fadeDir: '108deg',
                 fadeStart: 0,
@@ -8736,6 +8805,17 @@
                 document.getElementById('pTunerWeight' + num).value = st['weight' + num] || defW;
               });
 
+              if (document.getElementById('pTunerTxt7')) {
+                const basePlan = (typeof PLAN_SHOWCASE_DATA !== 'undefined' && PLAN_SHOWCASE_DATA[k]) ? PLAN_SHOWCASE_DATA[k] : {};
+                document.getElementById('pTunerTxt7').value = (st.txt7 !== undefined && st.txt7 !== '') ? st.txt7 : (basePlan.desc || '');
+                document.getElementById('pTunerSize7').value = st.size7 || 14;
+                document.getElementById('pTunerValSize7').textContent = (st.size7 || 14) + ' px';
+                if (document.getElementById('pTunerColor7')) document.getElementById('pTunerColor7').value = st.color7 || '#334155';
+                document.getElementById('pTunerFontZh7').value = st.fontZh7 || 'noto_sans';
+                document.getElementById('pTunerFontEn7').value = st.fontEn7 || 'jakarta_sans';
+                document.getElementById('pTunerWeight7').value = st.weight7 || 'light';
+              }
+
               document.getElementById('pTunerFadeDir').value = st.fadeDir || '108deg';
               document.getElementById('pTunerFadeStart').value = st.fadeStart ?? 0;
               document.getElementById('pTunerValFadeStart').textContent = (st.fadeStart ?? 0) + ' %';
@@ -8808,7 +8888,8 @@
                 'size3', 'fontZh3', 'fontEn3', 'weight3',
                 'size4', 'fontZh4', 'fontEn4', 'weight4',
                 'size5', 'fontZh5', 'fontEn5', 'weight5',
-                'size6', 'fontZh6', 'fontEn6', 'weight6'
+                'size6', 'fontZh6', 'fontEn6', 'weight6',
+                'size7', 'fontZh7', 'fontEn7', 'weight7'
               ];
 
               targets.forEach(tk => {
@@ -8817,16 +8898,21 @@
                   dstState[key] = srcState[key];
                 });
 
-                if (scope === 'layout_and_typo' || scope === 'layout_typo_and_extra') {
+                if (scope === 'layout_and_typo' || scope === 'layout_typo_and_extra' || scope === 'layout_typo_and_all_extra') {
                   typoKeys.forEach(key => {
                     dstState[key] = srcState[key];
                   });
                 }
 
-                if (scope === 'layout_typo_and_extra') {
+                if (scope === 'layout_typo_and_extra' || scope === 'layout_typo_and_all_extra') {
                   dstState.txt4 = srcState.txt4 || '';
                   dstState.txt5 = srcState.txt5 || '';
                   dstState.txt6 = srcState.txt6 || '';
+                }
+
+                if (scope === 'layout_typo_and_all_extra') {
+                  dstState.txt7 = srcState.txt7 || '';
+                  dstState.color7 = srcState.color7 || '#334155';
                 }
 
                 allPlanStates[tk] = dstState;
@@ -8950,6 +9036,16 @@
                 if (document.getElementById('pTunerValSize' + num + '_sub')) document.getElementById('pTunerValSize' + num + '_sub').textContent = st['size' + num] + ' px';
                 if (document.getElementById('pTunerValY' + num)) document.getElementById('pTunerValY' + num).textContent = st['y' + num] + ' px';
               });
+
+              if (document.getElementById('pTunerTxt7')) {
+                st.txt7 = document.getElementById('pTunerTxt7').value;
+                st.size7 = parseInt(document.getElementById('pTunerSize7').value, 10) || 14;
+                st.color7 = (document.getElementById('pTunerColor7') || {}).value || '#334155';
+                st.fontZh7 = document.getElementById('pTunerFontZh7').value || 'noto_sans';
+                st.fontEn7 = document.getElementById('pTunerFontEn7').value || 'jakarta_sans';
+                st.weight7 = document.getElementById('pTunerWeight7').value || 'light';
+                document.getElementById('pTunerValSize7').textContent = st.size7 + ' px';
+              }
 
               st.fadeDir = document.getElementById('pTunerFadeDir').value || '108deg';
               st.fadeStart = parseInt(document.getElementById('pTunerFadeStart').value, 10) || 0;
@@ -10966,9 +11062,15 @@
       <div class="card">
         <div class="card-title">
           <span>檢查清單 (第 1 頁)</span>
-          <button type="button" class="btn btn-compact" style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; padding:4px 11px; height:27px; border-radius: 7px; font-size:11px; font-weight:700; flex-shrink:0;" onclick="clearCurrentTabInputs('checklist')">全部清除</button>
+          <div style="display:inline-flex; align-items:center; gap:6px;">
+            <span class="cat-done-badge pending" id="checklistCardStatusBadge"><span class="lamp-dot red"></span>0/27 項</span>
+            <button type="button" class="btn btn-compact" style="background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; padding:4px 11px; height:27px; border-radius: 7px; font-size:11px; font-weight:700; flex-shrink:0;" onclick="clearCurrentTabInputs('checklist')">全部清除</button>
+          </div>
         </div>
         <div id="checklistFormContainer"></div>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #E2E8F0;">
+          <button type="button" id="saveChecklistItemsBtn" class="btn btn-navy" style="width:100%;" onclick="saveChecklistItemsExplicitly()">儲存檢查清單</button>
+        </div>
       </div>
 
       <div class="card" id="reportAddonExecutionCard" style="display:none; border-left:4px solid var(--gold);">
@@ -10977,7 +11079,7 @@
           <span class="cat-done-badge done" id="reportAddonCardBadge" style="background:#FAF7F0; color:#8C6D23; border-color:#E5D4A8;">0 / 0 項</span>
         </div>
         <div style="font-size:11.5px; color:#64748B; margin-bottom:8px; line-height:1.4;">
-          每次新巡查預設全部不勾選；僅在本次實際執行時剔選（每剔選一項自動扣減 1 次可用額度）：
+          僅顯示已於主頁為本客戶安排於本期（第 <span id="reportAddonCurVisitLabel">1</span> 次）執行的增值服務：
         </div>
         <div id="reportAddonChecklistContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
@@ -11821,6 +11923,16 @@ function initFirebaseRealtimeSync() {
 
         if (!hist[ref]) hist[ref] = {};
         const existing = hist[ref][pKey] || {};
+        const pairKey = `${ref}__${pKey}`;
+        const localLockExp = _localReportMutationLockUntil[pairKey] || 0;
+        const incomingMs = Number(data.updatedAtMs || 0);
+        const existingMs = Number(existing.updatedAtMs || 0);
+        if (Date.now() < localLockExp && existingMs > 0 && incomingMs <= existingMs) {
+          return;
+        }
+        if (existingMs > 0 && incomingMs > 0 && incomingMs < existingMs) {
+          return;
+        }
         const existingPhotos = Array.isArray(existing.photosState) && existing.photosState.length === 8
           ? existing.photosState
           : Array(8).fill(null).map(() => ({ img: "", caption: "" }));
@@ -11873,7 +11985,9 @@ function initFirebaseRealtimeSync() {
         Object.keys(hist).forEach(ref => {
           const periods = hist[ref] || {};
           Object.keys(periods).forEach(pKey => {
-            if (!serverPairs.has(`${ref}__${pKey}`)) {
+            const pairKey = `${ref}__${pKey}`;
+            const localLockExp = _localReportMutationLockUntil[pairKey] || 0;
+            if (!serverPairs.has(pairKey) && Date.now() >= localLockExp) {
               delete periods[pKey];
               changed = true;
             }
@@ -11998,6 +12112,14 @@ function markCustomerLocalMutation(refNo, holdMs = 8000) {
   const cleanRef = String(refNo || "").trim();
   if (!cleanRef) return;
   _localCustMutationLockUntil[cleanRef] = Date.now() + holdMs;
+}
+
+const _localReportMutationLockUntil = {};
+function markReportLocalMutation(refNo, inspNo, holdMs = 15000) {
+  const cleanRef = String(refNo || "").trim();
+  const cleanNo = String(inspNo || "").trim();
+  if (!cleanRef || !cleanNo) return;
+  _localReportMutationLockUntil[`${cleanRef}__${cleanNo}`] = Date.now() + holdMs;
 }
 
 async function syncCustomerToCloud(custObj) {
@@ -12858,8 +12980,9 @@ function saveCurrentReportToHistory() {
     updatedAt: (!isReportLocked || !currentReportUpdatedAt)
       ? (currentReportUpdatedAt = formatDateTimeDeviceLocal(currentReportUpdatedAtMs = Date.now()))
       : currentReportUpdatedAt,
-    updatedAtMs: currentReportUpdatedAtMs || Date.now()
+    updatedAtMs: (currentReportUpdatedAtMs = Date.now())
   };
+  markReportLocalMutation(ref, inspNo, 15000);
   updateLastEditedBannerUI();
   setReportsHistory(hist);
   syncReportAndPhotosToCloud(ref, hist[ref][String(inspNo)]);
@@ -12905,6 +13028,9 @@ function applyReportRecordToEditor(ref, rec) {
   Object.keys(checkState).forEach(code => {
     const savedItem = rec.checkState && rec.checkState[code];
     checkState[code] = savedItem ? { status: savedItem.status || "", remark: savedItem.remark || "" } : { status: "", remark: "" };
+  });
+  renderChecklistUI();
+  Object.keys(checkState).forEach(code => {
     const remEl = document.getElementById(`rem-${code}`);
     if (remEl) remEl.value = checkState[code].remark || "";
     updateRemarkCounterUI(code, checkState[code].remark || "");
@@ -13110,14 +13236,7 @@ function toggleInlineAddonPatrolPicker(e, refNo, addonKey) {
   const cleanRef = String(refNo || "").trim();
   const cleanKey = String(addonKey || "").trim();
   if (_inlineAddonPickerTarget.refNo === cleanRef && _inlineAddonPickerTarget.addonKey === cleanKey) {
-    if (remLeft === 0) {
-    const nextUnsched = c.addonExecutions.find(a => a && isAddonSlotUnscheduled(a));
-    if (nextUnsched) {
-      _inlineAddonPickerTarget = { refNo: cleanRef, addonKey: getAddonGroupKeySafe(nextUnsched) };
-    } else {
-      _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
-    }
-  }
+    _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
   } else {
     ensureCustomerAddonsInitialized(cleanRef);
     _inlineAddonPickerTarget = { refNo: cleanRef, addonKey: cleanKey };
@@ -13131,7 +13250,7 @@ function finishInlineAddonPatrolPicker(e) {
   renderHomeCustomerList();
 }
 
-function assignOneAddonToVisitInline(e, refNo, addonKey, targetInsp) {
+function toggleAddonVisitInline(e, refNo, addonKey, targetInsp) {
   if (e) e.stopPropagation();
   const cleanRef = String(refNo || "").trim();
   const cleanKey = String(addonKey || "").trim();
@@ -13143,27 +13262,53 @@ function assignOneAddonToVisitInline(e, refNo, addonKey, targetInsp) {
   const c = db[cleanRef];
   if (!c || !Array.isArray(c.addonExecutions)) return;
 
+  const custHist = getReportsHistory()[cleanRef] || {};
+  const rec = custHist[String(visitNo)];
+  const isVisitLockedDone = !!(rec && isReportClientLinkSent(rec));
+
+  // 檢查第 visitNo 期是否已經安排咗此項增值服務（若已排期且未正式發出報告，再按一下即取消並還原名額）
+  const existingIdx = c.addonExecutions.findIndex(
+    a => a && getAddonGroupKeySafe(a) === cleanKey && a.mode === "patrol" && Number(a.inspNo) === visitNo && (a.status === "planned" || a.status === "done")
+  );
+
+  if (existingIdx !== -1) {
+    if (isVisitLockedDone) {
+      showToast(`🔒 第 ${visitNo} 次報告已正式發送，不可直接取消此項紀錄`);
+      return;
+    }
+    const zhName = c.addonExecutions[existingIdx].zh || cleanKey;
+    c.addonExecutions[existingIdx].status = "pending";
+    c.addonExecutions[existingIdx].mode = "";
+    c.addonExecutions[existingIdx].inspNo = null;
+    c.addonExecutions[existingIdx].completedDate = "";
+    c.addonExecutions[existingIdx].remark = "";
+
+    const remLeft = c.addonExecutions.filter(
+      a => getAddonGroupKeySafe(a) === cleanKey && isAddonSlotUnscheduled(a)
+    ).length;
+    const totalForKey = c.addonExecutions.filter(
+      a => getAddonGroupKeySafe(a) === cleanKey
+    ).length;
+
+    markCustomerLocalMutation(cleanRef);
+    db[cleanRef] = c;
+    setCustomers(db);
+    syncCustomerToCloud(c);
+    renderHomeCustomerList();
+    showToast(`↺ 已取消第 ${visitNo} 次巡查：「${zhName}」（剩餘 ${remLeft}/${totalForKey} 次）`);
+    return;
+  }
+
+  // 否則：從未排期名額中撥出 1 次加入第 visitNo 期巡查
   const freeIdx = c.addonExecutions.findIndex(
     a => getAddonGroupKeySafe(a) === cleanKey && isAddonSlotUnscheduled(a)
   );
   if (freeIdx === -1) {
-    _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
-    renderHomeCustomerList();
-    showToast("⚠️ 此增值服務名額已全部用盡");
+    showToast("⚠️ 此增值服務名額已全排，可先點選已亮起的期數取消再改排");
     return;
   }
 
   const zhName = c.addonExecutions[freeIdx].zh || cleanKey;
-  const dupInSameVisit = c.addonExecutions.some(
-    a => a && getAddonGroupKeySafe(a) === cleanKey && a.mode === "patrol" && Number(a.inspNo) === visitNo && (a.status === "planned" || a.status === "done")
-  );
-  if (dupInSameVisit) {
-    showToast(`⚠️ 「${zhName}」已加入第 ${visitNo} 次巡查，同一次巡查不可重複`);
-    return;
-  }
-
-  const custHist = getReportsHistory()[cleanRef] || {};
-  const rec = custHist[String(visitNo)];
   const hasReport = !!rec;
   const dateStr = (rec && rec.inspDate) ? rec.inspDate : "";
 
@@ -13186,22 +13331,12 @@ function assignOneAddonToVisitInline(e, refNo, addonKey, targetInsp) {
     a => getAddonGroupKeySafe(a) === cleanKey
   ).length;
 
-  // 保留連續選期狀態：若當前項目仍有剩餘次數則繼續停留；若本項已排滿，自動跳去下一個未排滿的增值服務（全排滿才自動結束）
-  if (remLeft === 0) {
-    const nextUnsched = c.addonExecutions.find(a => a && isAddonSlotUnscheduled(a));
-    if (nextUnsched) {
-      _inlineAddonPickerTarget = { refNo: cleanRef, addonKey: getAddonGroupKeySafe(nextUnsched) };
-    } else {
-      _inlineAddonPickerTarget = { refNo: "", addonKey: "" };
-    }
-  }
-
   markCustomerLocalMutation(cleanRef);
   db[cleanRef] = c;
   setCustomers(db);
   syncCustomerToCloud(c);
   renderHomeCustomerList();
-  showToast(`✓ 已加入第 ${visitNo} 次巡查：「${zhName}」（剩餘 ${remLeft}/${totalForKey} 次）`);
+  showToast(`✓ 已加入第 ${visitNo} 次巡查：「${zhName}」（剩餘 ${remLeft}/${totalForKey} 次，按「✓ 完成」鎖定）`);
 }
 
 function assignOneAddonStandaloneInline(e, refNo, addonKey) {
@@ -13297,6 +13432,7 @@ function cancelPlannedAddonInline(e, refNo, slotId) {
   c.addonExecutions[idx].mode = "";
   c.addonExecutions[idx].inspNo = null;
   c.addonExecutions[idx].completedDate = "";
+  c.addonExecutions[idx].remark = "";
 
   markCustomerLocalMutation(cleanRef);
   db[cleanRef] = c;
@@ -13593,6 +13729,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ================= 主頁與編輯頁切換邏輯 =================
 function goHome() {
+  clearTimeout(_autoSaveTimer);
   performAutoSave();
   refreshCustomerDropdown();
   renderHomeCustomerList();
@@ -14304,11 +14441,15 @@ function renderHomeCustomerList() {
       const activePickerKey = (_inlineAddonPickerTarget.refNo === cleanCardRef && _inlineAddonPickerTarget.addonKey)
         ? String(_inlineAddonPickerTarget.addonKey).trim()
         : "";
-      const activePickerSlot = activePickerKey
+      const activePickerAnySlot = activePickerKey
+        ? cardAddons.find(a => getAddonGroupKeySafe(a) === activePickerKey)
+        : null;
+      const activePickerFreeSlot = activePickerKey
         ? cardAddons.find(a => getAddonGroupKeySafe(a) === activePickerKey && isAddonSlotUnscheduled(a))
         : null;
-      const isAssigningAddonMode = !!(activePickerKey && activePickerSlot);
-      const activePickerZh = activePickerSlot ? (activePickerSlot.zh || activePickerSlot.en || activePickerKey) : "";
+      const isAssigningAddonMode = !!(activePickerKey && activePickerAnySlot);
+      const hasFreeSlotForActivePicker = !!activePickerFreeSlot;
+      const activePickerZh = activePickerAnySlot ? (activePickerAnySlot.zh || activePickerAnySlot.en || activePickerKey) : "";
       const activePickerKeyEsc = escapeHtmlSafe(activePickerKey);
 
       const nextVisitNum = slotStatus.nextEmpty || 1;
@@ -14327,26 +14468,43 @@ function renderHomeCustomerList() {
 
         if (isAssigningAddonMode) {
           const isDoneVisit = !!rec;
+          const isVisitLocked = !!(rec && isReportClientLinkSent(rec));
           const alreadyHasThisKey = addonsInSlot.some(a => getAddonGroupKeySafe(a) === activePickerKey);
           if (alreadyHasThisKey) {
-            const lockedStyle = isDoneVisit
-              ? "cursor:not-allowed; opacity:0.55; border:1.2px solid #94A3B8; background:var(--navy); color:#fff;"
-              : "cursor:not-allowed; opacity:0.55; border:1.2px dashed #CBD5E1; background:#F1F5F9; color:#94A3B8;";
-            slotsHtml += `
-              <button type="button" disabled class="period-slot-btn ${isDoneVisit ? "done" : "empty"}${extraCls}${hasPlannedCls}"${extraAttr} style="${lockedStyle}" title="第 ${i} 次巡查已加入「${escapeHtmlSafe(activePickerZh)}」，不可重複加入">
-                ${addonBadgeHtml}
-                <span>${i}${isDoneVisit ? "✓" : ""}</span>
-                <span class="slot-sub" style="font-weight:700;">已加入</span>
-              </button>`;
-          } else {
+            if (isVisitLocked) {
+              const lockedStyle = "cursor:not-allowed; opacity:0.6; border:1.2px solid #94A3B8; background:var(--navy); color:#fff;";
+              slotsHtml += `
+                <button type="button" disabled class="period-slot-btn done${extraCls}${hasPlannedCls}"${extraAttr} style="${lockedStyle}" title="第 ${i} 次報告已發送，不可取消">
+                  ${addonBadgeHtml}
+                  <span>${i}✓</span>
+                  <span class="slot-sub" style="font-weight:700;">已完成</span>
+                </button>`;
+            } else {
+              const toggleCancelStyle = "cursor:pointer; border:1.8px solid #16A34A; background:#DCFCE7; color:#15803D; box-shadow:0 0 0 2px rgba(22,163,74,0.22);";
+              slotsHtml += `
+                <button type="button" class="period-slot-btn empty${extraCls}${hasPlannedCls}"${extraAttr} style="${toggleCancelStyle}" data-ref="${refEsc}" data-key="${activePickerKeyEsc}" onclick="toggleAddonVisitInline(event, this.dataset.ref, this.dataset.key, ${i})" title="點擊取消第 ${i} 次巡查的「${escapeHtmlSafe(activePickerZh)}」並還原次數">
+                  ${addonBadgeHtml}
+                  <span>${i}✓</span>
+                  <span class="slot-sub" style="color:#DC2626; font-weight:800;">按此取消</span>
+                </button>`;
+            }
+          } else if (hasFreeSlotForActivePicker) {
             const pickStyle = isDoneVisit
               ? "cursor:pointer; border:1.8px solid #D97706; background:var(--navy); color:#fff; box-shadow:0 0 0 2px rgba(217,119,6,0.22);"
               : "cursor:pointer; border:1.8px solid #D97706; background:#FFFBEB; color:#92400E; box-shadow:0 0 0 2px rgba(217,119,6,0.22);";
             slotsHtml += `
-              <button type="button" class="period-slot-btn ${isDoneVisit ? "done" : "empty"}${extraCls}${hasPlannedCls}"${extraAttr} style="${pickStyle}" data-ref="${refEsc}" data-key="${activePickerKeyEsc}" onclick="assignOneAddonToVisitInline(event, this.dataset.ref, this.dataset.key, ${i})" title="點擊將「${escapeHtmlSafe(activePickerZh)}」加入第 ${i} 次巡查">
+              <button type="button" class="period-slot-btn ${isDoneVisit ? "done" : "empty"}${extraCls}${hasPlannedCls}"${extraAttr} style="${pickStyle}" data-ref="${refEsc}" data-key="${activePickerKeyEsc}" onclick="toggleAddonVisitInline(event, this.dataset.ref, this.dataset.key, ${i})" title="點擊將「${escapeHtmlSafe(activePickerZh)}」加入第 ${i} 次巡查">
                 ${addonBadgeHtml}
                 <span>${i}${isDoneVisit ? "✓" : ""}</span>
                 <span class="slot-sub" style="color:${isDoneVisit ? "var(--gold-light)" : "#B45309"}; font-weight:800;">＋加入</span>
+              </button>`;
+          } else {
+            const fullStyle = "cursor:not-allowed; opacity:0.45; border:1.2px dashed #CBD5E1; background:#F8FAFC; color:#94A3B8;";
+            slotsHtml += `
+              <button type="button" disabled class="period-slot-btn empty${extraCls}${hasPlannedCls}"${extraAttr} style="${fullStyle}" title="此增值服務名額已全排，可先點選已亮起的期數取消再改排">
+                ${addonBadgeHtml}
+                <span>${i}</span>
+                <span class="slot-sub">已滿額</span>
               </button>`;
           }
         } else if (rec && isReportClientLinkSent(rec)) {
@@ -14528,9 +14686,11 @@ function renderHomeCustomerList() {
                   }
                   const g = homeAddonGroups.get(gKey);
                   g.slots.push(a);
-                  if (a.status === "done") {
+                  const visitRecForAddon = (a.mode === "patrol" && a.inspNo) ? custHist[String(a.inspNo)] : null;
+                  const isVisitCompletedForAddon = !!(visitRecForAddon && isReportClientLinkSent(visitRecForAddon));
+                  if (a.status === "done" && (a.mode !== "patrol" || isVisitCompletedForAddon)) {
                     g.doneSlots.push(a);
-                  } else if (a.status === "planned" && a.inspNo) {
+                  } else if ((a.status === "planned" || a.status === "done") && a.mode === "patrol" && a.inspNo) {
                     g.plannedSlots.push(a);
                   } else {
                     g.unscheduledSlots.push(a);
@@ -14549,37 +14709,45 @@ function renderHomeCustomerList() {
                     .slice()
                     .sort((x, y) => Number(x.inspNo || 0) - Number(y.inspNo || 0))
                     .map(ds => {
-                      const label = (ds.mode === "patrol" && ds.inspNo) ? `${ds.inspNo}✓` : "獨立✓";
-                      return `<span class="addon-patrol-pill ${ds.mode === "patrol" ? "done-patrol" : "done-standalone"}" style="padding:1.5px 6px; font-size:10.5px; cursor:default;" title="${(ds.mode === "patrol" && ds.inspNo) ? `已於第 ${ds.inspNo} 次巡查完成` : "已獨立完成"}">${label}</span>`;
+                      const label = (ds.mode === "patrol" && ds.inspNo) ? `巡查${ds.inspNo}✓` : "獨立✓";
+                      return `<span class="addon-patrol-pill ${ds.mode === "patrol" ? "done-patrol" : "done-standalone"}" style="padding:1.5px 6px; font-size:10px; cursor:default;">${label}</span>`;
                     }).join("");
 
                   const plannedTagsHtml = g.plannedSlots
                     .slice()
                     .sort((x, y) => Number(x.inspNo || 0) - Number(y.inspNo || 0))
-                    .map(ps => `<button type="button" class="addon-patrol-pill planned-patrol" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(ps.slotId)}" onclick="promptCancelPlannedAddon(event, this.dataset.ref, this.dataset.slot)" style="padding:1.5px 7px; font-size:10.5px; cursor:pointer;" title="點擊取消第 ${ps.inspNo} 次編排並還原次數">${ps.inspNo}</button>`)
+                    .map(ps => `<span class="addon-patrol-pill planned-patrol" style="padding:1.5px 6.5px; font-size:10px; cursor:default;">巡查 ${ps.inspNo}</span>`)
                     .join("");
 
                   const standaloneSlots = g.doneSlots.filter(ds => ds.mode !== "patrol");
                   const lastStandalone = standaloneSlots[standaloneSlots.length - 1];
                   const printMiniBtn = lastStandalone
-                    ? `<button type="button" title="開立獨立服務單（預覽／匯出 PDF）" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(lastStandalone.slotId)}" onclick="openStandaloneServiceSheetSetup(event, this.dataset.ref, 'addon', this.dataset.slot)" style="border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:5px; padding:1.5px 6px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">📄 匯出服務單</button>`
+                    ? `<button type="button" title="開立獨立服務單（預覽／匯出 PDF）" data-ref="${refEsc}" data-slot="${escapeHtmlSafe(lastStandalone.slotId)}" onclick="openStandaloneServiceSheetSetup(event, this.dataset.ref, 'addon', this.dataset.slot)" style="border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:5px; padding:1.5px 6px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">📄 服務單</button>`
                     : "";
 
                   const remBadgeHtml = unschedQty > 0
                     ? `<span style="font-size:10px; font-weight:800; color:#8C6D23; white-space:nowrap;">剩 ${unschedQty}/${totalQty} 次</span>`
                     : `<span style="font-size:10px; font-weight:800; color:#1E8E3E; white-space:nowrap;">✓ 已全排 (${totalQty}/${totalQty})</span>`;
 
-                  const joinPatrolBtnHtml = unschedQty > 0
-                    ? `<button type="button" data-ref="${refEsc}" data-key="${gKeyEsc}" onclick="${isPickerOpen ? "finishInlineAddonPatrolPicker(event)" : "toggleInlineAddonPatrolPicker(event, this.dataset.ref, this.dataset.key)"}" style="border:1.2px solid ${isPickerOpen ? "#16A34A" : "var(--navy)"}; background:${isPickerOpen ? "#16A34A" : "#FFFFFF"}; color:${isPickerOpen ? "#FFFFFF" : "var(--navy)"}; border-radius:6px; padding:2px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">${isPickerOpen ? "✓ 完成" : "＋ 加入巡查"}</button>`
+                  const canEditSchedule = (unschedQty > 0 || g.plannedSlots.length > 0);
+                  const primaryScheduleBtnHtml = canEditSchedule
+                    ? `<button type="button" data-ref="${refEsc}" data-key="${gKeyEsc}" onclick="${isPickerOpen ? "finishInlineAddonPatrolPicker(event)" : "toggleInlineAddonPatrolPicker(event, this.dataset.ref, this.dataset.key)"}" style="border:1.2px solid ${isPickerOpen ? "#16A34A" : "var(--navy)"}; background:${isPickerOpen ? "#16A34A" : "#FFFFFF"}; color:${isPickerOpen ? "#FFFFFF" : "var(--navy)"}; border-radius:6px; padding:2.5px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">${isPickerOpen ? "✓ 完成" : "📅 安排 / 管理"}</button>`
                     : "";
 
                   const pillsColHtml = (usedTagsHtml || plannedTagsHtml)
                     ? `<span style="display:inline-flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:3px; min-width:34px;">${usedTagsHtml}${plannedTagsHtml}</span>`
                     : `<span style="display:inline-block; min-width:34px;"></span>`;
-                  const statusColHtml = `<span style="display:inline-flex; align-items:center; justify-content:flex-end; gap:5px; min-width:128px; flex-shrink:0;">${remBadgeHtml}${joinPatrolBtnHtml}${printMiniBtn}</span>`;
+                  const statusColHtml = `<span style="display:inline-flex; align-items:center; justify-content:flex-end; gap:5px; flex-shrink:0;">${remBadgeHtml}${primaryScheduleBtnHtml}${printMiniBtn}</span>`;
+
+                  const inlineEditHintBar = isPickerOpen
+                    ? `<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 8px 6px 8px; margin-top:-3px; margin-bottom:2px; background:#FFFBEB; border:1px solid #F59E0B; border-top:1px dashed #FDE68A; border-radius:0 0 7px 7px; font-size:10.5px; color:#92400E;">
+                        <span style="font-weight:700;">👆 請點選上方期數格「＋加入」或「按此取消」</span>
+                        ${unschedQty > 0 ? `<button type="button" data-ref="${refEsc}" data-key="${gKeyEsc}" onclick="assignOneAddonStandaloneInline(event, this.dataset.ref, this.dataset.key)" style="border:1px solid #D5C49A; background:#FFFFFF; color:#8C6D23; border-radius:5px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;">🏠 獨立完成</button>` : ""}
+                      </div>`
+                    : "";
 
                   return `
-                    <div class="addon-track-row ${isAllDone ? "done" : ""}" style="${isPickerOpen ? "background:#FFFBEB; border-color:#F59E0B;" : ""}">
+                    <div class="addon-track-row ${isAllDone ? "done" : ""}" style="${isPickerOpen ? "background:#FFFBEB; border-color:#F59E0B; border-bottom-left-radius:0; border-bottom-right-radius:0;" : ""}">
                       <span class="addon-track-name">
                         <span class="addon-track-name-txt" style="${isAllDone ? "color:#64748B;" : ""}">${escapeHtmlSafe(g.zh)}</span>
                       </span>
@@ -14587,7 +14755,7 @@ function renderHomeCustomerList() {
                         ${pillsColHtml}
                         ${statusColHtml}
                       </span>
-                    </div>`;
+                    </div>${inlineEditHintBar}`;
                 }).join("");
                 htmlOut += `
                   <div class="addon-track-wrap">
@@ -14671,7 +14839,7 @@ function isEntireReportReadyForExport() {
   }
   // 2. 檢查清單 27 項全部已剔選 + 備註已儲存 + 注意事項已按一次儲存 + 檢查人員簽名已填寫
   const allChecksDone = CATEGORIES.every(cat =>
-    cat.items.every(it => !!(checkState[it.code] && checkState[it.code].status))
+    getVisibleItemsForChecklistCategory(cat).every(it => !!(checkState[it.code] && checkState[it.code].status))
   );
   if (!allChecksDone || !notesSaved || !specialNotesSaved || !sigDataUrl) {
     return false;
@@ -15851,7 +16019,7 @@ function toggleCatCollapse(catId, forceState) {
 function completeAllItemsInCategory(catId) {
   const cat = CATEGORIES.find(c => c.id === catId);
   if (!cat) return;
-  cat.items.forEach(it => {
+  getVisibleItemsForChecklistCategory(cat).forEach(it => {
     checkState[it.code] = checkState[it.code] || { status: "", remark: "" };
     checkState[it.code].status = "ok";
     ["ok", "no", "na"].forEach(type => {
@@ -15897,18 +16065,69 @@ function handleCatBadgeDblClick(e, catId) {
 }
 
 // 渲染第 1 頁手機輸入表單
+
+function getCustomerPurchasedCategory7Codes(refOverride = "") {
+  const cleanRef = String(refOverride || document.getElementById("refNo")?.value || _activeCustomerKey || "").trim();
+  const c = cleanRef ? getCustomers()[cleanRef] : null;
+  const invDb = (typeof getInvoicesDb === "function") ? getInvoicesDb() : {};
+  const linkedInv = c
+    ? ((c.sourceInvoiceId && invDb[c.sourceInvoiceId])
+        ? invDb[c.sourceInvoiceId]
+        : Object.values(invDb).find(inv => inv && String(inv.refNo || "").trim() === cleanRef))
+    : null;
+
+  const ownedKeys = new Set();
+  if (c && Array.isArray(c.addonExecutions)) {
+    c.addonExecutions.forEach(a => {
+      if (a && a.key) ownedKeys.add(String(a.key).trim());
+    });
+  }
+  if (linkedInv && Array.isArray(linkedInv.addonItems)) {
+    linkedInv.addonItems.forEach(it => {
+      if (it && it.key && Number(it.qty) > 0) ownedKeys.add(String(it.key).trim());
+    });
+  }
+
+  const allowedCodes = new Set();
+  if (ownedKeys.has("ac_cleaning")) allowedCodes.add("7.1");
+  if (ownedKeys.has("washer_cleaning")) allowedCodes.add("7.2");
+  if (ownedKeys.has("bed_linen") || ownedKeys.has("upholstery")) allowedCodes.add("7.3");
+  if (ownedKeys.has("pest_control")) allowedCodes.add("7.4");
+
+  // 若舊紀錄已有剔選或備註，亦一併保留顯示
+  ["7.1", "7.2", "7.3", "7.4"].forEach(code => {
+    const st = checkState && checkState[code];
+    if (st && (st.status || (st.remark && st.remark.trim()))) {
+      allowedCodes.add(code);
+    }
+  });
+
+  return allowedCodes;
+}
+
+function getVisibleItemsForChecklistCategory(cat, refOverride = "") {
+  if (!cat || !Array.isArray(cat.items)) return [];
+  if (cat.id !== 7) return cat.items;
+  const allowedCodes = getCustomerPurchasedCategory7Codes(refOverride);
+  return cat.items.filter(it => allowedCodes.has(it.code));
+}
+
 function renderChecklistUI() {
   const container = document.getElementById("checklistFormContainer");
   container.innerHTML = CATEGORIES.map(cat => {
+    const visibleItems = getVisibleItemsForChecklistCategory(cat);
+    if (visibleItems.length === 0) {
+      return "";
+    }
     const isCol = !!catCollapsedState[cat.id];
     return `
     <div style="margin-bottom:16px;">
       <div class="cat-subject-header" id="cat-hdr-${cat.id}">
         <span style="flex:1; min-width:0;">${cat.title}</span>
-        <span class="cat-done-badge pending" id="cat-badge-${cat.id}" onclick="handleCatBadgeTap(event, '${cat.id}')" ondblclick="handleCatBadgeDblClick(event, '${cat.id}')" title="點擊收合/展開；雙擊全部設為正常">0/${cat.items.length} <span class="cat-collapse-arrow${isCol ? ' collapsed' : ''}" id="cat-arrow-${cat.id}">▼</span></span>
+        <span class="cat-done-badge pending" id="cat-badge-${cat.id}" onclick="handleCatBadgeTap(event, '${cat.id}')" ondblclick="handleCatBadgeDblClick(event, '${cat.id}')" title="點擊收合/展開；雙擊全部設為正常">0/${visibleItems.length} <span class="cat-collapse-arrow${isCol ? ' collapsed' : ''}" id="cat-arrow-${cat.id}">▼</span></span>
       </div>
       <div class="cat-items-body${isCol ? ' collapsed' : ''}" id="cat-body-${cat.id}">
-        ${cat.items.map(it => {
+        ${visibleItems.map(it => {
           checkState[it.code] = checkState[it.code] || { status: "", remark: "" };
           const initRem = getRemarkRemainingChars(checkState[it.code].remark || "");
           return `
@@ -15935,7 +16154,7 @@ function renderChecklistUI() {
 
 function triggerQuickCheckAllChecklist() {
   CATEGORIES.forEach(cat => {
-    cat.items.forEach(it => {
+    getVisibleItemsForChecklistCategory(cat).forEach(it => {
       checkState[it.code] = checkState[it.code] || { status: "", remark: "" };
       checkState[it.code].status = "ok";
       ["ok", "no", "na"].forEach(type => {
@@ -16004,8 +16223,10 @@ function updateAllChecklistHighlights() {
   const catDoneFlags = [];
 
   CATEGORIES.forEach(cat => {
-    const total = cat.items.length;
-    const doneCount = cat.items.filter(it => !!(checkState[it.code] && checkState[it.code].status)).length;
+    const visItems = getVisibleItemsForChecklistCategory(cat);
+    const total = visItems.length;
+    if (total === 0) return;
+    const doneCount = visItems.filter(it => !!(checkState[it.code] && checkState[it.code].status)).length;
     const isCatDone = (doneCount === total && total > 0);
     catDoneFlags.push(isCatDone);
     if (isCatDone) {
@@ -16030,6 +16251,25 @@ function updateAllChecklistHighlights() {
     }
   });
 
+  let totalCheckedItems = 0;
+  let totalAllItems = 0;
+  CATEGORIES.forEach(cat => {
+    const visItems = getVisibleItemsForChecklistCategory(cat);
+    totalAllItems += visItems.length;
+    totalCheckedItems += visItems.filter(it => !!(checkState[it.code] && checkState[it.code].status)).length;
+  });
+  const chkCardBadge = document.getElementById("checklistCardStatusBadge");
+  if (chkCardBadge) {
+    chkCardBadge.className = "cat-done-badge " + (allCatsDone ? "done" : "pending");
+    chkCardBadge.innerHTML = allCatsDone
+      ? `<span class="lamp-dot green"></span>✓ 已完成 (${totalCheckedItems}/${totalAllItems})`
+      : `<span class="lamp-dot red"></span>${totalCheckedItems}/${totalAllItems} 項`;
+  }
+  const saveChkBtn = document.getElementById("saveChecklistItemsBtn");
+  if (saveChkBtn) {
+    saveChkBtn.textContent = allCatsDone ? `✓ 已儲存檢查清單 (${totalCheckedItems}/${totalAllItems} 項)` : `儲存檢查清單 (${totalCheckedItems}/${totalAllItems} 項)`;
+  }
+
   const isTab1AllDone = allCatsDone && !!notesSaved && !!specialNotesSaved;
   const tabLamp0 = document.getElementById("tabLamp0");
   if (tabLamp0) {
@@ -16047,8 +16287,10 @@ function updateBottomUnifiedProgressBar() {
 
   // 1. 清單：動態計算 CATEGORIES 全部大項 + 備註 + 注意事項 (按實際位置逐格對應)
   let catDoneCount = 0;
-  const catFlags = CATEGORIES.map(cat => {
-    const ok = cat.items.every(it => !!(checkState[it.code] && checkState[it.code].status));
+  const activeCats = CATEGORIES.filter(cat => getVisibleItemsForChecklistCategory(cat).length > 0);
+  const catFlags = activeCats.map(cat => {
+    const visItems = getVisibleItemsForChecklistCategory(cat);
+    const ok = visItems.every(it => !!(checkState[it.code] && checkState[it.code].status));
     if (ok) catDoneCount++;
     return ok;
   });
@@ -16763,10 +17005,23 @@ function loadCustomer(ref, overrideInspNo = null) {
     : (slotStatus.nextEmpty !== null ? slotStatus.nextEmpty : total);
   document.getElementById("inspNo").value = nextNo;
 
+  // 保留主頁預排的增值服務為「planned」狀態（直至該次報告正式發送加密連結才鎖定為已完成），確保返回主頁時仍可隨時於小卡片一鍵取消或改期
+
+  // 若該期數（nextNo）已有已儲存的報告草稿／檢查清單進度，直接完整還原（避免返回主頁再進入時變回未檢查狀態）
+  const histAll = getReportsHistory();
+  const existingPeriodRec = histAll[ref] && histAll[ref][String(nextNo)];
+  if (existingPeriodRec) {
+    applyReportRecordToEditor(ref, existingPeriodRec);
+    if (typeof fetchCloudPhotosForReport === "function") {
+      fetchCloudPhotosForReport(ref, nextNo);
+    }
+    showToast(`已開啟 ${c.refNo}（第 ${nextNo} 次已存進度）`);
+    return;
+  }
+
   // 自動帶入該客戶過往儲存的「注意事項」紀錄（若客戶檔未有則從最近一期報告抽取）
   let carriedSpecialNotes = c.specialNotes || "";
   if (!carriedSpecialNotes) {
-    const histAll = getReportsHistory();
     const custHist = histAll[ref] || {};
     const sortedKeys = Object.keys(custHist).map(k => parseInt(k, 10)).filter(n => !isNaN(n)).sort((a, b) => b - a);
     for (const k of sortedKeys) {
@@ -16786,26 +17041,7 @@ function loadCustomer(ref, overrideInspNo = null) {
   specialNotesSaved = false;
   updateNotesAndSpecialStatusUI();
 
-  // 若本期（第 nextNo 次）預先編排了增值服務（status === "planned"），開始檢查時自動套用並扣減次數
-  if (Array.isArray(c.addonExecutions) && c.addonExecutions.length > 0) {
-    const visitDt = (document.getElementById("inspDate")?.value || "").trim() || formatIsoLocal(new Date());
-    let appliedPlanned = false;
-    c.addonExecutions.forEach(slot => {
-      if (slot && slot.status === "planned" && Number(slot.inspNo) === Number(nextNo)) {
-        slot.status = "done";
-        slot.mode = "patrol";
-        slot.inspNo = Number(nextNo);
-        slot.completedDate = slot.completedDate || visitDt;
-        appliedPlanned = true;
-      }
-    });
-    if (appliedPlanned) {
-      custDb[ref] = c;
-      setCustomers(custDb);
-      syncCustomerToCloud(c);
-    }
-  }
-
+  renderChecklistUI();
   if (typeof renderReportAddonExecutionCard === "function") {
     renderReportAddonExecutionCard(c.refNo);
     applyAddonExecutionAutoRemarks(c.refNo, nextNo);
@@ -16874,6 +17110,50 @@ function newCustomer(silent = false) {
   }
 }
 
+function saveChecklistItemsExplicitly() {
+  if (guardLockedEditAction()) return;
+  let totalChecked = 0;
+  let totalItems = 0;
+  let firstMissingCat = null;
+  CATEGORIES.forEach(cat => {
+    const visItems = getVisibleItemsForChecklistCategory(cat);
+    totalItems += visItems.length;
+    const done = visItems.filter(it => !!(checkState[it.code] && checkState[it.code].status)).length;
+    totalChecked += done;
+    if (done < visItems.length && !firstMissingCat) {
+      firstMissingCat = cat;
+    }
+  });
+  updateAllChecklistHighlights();
+  performAutoSave();
+  const ref = (document.getElementById("refNo")?.value || "").trim();
+  const inspNo = document.getElementById("inspNo")?.value || "1";
+  if (ref) {
+    markReportLocalMutation(ref, inspNo, 15000);
+    scheduleCloudAutoBackupSnapshot(`儲存檢查清單 [${ref}] 第 ${inspNo} 次`);
+  }
+  if (totalChecked < totalItems && firstMissingCat) {
+    toggleCatCollapse(firstMissingCat.id, false);
+    const hdr = document.getElementById(`cat-hdr-${firstMissingCat.id}`);
+    if (hdr) hdr.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast(`已暫存進度 (${totalChecked}/${totalItems})，尚欠「${firstMissingCat.title}」未剔選`);
+    return;
+  }
+  if (!notesSaved) {
+    const nBox = document.getElementById("notesCardBox");
+    if (nBox) nBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast(`✓ 檢查清單 (${totalChecked}/${totalItems}) 已全部完成並儲存！請接著確認「備註」`);
+    return;
+  }
+  if (!specialNotesSaved) {
+    const spBox = document.getElementById("specialNotesCardBox");
+    if (spBox) spBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast(`✓ 檢查清單 (${totalChecked}/${totalItems}) 已全部完成並儲存！請接著確認「注意事項」`);
+    return;
+  }
+  showToast(`✓ 檢查清單 (${totalChecked}/${totalItems}) 已全部完成並亮綠燈！可前往「現場相片」`);
+}
+
 function saveChecklistAndNotes(silent = false) {
   if (!silent && guardLockedEditAction()) return;
   notesSaved = true;
@@ -16881,7 +17161,14 @@ function saveChecklistAndNotes(silent = false) {
   performAutoSave();
   if (!silent) {
     const ref = (document.getElementById("refNo")?.value || "").trim();
-    showToast(ref ? `✓ 已儲存 [${ref}] 備註！` : "✓ 已儲存備註！");
+    const inspNo = document.getElementById("inspNo")?.value || "1";
+    if (ref) markReportLocalMutation(ref, inspNo, 15000);
+    const allChecksOk = CATEGORIES.every(cat => cat.items.every(it => !!(checkState[it.code] && checkState[it.code].status)));
+    if (allChecksOk && notesSaved && specialNotesSaved) {
+      showToast("✓ 檢查清單、備註及注意事項已全部完成並亮綠燈！可前往「現場相片」");
+    } else {
+      showToast(ref ? `✓ 已儲存 [${ref}] 備註！` : "✓ 已儲存備註！");
+    }
     scheduleCloudAutoBackupSnapshot(ref ? `儲存檢查清單/備註 [${ref}]` : "儲存檢查清單/備註");
   }
 }
@@ -16902,7 +17189,14 @@ function saveSpecialNotes(silent = false) {
   }
   performAutoSave();
   if (!silent) {
-    showToast(ref ? `✓ 已儲存 [${ref}] 注意事項（日後報告將自動沿用）！` : "✓ 已儲存注意事項！");
+    const inspNo = document.getElementById("inspNo")?.value || "1";
+    if (ref) markReportLocalMutation(ref, inspNo, 15000);
+    const allChecksOk = CATEGORIES.every(cat => cat.items.every(it => !!(checkState[it.code] && checkState[it.code].status)));
+    if (allChecksOk && notesSaved && specialNotesSaved) {
+      showToast("✓ 檢查清單、備註及注意事項已全部完成並亮綠燈！可前往「現場相片」");
+    } else {
+      showToast(ref ? `✓ 已儲存 [${ref}] 注意事項（日後報告將自動沿用）！` : "✓ 已儲存注意事項！");
+    }
     scheduleCloudAutoBackupSnapshot(ref ? `儲存注意事項 [${ref}]` : "儲存注意事項");
   }
 }
@@ -16912,7 +17206,7 @@ function goToPhotosStep() {
   let totalMissingChecks = 0;
   let firstIncompleteCatId = null;
   CATEGORIES.forEach(cat => {
-    const missingItems = cat.items.filter(it => !(checkState[it.code] && checkState[it.code].status));
+    const missingItems = getVisibleItemsForChecklistCategory(cat).filter(it => !(checkState[it.code] && checkState[it.code].status));
     if (missingItems.length > 0) {
       if (firstIncompleteCatId === null) firstIncompleteCatId = cat.id;
       totalMissingChecks += missingItems.length;
@@ -17876,7 +18170,7 @@ function getIncompleteWarnings() {
   const incompleteCats = [];
   let totalMissingChecks = 0;
   CATEGORIES.forEach(cat => {
-    const missingItems = cat.items.filter(it => !(checkState[it.code] && checkState[it.code].status));
+    const missingItems = getVisibleItemsForChecklistCategory(cat).filter(it => !(checkState[it.code] && checkState[it.code].status));
     if (missingItems.length > 0) {
       totalMissingChecks += missingItems.length;
       incompleteCats.push(`${cat.title}（欠 ${missingItems.length} 項：${missingItems.map(m => m.code).join(", ")}）`);
@@ -23876,6 +24170,8 @@ function deleteCurrentTopupAddonFromModal() {
   const curOpenRef = (document.getElementById("refNo")?.value || "").trim();
   if (curOpenRef === refNo && typeof renderReportAddonExecutionCard === "function") {
     const curInspNo = parseInt(document.getElementById("inspNo")?.value || "1", 10) || 1;
+  const curVisitLbl = document.getElementById("reportAddonCurVisitLabel");
+  if (curVisitLbl) curVisitLbl.textContent = String(curInspNo);
     renderReportAddonExecutionCard(refNo);
     applyAddonExecutionAutoRemarks(refNo, curInspNo);
   }
@@ -24057,7 +24353,7 @@ function toggleReportEmergencyExecution(ref, slotId) {
     ref,
     slotId,
     (slot) => {
-      if (slot.status === "done" && slot.mode === "patrol" && Number(slot.inspNo) === curInspNo) {
+      if ((slot.status === "done" || slot.status === "planned") && slot.mode === "patrol" && Number(slot.inspNo) === curInspNo) {
         slot.status = "pending";
         slot.mode = "";
         slot.inspNo = null;
@@ -24964,9 +25260,9 @@ function renderReportAddonExecutionCard(ref) {
     }
   });
 
-  // 只顯示「本期有勾選執行」、「本期已預先編排」或「仍有未排剩餘次數 (> 0)」的增值服務
+  // 僅顯示「已於主頁客戶卡片加入本期（第 curInspNo 次）巡查」的增值服務；當次沒有加入則不顯示該欄
   const visibleGroups = Array.from(groupedMap.values())
-    .filter(g => g.doneInThisPatrol.length > 0 || g.plannedInThisPatrol.length > 0 || g.pendingSlots.length > 0)
+    .filter(g => g.doneInThisPatrol.length > 0 || g.plannedInThisPatrol.length > 0)
     .sort((a, b) => ((b.doneInThisPatrol.length + b.plannedInThisPatrol.length) - (a.doneInThisPatrol.length + a.plannedInThisPatrol.length)));
 
   if (visibleGroups.length === 0) {
@@ -25085,7 +25381,7 @@ function applyAddonExecutionAutoRemarks(ref, inspNo, changedKey = "", becameDone
   if (!cleanRef) return;
   const c = getCustomers()[cleanRef];
   const addons = (c && Array.isArray(c.addonExecutions)) ? c.addonExecutions : [];
-  const activeHere = addons.filter(a => a && a.status === "done" && a.mode === "patrol" && Number(a.inspNo) === targetNo);
+  const activeHere = addons.filter(a => a && (a.status === "done" || a.status === "planned") && a.mode === "patrol" && Number(a.inspNo) === targetNo);
   const activeKeys = new Set(activeHere.map(a => a.key));
   const visitDateIso = (document.getElementById("inspDate")?.value || "").trim() || formatIsoLocal(new Date());
   const defaultMonthDay = formatMonthDayZh(visitDateIso);
@@ -27987,13 +28283,15 @@ function buildPoliteClientReportShareText(refNo, inspNo, url, lang) {
 
 function buildClientSignEmailSubject(refNo, lang) {
   const mode = lang || _cslShareLang || "zh";
+  const cleanRef = String(refNo || "").trim();
+  const refTag = cleanRef ? ` (${cleanRef})` : "";
   if (mode === "en") {
-    return `Manity Property Care – Invoice & E-Signature Link`;
+    return `Manity – Invoice & E-Signature${refTag}`;
   }
   if (mode === "bi") {
-    return `Manity Property Care 發票及電子簽署連結 | Invoice & E-Signature Link`;
+    return `Manity – 發票及電子簽署${refTag} | Invoice & E-Signature${refTag}`;
   }
-  return `Manity Property Care – 發票及電子簽署連結`;
+  return `Manity – 發票及電子簽署${refTag}`;
 }
 
 function setCslShareLang(lang) {
@@ -28972,6 +29270,13 @@ async function revealRemoteInvoiceAfterPasswordVerified(recordUnlockLog) {
   }
 
   document.getElementById("remoteMainContent").style.display = "block";
+  const invRefTitle = String(invDoc.refNo || invDoc.invId || "").trim();
+  const step1TitleEl = document.getElementById("remoteStep1Title");
+  if (step1TitleEl) {
+    step1TitleEl.textContent = invRefTitle
+      ? `📄 Manity 發票 ${invRefTitle} · Manity Invoice ${invRefTitle}`
+      : "📄 Manity 發票 · Manity Invoice";
+  }
 
   // 渲染完整正式發票 A4 預覽供客戶細閱
   renderInvoiceA4Page(invDoc);
@@ -29091,12 +29396,32 @@ function notifyStaffViaWhatsAppAfterSign() {
   window.open(waUrl, "_blank");
 }
 
+let _remoteReplyEmailLang = "zh";
+
+function setRemoteReplyEmailLang(lang) {
+  _remoteReplyEmailLang = (lang === "en") ? "en" : "zh";
+  ["zh", "en"].forEach(k => {
+    const btn = document.getElementById(`remoteReplyLangBtn_${k}`);
+    if (!btn) return;
+    if (k === _remoteReplyEmailLang) {
+      btn.style.background = "var(--navy)";
+      btn.style.color = "#fff";
+    } else {
+      btn.style.background = "transparent";
+      btn.style.color = "var(--navy)";
+    }
+  });
+}
+
 function notifyStaffViaEmailAfterSign() {
   if (!_remoteSignInvoiceDoc) return;
-  const ref = _remoteSignInvoiceDoc.refNo || "";
+  const ref = String(_remoteSignInvoiceDoc.refNo || "").trim();
+  const refTag = ref ? ` (${ref})` : "";
   const signer = _remoteSignInvoiceDoc.custSignName || [_remoteSignInvoiceDoc.custTitle, _remoteSignInvoiceDoc.custName].filter(Boolean).join(" ") || "Client";
   const signDate = _remoteSignInvoiceDoc.custSignDate || formatEnglishShortDate(new Date());
-  const subject = `[Signed Invoice] ${ref} - ${signer}`;
+  const subject = (_remoteReplyEmailLang === "en")
+    ? `Re: Manity – Invoice & E-Signature${refTag}`
+    : `回覆：Manity – 發票及電子簽署${refTag}`;
   const body = `您好 Manity，\n\n本人（${signer}）已細閱並完成發票 [${ref}] 的電子簽署（簽署日期：${signDate}）。謝謝！\n\n此致\n${signer}`;
   window.location.href = `mailto:manity.propertycare@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -29133,9 +29458,118 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.5.5",
+    date: "2026-12-06",
+    isLatest: true,
+    title: "三大套餐主視覺「跨方案同步」補齊第 7 行白框簡介字體與文案同步支援",
+    highlights: [
+      "更新「🔗 同步版面架構至其他方案」的「版面參數（含第1-7行字體/字號/漸白/縮放）」預設模式，現可將第 7 行白色框內的字體大細、中英字型及幼體／粗體一併同步至其他方案，同時自動保留各方案原有的專屬簡介內容與字色。",
+      "新增「版面參數＋第4-7行文案（含白框簡介）」同步選項，若有需要亦可一鍵將第 7 行白框內的文字與字色完整同步至目標方案。",
+      "系統版本與更新日誌同步遞增至 v3.5.5。"
+    ]
+  },
+  {
+    version: "v3.5.4",
+    date: "2026-12-06",
+    isLatest: false,
+    title: "三大套餐頂部圖片無縫連接圓角白底簡介框（支援第7行自訂編輯）及修正管理員密碼彈窗層級置頂",
+    highlights: [
+      "將「基礎方案 / 全面方案 / 尊貴方案」主視覺圖片下方的白色簡介框無縫貼合連接圖片底邊，並為白色框左下與右下角套用圓角設計，視覺更一體化。",
+      "於套餐主視覺管理員設定面板新增「第 7 行：圖片下方連接白色框簡介文字」，可直接自訂修改白框內的簡介文字內容、字體大細、顏色、中英字型及幼體／粗體並同步至雲端。",
+      "修正管理員密碼驗證視窗（.pwd-modal-backdrop）的圖層層級（z-index: 200000），在任何管理員設定面板內點擊「📌 設定為預設」時，密碼輸入框均穩固置於最頂層。"
+    ]
+  },
+  {
+    version: "v3.5.3",
+    date: "2026-12-06",
+    isLatest: false,
+    title: "主頁小卡片增值服務「📅 安排 / 管理」一體化雙向排期與取消操作",
+    highlights: [
+      "將主頁小卡片「✨ 增值服務紀錄」每項服務整合為單一「📅 安排 / 管理」入口：平時保持唯讀膠囊防止誤觸，點擊進入排期模式後按鈕切換為「✓ 完成」。",
+      "在排期模式下，上方巡查期數格子即時支援雙向點選：未排期格子顯示「＋加入」，已排期格子亮起綠底並顯示「按此取消」，點一下即可即時取消並還原次數，無需跳出視窗或進入報告內頁。",
+      "排期模式下同步展開輔助提示列，支援一鍵登記「🏠 獨立完成」，全部設定妥當後按「✓ 完成」即可鎖定退出。"
+    ]
+  },
+  {
+    version: "v3.5.2",
+    date: "2026-12-06",
+    isLatest: false,
+    title: "檢查清單「7 額外服務」僅顯示客戶已選購之項目、主頁小卡片排期後提供安全「改期 / 取消」入口",
+    highlights: [
+      "修正第二版檢查清單「7 額外服務」一律列出全部 4 項服務的問題：現在只會顯示該客戶實際購買或加購的對應項目（若客戶只選購 1 項則僅顯示該 1 項，未購買其他 3 項不會再出現）。",
+      "優化主頁小卡片「✨ 增值服務紀錄」操作流程：點選巡查期數並按「✓ 完成」後，卡片上不再直接暴露易誤觸的紅色取消掣，改為顯示「巡查 X」膠囊與「改期 / 取消」按鈕，點擊即可打開排期視窗自由改期或取消還原次數。",
+      "系統版本與更新日誌同步遞增至 v3.5.2。"
+    ]
+  },
+  {
+    version: "v3.5.1",
+    date: "2026-12-06",
+    isLatest: false,
+    title: "修正增值服務選期不再自動跳選其他項目、主頁小卡片一鍵直接取消排期",
+    highlights: [
+      "修正主頁小卡片「＋ 加入巡查」排滿當前增值服務後自動跳選其他服務項目的問題，確保僅針對你所選的該項服務進行排期。",
+      "主頁小卡片「✨ 增值服務紀錄」新增直覺一鍵「✕ 取消」按鈕與「巡查X ✕」膠囊，無需進入報告內頁或彈出多餘視窗，直接在主頁一按即可取消該期排期並還原剩餘次數。",
+      "系統版本與更新日誌同步遞增至 v3.5.1。"
+    ]
+  },
+  {
+    version: "v3.5.0",
+    date: "2026-12-06",
+    isLatest: false,
+    title: "修復主頁小卡片增值服務隨時一鍵取消、檢查清單儲存防覆蓋鎖定及完成自動亮綠燈",
+    highlights: [
+      "修復進入巡查後過早將預排增值服務鎖定為已完成的邏輯，現在只要該次巡查報告尚未正式發送完成，主頁小卡片「✨ 增值服務紀錄」隨時可直接點擊「巡查X ✕」或「↺ 取消」還原次數。",
+      "檢查清單加入專屬「儲存檢查清單」按鈕與即時進度徽章，並新增雲端防覆蓋時間戳保護（Local Mutation Guard），確保返回主頁再點「繼續」時所有已剔選檢查項目、備註及注意事項完整保留並亮起綠燈。",
+      "系統版本與更新日誌同步遞增至 v3.5.0。"
+    ]
+  },
+  {
+    version: "v3.4.9",
+    date: "2026-12-06",
+    isLatest: false,
+    title: "更新客戶端發票檢視頁標題為「Manity 發票 C00XXXX · Manity Invoice C00XXXX」並移除縮放標籤",
+    highlights: [
+      "將客戶遠端發票檢視頁頂部標題「📄 第一步：核對發票文件內容」更新為「📄 Manity 發票 C00XXXX · Manity Invoice C00XXXX」（自動帶入該次發票參考編號），並同步補上英文說明句。",
+      "移除右上角「可雙指放大檢視」標籤，使發票標題列更簡潔清晰。",
+      "系統版本與更新日誌同步遞增至 v3.4.9。"
+    ]
+  },
+  {
+    version: "v3.4.8",
+    date: "2026-12-05",
+    isLatest: false,
+    title: "統一客戶電子簽署後電郵回覆標題格式（支援中文／英文回覆前綴）",
+    highlights: [
+      "客戶完成電子簽署後點擊「電郵通知 Manity」時，電郵標題與發出格式完全一致並加上回覆標示：「回覆：Manity – 發票及電子簽署 (C00XXXX)」及「Re: Manity – Invoice & E-Signature (C00XXXX)」（內文維持原樣不變）。",
+      "系統版本與更新日誌同步遞增至 v3.4.8。"
+    ]
+  },
+  {
+    version: "v3.4.7",
+    date: "2026-12-05",
+    isLatest: false,
+    title: "更新發票及電子簽署電郵標題格式（自動附帶發票參考編號）",
+    highlights: [
+      "將發票及電子簽署連結的電郵標題更新為「Manity – 發票及電子簽署 (C00XXXX)」及「Manity – Invoice & E-Signature (C00XXXX)」（雙語模式同步套用），自動帶入該張發票的參考編號。",
+      "系統版本與更新日誌同步遞增至 v3.4.7。"
+    ]
+  },
+  {
+    version: "v3.4.6",
+    date: "2026-12-05",
+    isLatest: false,
+    title: "修復檢查清單返回後進度還原、主頁增值服務取消／改期及當期無加購自動隱藏該欄",
+    highlights: [
+      "修復「2. 檢查清單」儲存或返回主頁後再次進入時變回未檢查狀態的問題：開啟客戶檔案時自動偵測並完整還原該期已存檢查剔選、備註、相片及簽名進度。",
+      "主頁客戶卡片「✨ 增值服務紀錄」加入巡查後，期數膠囊直接顯示「巡查X ✕」並支援點擊取消／改期；即使已全數排滿亦保留「↺ 取消/改期」按鈕隨時調整。",
+      "收緊「2. 檢查清單」內的增值服務執行欄顯示邏輯：僅當主頁客戶卡片已將增值服務加入該次巡查時才會顯示，當次未加入則自動隱藏。",
+      "系統版本與更新日誌同步遞增至 v3.4.6。"
+    ]
+  },
+  {
     version: "v3.4.5",
     date: "2026-12-04",
-    isLatest: true,
+    isLatest: false,
     title: "優化三大套餐方案跨方案同步邏輯（嚴格保留各自專屬相片與專屬主題字色）",
     highlights: [
       "重設三大套餐方案跨方案同步模式，所有同步組合均絕不覆蓋目標方案各自的「相片」與「字體顏色」，徹底保護基礎（古銅棕）、全面（品牌深藍）、尊貴（奢華墨綠）各自的視覺識別。",
@@ -30695,7 +31129,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261204.16",
+  buildNumber: "Build 20261206.07",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -32228,10 +32662,12 @@ function selectPubPlanTier(tierKey) {
              onmouseup="if(window._cancelPlanHotspotPress) window._cancelPlanHotspotPress(event);"
              onmouseleave="if(window._cancelPlanHotspotPress) window._cancelPlanHotspotPress(event);"></div>
       </div>
-      <div style="padding:13px;">
-        <div class="pub-body-callout" style="font-size:14px; color:#334155; line-height:1.72; margin-bottom:11px; background:#FFFFFF; padding:11px 13px; border-radius:10px; border:1px solid ${p.borderCol};">
-          ${p.desc}
+      <div style="background:#FFFFFF; padding:13px 14px 14px 14px; margin:0; border-top:1px solid rgba(182, 154, 88, 0.25); border-radius:0 0 13px 13px; box-shadow:0 3px 10px rgba(30,50,80,0.04);">
+        <div class="pub-body-callout" style="font-size:${(!isEn && st && st.size7) ? (Number(st.size7) || 14) : 14}px !important; color:${(!isEn && st && st.color7) ? st.color7 : '#334155'} !important; font-family:${(!isEn && st && window.getPlanSplitFontCss) ? window.getPlanSplitFontCss(st.fontZh7 || 'noto_sans', st.fontEn7 || 'jakarta_sans') : "'Plus Jakarta Sans', 'Noto Sans TC', sans-serif"} !important; font-weight:${(!isEn && st && st.weight7 === 'bold') ? '700' : '400'} !important; line-height:1.72; margin:0;">
+          ${(!isEn && st && st.txt7 && st.txt7.trim()) ? st.txt7 : p.desc}
         </div>
+      </div>
+      <div style="padding:12px 13px 13px 13px;">
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
           ${highlightsHtml}
         </div>
