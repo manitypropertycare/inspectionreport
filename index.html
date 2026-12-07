@@ -5373,7 +5373,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.5.5</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.5.8</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -5394,11 +5394,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.5.5</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.5.8</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261206.07</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261207.03</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -6795,6 +6795,10 @@
             <button type="button" onclick="saveManityHeroAsDefault()" style="padding:8px 5px; border-radius:8px; border:1px solid #B69A58; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); color:#8C6D23; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">📌 設定為預設</button>
             <button type="button" id="btnPublishHeroToCloud" onclick="publishManityHeroToCloud()" style="padding:8px 6px; border-radius:8px; border:none; background:linear-gradient(135deg, #1E3250 0%, #2B4872 100%); color:#fff; font-size:11.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(30,50,80,0.22); white-space:nowrap;">☁️ 發布畀所有訪客</button>
           </div>
+          <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:6px; margin-top:7px; padding-top:7px; border-top:1px dashed #E5D4A8;">
+            <button type="button" onclick="exportAllManityHeroPresetsBundle('download')" style="padding:7px 6px; border-radius:8px; border:1.2px solid #1E3250; background:#F8FAFC; color:#1E3250; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📦 匯出全部主視覺設定檔 (.json)</button>
+            <button type="button" onclick="exportAllManityHeroPresetsBundle('copy')" style="padding:7px 6px; border-radius:8px; border:1.2px solid #D5C49A; background:#FFFDF7; color:#8C6D23; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📋 複製設定代碼</button>
+          </div>
         </div>
 
         <script>
@@ -6808,42 +6812,42 @@
           });
 
           const getDefaults = () => ({
-            txtL1Left: '專業託管',
-            txtL1Right: '泰國物業',
-            txtL2: '讓海外業主真正省心無憂',
-            txtBrandEn: 'Manity Property Care',
-            txtSub1: '至誠為您提供一站式泰國物業維護與託管服務',
-            txtSub2: '我們是一支專注於泰國物業管理的在地團隊，深耕泰國市場，\n致力為您提供可靠、透明、貼心的一站式物業託管服務。',
-            sizeL1: 28,
-            sizeL2: 21,
-            sizeBrandEn: 16,
-            sizeSub1: 16,
-            sizeSub2: 13,
-            colorL1Left: '#1E3250',
-            colorL1Right: '#B69A58',
-            colorL2: '#1E3250',
-            colorBrandEn: '#B69A58',
-            colorSub1: '#1E3250',
-            colorSub2: '#334155',
-            fontZhL12: 'noto_serif',
-            fontEnL12: 'playfair',
-            weightL12: 'bold',
-            fontZhL3: 'noto_sans',
-            fontEnL3: 'jakarta_sans',
-            weightL3: 'bold',
-            fontZhL45: 'noto_sans',
-            fontEnL45: 'jakarta_sans',
-            weightL45: 'light',
-            textY: 0,
-            textX: 0,
-            textAlign: 'left',
-            imgOverlap: isDesktop() ? -16 : -12,
+            txtL1Left: "專業託管",
+            txtL1Right: "泰國物業",
+            txtL2: "讓海外業主真正省心無憂",
+            txtBrandEn: "Manity Property Care",
+            txtSub1: "至誠為您提供一站式泰國物業維護與託管服務",
+            txtSub2: "我們是一支專注於泰國物業管理的在地團隊，深耕泰國市場，\n致力為您提供可靠、透明、貼心的一站式物業託管服務。",
+            sizeL1: 25,
+            sizeL2: 18,
+            sizeBrandEn: 13,
+            sizeSub1: 13,
+            sizeSub2: 10,
+            colorL1Left: "#1e3250",
+            colorL1Right: "#b69a58",
+            colorL2: "#1e3250",
+            colorBrandEn: "#b69a58",
+            colorSub1: "#1e3250",
+            colorSub2: "#334155",
+            fontZhL12: "noto_serif",
+            fontEnL12: "playfair",
+            weightL12: "bold",
+            fontZhL3: "noto_sans",
+            fontEnL3: "jakarta_sans",
+            weightL3: "bold",
+            fontZhL45: "noto_sans",
+            fontEnL45: "jakarta_sans",
+            weightL45: "light",
+            textY: -14,
+            textX: -5,
+            textAlign: "left",
+            imgOverlap: -90,
             imgHeight: 0,
-            fadeH: 36,
-            animMode: 'soft',
-            animSec: '5',
-            photoList: builtinSrcs.map((_, i) => ({ type: 'builtin', idx: i })),
-            updatedAt: ''
+            fadeH: 18,
+            animMode: "soft",
+            animSec: "5",
+            photoList: [{"type": "builtin", "idx": 0}, {"type": "builtin", "idx": 1}, {"type": "builtin", "idx": 2}, {"type": "builtin", "idx": 3}, {"idx": 4, "type": "builtin"}, {"type": "builtin", "idx": 5}, {"type": "builtin", "idx": 6}],
+            updatedAt: "4/12/2026 21:45:30"
           });
 
           function migrateIntroState(raw) {
@@ -8355,6 +8359,10 @@
               <button type="button" onclick="saveManityPlanAsDefault()" style="padding:8px 5px; border-radius:8px; border:1px solid #B69A58; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); color:#8C6D23; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">📌 設定為預設</button>
               <button type="button" id="btnPublishPlanHeroToCloud" onclick="publishManityPlanHeroToCloud()" style="padding:8px 6px; border-radius:8px; border:none; background:linear-gradient(135deg, #1E3250 0%, #2B4872 100%); color:#fff; font-size:11.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(30,50,80,0.22); white-space:nowrap;">☁️ 發布畀所有訪客</button>
             </div>
+            <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:6px; margin-top:7px; padding-top:7px; border-top:1px dashed #E5D4A8;">
+              <button type="button" onclick="exportAllManityHeroPresetsBundle('download')" style="padding:7px 6px; border-radius:8px; border:1.2px solid #1E3250; background:#F8FAFC; color:#1E3250; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📦 匯出全部主視覺設定檔 (.json)</button>
+              <button type="button" onclick="exportAllManityHeroPresetsBundle('copy')" style="padding:7px 6px; border-radius:8px; border:1.2px solid #D5C49A; background:#FFFDF7; color:#8C6D23; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📋 複製設定代碼</button>
+            </div>
           </div>
 
           <script>
@@ -8367,87 +8375,11 @@
             };
 
             function getBuiltinPlanDefaults(tierKey) {
-              const base = (typeof PLAN_SHOWCASE_DATA !== 'undefined' && PLAN_SHOWCASE_DATA[tierKey]) ? PLAN_SHOWCASE_DATA[tierKey] : {};
-              const splitMap = {
-                essential: { zh: '基礎方案', en: 'Essential Care' },
-                plus: { zh: '全面方案', en: 'Plus Care' },
-                premium: { zh: '尊貴方案', en: 'Premium Care' }
-              };
-              const sp = splitMap[tierKey] || { zh: base.title || '', en: '' };
-              const tierDefCol = (tierKey === 'essential') ? '#965A38' : ((tierKey === 'premium') ? '#1E4D3B' : '#1E3250');
-              return {
-                txt1Zh: sp.zh,
-                txt1En: sp.en,
-                size1: 24,
-                color1Zh: tierDefCol,
-                color1En: tierDefCol,
-                fontZh1: 'noto_serif',
-                fontEn1: 'playfair',
-                weight1: 'bold',
-
-                txt2: base.subtitle || '',
-                size2: 14,
-                color2: tierDefCol,
-                fontZh2: 'noto_sans',
-                fontEn2: 'jakarta_sans',
-                weight2: 'bold',
-
-                txt3: base.badge || '',
-                size3: 11,
-                color3: tierDefCol,
-                fontZh3: 'noto_sans',
-                fontEn3: 'jakarta_sans',
-                weight3: 'bold',
-
-                txt4: '',
-                size4: 14,
-                y4: 0,
-                color4: '#1E3250',
-                fontZh4: 'noto_sans',
-                fontEn4: 'jakarta_sans',
-                weight4: 'bold',
-
-                txt5: '',
-                size5: 13,
-                y5: 0,
-                color5: '#1E3250',
-                fontZh5: 'noto_sans',
-                fontEn5: 'jakarta_sans',
-                weight5: 'light',
-
-                txt6: '',
-                size6: 12,
-                y6: 0,
-                color6: '#1E3250',
-                fontZh6: 'noto_sans',
-                fontEn6: 'jakarta_sans',
-                weight6: 'light',
-
-                txt7: base.desc || '',
-                size7: 14,
-                color7: '#334155',
-                fontZh7: 'noto_sans',
-                fontEn7: 'jakarta_sans',
-                weight7: 'light',
-
-                fadeDir: '108deg',
-                fadeStart: 0,
-                fadeSpan: 76,
-                fadeOpacity: 93,
-
-                imgScale: 100,
-                imgHeight: 0,
-                imgX: 0,
-                imgY: 0,
-                imgOverflow: false,
-
-                textX: 0,
-                textY: 0,
-                animMode: 'soft',
-                animSec: '5',
-                photoList: [{ type: 'builtin', idx: 0 }],
-                updatedAt: ''
-              };
+              const BAKED_PLAN_PRESETS = {"essential": {"txt1Zh": "基礎方案", "txt1En": "Essential Care", "size1": 24, "color1Zh": "#965a38", "color1En": "#965a38", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "基本管理 · 簡單無憂", "size2": 14, "color2": "#965a38", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合需要基本管理的業主", "size3": 11, "color3": "#965a38", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#965a38", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "專為需要基本管理的業主而設，提供必要的物業檢查與日常管理服務，以合理的方式守護您的物業，讓您安心無憂。", "size7": 14, "color7": "#965a38", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "6/12/2026 21:41:19"}, "plus": {"txt1Zh": "全面方案", "txt1En": "Plus Care", "size1": 24, "color1Zh": "#1e3250", "color1En": "#1e3250", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "全面照顧 · 省時省心", "size2": 14, "color2": "#1e3250", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合大部份業主的最佳選擇", "size3": 11, "color3": "#1e3250", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#334155", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "為您處理物業日常所需，服務內容全面且靈活，配合不同業主需求，提供貼心可靠的管理方案，讓您更省時省力。", "size7": 14, "color7": "#334155", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"type": "builtin", "idx": 0}], "updatedAt": "7/12/2026 10:51:55", "font4": "jakarta_sans", "font2": "jakarta_sans", "font3": "jakarta_sans", "font1": "noto_serif", "font5": "jakarta_sans", "font6": "jakarta_sans"}, "premium": {"txt1Zh": "尊貴方案", "txt1En": "Premium Care", "size1": 24, "color1Zh": "#1e4d3b", "color1En": "#1e4d3b", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "尊貴體驗 · 全方位守護", "size2": 14, "color2": "#1e4d3b", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合追求極致服務的業主", "size3": 11, "color3": "#1e4d3b", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#1e4d3b", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "提供最高標準的物業管理服務，注重每一個細節，確保物業始終如新，讓您享受無憂的尊貴生活。", "size7": 14, "color7": "#334155", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"type": "builtin", "idx": 0}], "updatedAt": "7/12/2026 10:51:07"}};
+              if (BAKED_PLAN_PRESETS[tierKey]) {
+                return JSON.parse(JSON.stringify(BAKED_PLAN_PRESETS[tierKey]));
+              }
+              return JSON.parse(JSON.stringify(BAKED_PLAN_PRESETS.plus));
             }
 
             function migratePlanState(tierKey, raw) {
@@ -9826,6 +9758,10 @@
             <button type="button" onclick="saveManityContactAsDefault()" style="padding:8px 5px; border-radius:8px; border:1px solid #B69A58; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); color:#8C6D23; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">📌 設定為預設</button>
             <button type="button" id="btnPublishContactHeroToCloud" onclick="publishManityContactHeroToCloud()" style="padding:8px 6px; border-radius:8px; border:none; background:linear-gradient(135deg, #1E3250 0%, #2B4872 100%); color:#fff; font-size:11.5px; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(30,50,80,0.22); white-space:nowrap;">☁️ 發布畀所有訪客</button>
           </div>
+          <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:6px; margin-top:7px; padding-top:7px; border-top:1px dashed #E5D4A8;">
+            <button type="button" onclick="exportAllManityHeroPresetsBundle('download')" style="padding:7px 6px; border-radius:8px; border:1.2px solid #1E3250; background:#F8FAFC; color:#1E3250; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📦 匯出全部主視覺設定檔 (.json)</button>
+            <button type="button" onclick="exportAllManityHeroPresetsBundle('copy')" style="padding:7px 6px; border-radius:8px; border:1.2px solid #D5C49A; background:#FFFDF7; color:#8C6D23; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📋 複製設定代碼</button>
+          </div>
         </div>
 
         <script>
@@ -9838,62 +9774,62 @@
           });
 
           const getDefaults = () => ({
-            txt1L: '安心託付',
-            txt1R: '我們用心守護',
+            txt1L: "安心託付",
+            txt1R: "我們用心守護",
             size1: 22,
-            color1L: '#1E3250',
-            color1R: '#9E803A',
-            fontZh1: 'elegant_song',
-            fontEn1: 'playfair',
-            weight1: 'light',
+            color1L: "#1E3250",
+            color1R: "#9E803A",
+            fontZh1: "elegant_song",
+            fontEn1: "playfair",
+            weight1: "light",
 
-            txt2L: 'We care for your home like it’s ',
-            txt2R: 'our own.',
+            txt2L: "We care for your home like it’s ",
+            txt2R: "our own.",
             size2: 13,
-            color2L: '#1E3250',
-            color2R: '#9E803A',
-            fontZh2: 'noto_sans',
-            fontEn2: 'jakarta_sans',
-            weight2: 'light',
+            color2L: "#1E3250",
+            color2R: "#9E803A",
+            fontZh2: "noto_sans",
+            fontEn2: "jakarta_sans",
+            weight2: "light",
 
-            txt3: '',
+            txt3: "",
             size3: 15,
-            color3: '#1E3250',
-            fontZh3: 'noto_sans',
-            fontEn3: 'jakarta_sans',
-            weight3: 'bold',
+            color3: "#1E3250",
+            fontZh3: "noto_sans",
+            fontEn3: "jakarta_sans",
+            weight3: "bold",
 
-            txt4: '',
+            txt4: "",
             size4: 14,
-            color4: '#1E3250',
-            fontZh4: 'noto_sans',
-            fontEn4: 'jakarta_sans',
-            weight4: 'light',
+            color4: "#1E3250",
+            fontZh4: "noto_sans",
+            fontEn4: "jakarta_sans",
+            weight4: "light",
 
-            txt5: '',
+            txt5: "",
             size5: 13,
-            color5: '#1E3250',
-            fontZh5: 'noto_sans',
-            fontEn5: 'jakarta_sans',
-            weight5: 'light',
+            color5: "#1E3250",
+            fontZh5: "noto_sans",
+            fontEn5: "jakarta_sans",
+            weight5: "light",
 
-            txt6: '',
+            txt6: "",
             size6: 13,
-            color6: '#1E3250',
-            fontZh6: 'noto_sans',
-            fontEn6: 'jakarta_sans',
-            weight6: 'light',
+            color6: "#1E3250",
+            fontZh6: "noto_sans",
+            fontEn6: "jakarta_sans",
+            weight6: "light",
 
             textY: 0,
             textX: 0,
-            textAlign: 'left',
+            textAlign: "left",
             imgOverlap: -4,
             imgHeight: 0,
             fadeH: 26,
-            animMode: 'soft',
-            animSec: '5',
-            photoList: builtinSrcs.map((_, i) => ({ type: 'builtin', idx: i })),
-            updatedAt: ''
+            animMode: "soft",
+            animSec: "3",
+            photoList: [{"type": "builtin", "idx": 0}, {"type": "builtin", "idx": 1}, {"type": "builtin", "idx": 2}, {"type": "builtin", "idx": 3}, {"idx": 4, "type": "builtin"}, {"type": "builtin", "idx": 5}, {"type": "builtin", "idx": 6}],
+            updatedAt: "4/12/2026 20:51:03"
           });
 
           function migrateContactState(raw) {
@@ -10632,8 +10568,8 @@
 
           </div>
 
-          <div id="pubContactLead" class="pub-body-lead" style="font-size:14.5px; font-weight:500; color:#1E3250; line-height:1.75; letter-spacing:0.2px; margin-bottom:16px; padding:11px 13px; border-left:3.5px solid var(--gold); background:linear-gradient(90deg, rgba(251,246,234,0.85) 0%, rgba(255,255,255,0) 100%); border-radius:0 8px 8px 0;">
-            歡迎聯絡我們團隊作<span style="color:#8C6D23; font-weight:700;">免費諮詢</span>，為您的泰國物業訂造最合適的託管方案！您可透過 <span style="color:#8C6D23; font-weight:700;">WhatsApp</span> 或以下官方社群平台即時與我們聯絡：
+          <div id="pubContactLead" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:16px;">
+            歡迎聯絡我們團隊作<strong style="color:#1E3250;">免費諮詢</strong>，為您的泰國物業訂造最合適的託管方案！您可透過 <strong style="color:#1E3250;">WhatsApp</strong> 或以下官方社群平台即時與我們聯絡：
           </div>
 
           <!-- 03 款 (IVORY + GOLD BORDER) 雙行分類官方聯絡渠道（第一行：通訊媒體 / 第二行：社交媒體） -->
@@ -29458,9 +29394,42 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.5.8",
+    date: "2026-12-07",
+    isLatest: true,
+    title: "統一「聯絡我們」引導語區塊背景設計語言（對齊業務簡介奢華香檳金引言框）",
+    highlights: [
+      "將「聯絡我們」分頁之引導段（#pubContactLead）升級為與「業務簡介」引言框（.pub-luxury-lead-quote）完全一致的奢華香檳金雙色漸層圓角卡片設計（#FCFBF7 至 #F7F1E1 漸層、四邊 #EAE0C8 細框、左側 3.5px #B69A58 金邊及柔和陰影）。",
+      "同步統一中英文模式下「免費諮詢」與「WhatsApp」之深藍 SemiBold 重點字重，全站視覺語言更一致協調。",
+      "系統版本與更新日誌同步遞增至 v3.5.8。"
+    ]
+  },
+  {
+    version: "v3.5.7",
+    date: "2026-12-07",
+    isLatest: false,
+    title: "永久寫入最新主視覺出廠預設值（業務簡介＋三大套餐＋聯絡我們）",
+    highlights: [
+      "已根據最新匯出設定檔（2026-12-07），將「業務簡介」、「三大套餐方案（基礎／全面／尊貴）」及「聯絡我們」的所有文字、字級、配色、漸白角度／透明度及輪播參數永久寫入程式碼內建預設值。",
+      "即使於完全離線、首次開啟或點擊「↺ 還原預設」時，系統皆 100% 呈現最新調整版面。",
+      "系統版本與更新日誌同步遞增至 v3.5.7。"
+    ]
+  },
+  {
+    version: "v3.5.6",
+    date: "2026-12-07",
+    isLatest: false,
+    title: "三大神秘主視覺設定面板新增「📦 匯出全部主視覺設定檔 (.json)」及「📋 複製設定代碼」",
+    highlights: [
+      "於「業務簡介」、「三大套餐方案（基礎／全面／尊貴）」及「聯絡我們」三個神秘管理員設定面板底部新增「📦 匯出全部主視覺設定檔 (.json)」與「📋 複製設定代碼」功能。",
+      "點擊即可一次過打包三個版面的最新文字、字體、顏色、漸白、縮放及相片庫設定並下載為 .json 設定檔（或複製代碼），以便日後更新程式版本時直接寫死成為出廠永久預設值。",
+      "系統版本與更新日誌同步遞增至 v3.5.6。"
+    ]
+  },
+  {
     version: "v3.5.5",
     date: "2026-12-06",
-    isLatest: true,
+    isLatest: false,
     title: "三大套餐主視覺「跨方案同步」補齊第 7 行白框簡介字體與文案同步支援",
     highlights: [
       "更新「🔗 同步版面架構至其他方案」的「版面參數（含第1-7行字體/字號/漸白/縮放）」預設模式，現可將第 7 行白色框內的字體大細、中英字型及幼體／粗體一併同步至其他方案，同時自動保留各方案原有的專屬簡介內容與字色。",
@@ -31129,7 +31098,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261206.07",
+  buildNumber: "Build 20261207.03",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -31763,7 +31732,7 @@ const PUB_EN_TEXT = {
   },
   contact: {
     title: "📞 Contact Manity Property Care",
-    lead: 'Reach out to our team for a <span style="color:#8C6D23; font-weight:700;">complimentary consultation</span> tailored to your Thailand property! Connect with us instantly via <span style="color:#8C6D23; font-weight:700;">WhatsApp</span> or our official channels below:',
+    lead: 'Reach out to our team for a <strong style="color:#1E3250;">complimentary consultation</strong> tailored to your Thailand property! Connect with us instantly via <strong style="color:#1E3250;">WhatsApp</strong> or our official channels below:',
     cat1: "Direct Messaging",
     cat2: "Social Media",
     backBtn: "⬅ Back to Overview"
@@ -32137,7 +32106,7 @@ function applyAppUiLanguage() {
   if (ctL) {
     ctL.innerHTML = isEn
       ? PUB_EN_TEXT.contact.lead
-      : '歡迎聯絡我們團隊作<span style="color:#8C6D23; font-weight:700;">免費諮詢</span>，為您的泰國物業訂造最合適的託管方案！您可透過 <span style="color:#8C6D23; font-weight:700;">WhatsApp</span> 或以下官方社群平台即時與我們聯絡：';
+      : '歡迎聯絡我們團隊作<strong style="color:#1E3250;">免費諮詢</strong>，為您的泰國物業訂造最合適的託管方案！您可透過 <strong style="color:#1E3250;">WhatsApp</strong> 或以下官方社群平台即時與我們聯絡：';
   }
   const ct1 = document.getElementById("pubContactCat1");
   if (ct1) ct1.textContent = isEn ? PUB_EN_TEXT.contact.cat1 : "通訊媒體";
@@ -33169,6 +33138,111 @@ function resetMobileViewportToTop() {
   }, { passive: true });
 })();
 
+</script>
+
+<script>
+window.exportAllManityHeroPresetsBundle = async function(mode) {
+  try {
+    // 先將當前開啟面板的即時修改同步至狀態
+    if (document.getElementById('manityHeroTunerDrawer')?.style.display === 'block' && typeof window.applyManityHeroTuner === 'function') {
+      window.applyManityHeroTuner();
+    }
+    if (document.getElementById('manityPlanTunerDrawer')?.style.display === 'block' && typeof window.applyManityPlanTuner === 'function') {
+      window.applyManityPlanTuner();
+    }
+    if (document.getElementById('manityContactTunerDrawer')?.style.display === 'block' && typeof window.applyManityContactTuner === 'function') {
+      window.applyManityContactTuner();
+    }
+
+    let introCfg = null;
+    let planCfg = null;
+    let contactCfg = null;
+
+    try { introCfg = JSON.parse(localStorage.getItem('manity_hero_global_cache_v5') || 'null'); } catch (e) {}
+    try { planCfg = JSON.parse(localStorage.getItem('manity_plan_heroes_global_cache_v1') || 'null'); } catch (e) {}
+    try { contactCfg = JSON.parse(localStorage.getItem('manity_contact_hero_global_cache_v1') || 'null'); } catch (e) {}
+
+    // 若已連接 Firebase 雲端，優先拉取雲端最新發布及已鎖定預設值作合併確保無遺漏
+    const dbRef = (typeof fbDb !== 'undefined' && fbDb)
+      ? fbDb
+      : ((typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) ? firebase.firestore() : null);
+
+    if (dbRef) {
+      try {
+        const [dIntro, dPlan, dContact] = await Promise.all([
+          dbRef.collection('site_settings').doc('intro_hero_config').get(),
+          dbRef.collection('site_settings').doc('plan_heroes_config').get(),
+          dbRef.collection('site_settings').doc('contact_hero_config').get()
+        ]);
+        if (!introCfg && dIntro.exists) introCfg = dIntro.data();
+        if (!planCfg && dPlan.exists) planCfg = dPlan.data();
+        if (!contactCfg && dContact.exists) contactCfg = dContact.data();
+      } catch (e) {}
+    }
+
+    // 確保三大套餐三個分頁皆有完整物件
+    if (!planCfg && typeof window.getPlanHeroState === 'function') {
+      planCfg = {
+        essential: window.getPlanHeroState('essential'),
+        plus: window.getPlanHeroState('plus'),
+        premium: window.getPlanHeroState('premium')
+      };
+    }
+
+    const bundle = {
+      _format: 'MANITY_HERO_PRESETS_BUNDLE_V1',
+      exportedAt: new Date().toISOString(),
+      intro_hero_config: introCfg || {},
+      plan_heroes_config: planCfg || {},
+      contact_hero_config: contactCfg || {}
+    };
+
+    const jsonStr = JSON.stringify(bundle, null, 2);
+
+    if (mode === 'copy') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(jsonStr);
+        if (typeof showToast === 'function') {
+          showToast('📋 已複製全部主視覺設定代碼（共 ' + Math.round(jsonStr.length / 1024) + ' KB），直接貼上對話發送即可！');
+        }
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = jsonStr;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (typeof showToast === 'function') {
+          showToast('📋 已複製全部主視覺設定代碼，直接貼上對話發送即可！');
+        }
+      }
+      return;
+    }
+
+    // 下載 .json 檔案
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const fname = `manity_hero_presets_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 500);
+    if (typeof showToast === 'function') {
+      showToast('📦 已匯出「' + fname + '」，下次更新時上載呢個檔案畀我就可以永久寫入系統預設！');
+    }
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast('⚠️ 匯出失敗：' + (err && err.message ? err.message : err));
+    }
+  }
+};
 </script>
 </body>
 </html>
