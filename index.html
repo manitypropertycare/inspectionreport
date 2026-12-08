@@ -5965,7 +5965,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.7.9</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.8.2</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -5986,15 +5986,15 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.7.9</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.8.2</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261207.13</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261208.1</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
-            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-04</span>
+            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-08</span>
           </div>
           <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
             Manity+ 由 Manity Property Care 國際團隊自主研發，專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
@@ -8568,8 +8568,8 @@
                 </div>
                 <div class="pub-trust-metric-card">
                   <div class="pub-trust-metric-num">0<span>隔閡</span></div>
-                  <div class="pub-trust-metric-label">三語專人對接</div>
-                  <div class="pub-trust-metric-sub">粵語／國語／英語</div>
+                  <div class="pub-trust-metric-label">四語專人對接</div>
+                  <div class="pub-trust-metric-sub">粵語／國語／英語／泰語</div>
                 </div>
               </div>
 
@@ -8627,7 +8627,7 @@
             <span id="pubSvcBadge" onclick="handleSecretServicePhotoHotspotTap()" style="font-size:11.5px; font-weight:700; color:#8C6D23; background:#FBF6EA; border:1px solid #E5D4A8; padding:2px 8px; border-radius:20px; cursor:pointer; user-select:none; -webkit-user-select:none;">11 項核心 ＋ 4 項增值</span>
           </div>
           <div id="pubSvcLeadQuote" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:14px;">
-            泰國長年氣候濕熱，無論單位處於空置期抑或長短租交接之間，定期開窗通風、冷氣及去水系統保養、信箱與水電雜費跟進，都是維持單位如新、避免損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 堅持由本地核心團隊親力親為、絕不外判，為您悉心打理 <strong style="color:#1E3250;">11 項核心託管服務</strong> 與 <strong style="color:#1E3250;">4 項彈性增值服務</strong>——每次巡查均附上高清實景相片報告，讓身處海外的您隨時掌握愛居點滴，真正實現輕鬆省心的物業管理體驗。
+            泰國長年氣候濕熱，無論單位處於空置期抑或短暫使用交接之間，定期開窗通風、冷氣及去水系統保養、信箱與水電雜費跟進，都是維持單位如新、避免損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 堅持由本地核心團隊親力親為、為您悉心打理 <strong style="color:#1E3250;">11 項核心託管服務</strong> 與 <strong style="color:#1E3250;">4 項彈性增值服務</strong>——每次巡查均附上高清實景相片報告，讓身處海外的您隨時掌握愛居點滴，真正實現輕鬆省心的物業管理體驗。
           </div>
 
           <div class="svc-cat-switch-v2">
@@ -30473,9 +30473,37 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.8.2",
+    date: "2026-12-08",
+    isLatest: true,
+    title: "升級「四語專人對接（粵語／國語／英語／泰語）」實力指標並同步更新版本日誌",
+    highlights: [
+      "將「四大核心承諾」下方數字實力指標由「三語專人對接（粵語／國語／英語）」升級為「四語專人對接（粵語／國語／英語／泰語）」，全面覆蓋中港台、國際及泰國本地溝通需要。",
+      "同步更新系統版本資訊與更新日誌至 v3.8.2（Build 20261208.1）。"
+    ]
+  },
+  {
+    version: "v3.8.1",
+    date: "2026-12-08",
+    isLatest: false,
+    title: "優化「服務項目」導言文案措辭（中英雙語同步更新）",
+    highlights: [
+      "將「服務介紹」分頁導言中的「長短租交接之間」調整為「短暫使用交接之間」，並精簡團隊親力親為表述，語氣更貼合私人託管定位。"
+    ]
+  },
+  {
+    version: "v3.8.0",
+    date: "2026-12-08",
+    isLatest: false,
+    title: "「四大核心承諾」卡片下方整合三欄數字實力指標列與四步標準託管流程軸",
+    highlights: [
+      "採用「合併版 A」一體化排版，於「四大核心承諾」卡片下方無縫加入三欄數字實力指標（100% 實拍圖文匯報、24hr 突發維修響應、0 隔閡專人對接）及「簡易四步 · 輕鬆開啟專屬託管」流程軸（免費評估 ➔ 實地建檔 ➔ 定期巡護 ➔ 雲端匯報）。"
+    ]
+  },
+  {
     version: "v3.7.9",
     date: "2026-12-07",
-    isLatest: true,
+    isLatest: false,
     title: "服務項目與套餐相框升級為 A 款 16:9 窄身橫幅，並新增 15 項服務相片雲端管理員調校器",
     highlights: [
       "全面將「服務項目詳解（112×63px）」及「三大套餐明細（104×58.5px）」縮圖相框升級為 A 款 16:9 精緻窄身橫幅比例。",
@@ -32281,7 +32309,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261207.13",
+  buildNumber: "Build 20261208.1",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -33250,7 +33278,7 @@ function applyAppUiLanguage() {
   if (svcL) {
     svcL.innerHTML = isEn
       ? PUB_EN_TEXT.services.leadQuote
-      : '泰國長年氣候濕熱，無論單位處於空置期抑或長短租交接之間，定期開窗通風、冷氣及去水系統保養、信箱與水電雜費跟進，都是維持單位如新、避免損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 堅持由本地核心團隊親力親為、絕不外判，為您悉心打理 <strong style="color:#1E3250;">11 項核心託管服務</strong> 與 <strong style="color:#1E3250;">4 項彈性增值服務</strong>——每次巡查均附上高清實景相片報告，讓身處海外的您隨時掌握愛居點滴，真正實現輕鬆省心的物業管理體驗。';
+      : '泰國長年氣候濕熱，無論單位處於空置期抑或短暫使用交接之間，定期開窗通風、冷氣及去水系統保養、信箱與水電雜費跟進，都是維持單位如新、避免損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 堅持由本地核心團隊親力親為、為您悉心打理 <strong style="color:#1E3250;">11 項核心託管服務</strong> 與 <strong style="color:#1E3250;">4 項彈性增值服務</strong>——每次巡查均附上高清實景相片報告，讓身處海外的您隨時掌握愛居點滴，真正實現輕鬆省心的物業管理體驗。';
   }
   const pbTitle = document.getElementById("menuStaffPlaybookTitle");
   if (pbTitle) pbTitle.textContent = isEn ? "📚 Internal Sales Playbook · 15 FABs" : "內部銷售手冊 · 15 項 FAB 詳解";
