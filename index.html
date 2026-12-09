@@ -3936,13 +3936,14 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .svc-fab-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 11px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
     .pub-items-grid-desktop {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 11px;
+      align-items: start;
     }
     .pub-items-grid-desktop .plan-detail-item-card {
       margin-bottom: 0;
@@ -4799,17 +4800,25 @@
   }
 
   /* ================= 字體功能分類系統（v3.2.2 · 雙字體角色分工：襯線主標 ＋ 無襯線功能／內文） ================= */
-  /* 角色 1：品牌形象與主標題（襯線體明體 Noto Serif TC / ManityElegantSong）
+  /* 角色 1：品牌形象、分頁大標題與所有項目標題（襯線體明體 Noto Serif TC / Songti TC）
      - 業務簡介與免費諮詢頂部主視覺雙色標題
      - 各分頁區塊大標題（全方位的專業支援、四大核心承諾、服務細節與 FAB 價值解析、三大年度託管套餐、聯絡團隊）
-     - 三大套餐方案名稱（基礎方案、全面方案、尊貴方案） */
+     - 所有項目中標題（四大核心承諾項目、服務項目卡片名稱、選擇方案項目名稱、對比表項目名稱、詳情彈窗標題） */
   #publicShowcaseScreen .pub-intro-title-l1,
   #publicShowcaseScreen .pub-intro-title-l1 span,
   #publicShowcaseScreen .pub-intro-title-l2,
   #publicShowcaseScreen .pub-intro-title-l2 span,
   #publicShowcaseScreen .card-title > span.pub-serif,
-  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif:not(.pub-card-item-title),
-  #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif,
+  #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"],
+  #publicShowcaseScreen .pub-pillar-title,
+  #publicShowcaseScreen .pub-card-item-title,
+  #publicShowcaseScreen .svc-card-b-title,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title,
+  #publicShowcaseScreen .pub-compare-table td:first-child,
+  #publicShowcaseScreen .pub-compare-table td:first-child span,
+  #serviceFabDetailModal .m1-modal-title,
+  #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:first-child {
     font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif !important;
   }
 
@@ -4830,13 +4839,9 @@
     letter-spacing: 0.3px;
   }
 
-  /* 角色 3：卡片中標題與重點數據（無襯線粗體，收斂過度襯線並凸顯掃讀秩序與等寬數字） */
-  #publicShowcaseScreen .pub-pillar-title,
-  #publicShowcaseScreen .pub-card-item-title,
-  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title,
+  /* 角色 3：表格數據與次要數字欄（等寬數字） */
   #publicShowcaseScreen .pub-compare-table th,
-  #publicShowcaseScreen .pub-compare-table td,
-  #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:first-child {
+  #publicShowcaseScreen .pub-compare-table td:not(:first-child) {
     font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif !important;
     font-variant-numeric: tabular-nums;
   }
@@ -4879,12 +4884,14 @@
     font-weight: 800 !important;
   }
 
-  /* 2. 卡片中標題與套餐名（維持厚實粗體 700–800，穩固視覺錨點） */
+  /* 2. 所有項目標題與套餐名（統一為厚實明體粗體 800，與分頁大標題視覺一致） */
   #publicShowcaseScreen .pub-pillar-title,
   #publicShowcaseScreen .pub-card-item-title,
+  #publicShowcaseScreen .svc-card-b-title,
   #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title,
+  #serviceFabDetailModal .m1-modal-title,
   #serviceFabDetailModal #fabModalBodyScroll > div:first-child > div > div:first-child {
-    font-weight: 700 !important;
+    font-weight: 800 !important;
   }
 
   /* 3. 導言段落與說明內文（統一為 400 Regular 清雅幼體，僅關鍵詞設為 600 SemiBold） */
@@ -5349,32 +5356,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 2.5px 7px;
-    border-radius: 999px;
-    font-size: clamp(11px, 2.9vw, 13px) !important;
+    padding: 0;
+    border-radius: 0;
+    background: transparent !important;
+    border: none !important;
+    font-size: clamp(11.5px, 3vw, 13.5px) !important;
     font-weight: 700 !important;
-    line-height: 1.25 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.01em;
     white-space: nowrap;
   }
   .cmp-pill-year {
-    background: #FBF6EA;
     color: #8C6D23;
-    border: 1px solid #DEC892;
   }
   .cmp-pill-ess {
-    background: #FDF6F2;
     color: #8C4E2C;
-    border: 1px solid #EBD3C5;
   }
   .cmp-pill-plus {
-    background: #EEF3FA;
     color: #1E3250;
-    border: 1px solid #C8D6EA;
   }
   .cmp-pill-prem {
-    background: #EFF8F4;
     color: #1B4D3A;
-    border: 1px solid #C3E0D4;
   }
   .cmp-dash {
     color: #CBD5E1;
@@ -5493,8 +5495,25 @@
   }
   @media screen and (min-width: 768px) {
     .svc-fab-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+    .svc-fab-card-v2 .svc-photo-viewport-16x9 {
+      width: clamp(136px, 21vw, 200px) !important;
+      height: auto !important;
+      aspect-ratio: 108 / 76 !important;
+      border-radius: 12px !important;
+    }
+    .svc-card-b-top-row {
+      padding: 14px 16px !important;
+      gap: 18px !important;
+    }
+    .svc-card-b-title {
+      font-size: clamp(16.5px, 1.9vw, 19.5px) !important;
+    }
+    .svc-card-b-desc {
+      font-size: clamp(13.8px, 1.45vw, 15.5px) !important;
+      line-height: 1.62 !important;
     }
   }
   .svc-fab-card-v2 {
@@ -5612,13 +5631,265 @@
     background: linear-gradient(135deg, #FBF6EA 0%, #F2E4C4 100%);
     border: 1px solid #DEC892;
     color: var(--navy);
-    font-size: 12px !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     box-shadow: 0 1px 3px rgba(30, 50, 80, 0.06);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+  }
+  .svc-fab-card-v2.is-expanded .svc-card-b-arrow {
+    transform: rotate(180deg);
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .svc-fab-card-v2 {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.16s ease !important;
+  }
+  .svc-fab-card-v2.is-expanded {
+    border-color: #B69A58 !important;
+    box-shadow: 0 8px 22px rgba(30, 50, 80, 0.10) !important;
+  }
+  .svc-card-b-top-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    width: 100%;
+  }
+  @media screen and (max-width: 396px) {
+    .svc-card-b-top-row {
+      padding: 9px 10px;
+      gap: 9px;
+    }
+  }
+  .svc-card-b-accordion-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .svc-fab-card-v2.is-expanded .svc-card-b-accordion-body {
+    grid-template-rows: 1fr;
+  }
+  .svc-card-b-accordion-inner {
+    overflow: hidden;
+  }
+  .svc-card-b-accordion-content {
+    padding: 12px 13px 13px 13px;
+    border-top: 1px dashed #E5D4A8;
+    background: linear-gradient(180deg, #FCFBF7 0%, #F8F4E9 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    cursor: default;
+  }
+  .svc-card-b-acc-para {
+    margin: 0;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.68 !important;
+    color: #1E293B;
+  }
+  .svc-card-b-acc-para.secondary {
+    color: #334155;
+  }
+  .svc-card-b-acc-divider {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(182,154,88,0.45), rgba(182,154,88,0.08));
+  }
+  .svc-card-b-acc-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(226, 216, 193, 0.7);
+  }
+  .svc-card-b-acc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .svc-card-b-next-circle.is-corner-right {
+    position: absolute;
+    right: 0;
+    top: 8px;
+  }
+  .svc-card-b-next-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.3px solid #B69A58;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F7EED7 100%);
+    color: var(--navy);
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(182, 154, 88, 0.18);
+    transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+    padding: 0;
+  }
+  .svc-card-b-next-circle:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .svc-card-b-next-circle:active {
+    transform: scale(0.92);
+  }
+  .plan-detail-item-card-v2 {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.14s ease !important;
+  }
+  .plan-detail-item-card-v2.is-expanded {
+    box-shadow: 0 8px 20px rgba(30, 50, 80, 0.09) !important;
+  }
+  .plan-card-top-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 11px;
+    width: 100%;
+    height: 110px;
+    min-height: 110px;
+    max-height: 110px;
+    box-sizing: border-box;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  @media screen and (min-width: 768px) {
+    .plan-card-top-row {
+      height: 118px;
+      min-height: 118px;
+      max-height: 118px;
+    }
+  }
+  .plan-card-chevron {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FAF7F0;
+    border: 1px solid #DEC892;
+    color: var(--navy);
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+  }
+  .plan-detail-item-card-v2.is-expanded .plan-card-chevron {
+    transform: rotate(180deg);
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .plan-card-accordion-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .plan-detail-item-card-v2.is-expanded .plan-card-accordion-body {
+    grid-template-rows: 1fr;
+  }
+  .plan-card-accordion-inner {
+    overflow: hidden;
+  }
+  .plan-next-tier-relay-btn {
+    width: 100%;
+    margin-top: 9px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.3px solid #D5C49A;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF5E8 100%);
+    color: var(--navy);
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(30, 50, 80, 0.06);
+    transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .plan-next-tier-relay-btn:hover {
+    border-color: #B69A58;
+    background: linear-gradient(135deg, #FBF6EA 0%, #F2E4C4 100%);
+  }
+  .plan-next-tier-relay-btn:active {
+    transform: scale(0.98);
+  }
+  .svc-card-b-acc-plan-plain {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    color: #8C6D23;
+    letter-spacing: 0.01em;
+    line-height: 1.2 !important;
+    max-width: calc(50% - 62px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  @media screen and (max-width: 396px) {
+    .svc-card-b-acc-plan-plain {
+      font-size: 9.5px !important;
+      max-width: calc(50% - 54px);
+    }
+  }
+  .svc-card-b-acc-cta {
+    border: none;
+    border-radius: 8px;
+    padding: 6.5px 12px;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #B69A58 0%, #8C6D23 100%);
+    box-shadow: 0 2px 8px rgba(140, 109, 35, 0.22);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.14s ease;
+    white-space: nowrap;
+  }
+  .svc-card-b-acc-cta:active {
+    transform: scale(0.96);
+  }
+  @media screen and (min-width: 768px) {
+    .svc-card-b-acc-para {
+      font-size: 14.5px !important;
+      line-height: 1.72 !important;
+    }
   }
 
   /* ================= v3.7.9: 方案 1 私人會所名片簡報風詳情視窗（與方案 B 小卡片無縫延續） ================= */
@@ -5817,12 +6088,15 @@
   .m1-foot-nav-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 7px;
+    gap: 9px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #E5DFD0;
   }
   .m1-nav-step-btn {
     border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    padding: 6px 8px;
+    border-radius: 9px;
+    padding: 7.5px 8px;
     font-size: 12px !important;
     font-weight: 700 !important;
     color: var(--navy);
@@ -6007,7 +6281,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.5</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.27</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6028,11 +6302,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.5</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.27</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261208.12</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.22</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -8632,7 +8906,7 @@
                 <span class="pub-pillar-num">01</span>
                 <div class="pub-pillar-icon-ring">🔍</div>
                 <div id="pubPillarTitle_1" class="pub-pillar-title pub-serif" style="font-size:15.5px; font-weight:800; color:var(--navy);">定期巡查</div>
-                <div id="pubPillarSub_1" class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:5px; line-height:1.55;">定期巡查與單位維護<br>確保物業狀況很好</div>
+                <div id="pubPillarSub_1" class="pub-pillar-sub" style="font-size:12.5px; color:#64748B; margin-top:5px; line-height:1.55;">定期巡查與單位維護<br>確保物業時刻保持最佳狀態</div>
               </div>
               <div class="pub-pillar-card-v2">
                 <span class="pub-pillar-num">02</span>
@@ -8720,7 +8994,7 @@
             <span id="pubPromiseTitle" class="pub-serif" style="font-size:17px; color:#1E3250;">服務宗旨</span>
           </div>
           <div id="pubPromiseCallout" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:0;">
-            我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。
+            我們堅持由在地核心團隊親力親為，以透明帳目與高清實拍報告為標準，為您免除一切遙距管理的繁瑣雜務，真正實現<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。
           </div>
 
           <button type="button" class="pub-cta-next-btn" onclick="switchPubExplorePage('services')">
@@ -9516,7 +9790,7 @@
             };
 
             function getBuiltinPlanDefaults(tierKey) {
-              const BAKED_PLAN_PRESETS = {"plus": {"txt1Zh": "全面方案", "txt1En": "Plus Care", "size1": 24, "color1Zh": "#1e3250", "color1En": "#1e3250", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "全面照顧 · 省時省心", "size2": 14, "color2": "#1e3250", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合大部份業主的最佳選擇", "size3": 11, "color3": "#1e3250", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#334155", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "為您處理物業日常所需，服務內容全面且靈活，配合不同業主需求，提供貼心可靠的管理方案，讓您更省時省力。", "size7": 14, "color7": "#334155", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "7/12/2026 10:51:55", "font4": "jakarta_sans", "font2": "jakarta_sans", "font3": "jakarta_sans", "font1": "noto_serif", "font5": "jakarta_sans", "font6": "jakarta_sans"}, "essential": {"txt1Zh": "基礎方案", "txt1En": "Essential Care", "size1": 24, "color1Zh": "#965a38", "color1En": "#965a38", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "基本管理 · 簡單無憂", "size2": 14, "color2": "#965a38", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合需要基本管理的業主", "size3": 11, "color3": "#965a38", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#965a38", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "專為需要基本管理的業主而設，提供必要的物業檢查與日常管理服務，以合理的方式守護您的物業，讓您安心無憂。", "size7": 14, "color7": "#965a38", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "6/12/2026 21:41:19"}, "premium": {"txt1Zh": "尊貴方案", "txt1En": "Premium Care", "size1": 24, "color1Zh": "#1e4d3b", "color1En": "#1e4d3b", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "尊貴體驗 · 全方位守護", "size2": 14, "color2": "#1e4d3b", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合追求極致服務的業主", "size3": 11, "color3": "#1e4d3b", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#1e4d3b", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "提供最高標準的物業管理服務，注重每一個細節，確保物業始終如新，讓您享受無憂的尊貴生活。", "size7": 14, "color7": "#334155", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "7/12/2026 10:51:07"}};
+              const BAKED_PLAN_PRESETS = {"plus": {"txt1Zh": "全面方案", "txt1En": "Plus Care", "size1": 24, "color1Zh": "#1e3250", "color1En": "#1e3250", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "全面照顧 · 省時省心", "size2": 14, "color2": "#1e3250", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合大部分業主的最佳選擇", "size3": 11, "color3": "#1e3250", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#334155", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "為您處理物業日常所需，服務內容全面且靈活，配合不同業主需求，提供貼心可靠的管理方案，讓您更省時省力。", "size7": 14, "color7": "#334155", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "7/12/2026 10:51:55", "font4": "jakarta_sans", "font2": "jakarta_sans", "font3": "jakarta_sans", "font1": "noto_serif", "font5": "jakarta_sans", "font6": "jakarta_sans"}, "essential": {"txt1Zh": "基礎方案", "txt1En": "Essential Care", "size1": 24, "color1Zh": "#965a38", "color1En": "#965a38", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "基本管理 · 簡單無憂", "size2": 14, "color2": "#965a38", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合需要基本管理的業主", "size3": 11, "color3": "#965a38", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#965a38", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "專為需要基本管理的業主而設，提供必要的物業檢查與日常管理服務，以合理的方式守護您的物業，讓您安心無憂。", "size7": 14, "color7": "#965a38", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "6/12/2026 21:41:19"}, "premium": {"txt1Zh": "尊貴方案", "txt1En": "Premium Care", "size1": 24, "color1Zh": "#1e4d3b", "color1En": "#1e4d3b", "fontZh1": "noto_serif", "fontEn1": "playfair", "weight1": "bold", "txt2": "尊貴體驗 · 全方位守護", "size2": 14, "color2": "#1e4d3b", "fontZh2": "noto_sans", "fontEn2": "jakarta_sans", "weight2": "bold", "txt3": "適合追求極致服務的業主", "size3": 11, "color3": "#1e4d3b", "fontZh3": "noto_sans", "fontEn3": "jakarta_sans", "weight3": "bold", "txt4": "", "size4": 14, "y4": 0, "color4": "#1e3250", "fontZh4": "noto_sans", "fontEn4": "jakarta_sans", "weight4": "bold", "txt5": "", "size5": 13, "y5": 0, "color5": "#1e3250", "fontZh5": "noto_sans", "fontEn5": "jakarta_sans", "weight5": "light", "txt6": "", "size6": 10, "y6": 22, "color6": "#1e4d3b", "fontZh6": "noto_sans", "fontEn6": "jakarta_sans", "weight6": "light", "txt7": "提供最高標準的物業管理服務，注重每一個細節，確保物業始終如新，讓您享受無憂的尊貴生活。", "size7": 14, "color7": "#334155", "fontZh7": "noto_sans", "fontEn7": "jakarta_sans", "weight7": "light", "fadeDir": "108deg", "fadeStart": 0, "fadeSpan": 77, "fadeOpacity": 94, "imgScale": 100, "imgHeight": 0, "imgX": 0, "imgY": 0, "imgOverflow": false, "textX": 0, "textY": 0, "animMode": "soft", "animSec": "5", "photoList": [{"idx": 0, "type": "builtin"}], "updatedAt": "7/12/2026 10:51:07"}};
               if (BAKED_PLAN_PRESETS[tierKey]) {
                 return JSON.parse(JSON.stringify(BAKED_PLAN_PRESETS[tierKey]));
               }
@@ -11764,7 +12038,7 @@
           </div>
 
           <div id="pubContactLead" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:16px;">
-            歡迎聯絡我們團隊作<strong style="color:#1E3250;">免費諮詢</strong>，為您的泰國物業訂造最合適的託管方案！您可透過 <strong style="color:#1E3250;">WhatsApp</strong> 或以下官方社群平台即時與我們聯絡：
+            歡迎聯絡我們團隊預約<strong style="color:#1E3250;">免費諮詢</strong>，為您的泰國物業量身規劃最合適的託管方案！您可透過 <strong style="color:#1E3250;">WhatsApp</strong> 或以下官方社群平台即時與我們聯絡：
           </div>
 
           <!-- 方案 D1 (MINIMALIST EDITORIAL · 香檳金柔光圓底 ＋ 保留原裝深藍單色圖示 ＋ 上下置中寬幅排版) -->
@@ -30658,9 +30932,215 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.9.27",
+    date: "2026-12-09",
+    isLatest: true,
+    title: "還原「15 項服務」文案至 v3.9.25 版本（保留業務簡介、套餐方案及聯絡我們之最新修訂）",
+    highlights: [
+      "將「服務項目」分頁內全部 15 項服務（11 項核心託管服務及 4 項彈性增值服務）之標題、簡介及展開詳情完整還原為 v3.9.25 原版文案。",
+      "保留「業務簡介」四大核心承諾與服務宗旨、「套餐方案」簡介及「聯絡我們」引導句於 v3.9.26 之最新校訂。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.27（Build 20261209.22）。"
+    ]
+  },
+  {
+    version: "v3.9.26",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "全面校訂對客展示頁文案（修正語病、統一「鎖匙／家具／遙距」用詞並精煉冗長敘述）",
+    highlights: [
+      "修正「專業除蟲服務」簡介句尾贅字病句、訂正「大部份 → 大部分」，並將全站「鑰匙」統一為「鎖匙」、「傢俱／傢俬」統一為「家具」（保留「咕𠱸」原字）、「遠程」統一為「遙距」。",
+      "潤飾港式口語為典雅專業管家語氣（「確保物業狀況很好 → 確保物業時刻保持最佳狀態」、「只收錢無交帶 → 缺乏透明度與跟進回饋」、「訂造 → 量身規劃」、「頭號元兇 → 主要原因」、「拎包入住 → 隨時輕鬆入住」）。",
+      "精簡「業務簡介」服務宗旨、三大套餐簡介及 15 項服務展開詳情，消除收合與展開之間的逐字重複，呈現更簡潔流暢的閱讀體驗。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.26（Build 20261209.21）。"
+    ]
+  },
+  {
+    version: "v3.9.25",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "統一所有項目名稱字體為品牌襯線明體（與主標題字體一致）",
+    highlights: [
+      "將「業務簡介」四大核心承諾、「服務項目」所有服務卡片標題、「選擇方案」所有套餐項目標題及方案對比表項目名稱，全面統一為「Noto Serif TC」襯線明體（font-weight: 800），與主視覺及分頁大標題完美呼應。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.25（Build 20261209.20）。"
+    ]
+  },
+  {
+    version: "v3.9.24",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "鎖定「選擇方案」小卡片固定統一高度（文字較少時自動留白對齊）",
+    highlights: [
+      "為「選擇方案」所有項目小卡片設定嚴格固定高度（手機 110px / 電腦 118px），無論文字兩行或三行，每張未展開卡片外觀尺寸完全一致，字數較少時自動保留清爽留白。",
+      "配合雙排 align-items: start 獨立佈局，點擊展開某張卡片詳情時僅該卡向下延伸，隔離卡片依然保持完全相同的固定尺寸。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.24（Build 20261209.19）。"
+    ]
+  },
+  {
+    version: "v3.9.23",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "修正電腦版「選擇方案」雙排小卡片展開時連帶拉高隔離卡片之問題",
+    highlights: [
+      "於電腦版雙欄網格（.pub-items-grid-desktop）加入 align-items: start，解除 CSS Grid 預設同列等高拉伸，點擊展開任何一張套餐小卡片時，隔離卡片將維持原有精巧高度，不再被連帶拉長變形。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.23（Build 20261209.18）。"
+    ]
+  },
+  {
+    version: "v3.9.22",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "服務項目卡片相片支援隨畫面寬度流暢等比放大（鎖定 108:76 黃金比例）",
+    highlights: [
+      "當拉闊視窗或於平板／電腦瀏覽「服務項目」時，左側實景相框會隨畫面寬度平滑等比放大（由 136px 漸進放大至 200px），並嚴格鎖定 108:76 原有比例，確保任何裁切與焦點完全不變形。",
+      "同步配合大幅相框微調卡片內距、標題與簡介字級（clamp 響應式縮放），令大螢幕下圖文比例更協調氣派。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.22（Build 20261209.17）。"
+    ]
+  },
+  {
+    version: "v3.9.21",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "電腦版升級為「方案三：混合排版」（服務項目單排置中 ＋ 選擇方案左右雙排）",
+    highlights: [
+      "電腦版（≥768px）對客展示容器調整為 980px 寬幅置中，「服務項目」維持單排垂直排列，確保點擊展開兩段詳情時動線順滑無干擾。",
+      "「選擇方案」分頁保留左右雙排 2 欄並排（.pub-items-grid-desktop），方便在電腦大螢幕下一次過一覽各套餐包含的所有護理項目。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.21（Build 20261209.16）。"
+    ]
+  },
+  {
+    version: "v3.9.20",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "電腦版切換為「方案一：純粹單排置中」（740px 高級雜誌閱讀比例）",
+    highlights: [
+      "將電腦版（≥768px）對客展示容器調整為 740px 黃金置中閱讀闊度，「服務項目」與「選擇方案」兩大版面均維持單排垂直排列。",
+      "恢復精緻標準縮圖與卡片比例，點擊展開兩段詳情時順滑向下推開，閱讀動線更緊湊聚焦。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.20（Build 20261209.15）。"
+    ]
+  },
+  {
+    version: "v3.9.19",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "電腦版升級為「方案二：單排寬幅奢華名片」（920px 置中單欄＋156×104px 大幅實景相框）",
+    highlights: [
+      "取消電腦版（≥768px）「服務項目」與「選擇方案」左右兩欄並排設定，全面改為由上至下單排垂直排列，徹底消除展開詳情時的左右留白與錯位。",
+      "對客展示容器在電腦版設定為 920px 黃金置中寬度，並將左側實景相框按比例放大至 156×104px，兼顧大螢幕氣派與閱讀舒適度。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.19（Build 20261209.14）。"
+    ]
+  },
+  {
+    version: "v3.9.18",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "方案對比表全面極簡化：移除所有橢圓膠囊底色與邊框，改為各方案專屬色無框純文字",
+    highlights: [
+      "移除「方案對比」表格內所有橢圓膠囊底色與框線，保留香檳金、古銅棕、深海藍及祖母綠的方案專屬字色，呈現無框極簡純文字排版。",
+      "全站服務卡片、三大套餐小卡片與方案對比表達成 100% 統一無膠囊極簡設計語言。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.18（Build 20261209.13）。"
+    ]
+  },
+  {
+    version: "v3.9.17",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "統一三大套餐方案小卡片右上方次數標籤為無框香檳金純文字細字",
+    highlights: [
+      "移除「三大套餐方案」（基礎、全面、尊貴方案）小卡片右上方次數標籤的圓角膠囊底色與邊框，改為無框香檳金純文字細字，與展開區底部風格完全一致。",
+      "標題與次數標籤單行水平基線對齊，令每張套餐服務卡片更輕盈耐看。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.17（Build 20261209.12）。"
+    ]
+  },
+  {
+    version: "v3.9.16",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "極簡化展開區底部三元對稱排版：左下角金色純文字細字＋正中查詢掣＋右下角圓形下一項掣",
+    highlights: [
+      "移除展開區內多餘的橫條外框與底色，將適用套餐明細還原為無框、無底色的香檳金純文字細字，靜置於展開區左下角。",
+      "底列形成左（金色純文字細字）、中（「查詢此服務➔」按鈕）、右（圓形「↓」下一項切換掣）三點水平平衡排版，極致簡約耐看。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.16（Build 20261209.11）。"
+    ]
+  },
+  {
+    version: "v3.9.15",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "重新設計「適用套餐」為香檳金左邊框雅緻標籤列，搭配置中「查詢此服務➔」按鈕",
+    highlights: [
+      "保留「適用套餐」資訊並將原本的白底圓膠囊升級為米金漸層底色＋香檳金左邊框的「適用套餐｜基礎 · 全面 · 尊貴（全年保管）」標籤列，與卡片整體奢華美學完全融為一體。",
+      "保持「查詢此服務➔」置中對齊於展開區底部中央，右下角配備香檳金圓形「↓」下一項切換掣。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.15（Build 20261209.10）。"
+    ]
+  },
+  {
+    version: "v3.9.14",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "精簡服務展開區底部排版：移除適用套餐膠囊，將「查詢此服務➔」置中對齊",
+    highlights: [
+      "移除「服務項目」及「套餐方案」展開區底部的「✓ 基礎 · 全面 · 尊貴」白底膠囊標籤，讓版面更清爽雅緻。",
+      "將行動按鈕精簡為「查詢此服務➔」並置中對齊於展開區底部中央，同時保留右下角香檳金圓形「↓」下一項切換掣。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.14（Build 20261209.9）。"
+    ]
+  },
+  {
+    version: "v3.9.13",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "服務項目及套餐方案全面升級原地向下開合展開，並新增右下角圓形「下一項」快速切換掣",
+    highlights: [
+      "於「服務項目」及「套餐方案」每一張服務卡片展開區右下角新增香檳金圓形「↓ 下一項」按鈕，一按自動收合目前項目、平滑捲動並展開下一項，單手瀏覽極致流暢。",
+      "將「套餐方案」內所有包含服務項目同步升級為原地手風琴向下開合，並於每個方案頁底加入「查看下一方案」接力切換掣（基礎 ➔ 全面 ➔ 尊貴 ➔ 方案對比）。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.13（Build 20261209.8）。"
+    ]
+  },
+  {
+    version: "v3.9.12",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "服務項目分頁改為原地平滑向下開合手風琴展開（不彈出遮罩視窗）",
+    highlights: [
+      "在「服務項目」分頁點擊任何一項服務卡片時，改為原地順滑向下開合展開兩段式管家詳情、適用套餐標籤及「立即查詢此服務」按鈕，右側圓形箭頭同步旋轉指示開合狀態。",
+      "支援單一展開聚焦瀏覽（點擊同一項目可收合，點擊另一項目自動切換展開），中英雙語同步支援；而「套餐方案」分頁及員工「銷售話術寶典」則完整保留原有詳情檢視體驗。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.12（Build 20261209.7）。"
+    ]
+  },
+  {
+    version: "v3.9.11",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "優化服務詳情彈窗底部「上一項／下一項」導航按鈕與主操作掣之間的防誤觸間距",
+    highlights: [
+      "於「立即查詢此服務／關閉」與「上一項／下一項」兩排按鈕之間增加清晰留白與淺金虛線分隔線，並微調按鈕點擊高度，有效避免單手操作時誤觸。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.11（Build 20261209.6）。"
+    ]
+  },
+  {
+    version: "v3.9.10",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "移除服務詳情彈窗主標題左側 Emoji 圖示，呈現更純粹高級的襯線標題風格",
+    highlights: [
+      "將「服務項目」及「套餐方案」內點擊打開之服務詳情彈窗頂部主標題改為純淨文字標題（移除前置 Emoji），與無小標題雙段式連貫內文風格保持一致。",
+      "同步更新全站版本標籤、版本資訊及更新日誌至 v3.9.10（Build 20261209.5）。"
+    ]
+  },
+  {
+    version: "v3.9.9",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "升級 15 項服務詳情視窗為無標題連貫雙段式私人管家敘述（中英雙語同步）並完成全庫 JS 語法零錯誤驗證",
+    highlights: [
+      "將「11 項核心託管」及「4 項彈性增值」共 15 項服務詳情彈窗改為無小標題之「兩段式連貫敘述」（示範二風格），首段闡述痛點與執行標準，次段收結安心保障，消除重複語句。",
+      "中英文雙語版同步更新並配以香檳金幼分隔線單卡版面，閱讀體驗更優雅流暢（員工內部「銷售話術寶典」仍完整保留四段式 FAB 結構供培訓查閱）。",
+      "完成全檔案所有腳本區塊與字串引號逐行閉合驗證，確保雲端綠燈同步與對客展示主頁正常載入，版本更新至 v3.9.9（Build 20261209.4）。"
+    ]
+  },
+  {
     version: "v3.9.5",
     date: "2026-12-08",
-    isLatest: true,
+    isLatest: false,
     title: "全站內嵌圖庫無損 WebP 瘦身去重（6.43 MB ➔ 3.0 MB 以內）並強化上傳自動壓縮",
     highlights: [
       "將「業務簡介」及「免費諮詢」三大主視覺合共 14 張輪播背景圖無損重編碼為高效 WebP 格式（960px 闊），畫質清晰且大幅減少超過 1.8 MB 載入體積。",
@@ -32582,7 +33062,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261208.12",
+  buildNumber: "Build 20261209.22",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -32903,7 +33383,9 @@ const FAB_SERVICES_DATA = {
       why: "海外業主長期不在泰國，若將鎖匙隨意交予陌生中介或非固定人員，極易衍生單位被擅自使用或保安漏洞。",
       feature: "妥善保管鑰匙，確保只有授權人員使用，保障物業隱私與安全。",
       advantage: "全程由 Manity 在地核心管家團隊專責保管，絕不外判，確保只有業主書面授權人員方可進出。",
-      benefit: "物業隱私與財產獲得最高級別保障，無論何時返泰或安排親友入住都絕對安心。"
+      benefit: "物業隱私與財產獲得最高級別保障，無論何時返泰或安排親友入住都絕對安心。",
+      para1: "海外業主長期不在泰國，若將鎖匙隨意交予陌生中介或非固定人員，極易衍生單位被擅自使用或保安漏洞。我們的在地核心管家團隊會為您全程專責妥善保管鑰匙，絕不假手外判，嚴格確保唯有獲得業主書面授權的人員方可進出。",
+      para2: "透過嚴謹的進出管控，您的物業隱私與室內財產將獲得最高級別保障——無論您何時返泰度假，抑或安排親友入住，都能徹底放心無憂。"
     },
     {
       id: "room_inspection",
@@ -32915,7 +33397,9 @@ const FAB_SERVICES_DATA = {
       why: "泰國長年高溫多雨，空置單位若長期無人開窗通風或放水，牆身容易受潮發霉、冷氣去水管堵塞倒灌，甚至去水隔氣乾涸引致渠氣與害蟲入屋。",
       feature: "全面檢查門窗、牆面、地板及電器設施。確保一切正常，及早發現潛在問題。",
       advantage: "發現細微異常（如水喉微漏、門鎖鬆動）即時上報並跟進維修，防止小問題演變成數萬泰銖大工程。",
-      benefit: "令單位長期保持最佳居住與放租狀態，大幅延長室內裝修與家電壽命。"
+      benefit: "令單位長期保持最佳居住與放租狀態，大幅延長室內裝修與家電壽命。",
+      para1: "泰國長年高溫多雨，空置單位若長期無人開窗通風或放水，牆身極易受潮發霉、冷氣去水管堵塞倒灌，甚至去水隔氣乾涸引致渠氣與害蟲入屋。我們每次巡查均會全面檢視門窗、牆面、地板及電器設施，確保一切運作正常並及早攔截潛在隱患。",
+      para2: "一旦發現水喉微漏、門鎖鬆動等細微異常，團隊會即時上報並協助跟進維修，防止小問題演變成數萬泰銖大工程，令您的單位長期保持最佳狀態，大幅延長裝修與家電壽命。"
     },
     {
       id: "mailbox_check",
@@ -32927,7 +33411,9 @@ const FAB_SERVICES_DATA = {
       why: "泰國物業管理處通知、水電費單、銀行信件及政府物業稅單多以實體信件投遞，一旦積壓遺失容易導致斷水斷電或逾期罰款。",
       feature: "定時收件並保管信件，防止遺失或積壓，重要郵件即時通知您。",
       advantage: "重要急件即時透過 WhatsApp / LINE 翻譯重點提示，無懼泰文信件溝通障礙。",
-      benefit: "重要訊息零遺漏，徹底避免因未收到信件而產生停水停電或滯納金麻煩。"
+      benefit: "重要訊息零遺漏，徹底避免因未收到信件而產生停水停電或滯納金麻煩。",
+      para1: "泰國物業管理處通知、水電費單、銀行信件及政府物業稅單多以實體信件投遞，一旦積壓遺失容易導致斷水斷電或逾期罰款。我們會定時為您收件並妥善保管各類信件，防止重要文件遺失或積壓。",
+      para2: "凡遇重要或緊急信件，專員會即時透過 WhatsApp 或 LINE 為您翻譯重點並通報，無懼泰文信件障礙，確保重要訊息零遺漏，徹底避免滯納金與停水停電的麻煩。"
     },
     {
       id: "bill_payment",
@@ -32939,7 +33425,9 @@ const FAB_SERVICES_DATA = {
       why: "海外業主未必持有泰國本地銀行戶口或流動支付工具，跨境匯款繳交每月幾百泰銖水電費手續費高昂且極為繁瑣。",
       feature: "代繳管理費、水電費等，並提供開支紀錄，讓您輕鬆掌握物業開支狀況。",
       advantage: "先核對讀數異常再付款，避免空置期間出現異常高昂水電費而不自知。",
-      benefit: "全年 12 個月無須為繁瑣帳單操心，帳目分毫清晰，隨時查閱。"
+      benefit: "全年 12 個月無須為繁瑣帳單操心，帳目分毫清晰，隨時查閱。",
+      para1: "海外業主未必持有泰國本地銀行戶口或流動支付工具，跨境匯款繳交每月幾百泰銖水電費不僅手續費高昂，流程亦相當繁瑣。我們每月準時為您代繳管理費與水電費，付款前更會先核對讀數，及早察覺空置期間的異常耗水耗電情況。",
+      para2: "每筆代繳均附有清晰的開支與單據紀錄，讓您全年 12 個月無須為繁瑣帳單操心，隨時隨地輕鬆掌握物業收支狀況。"
     },
     {
       id: "room_cleaning",
@@ -32951,7 +33439,9 @@ const FAB_SERVICES_DATA = {
       why: "曼谷及泰國城市空氣懸浮粒子較多，單位即使無人居住，數月後地板、桌面及浴室亦會積聚厚塵與水垢。",
       feature: "專業人員上門打掃，維持單位整潔，讓您的家時刻如新。",
       advantage: "使用溫和護材清潔劑，避免強酸強鹼腐蝕雲石檯面或木地板，清潔後拍照驗收。",
-      benefit: "讓您的家時刻保持整潔亮麗，每次回泰度假無須先花半天打掃，真正拎包入住。"
+      benefit: "讓您的家時刻保持整潔亮麗，每次回泰度假無須先花半天打掃，真正拎包入住。",
+      para1: "曼谷及泰國城市空氣懸浮粒子較多，單位即使無人居住，數月後地板、桌面及浴室亦會積聚厚塵與水垢。我們安排專業人員定期上門全面打掃，並選用溫和護材清潔劑，悉心呵護雲石檯面與木地板，避免強酸強鹼造成腐蝕損傷。",
+      para2: "每次清潔完成後均會拍照驗收，讓您的家時刻保持整潔如新——無論何時回泰度假或接待親友，都無須先花半天打掃，真正做到拎包入住。"
     },
     {
       id: "photo_report",
@@ -32963,7 +33453,9 @@ const FAB_SERVICES_DATA = {
       why: "傳統託管往往「只收錢無交帶」，業主難以確認管家是否真正上門巡視，亦無法了解單位真實狀況。",
       feature: "每次服務後提供詳細照片，隨時遠程掌握單位狀況。",
       advantage: "圖文並茂、中英對照，所有異常備註與處理建議一目了然，雲端永久存檔。",
-      benefit: "即使身處香港或海外，只需打開手機即可如親臨現場般掌握物業最新動態。"
+      benefit: "即使身處香港或海外，只需打開手機即可如親臨現場般掌握物業最新動態。",
+      para1: "傳統託管服務往往缺乏透明度，業主既難以確認人員是否真正上門巡視，亦無法了解單位真實狀況。我們在每次服務後均會送上附帶日期與時間的高清實景照片報告，讓您隨時遠程掌握單位細節。",
+      para2: "報告採中英對照與圖文並茂編排，所有檢查結果、異常備註及跟進建議一目了然並永久存檔，讓您身處海外亦如親臨現場般安心。"
     },
     {
       id: "ac_cleaning",
@@ -32975,7 +33467,9 @@ const FAB_SERVICES_DATA = {
       why: "泰國冷氣使用頻率極高，機內積聚的黴菌與灰塵會堵塞去水喉，是導致室內冷氣機漏水浸壞牆身及地板的頭號元兇。",
       feature: "深層清洗內部，除塵殺菌並提升製冷效能，保障空氣質素與健康。",
       advantage: "服務前後進行製冷溫度與排水測試，確保冷氣運作寧靜順暢。",
-      benefit: "大幅降低冷氣漏水風險、提升製冷效能並節省電費，呼吸清新健康空氣。"
+      benefit: "大幅降低冷氣漏水風險、提升製冷效能並節省電費，呼吸清新健康空氣。",
+      para1: "泰國冷氣使用頻率極高，機內積聚的黴菌與灰塵會堵塞去水喉，是導致室內冷氣機滴水漏水、浸壞牆身及地板的頭號元兇。我們提供深層高壓清洗與除菌服務，徹底清除機內積塵與黴菌。",
+      para2: "清洗前後均會進行製冷溫度與排水測試，確保冷氣運作寧靜順暢，大幅降低漏水風險並提升製冷省電效能，讓您每次回泰都享受到清新健康的空氣。"
     },
     {
       id: "key_handover",
@@ -32987,7 +33481,9 @@ const FAB_SERVICES_DATA = {
       why: "當親友借住、新租客入住或工程師傅需要入屋時，業主身在海外難以親自到場交收鑰匙。",
       feature: "協助交收鑰匙，節省您的時間，流程安全又便利。",
       advantage: "交收過程拍照存證並即時向業主匯報，確保單位門禁安全無虞。",
-      benefit: "省卻業主專程飛往泰國或託人奔波的時間成本，交接流程安全又便利。"
+      benefit: "省卻業主專程飛往泰國或託人奔波的時間成本，交接流程安全又便利。",
+      para1: "當親友借住、新租客入住或工程師傅需要入屋時，業主身在海外往往難以親自到場交收鑰匙。我們提供專人鎖匙代取及交還服務，嚴格核實對方身份後方進行交接。",
+      para2: "交收過程全程拍照存證並即時向您匯報，確保單位門禁安全無虞，為您省卻跨國奔波或託人協助的時間成本，流程安全又省心。"
     },
     {
       id: "parcel_handling",
@@ -32999,7 +33495,9 @@ const FAB_SERVICES_DATA = {
       why: "泰國公寓物業管理處對大型或長期未取包裹通常設有存放期限，逾期可能被退件或遺失。",
       feature: "代簽收、保管及按指示轉送或存放包裹，讓您收件無憂。",
       advantage: "可配合業主回泰前預先將包裹放好於屋內，無須受限於管理處辦公時間。",
-      benefit: "隨時安心在泰國網購或寄送物資到新居，收件全程零煩惱。"
+      benefit: "隨時安心在泰國網購或寄送物資到新居，收件全程零煩惱。",
+      para1: "泰國公寓物業管理處對大型或長期未取包裹通常設有存放期限，逾期可能遭到退件或遺失。我們提供專人代簽收、核對及妥善保管包裹服務，並按您的指示安排轉送或存放。",
+      para2: "團隊更可配合您回泰前預先將包裹放好於屋內，無須受限於管理處辦公時間，讓您隨時安心在泰國網購或寄送物資到新居，收件全程無憂。"
     },
     {
       id: "washer_cleaning",
@@ -33011,7 +33509,9 @@ const FAB_SERVICES_DATA = {
       why: "泰國濕熱天氣下，洗衣機夾層極易滋生黑黴菌與水垢，表面看似乾淨，洗出來的衣物卻容易引起皮膚敏感或產生異味。",
       feature: "專業清洗機內外筒，去除污垢與黴菌，保持洗衣效能，衣物更乾淨，機器更耐用。",
       advantage: "徹底瓦解頑固皂垢與細菌生物膜，並檢查排水泵與脫水運作狀態。",
-      benefit: "衣物洗得更乾淨清新，延長洗衣機使用壽命，全家穿著更安心。"
+      benefit: "衣物洗得更乾淨清新，延長洗衣機使用壽命，全家穿著更安心。",
+      para1: "泰國濕熱天氣下，洗衣機夾層極易滋生黑黴菌與水垢，表面看似乾淨，洗出來的衣物卻容易引起皮膚敏感或產生異味。我們提供專業洗衣機清洗服務，深入內外筒徹底清除黴菌與頑固污垢。",
+      para2: "清洗同時會一併檢查排水泵與脫水運作狀態，確保洗衣效能維持最佳水平，令衣物更潔淨清新、機器更耐用，守護全家人的貼身衛生。"
     },
     {
       id: "airport_transfer",
@@ -33023,7 +33523,9 @@ const FAB_SERVICES_DATA = {
       why: "拖著行李抵埗曼谷機場排隊等車或與司機溝通地址往往耗時費力，尤其深夜航班更感疲憊。",
       feature: "提供機場接送服務，司機準時接送，讓旅程更輕鬆舒適，無縫銜接。",
       advantage: "熟悉曼谷各大公寓路線，舒適寬敞專車直達樓下，無須擔心語言溝通或繞路問題。",
-      benefit: "每一次回泰度假或返港行程都輕鬆從容，享受真正尊貴無縫的管家體驗。"
+      benefit: "每一次回泰度假或返港行程都輕鬆從容，享受真正尊貴無縫的管家體驗。",
+      para1: "拖著行李抵埗曼谷機場排隊等車或與司機溝通地址往往耗時費力，尤其深夜航班更感疲憊。我們為您安排專屬司機準時接送，熟悉曼谷各大公寓路線，以舒適寬敞專車直達樓下。",
+      para2: "全程無須擔心語言溝通或繞路問題，讓您每一次抵泰度假或回程返港都輕鬆從容，享受真正尊貴、無縫銜接的管家禮遇。"
     }
   ],
   addon: [
@@ -33037,7 +33539,9 @@ const FAB_SERVICES_DATA = {
       why: "單位空置數月後，床單、被套與枕套容易吸收空氣濕氣與塵蟎，直接入睡容易引起鼻敏感或皮膚不適。",
       feature: "深層洗滌與高溫消毒床單被套，告別塵蟎異味，享受酒店級乾爽舒適。",
       advantage: "特別適合業主或親友抵泰前 1–2 天預約，確保一進睡房即有陽光乾爽氣息。",
-      benefit: "告別塵蟎異味，每次回泰都能享受五星級酒店般的潔淨舒適睡眠。"
+      benefit: "告別塵蟎異味，每次回泰都能享受五星級酒店般的潔淨舒適睡眠。",
+      para1: "單位空置數月後，床單、被套與枕套容易吸收空氣濕氣與塵蟎，直接入睡容易引起鼻敏感或皮膚不適。我們為您的床品進行深層洗滌與高溫消毒，徹底去除潮氣、塵蟎與異味。",
+      para2: "此項服務特別適合於您或親友抵泰前 1 至 2 天預約，確保一進睡房即感受到陽光般的乾爽潔淨，每次回泰都能享受酒店級舒適睡眠。"
     },
     {
       id: "addon_fabric",
@@ -33049,7 +33553,9 @@ const FAB_SERVICES_DATA = {
       why: "布藝沙發、落地窗簾與咕𠱸是全屋最易積聚灰塵、汗漬及過敏原的地方，日常吸塵機無法清除深層污垢。",
       feature: "專為窗簾、沙發及咕𠱸進行深層抽洗與除污。拔除積塵過敏原，讓布藝傢俱重現新亮。",
       advantage: "無須拆卸厚重窗簾即可原地深層潔淨，快速風乾不傷布料纖維與色澤。",
-      benefit: "徹底拔除積塵與過敏原，令客廳布藝傢俱重現亮麗質感，提升整體居住格調。"
+      benefit: "徹底拔除積塵與過敏原，令客廳布藝傢俱重現亮麗質感，提升整體居住格調。",
+      para1: "布藝沙發、落地窗簾與咕𠱸是全屋最易積聚灰塵、汗漬及過敏原的地方，日常吸塵機無法清除深層污垢。我們專為窗簾、沙發及咕𠱸提供專業深層抽洗與除污服務，無須拆卸厚重窗簾即可原地徹底潔淨。",
+      para2: "施工後可快速風乾且不傷布料纖維與色澤，徹底拔除積塵與過敏原，令客廳布藝傢俱重現新亮質感，全面提升家居格調。"
     },
     {
       id: "addon_pest",
@@ -33061,7 +33567,9 @@ const FAB_SERVICES_DATA = {
       why: "熱帶氣候下，蟑螂、螞蟻、蜘蛛、木蠹蟲甚至床蝨極易沿管道或木傢俬繁殖，一旦擴散會嚴重破壞木作裝修。",
       feature: "專業防治蟑螂、蜘蛛、木蠹蟲、床蝨等害蟲。杜絕蟲害破壞裝修，全力守護房屋價值定期。",
       advantage: "選用安全合規環保藥劑，針對泰國常見家居害蟲精準施藥，無刺鼻殘留氣味。",
-      benefit: "從源頭杜絕蟲害破壞裝修與傢俬，全力守護您的物業資產價值。"
+      benefit: "從源頭杜絕蟲害破壞裝修與傢俬，全力守護您的物業資產價值。",
+      para1: "熱帶氣候下，蟑螂、螞蟻、蜘蛛、木蠹蟲甚至床蝨極易沿管道或木傢俬繁殖，一旦擴散會嚴重破壞木作裝修。我們選用安全合規的環保藥劑，針對泰國常見家居害蟲進行全面精準防治。",
+      para2: "施工後不留刺鼻氣味，為您的居所建立長效防護屏障，從源頭杜絕蟲害侵蝕裝修與傢俬，全力守護房屋的長遠價值。"
     },
     {
       id: "addon_more",
@@ -33073,7 +33581,9 @@ const FAB_SERVICES_DATA = {
       why: "每位海外業主對物業的用途與生活習慣都不同，標準方案以外往往有更細緻的個人化需要。",
       feature: "團隊正全方位拓展服務範疇，包含更深度的家庭護理、智能居家支援及個人化管家服務。",
       advantage: "按您的單位情況與預算一對一靈活配搭，無固定條款綁定。",
-      benefit: "「精彩未完，新篇待啟。」無論您有任何泰國物業相關需求，一個訊息即可為您妥善辦妥。"
+      benefit: "「精彩未完，新篇待啟。」無論您有任何泰國物業相關需求，一個訊息即可為您妥善辦妥。",
+      para1: "每位海外業主對物業的用途與生活習慣都不同，標準方案以外往往有更細緻的個人化需要。團隊正全方位拓展服務範疇，涵蓋更深度的家庭護理、智能居家支援及個人化管家訂製服務。",
+      para2: "我們按您的單位實際情況與預算一對一靈活配搭，絕無固定條款綁定。「精彩未完，新篇待啟」——無論您有任何泰國物業相關需求，一個訊息即可為您妥善辦妥。"
     }
   ]
 };
@@ -33088,22 +33598,22 @@ const PLAN_SHOWCASE_DATA = {
     bgSoft: "#FDF8F5",
     borderCol: "#D8B8A2",
     heroImg: "data:image/webp;base64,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",
-    desc: "專為需要基本管理的業主而設，提供必要的物業檢查與日常管理服務，以合理的方式守護您的物業，讓您安心無憂。",
+    desc: "專為重視高性價比的業主而設，涵蓋定期巡查、信箱檢視、帳單代繳及全屋清潔等核心日常維護，穩妥守護您的泰國物業。",
     highlights: ["專注基本管理", "定期檢查安心", "專業團隊處理"],
     items: [
-      { fabId: "key_custody", photo: "", name: "鎖匙保管", freq: "全年妥善保管", detail: "妥善保管鑰匙，確保只有授權人員使用，保障物業隱私與安全。" },
+      { fabId: "key_custody", photo: "", name: "鎖匙保管", freq: "全年妥善保管", detail: "妥善保管鎖匙，確保只有授權人員使用，保障物業隱私與安全。" },
       { fabId: "room_inspection", photo: "", name: "房間檢查", freq: "每年 4 次", detail: "全面檢查門窗、牆面、地板及電器設施。確保一切正常，及早發現潛在問題。" },
       { fabId: "mailbox_check", photo: "", name: "信箱檢查", freq: "每年 4 次", detail: "定時收件並保管信件，防止遺失或積壓，重要郵件即時通知您。" },
       { fabId: "bill_payment", photo: "", name: "帳單代繳", freq: "每年 12 次", detail: "代繳管理費、水電費等，並提供開支紀錄，讓您輕鬆掌握物業開支狀況。" },
       { fabId: "room_cleaning", photo: "", name: "房間清潔", freq: "每年 2 次", detail: "專業人員上門打掃，維持單位整潔，讓您的家時刻如新。" },
-      { fabId: "photo_report", photo: "", name: "照片報告", freq: "每年 4 次", detail: "每次服務後提供詳細照片，隨時遠程掌握單位狀況。" }
+      { fabId: "photo_report", photo: "", name: "照片報告", freq: "每年 4 次", detail: "每次服務後提供詳細照片，隨時遙距掌握單位狀況。" }
     ]
   },
   plus: {
     key: "plus",
     title: "全面方案 Plus Care",
     subtitle: "全面照顧 · 省時省心",
-    badge: "適合大部份業主的最佳選擇",
+    badge: "適合大部分業主的最佳選擇",
     color: "#1E3250",
     bgSoft: "#F4F7FB",
     borderCol: "#94A8C4",
@@ -33111,14 +33621,14 @@ const PLAN_SHOWCASE_DATA = {
     desc: "為您處理物業日常管理所需，服務內容全面且靈活，配合不同業主需求，提供貼心可靠的管理方案，讓您更省時省力。",
     highlights: ["全方位物業管理", "省時省力更安心", "靈活滿足不同需要"],
     items: [
-      { fabId: "key_custody", photo: "", name: "鎖匙保管", freq: "全年妥善保管", detail: "妥善保管鑰匙，確保只有授權人員使用，保障物業隱私與安全。" },
+      { fabId: "key_custody", photo: "", name: "鎖匙保管", freq: "全年妥善保管", detail: "妥善保管鎖匙，確保只有授權人員使用，保障物業隱私與安全。" },
       { fabId: "room_inspection", photo: "", name: "房間檢查", freq: "每年 6 次", detail: "全面檢查門窗、牆面、地板及電器設施。確保一切正常，及早發現潛在問題。" },
       { fabId: "mailbox_check", photo: "", name: "信箱檢查", freq: "每年 6 次", detail: "定時收件並保管信件，防止遺失或積壓，重要郵件即時通知您。" },
       { fabId: "bill_payment", photo: "", name: "帳單代繳", freq: "每年 12 次", detail: "代繳管理費、水電費等，並提供開支紀錄，讓您輕鬆掌握物業開支狀況。" },
       { fabId: "room_cleaning", photo: "", name: "房間清潔", freq: "每年 4 次", detail: "專業人員上門打掃，維持單位整潔，讓您的家時刻如新。" },
-      { fabId: "photo_report", photo: "", name: "照片報告", freq: "每年 6 次", detail: "每次服務後提供詳細照片，隨時遠程掌握單位狀況。" },
+      { fabId: "photo_report", photo: "", name: "照片報告", freq: "每年 6 次", detail: "每次服務後提供詳細照片，隨時遙距掌握單位狀況。" },
       { fabId: "ac_cleaning", photo: "", name: "冷氣清潔", freq: "每年 1 次", detail: "深層清洗內部，除塵殺菌並提升製冷效能，保障空氣質素與健康。" },
-      { fabId: "key_handover", photo: "", name: "鎖匙代取/交還", freq: "每年 1 次", detail: "協助交收鑰匙，節省您的時間，流程安全又便利。" },
+      { fabId: "key_handover", photo: "", name: "鎖匙代取/交還", freq: "每年 1 次", detail: "專人核實身份交收鎖匙，省時安全又便利。" },
       { fabId: "parcel_handling", photo: "", name: "代收包裹", freq: "每年 2 次", detail: "代簽收、保管及按指示轉送或存放包裹，讓您收件無憂。" }
     ]
   },
@@ -33131,17 +33641,17 @@ const PLAN_SHOWCASE_DATA = {
     bgSoft: "#F2F8F5",
     borderCol: "#9EC5B5",
     heroImg: "data:image/webp;base64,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",
-    desc: "提供最高標準的物業管理服務，注重每一個細節，確保物業始終如新，讓您享受無憂的尊貴生活。",
+    desc: "匯聚全套 11 項頂級託管禮遇，從全屋深度護理、冷氣與洗衣機除菌清洗到專車機場接送，為您打理每個細節，盡享從容愜意的泰居生活。",
     highlights: ["極致服務體驗", "專屬貼心服務", "全方位守護物業"],
     items: [
-      { fabId: "key_custody", photo: "", name: "鎖匙保管", freq: "全年妥善保管", detail: "妥善保管鑰匙，確保只有授權人員使用，保障物業隱私與安全。" },
+      { fabId: "key_custody", photo: "", name: "鎖匙保管", freq: "全年妥善保管", detail: "妥善保管鎖匙，確保只有授權人員使用，保障物業隱私與安全。" },
       { fabId: "room_inspection", photo: "", name: "房間檢查", freq: "每年 8 次", detail: "全面檢查門窗、牆面、地板及電器設施。確保一切正常，及早發現潛在問題。" },
       { fabId: "mailbox_check", photo: "", name: "信箱檢查", freq: "每年 8 次", detail: "定時收件並保管信件，防止遺失或積壓，重要郵件即時通知您。" },
       { fabId: "bill_payment", photo: "", name: "帳單代繳", freq: "每年 12 次", detail: "代繳管理費、水電費等，並提供開支紀錄，讓您輕鬆掌握物業開支狀況。" },
       { fabId: "room_cleaning", photo: "", name: "房間清潔", freq: "每年 6 次", detail: "專業人員上門打掃，維持單位整潔，讓您的家時刻如新。" },
-      { fabId: "photo_report", photo: "", name: "照片報告", freq: "每年 8 次", detail: "每次服務後提供詳細照片，隨時遠程掌握單位狀況。" },
+      { fabId: "photo_report", photo: "", name: "照片報告", freq: "每年 8 次", detail: "每次服務後提供詳細照片，隨時遙距掌握單位狀況。" },
       { fabId: "ac_cleaning", photo: "", name: "冷氣清潔", freq: "每年 2 次", detail: "深層清洗內部，除塵殺菌並提升製冷效能，保障空氣質素與健康。" },
-      { fabId: "key_handover", photo: "", name: "鎖匙代取/交還", freq: "每年 2 次", detail: "協助交收鑰匙，節省您的時間，流程安全又便利。" },
+      { fabId: "key_handover", photo: "", name: "鎖匙代取/交還", freq: "每年 2 次", detail: "專人核實身份交收鎖匙，省時安全又便利。" },
       { fabId: "parcel_handling", photo: "", name: "代收包裹", freq: "每年 4 次", detail: "代簽收、保管及按指示轉送或存放包裹，讓您收件無憂。" },
       { fabId: "washer_cleaning", photo: "", name: "洗衣機清洗", freq: "每年 1 次", detail: "專業清洗機內外筒，去除污垢與黴菌，保持洗衣效能，衣物更乾淨，機器更耐用。" },
       { fabId: "airport_transfer", photo: "", name: "機場接送", freq: "每年 2 次", detail: "提供機場接送服務，司機準時接送，讓旅程更輕鬆舒適，無縫銜接。" }
@@ -33229,7 +33739,9 @@ const PUB_EN_TEXT = {
       why: "Leaving keys with unverified agents or third parties while overseas exposes your property to unauthorized access and security risks.",
       feature: "Dedicated coded key pouches and strict sign-out/sign-in logs requiring dual verification for every access.",
       advantage: "Managed exclusively in-house by Manity’s core stewardship team—never outsourced—ensuring only owner-authorized personnel enter.",
-      benefit: "Highest-level protection for your privacy and assets, giving you total confidence whenever you or your guests visit Thailand."
+      benefit: "Highest-level protection for your privacy and assets, giving you total confidence whenever you or your guests visit Thailand.",
+      para1: "Leaving keys with unverified agents or third parties while overseas exposes your property to unauthorized access and security risks. Your residence keys are safeguarded exclusively in-house by Manity’s core stewardship team—never outsourced—with strict dual-verification logging ensuring only owner-authorized personnel may enter.",
+      para2: "Through rigorous access control, your privacy and interior assets receive the highest level of protection—giving you complete peace of mind whenever you visit Thailand or host family and guests."
     },
     room_inspection: {
       name: "Room Inspection",
@@ -33238,7 +33750,9 @@ const PUB_EN_TEXT = {
       why: "Thailand’s year-round heat and humidity can cause wall dampness, clogged AC drain pipes, dry floor traps, and pest intrusion in vacant units.",
       feature: "Standardized digital checklist covering doors, locks, ceilings, walls, water pressure, trap flushing, appliances, and balcony drainage.",
       advantage: "Minor issues such as micro-leaks or loose locks are flagged and resolved early before escalating into costly repairs.",
-      benefit: "Keeps your residence in pristine move-in or rental-ready condition while extending interior and appliance lifespan."
+      benefit: "Keeps your residence in pristine move-in or rental-ready condition while extending interior and appliance lifespan.",
+      para1: "Thailand’s year-round heat and humidity can cause wall dampness, clogged AC drain lines, and dry floor traps inviting odors or pests in vacant units. During every visit, our team conducts a comprehensive 360° check of doors, locks, walls, flooring, drainage, and appliances to catch potential issues early.",
+      para2: "Whenever minor anomalies such as micro-leaks or loose locks appear, we report immediately and coordinate timely repairs—preventing small issues from escalating into costly renovations while extending your interior and appliance lifespan."
     },
     mailbox_check: {
       name: "Mailbox Check",
@@ -33247,7 +33761,9 @@ const PUB_EN_TEXT = {
       why: "Condo juristic notices, utility bills, bank letters, and tax documents arrive physically; uncollected mail risks utility disconnection or late fees.",
       feature: "Scheduled mailbox clearance removing flyers, sorting official correspondence and bills, and uploading clear photos for your review.",
       advantage: "Urgent Thai notices are translated and summarized immediately via WhatsApp / LINE so language is never a barrier.",
-      benefit: "Never miss an important notice—eliminating late payment penalties or unexpected utility shutoffs."
+      benefit: "Never miss an important notice—eliminating late payment penalties or unexpected utility shutoffs.",
+      para1: "Condominium juristic notices, utility statements, bank letters, and government tax bills are delivered physically in Thailand, where uncollected mail risks utility disconnection or late penalties. We clear your mailbox on schedule and securely archive every piece of correspondence.",
+      para2: "Any urgent or important notices are translated and summarized promptly via WhatsApp or LINE—eliminating Thai language barriers and ensuring zero missed deadlines or service interruptions."
     },
     bill_payment: {
       name: "Bill Payment (MCST / Utilities)",
@@ -33256,7 +33772,9 @@ const PUB_EN_TEXT = {
       why: "Overseas owners often lack local Thai bank accounts or e-wallets, making small monthly cross-border bill payments costly and tedious.",
       feature: "Monthly verification of water/electricity meters and condo management fees, settled promptly with official receipts archived.",
       advantage: "Meter readings are checked for anomalies before payment, preventing unnoticed leaks or abnormal power usage.",
-      benefit: "12 months of hassle-free bill management with crystal-clear accounting accessible anytime."
+      benefit: "12 months of hassle-free bill management with crystal-clear accounting accessible anytime.",
+      para1: "Overseas homeowners often lack local Thai bank accounts or mobile wallets, making small monthly cross-border utility payments costly and time-consuming. We settle your condo management fees and utility bills punctually each month, verifying meter readings beforehand to catch any abnormal consumption.",
+      para2: "Every payment is backed by official receipts and a clear digital expense ledger, freeing you from routine administrative errands all year round with full financial transparency."
     },
     room_cleaning: {
       name: "Room Cleaning",
@@ -33265,7 +33783,9 @@ const PUB_EN_TEXT = {
       why: "Even unoccupied apartments in Bangkok accumulate fine dust, limescale, and stale air over a few months.",
       feature: "Professional housekeeping covering full vacuuming, mopping, bathroom sanitization, kitchen countertops, and balcony cleaning.",
       advantage: "Surface-safe gentle cleaning agents protect marble tops and wood flooring, backed by post-cleaning photo verification.",
-      benefit: "Arrive in Thailand to a spotless, fresh home—no need to spend your first holiday hours cleaning."
+      benefit: "Arrive in Thailand to a spotless, fresh home—no need to spend your first holiday hours cleaning.",
+      para1: "Fine urban dust in Bangkok settles indoors even when an apartment sits vacant, leaving floors, countertops, and bathrooms dusty over time. Our professional housekeeping team performs thorough scheduled cleaning using surface-safe, gentle agents that protect marble counters and wood flooring.",
+      para2: "Every session concludes with photo verification so your home stays spotless and fresh—allowing you and your guests to arrive and unwind immediately without spending holiday hours cleaning."
     },
     photo_report: {
       name: "Photo Report",
@@ -33274,7 +33794,9 @@ const PUB_EN_TEXT = {
       why: "Traditional caretakers rarely provide proof of visits, leaving overseas owners uncertain about their unit’s true condition.",
       feature: "Detailed digital report after every visit featuring HD photos of living areas, bedrooms, kitchen, baths, balcony, meters, and checklist status.",
       advantage: "Bilingual visual documentation with clear inspector remarks and maintenance recommendations permanently stored in the cloud.",
-      benefit: "Inspect your property from anywhere in the world on your phone as if you were there in person."
+      benefit: "Inspect your property from anywhere in the world on your phone as if you were there in person.",
+      para1: "Traditional property caretakers rarely provide verifiable proof of visits, leaving overseas owners uncertain about their residence’s true condition. After every service, we deliver a timestamped HD visual report covering every room, meter reading, and checklist item.",
+      para2: "Presented in clear bilingual layout with inspector notes and maintenance recommendations stored permanently in the cloud, you can inspect your home from anywhere in the world as if you were there in person."
     },
     ac_cleaning: {
       name: "Aircon Cleaning",
@@ -33283,7 +33805,9 @@ const PUB_EN_TEXT = {
       why: "Heavy AC usage in Thailand builds up mold and dust that clog drain lines—the #1 cause of indoor water leaks damaging walls and floors.",
       feature: "Certified AC technicians dismantle filters, pressure-wash evaporator coils, flush drain pipes, and apply antibacterial treatment.",
       advantage: "Pre- and post-service cooling temperature and drainage tests ensure quiet, leak-free performance.",
-      benefit: "Prevents water damage, boosts cooling efficiency, lowers electricity bills, and ensures clean indoor air."
+      benefit: "Prevents water damage, boosts cooling efficiency, lowers electricity bills, and ensures clean indoor air.",
+      para1: "Heavy year-round air-conditioning usage in Thailand accumulates mold and dust that clog drain pipes—the leading cause of indoor water leaks damaging walls and floors. Our certified technicians perform deep high-pressure washing and antibacterial sanitization of coils, filters, and drainage lines.",
+      para2: "Pre- and post-service cooling and drainage tests ensure quiet, leak-free operation, boosting cooling efficiency, lowering electricity bills, and keeping your indoor air crisp and healthy."
     },
     key_handover: {
       name: "Key Pick-Up / Handover",
@@ -33292,7 +33816,9 @@ const PUB_EN_TEXT = {
       why: "When family, new tenants, or contractors need entry, overseas owners cannot easily attend in person to hand over keys.",
       feature: "Our steward meets authorized parties at the lobby or unit door, verifies ID against your approval list, and logs the key handover.",
       advantage: "Photo confirmation is sent immediately upon handover and return, maintaining strict unit security.",
-      benefit: "Saves costly flights or favors from friends—smooth, documented, and secure access every time."
+      benefit: "Saves costly flights or favors from friends—smooth, documented, and secure access every time.",
+      para1: "When family members, new tenants, or maintenance contractors require entry, overseas owners cannot easily attend in person to exchange keys. Our dedicated stewards handle key pick-up and handover on site, strictly verifying visitor identity against your written authorization.",
+      para2: "Every handover and return is documented with timestamped photos and reported to you immediately—safeguarding unit access while saving you international travel or imposing on friends."
     },
     parcel_handling: {
       name: "Parcel Handling",
@@ -33301,7 +33827,9 @@ const PUB_EN_TEXT = {
       why: "Condo management offices enforce strict storage limits on parcels, risking returns or loss if uncollected.",
       feature: "We sign for your online orders or home supplies, inspect outer packaging with photos, and place items safely inside your apartment.",
       advantage: "Deliveries can be staged inside your home prior to your arrival without relying on juristic office hours.",
-      benefit: "Shop online or ship essentials to your Thailand residence anytime with zero delivery stress."
+      benefit: "Shop online or ship essentials to your Thailand residence anytime with zero delivery stress.",
+      para1: "Condominium juristic offices enforce strict storage limits on parcels, risking returns or misplacement when items sit uncollected. We sign for, inspect, and safely store your deliveries according to your instructions.",
+      para2: "Our team can also place packages inside your apartment prior to your arrival without relying on management office hours—letting you shop online or ship essentials to Thailand completely worry-free."
     },
     washer_cleaning: {
       name: "Washing Machine Cleaning",
@@ -33310,7 +33838,9 @@ const PUB_EN_TEXT = {
       why: "In humid climates, hidden mold and detergent buildup accumulate behind washer drums, causing odors and skin irritation.",
       feature: "Specialized descaling and antibacterial cleaning of inner/outer drums, drain filters, and rubber door seals.",
       advantage: "Eliminates stubborn biofilm and residue while testing drain pump and spin performance.",
-      benefit: "Fresher, cleaner laundry for your family and extended washing machine lifespan."
+      benefit: "Fresher, cleaner laundry for your family and extended washing machine lifespan.",
+      para1: "In Thailand’s warm, humid climate, hidden black mold and detergent residue readily build up behind washing machine drums, causing unpleasant odors or skin irritation even when the drum looks clean. We provide deep specialist cleaning of both inner and outer drums to remove mold and stubborn buildup.",
+      para2: "Each service includes drain pump and spin-cycle checks to maintain peak washing performance, keeping your family’s garments fresh and hygienic while extending machine longevity."
     },
     airport_transfer: {
       name: "Airport Transfer",
@@ -33319,7 +33849,9 @@ const PUB_EN_TEXT = {
       why: "Queuing for taxis with luggage or explaining condo directions in Thai after a flight can be tiring—especially late at night.",
       feature: "Private chauffeur transfer between Suvarnabhumi (BKK) or Don Mueang (DMK) Airport and your residence with meet-and-greet service.",
       advantage: "Experienced drivers familiar with Bangkok condominiums ensure a comfortable, direct ride with zero language barriers.",
-      benefit: "Every trip to and from Thailand starts and ends effortlessly in true VIP comfort."
+      benefit: "Every trip to and from Thailand starts and ends effortlessly in true VIP comfort.",
+      para1: "Queuing for taxis with luggage at Bangkok airports or explaining condominium directions in Thai after a flight can be exhausting, especially on late-night arrivals. We arrange a dedicated private chauffeur familiar with Bangkok residences to meet you on time and drive you directly home.",
+      para2: "With spacious comfort and zero language barriers or detours, every arrival in Thailand and return trip to the airport becomes effortless, seamless, and truly VIP."
     },
     addon_bedding: {
       name: "Bedding Set Cleaning",
@@ -33328,7 +33860,9 @@ const PUB_EN_TEXT = {
       why: "After months of vacancy, sheets, duvet covers, and pillowcases absorb humidity and dust mites that trigger allergies.",
       feature: "In-home stripping, professional laundering, high-temperature anti-mite drying, and crisp bed making.",
       advantage: "Ideal to schedule 1–2 days before you or your guests arrive so the bedroom feels sun-fresh.",
-      benefit: "Wake up refreshed in five-star hotel cleanliness from your very first night back."
+      benefit: "Wake up refreshed in five-star hotel cleanliness from your very first night back.",
+      para1: "After months of vacancy, bedsheets, duvet covers, and pillowcases absorb indoor humidity and dust mites that can trigger allergies or skin discomfort. We provide deep laundering and high-temperature sanitization to eliminate moisture, dust mites, and odors.",
+      para2: "Ideal to schedule 1–2 days before you or your guests arrive, ensuring your bedroom welcomes you with sun-fresh crispness and five-star hotel sleeping comfort from night one."
     },
     addon_fabric: {
       name: "Fabric Cleaning (Curtains / Sofa / Cushions)",
@@ -33337,7 +33871,9 @@ const PUB_EN_TEXT = {
       why: "Fabric sofas, full-height curtains, and cushions trap deep-seated dust, sweat, and allergens that routine vacuuming cannot reach.",
       feature: "Commercial spray-extraction upholstery cleaning with eco-safe solutions for curtains, fabric sofas, and cushions.",
       advantage: "Deep-cleans heavy curtains in place without removal—fast drying and gentle on delicate weaves and colors.",
-      benefit: "Eliminates allergens and revives living room upholstery for an elevated home atmosphere."
+      benefit: "Eliminates allergens and revives living room upholstery for an elevated home atmosphere.",
+      para1: "Fabric sofas, full-height curtains, and cushions trap deep-seated dust, perspiration, and allergens that routine vacuuming cannot extract. Our specialist upholstery team performs deep spray-extraction cleaning directly on site without needing to dismantle heavy curtains.",
+      para2: "Fast-drying and gentle on delicate weaves and colors, this treatment lifts trapped allergens and restores showroom freshness across your living room furnishings."
     },
     addon_pest: {
       name: "Professional Pest Control",
@@ -33346,7 +33882,9 @@ const PUB_EN_TEXT = {
       why: "Tropical climates encourage cockroaches, ants, spiders, woodborers, and bedbugs to breed along drains and built-in cabinetry.",
       feature: "Odorless, non-irritating targeted treatment across kitchen drains, cabinet bases, woodwork edges, and bed frames.",
       advantage: "Compliant eco-safe formulations engineered for common Thai household pests with zero harsh chemical smell.",
-      benefit: "Stops pest damage to custom woodwork and furnishings before it starts, safeguarding property value."
+      benefit: "Stops pest damage to custom woodwork and furnishings before it starts, safeguarding property value.",
+      para1: "Tropical conditions allow cockroaches, ants, spiders, woodborers, and bedbugs to breed along drains and custom cabinetry, risking serious damage to interior woodwork if left unchecked. We apply compliant, eco-safe formulations targeting common Thai household pests.",
+      para2: "Odorless and non-irritating after application, our treatment establishes a lasting protective barrier that prevents pest damage and preserves your property’s long-term value."
     },
     addon_more: {
       name: "More Bespoke Concierge Services",
@@ -33355,7 +33893,9 @@ const PUB_EN_TEXT = {
       why: "Every overseas homeowner has unique lifestyle and property needs beyond standard annual packages.",
       feature: "Expanding bespoke support including deep household care, smart lock/AC remote setup assistance, furniture sourcing, and custom errands.",
       advantage: "Flexible one-on-one tailoring matched to your unit and budget with no rigid lock-in.",
-      benefit: '"More to come, tailored around you." Whatever your Thailand home needs, one message gets it done.'
+      benefit: '"More to come, tailored around you." Whatever your Thailand home needs, one message gets it done.',
+      para1: "Every overseas homeowner has distinct lifestyle preferences and property needs beyond standard annual packages. Manity is continuously expanding bespoke support—covering deeper household care, smart home setup assistance, and personalized concierge requests.",
+      para2: "Tailored one-on-one to your unit and budget with no rigid lock-in: “More to come, tailored around you”—whatever your Thailand residence requires, a single message gets it handled."
     }
   },
   plansEn: {
@@ -33518,7 +34058,7 @@ function applyAppUiLanguage() {
   if (pilT) pilT.textContent = isEn ? PUB_EN_TEXT.intro.pillarsTitle : "四大核心承諾";
 
   const zhPillars = [
-    { title: "定期巡查", sub: "定期巡查與單位維護<br>確保物業狀況很好" },
+    { title: "定期巡查", sub: "定期巡查與單位維護<br>確保物業時刻保持最佳狀態" },
     { title: "代辦雜費", sub: "水電費、管理費代繳<br>帳目清晰透明" },
     { title: "維修支援", sub: "突發及即時處理<br>保障單位安全" },
     { title: "溝通匯報", sub: "定期匯報物業狀況<br>隨時掌握最新動態" }
@@ -33539,7 +34079,7 @@ function applyAppUiLanguage() {
   if (promCal) {
     promCal.innerHTML = isEn
       ? PUB_EN_TEXT.intro.promiseCallout
-      : '我們堅持以最高標準照顧您的物業，透過透明化的運作機制與即時回報，讓您徹底省卻所有遠距離管理的繁瑣雜務。無論您身在何處，都能隨時掌握單位動態，享受真正的<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。';
+      : '我們堅持由在地核心團隊親力親為，以透明帳目與高清實拍報告為標準，為您免除一切遙距管理的繁瑣雜務，真正實現<strong style="color:#1E3250;">「輕鬆託管，安心無憂」</strong>。';
   }
   const introNext = document.getElementById("pubIntroNextBtnText");
   if (introNext) introNext.textContent = isEn ? PUB_EN_TEXT.intro.nextBtn : "下一步：了解各項服務項目";
@@ -33594,7 +34134,7 @@ function applyAppUiLanguage() {
   if (ctL) {
     ctL.innerHTML = isEn
       ? PUB_EN_TEXT.contact.lead
-      : '歡迎聯絡我們團隊作<strong style="color:#1E3250;">免費諮詢</strong>，為您的泰國物業訂造最合適的託管方案！您可透過 <strong style="color:#1E3250;">WhatsApp</strong> 或以下官方社群平台即時與我們聯絡：';
+      : '歡迎聯絡我們團隊預約<strong style="color:#1E3250;">免費諮詢</strong>，為您的泰國物業量身規劃最合適的託管方案！您可透過 <strong style="color:#1E3250;">WhatsApp</strong> 或以下官方社群平台即時與我們聯絡：';
   }
   const ct1 = document.getElementById("pubContactCat1");
   if (ct1) ct1.textContent = isEn ? PUB_EN_TEXT.contact.cat1 : "通訊媒體";
@@ -33723,7 +34263,66 @@ function switchPubExplorePage(pageKey, slideDir) {
 
 let _isStaffPlaybookModalMode = false;
 
+let _expandedServiceCardId = null;
+
+function smoothScrollCardBelowNav(el) {
+  if (!el) return;
+  setTimeout(() => {
+    const topbar = document.getElementById("appTopbar");
+    const navBar = document.querySelector(".pub-nav-bar");
+    const topOffset = (topbar ? topbar.offsetHeight : 48) + (navBar ? navBar.offsetHeight : 44) + 14;
+    const rect = el.getBoundingClientRect();
+    const targetY = window.scrollY + rect.top - topOffset;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+  }, 90);
+}
+
+function toggleServiceFabAccordion(fabId, shouldScroll) {
+  const mount = document.getElementById("serviceFabGridMount");
+  if (!mount) return;
+  const targetCard = mount.querySelector(`.svc-fab-card-v2[data-fab-id="${fabId}"]`);
+  if (!targetCard) return;
+  const willExpand = !targetCard.classList.contains("is-expanded");
+  mount.querySelectorAll(".svc-fab-card-v2.is-expanded").forEach(card => {
+    card.classList.remove("is-expanded");
+    card.setAttribute("aria-expanded", "false");
+  });
+  if (willExpand) {
+    targetCard.classList.add("is-expanded");
+    targetCard.setAttribute("aria-expanded", "true");
+    _expandedServiceCardId = fabId;
+    if (shouldScroll) smoothScrollCardBelowNav(targetCard);
+  } else {
+    _expandedServiceCardId = null;
+  }
+}
+
+function goToNextServiceFabCard(catKey, currentIdx, ev) {
+  if (ev) ev.stopPropagation();
+  const list = FAB_SERVICES_DATA[catKey] || FAB_SERVICES_DATA.core;
+  if (!list || !list.length) return;
+  const nextIdx = (currentIdx + 1) % list.length;
+  const nextItem = list[nextIdx];
+  if (nextItem) {
+    toggleServiceFabAccordion(nextItem.id, true);
+  }
+}
+
+function inquireServiceByName(serviceName, ev) {
+  if (ev) ev.stopPropagation();
+  if (typeof switchPubExplorePage === "function") {
+    switchPubExplorePage("contact");
+  }
+  if (serviceName && typeof showToast === "function") {
+    const isEn = _currentAppLang === "en";
+    showToast(isEn ? `Selected: ${serviceName} — Contact our team below` : `已選擇「${serviceName}」，歡迎直接聯絡顧問查詢`);
+  }
+}
+
 function switchServiceFabCategory(catKey) {
+  if (_activeFabCatKey !== catKey) {
+    _expandedServiceCardId = null;
+  }
   _activeFabCatKey = catKey;
   const isEn = _currentAppLang === "en";
   const btnCore = document.getElementById("svcCatBtn_core");
@@ -33735,8 +34334,8 @@ function switchServiceFabCategory(catKey) {
   const mount = document.getElementById("serviceFabGridMount");
   if (!mount) return;
 
-  const cardFootTxt = isEn ? PUB_EN_TEXT.services.cardFoot : "點擊細閱服務標準與保障";
-  const cardDetTxt = isEn ? PUB_EN_TEXT.services.cardDetail : "詳情 ➔";
+  const cardDetTxt = isEn ? PUB_EN_TEXT.services.cardDetail : "展開詳情";
+  const ctaBtnTxt = isEn ? "Inquire Service ➔" : "查詢此服務➔";
 
   const tunerOpen = (typeof isServicePhotoTunerOpen === "function") && isServicePhotoTunerOpen();
   const activeTunerId = (typeof getActiveServicePhotoTunerId === "function") ? getActiveServicePhotoTunerId() : "";
@@ -33744,20 +34343,44 @@ function switchServiceFabCategory(catKey) {
     const item = getLocalizedFabItem(rawItem);
     const pCfg = (typeof getResolvedServicePhotoConfig === "function") ? getResolvedServicePhotoConfig(rawItem.id) : { src: item.photo, transform: "translate(0%, 0%) scale(1)" };
     const isSelectedForTune = tunerOpen && activeTunerId === rawItem.id;
+    const isExpanded = !tunerOpen && _expandedServiceCardId === rawItem.id;
+    const p1 = item.para1 || `${item.why} ${item.feature}`;
+    const p2 = item.para2 || `${item.advantage} ${item.benefit}`;
+    const cleanPlan = (item.plansTag || "").replace(/^適用[：:]\s*/i, "").replace(/^Available in[：:]\s*/i, "").trim();
+    const planPillTxt = cleanPlan ? `✓ ${cleanPlan}` : (item.plansTag || "");
+    const safeNameAttr = String(item.name || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "\'");
     return `
-      <div class="svc-fab-card-v2${isSelectedForTune ? " svc-tuner-active-card" : ""}" onclick="handleServiceCardClick('${catKey}', ${idx}, '${rawItem.id}')">
-        <div class="svc-photo-viewport-16x9">
-          <img src="${pCfg.src}" alt="${item.name}" class="svc-fab-thumb-v2" style="transform:${pCfg.transform};">
-        </div>
-        <div class="svc-card-b-content">
-          <div class="svc-card-b-head">
-            <span class="svc-card-b-num">${String(idx + 1).padStart(2, '0')}</span>
-            <span class="svc-card-b-vdiv"></span>
-            <h3 class="svc-card-b-title pub-card-item-title">${item.name}</h3>
+      <div class="svc-fab-card-v2${isSelectedForTune ? " svc-tuner-active-card" : ""}${isExpanded ? " is-expanded" : ""}" data-fab-id="${rawItem.id}" aria-expanded="${isExpanded ? "true" : "false"}">
+        <div class="svc-card-b-top-row" onclick="handleServiceCardClick('${catKey}', ${idx}, '${rawItem.id}')">
+          <div class="svc-photo-viewport-16x9">
+            <img src="${pCfg.src}" alt="${item.name}" class="svc-fab-thumb-v2" style="transform:${pCfg.transform};">
           </div>
-          <p class="svc-card-b-desc">${item.feature}</p>
+          <div class="svc-card-b-content">
+            <div class="svc-card-b-head">
+              <span class="svc-card-b-num">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="svc-card-b-vdiv"></span>
+              <h3 class="svc-card-b-title pub-card-item-title">${item.name}</h3>
+            </div>
+            <p class="svc-card-b-desc">${item.feature}</p>
+          </div>
+          <div class="svc-card-b-arrow" aria-label="${cardDetTxt}">▾</div>
         </div>
-        <div class="svc-card-b-arrow" aria-label="${cardDetTxt}">➔</div>
+        <div class="svc-card-b-accordion-body">
+          <div class="svc-card-b-accordion-inner">
+            <div class="svc-card-b-accordion-content" onclick="event.stopPropagation()">
+              <p class="svc-card-b-acc-para">${p1}</p>
+              <div class="svc-card-b-acc-divider"></div>
+              <p class="svc-card-b-acc-para secondary">${p2}</p>
+              <div class="svc-card-b-acc-footer">
+                ${cleanPlan ? `<span class="svc-card-b-acc-plan-plain" title="${cleanPlan}">${cleanPlan}</span>` : ""}
+                <div class="svc-card-b-acc-actions">
+                  <button type="button" class="svc-card-b-acc-cta" onclick="inquireServiceByName('${safeNameAttr}', event)">${ctaBtnTxt}</button>
+                </div>
+                <button type="button" class="svc-card-b-next-circle is-corner-right" title="${isEn ? "Next Service" : "跳至下一項服務"}" aria-label="${isEn ? "Next Service" : "跳至下一項服務"}" onclick="goToNextServiceFabCard('${catKey}', ${idx}, event)">↓</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     `;
   }).join("");
@@ -33834,21 +34457,13 @@ function buildServiceFabModalCardsHtml(item, isEn, isPlaybook) {
       </div>
     `;
   }
-  const lblWhy = isEn ? "💡 Why This Service Matters" : "💡 為什麼需要這項服務";
-  const lblStd = isEn ? "🛡️ Professional Standard & Advantage" : "🛡️ 專業執行標準與優勢";
-  const lblBen = isEn ? "✨ Guaranteed Peace of Mind" : "✨ 為您帶來的保障";
+  const p1 = item.para1 || `${item.why} ${item.feature}`;
+  const p2 = item.para2 || `${item.advantage} ${item.benefit}`;
   return `
-    <div class="m1-item-card">
-      <div class="m1-item-lbl">${lblWhy}</div>
-      <p class="m1-item-txt">${item.why}</p>
-    </div>
-    <div class="m1-item-card navy-accent">
-      <div class="m1-item-lbl">${lblStd}</div>
-      <p class="m1-item-txt">${item.feature} ${item.advantage}</p>
-    </div>
-    <div class="m1-item-card">
-      <div class="m1-item-lbl">${lblBen}</div>
-      <p class="m1-item-txt">${item.benefit}</p>
+    <div class="m1-item-card" style="padding: 14px 15px; display: flex; flex-direction: column; gap: 11px; background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%);">
+      <p class="m1-item-txt" style="margin: 0; line-height: 1.72 !important; color: #1E293B;">${p1}</p>
+      <div style="height: 1px; background: linear-gradient(90deg, rgba(182,154,88,0.45), rgba(182,154,88,0.08));"></div>
+      <p class="m1-item-txt" style="margin: 0; line-height: 1.72 !important; color: #334155;">${p2}</p>
     </div>
   `;
 }
@@ -33952,7 +34567,7 @@ function renderServiceFabModalBody() {
     headPhotoEl.style.transform = pCfg.transform;
   }
   if (headTitleEl) {
-    headTitleEl.textContent = `${item.icon} ${item.name}`;
+    headTitleEl.textContent = item.name;
   }
   if (headPlanEl) {
     const cleanPlan = (item.plansTag || "").replace(/^適用[：:]\s*/i, "").replace(/^Available in[：:]\s*/i, "").trim();
@@ -33962,6 +34577,45 @@ function renderServiceFabModalBody() {
   body.innerHTML = buildServiceFabModalCardsHtml(item, isEn, _isStaffPlaybookModalMode);
   body.scrollTop = 0;
 }
+let _expandedPlanItemTier = null;
+let _expandedPlanItemIdx = null;
+
+function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
+  const mount = document.getElementById("pubSinglePlanShowcaseMount");
+  if (!mount) return;
+  const targetCard = mount.querySelector(`.plan-detail-item-card-v2[data-plan-idx="${idx}"]`);
+  if (!targetCard) return;
+  const willExpand = !targetCard.classList.contains("is-expanded");
+  mount.querySelectorAll(".plan-detail-item-card-v2.is-expanded").forEach(c => c.classList.remove("is-expanded"));
+  if (willExpand) {
+    targetCard.classList.add("is-expanded");
+    _expandedPlanItemTier = tierKey;
+    _expandedPlanItemIdx = idx;
+    if (shouldScroll) smoothScrollCardBelowNav(targetCard);
+  } else {
+    _expandedPlanItemTier = null;
+    _expandedPlanItemIdx = null;
+  }
+}
+
+function goToNextPlanItemCard(tierKey, currentIdx, ev) {
+  if (ev) ev.stopPropagation();
+  const mount = document.getElementById("pubSinglePlanShowcaseMount");
+  if (!mount) return;
+  const cards = mount.querySelectorAll(".plan-detail-item-card-v2");
+  if (!cards.length) return;
+  const nextIdx = (currentIdx + 1) % cards.length;
+  togglePlanItemAccordion(tierKey, nextIdx, true);
+}
+
+function relayToNextPlanTier(nextTierKey) {
+  _expandedPlanItemTier = null;
+  _expandedPlanItemIdx = null;
+  selectPubPlanTier(nextTierKey);
+  const plansCard = document.getElementById("pubPage_plans");
+  if (plansCard) smoothScrollCardBelowNav(plansCard);
+}
+
 function selectPubPlanTier(tierKey) {
   _activePlanTierKey = tierKey;
   const isEn = _currentAppLang === "en";
@@ -34085,20 +34739,47 @@ function selectPubPlanTier(tierKey) {
   const fabMetaTxt = isEn ? "View Service Details ➔" : "查看服務詳情 ➔";
   const ctaBtnTxt = isEn ? `🔐 Select "${p.title}" & Enter Staff Portal` : `🔐 選用「${p.title}」並進入員工登記`;
 
-  const itemsHtml = p.items.map(it => {
+  const ctaSvcTxt = isEn ? "Inquire Service ➔" : "查詢此服務➔";
+  const allFabItems = [...(FAB_SERVICES_DATA.core || []), ...(FAB_SERVICES_DATA.addon || [])];
+  const itemsHtml = p.items.map((it, idx) => {
     const pCfg = (typeof getResolvedServicePhotoConfig === "function") ? getResolvedServicePhotoConfig(it.fabId) : { src: it.photo, transform: "translate(0%, 0%) scale(1)" };
+    const rawFab = allFabItems.find(x => x.id === it.fabId);
+    const locFab = rawFab ? getLocalizedFabItem(rawFab) : null;
+    const p1 = locFab ? (locFab.para1 || `${locFab.why} ${locFab.feature}`) : it.detail;
+    const p2 = locFab ? (locFab.para2 || `${locFab.advantage} ${locFab.benefit}`) : "";
+    const cleanPlan = locFab ? (locFab.plansTag || "").replace(/^適用[：:]\s*/i, "").replace(/^Available in[：:]\s*/i, "").trim() : "";
+    const planPillTxt = cleanPlan ? `✓ ${cleanPlan}` : (locFab && locFab.plansTag ? locFab.plansTag : it.freq);
+    const safeNameAttr = String(it.name || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "\'");
+    const isExpanded = _expandedPlanItemIdx === idx && _expandedPlanItemTier === tierKey;
     return `
-    <div class="plan-detail-item-card-v2" style="border-left: 3.5px solid ${p.color};" onclick="openServiceFabById('${it.fabId}')">
-      <div class="plan-photo-viewport-16x9">
-        <img src="${pCfg.src}" alt="${it.name}" class="plan-detail-photo-v2" style="transform:${pCfg.transform};">
-      </div>
-      <div style="flex:1; min-width:0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <strong class="pub-card-item-title pub-serif" style="font-size:15px; color:var(--navy);">${it.name}</strong>
-          <span class="pub-card-item-tag" style="font-size:11.5px; font-weight:800; color:${p.color}; background:${p.bgSoft}; border:1px solid ${p.borderCol}; padding:2px 8px; border-radius:20px;">${it.freq}</span>
+    <div class="plan-detail-item-card-v2${isExpanded ? " is-expanded" : ""}" data-plan-idx="${idx}" style="border-left: 3.5px solid ${p.color};">
+      <div class="plan-card-top-row" onclick="togglePlanItemAccordion('${tierKey}', ${idx})">
+        <div class="plan-photo-viewport-16x9">
+          <img src="${pCfg.src}" alt="${it.name}" class="plan-detail-photo-v2" style="transform:${pCfg.transform};">
         </div>
-        <div class="pub-card-item-sub" style="font-size:13px; color:#475569; margin-top:4px; line-height:1.58;">${it.detail}</div>
-        <div class="pub-card-item-meta" style="font-size:11.5px; font-weight:700; color:#8C6D23; margin-top:5px;">${fabMetaTxt}</div>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:nowrap;">
+            <strong class="pub-card-item-title pub-serif" style="font-size:15px; color:var(--navy); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${it.name}</strong>
+            <span class="pub-card-item-tag" style="font-size:11.5px; font-weight:700; color:#8C6D23; letter-spacing:0.02em; white-space:nowrap; flex-shrink:0;">${it.freq}</span>
+          </div>
+          <div class="pub-card-item-sub" style="font-size:13px; color:#475569; margin-top:4px; line-height:1.58;">${it.detail}</div>
+        </div>
+        <div class="plan-card-chevron" aria-label="${fabMetaTxt}">▾</div>
+      </div>
+      <div class="plan-card-accordion-body">
+        <div class="plan-card-accordion-inner">
+          <div class="svc-card-b-accordion-content" onclick="event.stopPropagation()">
+            <p class="svc-card-b-acc-para">${p1}</p>
+            ${p2 ? `<div class="svc-card-b-acc-divider"></div><p class="svc-card-b-acc-para secondary">${p2}</p>` : ""}
+            <div class="svc-card-b-acc-footer">
+              ${cleanPlan ? `<span class="svc-card-b-acc-plan-plain" title="${cleanPlan}">${cleanPlan}</span>` : ""}
+              <div class="svc-card-b-acc-actions">
+                <button type="button" class="svc-card-b-acc-cta" onclick="inquireServiceByName('${safeNameAttr}', event)">${ctaSvcTxt}</button>
+              </div>
+              <button type="button" class="svc-card-b-next-circle is-corner-right" title="${isEn ? "Next Item" : "跳至下一項"}" aria-label="${isEn ? "Next Item" : "跳至下一項"}" onclick="goToNextPlanItemCard('${tierKey}', ${idx}, event)">↓</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   `;
@@ -34249,6 +34930,16 @@ function selectPubPlanTier(tierKey) {
         <button type="button" class="btn" style="width:100%; margin-top:10px; padding:13px; border-radius:10px; background:${p.color}; color:#FFFFFF; font-size:14px; font-weight:800; letter-spacing:0.3px; box-shadow:0 4px 12px rgba(30,50,80,0.18);" onclick="requestStaffRegisterWithPlan('${p.key}')">
           ${ctaBtnTxt}
         </button>
+        ${(() => {
+          const relayMap = {
+            essential: { next: "plus", zh: "查看下一方案：全面方案 (Plus Care) ➔", en: "Next Tier: Plus Care ➔" },
+            plus: { next: "premium", zh: "查看下一方案：尊貴方案 (Premium Care) ➔", en: "Next Tier: Premium Care ➔" },
+            premium: { next: "compare", zh: "查看三大方案一表對比 ➔", en: "Compare All 3 Plans Side-by-Side ➔" }
+          };
+          const r = relayMap[tierKey];
+          if (!r) return "";
+          return `<button type="button" class="plan-next-tier-relay-btn" onclick="relayToNextPlanTier('${r.next}')">${isEn ? r.en : r.zh}</button>`;
+        })()}
       </div>
     </div>
   `;
@@ -35017,8 +35708,8 @@ window.exportAllManityHeroPresetsBundle = async function(mode) {
       window.selectServicePhotoTunerTarget(fabId);
       return;
     }
-    if (typeof openServiceFabDetailModal === 'function') {
-      openServiceFabDetailModal(catKey, idx);
+    if (typeof toggleServiceFabAccordion === 'function') {
+      toggleServiceFabAccordion(fabId);
     }
   };
 
