@@ -6249,6 +6249,60 @@
       line-height: 1.35 !important;
     }
   }
+
+  /* ================= v3.9.33: 服務項目與套餐方案小卡片「最小公倍數」統一固定高度 ================= */
+  .svc-card-b-top-row,
+  .plan-card-top-row {
+    height: 104px !important;
+    min-height: 104px !important;
+    max-height: 104px !important;
+    align-items: flex-start !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .svc-card-b-top-row .svc-photo-viewport-16x9,
+  .plan-card-top-row .plan-photo-viewport-16x9 {
+    align-self: center !important;
+  }
+  .svc-card-b-content,
+  .plan-card-top-row > div[style*="flex:1"] {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+  .svc-card-b-desc,
+  .plan-card-top-row .pub-card-item-sub {
+    margin-top: 4px !important;
+    line-height: 1.48 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .svc-card-b-arrow,
+  .plan-card-chevron {
+    align-self: center !important;
+  }
+  @media screen and (max-width: 396px) {
+    .svc-card-b-top-row,
+    .plan-card-top-row {
+      height: 96px !important;
+      min-height: 96px !important;
+      max-height: 96px !important;
+      padding: 10px !important;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    .svc-card-b-top-row,
+    .plan-card-top-row {
+      height: 112px !important;
+      min-height: 112px !important;
+      max-height: 112px !important;
+      padding: 14px 16px !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -6398,7 +6452,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.32</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.33</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6419,11 +6473,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.32</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.33</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.27</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.28</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -31049,9 +31103,20 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.32",
+    version: "v3.9.33",
     date: "2026-12-09",
     isLatest: true,
+    title: "統一「服務項目」及「套餐方案」小卡片板塊為最小公倍數固定高度，視覺上下齊平",
+    highlights: [
+      "按全部 15 項服務介紹的最大字數容量計算行數，統一鎖定「服務項目」及「套餐方案」小卡片主視覺區固定高度（標準手機 104px、窄屏手機 96px、平板及桌面 112px）。",
+      "文字較少的服務項目底部自動留白而不縮短卡片，所有小卡片上下整齊劃一、版面更顯俐落高級。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.33（Build 20261209.28）。"
+    ]
+  },
+  {
+    version: "v3.9.32",
+    date: "2026-12-09",
+    isLatest: false,
     title: "更新「聯絡我們」官方 Instagram（@manitypropertycare）及 Threads 官方帳號連結",
     highlights: [
       "將「聯絡我們」分頁的 Instagram 圖示連結更新為官方帳號 https://www.instagram.com/manitypropertycare?hvrq=MWZyYjF0bzRzMDUwMQ==（@manitypropertycare）。",
@@ -33234,7 +33299,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.27",
+  buildNumber: "Build 20261209.28",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
