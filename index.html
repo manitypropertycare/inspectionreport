@@ -6303,6 +6303,52 @@
       padding: 14px 16px !important;
     }
   }
+
+  /* ================= v3.9.34: 服務項目及套餐方案「展開詳情小視窗」統一固定高度（上5行＋下3行） ================= */
+  .svc-card-b-accordion-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    min-height: 256px !important;
+  }
+  .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
+    height: calc(5 * 1.68em) !important;
+    min-height: calc(5 * 1.68em) !important;
+    max-height: calc(5 * 1.68em) !important;
+    line-height: 1.68em !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 5 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
+    height: calc(3 * 1.68em) !important;
+    min-height: calc(3 * 1.68em) !important;
+    max-height: calc(3 * 1.68em) !important;
+    line-height: 1.68em !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  @media screen and (min-width: 768px) {
+    .svc-card-b-accordion-content {
+      min-height: 278px !important;
+    }
+    .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
+      height: calc(5 * 1.72em) !important;
+      min-height: calc(5 * 1.72em) !important;
+      max-height: calc(5 * 1.72em) !important;
+      line-height: 1.72em !important;
+    }
+    .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
+      height: calc(3 * 1.72em) !important;
+      min-height: calc(3 * 1.72em) !important;
+      max-height: calc(3 * 1.72em) !important;
+      line-height: 1.72em !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -6452,7 +6498,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.33</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.35</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6473,11 +6519,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.33</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.35</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.28</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.30</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -8309,31 +8355,31 @@
             for (let i = 0; i < count; i++) {
               const name = `manityDynSlide_${count}_${i + 1}`;
               const dirSign = (i % 2 === 0) ? -1 : 1;
-              let tStart = 'scale(1.015)', tPeak = 'scale(1.015)', tIn = 'scale(1.015)', tHold = 'scale(1.015)', tEnd = 'scale(1.015)';
+              let tStart = 'translate3d(0,0,0) scale(1.015)', tPeak = 'translate3d(0,0,0) scale(1.015)', tIn = 'translate3d(0,0,0) scale(1.015)', tHold = 'translate3d(0,0,0) scale(1.015)', tEnd = 'translate3d(0,0,0) scale(1.015)';
               if (mode === 'soft') {
-                tStart = 'scale(1.09)';
-                tPeak  = 'scale(1.045)';
-                tIn    = 'scale(1.025)';
-                tHold  = 'scale(1.015)';
-                tEnd   = 'scale(1.015)';
+                tStart = 'translate3d(0,0,0) scale(1.075)';
+                tPeak  = 'translate3d(0,0,0) scale(1.04)';
+                tIn    = 'translate3d(0,0,0) scale(1.02)';
+                tHold  = 'translate3d(0,0,0) scale(1.015)';
+                tEnd   = 'translate3d(0,0,0) scale(1.015)';
               } else if (mode === 'pop') {
-                tStart = 'scale(0.88)';
-                tPeak  = 'scale(1.05)';
-                tIn    = 'scale(1.015)';
-                tHold  = 'scale(1.015)';
-                tEnd   = 'scale(1.015)';
+                tStart = 'translate3d(0,0,0) scale(0.90)';
+                tPeak  = 'translate3d(0,0,0) scale(1.045)';
+                tIn    = 'translate3d(0,0,0) scale(1.015)';
+                tHold  = 'translate3d(0,0,0) scale(1.015)';
+                tEnd   = 'translate3d(0,0,0) scale(1.015)';
               } else if (mode === 'kenburns') {
-                tStart = `scale(1.015) translate(${dirSign * -1.8}%, -0.7%)`;
-                tPeak  = `scale(1.045) translate(${dirSign * -0.9}%, -0.3%)`;
-                tIn    = `scale(1.065) translate(${dirSign * -0.3}%, -0.1%)`;
-                tHold  = `scale(1.12) translate(${dirSign * 1.9}%, 0.9%)`;
-                tEnd   = `scale(1.135) translate(${dirSign * 2.2}%, 1.1%)`;
+                tStart = `translate3d(${dirSign * -1.8}%, -0.7%, 0) scale(1.015)`;
+                tPeak  = `translate3d(${dirSign * -0.9}%, -0.3%, 0) scale(1.045)`;
+                tIn    = `translate3d(${dirSign * -0.3}%, -0.1%, 0) scale(1.065)`;
+                tHold  = `translate3d(${dirSign * 1.9}%, 0.9%, 0) scale(1.12)`;
+                tEnd   = `translate3d(${dirSign * 2.2}%, 1.1%, 0) scale(1.135)`;
               } else if (mode === 'slide') {
-                tStart = 'translateX(100%) scale(1.015)';
-                tPeak  = 'translateX(22%) scale(1.015)';
-                tIn    = 'translateX(0%) scale(1.015)';
-                tHold  = 'translateX(0%) scale(1.015)';
-                tEnd   = 'translateX(-15%) scale(1.015)';
+                tStart = 'translate3d(100%, 0, 0) scale(1.015)';
+                tPeak  = 'translate3d(22%, 0, 0) scale(1.015)';
+                tIn    = 'translate3d(0%, 0, 0) scale(1.015)';
+                tHold  = 'translate3d(0%, 0, 0) scale(1.015)';
+                tEnd   = 'translate3d(-15%, 0, 0) scale(1.015)';
               }
 
               if (i === 0) {
@@ -8342,11 +8388,11 @@
                 const s1Hide = Math.min(99.8, seg + trans + 0.4).toFixed(2);
                 const wrapReady = Math.max(parseFloat(s1Hide) + 0.1, 100 - trans - 0.3).toFixed(2);
                 css += `@keyframes ${name} {
-                  0% { opacity: 1; transform: ${tIn}; }
+                  0% { opacity: 1; transform: ${tHold}; }
                   ${s1End}% { opacity: 1; transform: ${tHold}; }
                   ${s1Under}% { opacity: 1; transform: ${tEnd}; }
-                  ${s1Hide}%, ${wrapReady}% { opacity: 0; transform: ${tIn}; }
-                  ${(parseFloat(wrapReady) + 0.05).toFixed(2)}%, 100% { opacity: 1; transform: ${tIn}; }
+                  ${s1Hide}%, ${wrapReady}% { opacity: 0; transform: ${tHold}; }
+                  ${(parseFloat(wrapReady) + 0.05).toFixed(2)}%, 100% { opacity: 1; transform: ${tHold}; }
                 }\n`;
               } else if (i === count - 1) {
                 const start = (i * seg).toFixed(2);
@@ -8361,8 +8407,8 @@
                   ${midIn}% { opacity: ${mode === 'slide' ? '1' : '0.52'}; transform: ${tPeak}; }
                   ${inEnd}% { opacity: 1; transform: ${tIn}; }
                   ${outStart}% { opacity: 1; transform: ${tHold}; }
-                  ${outMid}% { opacity: ${mode === 'slide' ? '1' : '0.48'}; transform: ${mode === 'slide' ? 'translateX(-50%) scale(1.015)' : tEnd}; }
-                  100% { opacity: 0; transform: ${mode === 'slide' ? 'translateX(-100%) scale(1.015)' : tEnd}; }
+                  ${outMid}% { opacity: ${mode === 'slide' ? '1' : '0.48'}; transform: ${mode === 'slide' ? 'translate3d(-50%, 0, 0) scale(1.015)' : tEnd}; }
+                  100% { opacity: 0; transform: ${mode === 'slide' ? 'translate3d(-100%, 0, 0) scale(1.015)' : tEnd}; }
                 }\n`;
               } else {
                 const start = (i * seg).toFixed(2);
@@ -8621,7 +8667,7 @@
               const ix = Math.round((Number(cfg.imgX) || 0) * ratioScale);
               const iy = Math.round((Number(cfg.imgY) || 0) * ratioScale);
               container.style.transformOrigin = 'center center';
-              container.style.transform = `translate(${ix}px, ${iy}px) scale(${sc})`;
+              container.style.backfaceVisibility = 'hidden'; container.style.webkitBackfaceVisibility = 'hidden'; container.style.transform = `translate3d(${ix}px, ${iy}px, 0) scale(${sc})`;
             }
             const list = (cfg.photoList && cfg.photoList.length) ? cfg.photoList : builtinSrcs.map((_, i) => ({ type: 'builtin', idx: i }));
             const count = list.length;
@@ -8638,7 +8684,7 @@
                 const img = document.createElement('img');
                 img.src = src;
                 img.alt = `泰國曼谷實景 ${idx + 1}`;
-                img.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block;';
+                img.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:translate3d(0,0,0) scale(1.015);';
                 img.style.zIndex = String(idx + 2);
                 img.style.willChange = 'opacity, transform';
                 if (count === 1 || cfg.animMode === 'static') {
@@ -31103,9 +31149,31 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.33",
+    version: "v3.9.35",
     date: "2026-12-09",
     isLatest: true,
+    title: "消除首頁主視覺背景圖片切換時在 iOS Safari 上的輕微跳動／震動現象",
+    highlights: [
+      "為首頁主視覺輪播圖片加入 translate3d(0,0,0) 與 backface-visibility: hidden 獨立 GPU 合成層鎖定，防止 Safari 在淡入淡出前後切換渲染層導致畫面微震。",
+      "統一第 1 張主視覺圖片在循環起止點的縮放座標基準，確保多圖輪播全程平順絲滑、零亞像素跳動。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.35（Build 20261209.30）。"
+    ]
+  },
+  {
+    version: "v3.9.34",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "統一「服務項目」及「套餐方案」展開詳情小視窗固定高度（上方最多 5 行＋下方最多 3 行中文字）",
+    highlights: [
+      "為服務項目及套餐方案點開後的展開詳情區設定統一固定尺寸，上方主段落預留 5 行中文字高度、下方次段落預留 3 行中文字高度。",
+      "字數較少的項目下方自然留白而不壓縮高度，連續點擊「↓」切換下一項時，整個展開視窗高度完全一致、版面絕不跳動。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.34（Build 20261209.29）。"
+    ]
+  },
+  {
+    version: "v3.9.33",
+    date: "2026-12-09",
+    isLatest: false,
     title: "統一「服務項目」及「套餐方案」小卡片板塊為最小公倍數固定高度，視覺上下齊平",
     highlights: [
       "按全部 15 項服務介紹的最大字數容量計算行數，統一鎖定「服務項目」及「套餐方案」小卡片主視覺區固定高度（標準手機 104px、窄屏手機 96px、平板及桌面 112px）。",
@@ -33299,7 +33367,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.28",
+  buildNumber: "Build 20261209.30",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
