@@ -6351,15 +6351,15 @@
     overflow: hidden !important;
   }
 
-  /* 手機版套餐方案：上 5 行 + 下 3 行，總高度嚴格鎖定 276px（所有項目包括冷氣清潔、鎖匙代取、代收包裹完全等高） */
+  /* 手機版套餐方案：上 5 行 + 下 4 行，總高度嚴格鎖定 302px（預留完整 4 行空間顯示第 2 段全文，所有項目包括冷氣清潔、鎖匙代取、代收包裹完全等高） */
   .plan-detail-item-card-v2 .svc-card-b-accordion-content {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    height: 276px !important;
-    min-height: 276px !important;
-    max-height: 276px !important;
+    height: 302px !important;
+    min-height: 302px !important;
+    max-height: 302px !important;
     overflow: hidden !important;
   }
   .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
@@ -6373,12 +6373,12 @@
     overflow: hidden !important;
   }
   .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
-    height: calc(3 * 1.68em) !important;
-    min-height: calc(3 * 1.68em) !important;
-    max-height: calc(3 * 1.68em) !important;
+    height: calc(4 * 1.68em) !important;
+    min-height: calc(4 * 1.68em) !important;
+    max-height: calc(4 * 1.68em) !important;
     line-height: 1.68em !important;
     display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
+    -webkit-line-clamp: 4 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
   }
@@ -6600,7 +6600,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.41</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.42</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6621,7 +6621,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.41</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.42</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
@@ -31400,9 +31400,20 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.41",
+    version: "v3.9.42",
     date: "2026-12-09",
     isLatest: true,
+    title: "將手機版「套餐方案」小卡片展開詳情第 2 段由 3 行擴充為完整 4 行高度空間（總高 302px），確保所有文字完整顯示不截斷",
+    highlights: [
+      "把手機版（< 768px）「套餐方案」小卡片展開區第 2 段（.svc-card-b-acc-para.secondary）由 3 行高度放寬至 4 行高度（calc(4 * 1.68em)，-webkit-line-clamp: 4），與平板及電腦版看齊。",
+      "展開詳情總高度同步調整為嚴格統一的 302px，所有項目文字完整呈現不被遮擋，同時保持右下角圓形「↓」掣位置完全一致。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.42（Build 20261209.37）。"
+    ]
+  },
+  {
+    version: "v3.9.41",
+    date: "2026-12-09",
+    isLatest: false,
     title: "嚴格鎖定服務項目與套餐方案展開視窗完全統一固定高度，並修復按「↓」跳至下一項時捲動過頭遮字及底部項目（如冷氣清潔）跳位偏差",
     highlights: [
       "為「服務項目」及「套餐方案」每一張展開詳情卡片設定完全一致的鎖定高度（height / min-height / max-height 同步鎖死），確保右下角圓形「↓」掣在每張卡展開後都停留在完全同一垂直高度，拇指無需移動即可連續點按。",
@@ -33685,7 +33696,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.36",
+  buildNumber: "Build 20261209.37",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
