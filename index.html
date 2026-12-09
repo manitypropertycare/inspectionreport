@@ -6498,7 +6498,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.35</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.37</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6519,11 +6519,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.35</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.37</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.30</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.32</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -8432,6 +8432,145 @@
             styleEl.textContent = css;
           }
 
+          function renderHeroLayoutAndFadeOnly(cfg) {
+            const titleBlock = document.getElementById('pubIntroTitleBlock') || document.querySelector('#manityIntroHeroCard .pub-intro-title-block');
+            const textWrap = document.getElementById('manityIntroTextWrap');
+            const heroCard = document.getElementById('manityIntroHeroCard');
+            const bgLayer = document.getElementById('manityIntroBgLayer');
+            const bgFade = document.getElementById('manityIntroBgFade');
+            const rawOv = Number(cfg.imgOverlap);
+            const ovPct = (!isNaN(rawOv)) ? (rawOv < 0 ? Math.min(100, Math.round(Math.abs(rawOv) / 1.6)) : Math.min(100, rawOv)) : 55;
+            const hVal = Number(cfg.imgHeight) || 0;
+
+            const cardW = (heroCard && heroCard.clientWidth > 0) ? heroCard.clientWidth : Math.min(980, window.innerWidth || 390);
+            const ratioScale = Math.max(0.85, cardW / 390);
+
+            if (textWrap) {
+              const scaledTextX = Math.round((Number(cfg.textX) || 0) * ratioScale);
+              const scaledTextY = Math.round((Number(cfg.textY) || 0) * ratioScale);
+              textWrap.style.transform = `translate(${scaledTextX}px, ${scaledTextY}px)`;
+              textWrap.style.textAlign = cfg.textAlign;
+            }
+            if (titleBlock) {
+              if (cfg.textAlign === 'center') {
+                titleBlock.style.marginLeft = 'auto';
+                titleBlock.style.marginRight = 'auto';
+              } else if (cfg.textAlign === 'right') {
+                titleBlock.style.marginLeft = 'auto';
+                titleBlock.style.marginRight = '0';
+              } else {
+                titleBlock.style.marginLeft = '0';
+                titleBlock.style.marginRight = 'auto';
+              }
+            }
+
+            const textH = (textWrap && textWrap.offsetHeight > 0) ? textWrap.offsetHeight : Math.round(185 * ratioScale);
+            const upShiftPx = Math.round(textH * (ovPct / 100));
+
+            if (bgLayer) {
+              bgLayer.style.marginTop = (-upShiftPx) + 'px';
+              bgLayer.style.minHeight = '0px';
+              if (hVal > 0) {
+                const scaledTotalH = Math.round(hVal * ratioScale);
+                const exposedBelowText = Math.max(Math.round(80 * ratioScale), scaledTotalH - Math.max(0, textH - upShiftPx));
+                bgLayer.style.aspectRatio = 'auto';
+                bgLayer.style.height = (exposedBelowText + upShiftPx) + 'px';
+              } else {
+                bgLayer.style.height = '';
+                bgLayer.style.aspectRatio = '16 / 9';
+              }
+            }
+
+            const buildSmoothFadeStops = (startPct, spanPct, maxAlpha) => {
+              const s = Math.max(0, Math.min(85, startPct));
+              const e = Math.min(100, s + Math.max(2, spanPct));
+              const steps = 12;
+              const stops = [];
+              if (s > 0) {
+                stops.push(`rgba(255,255,255,${maxAlpha.toFixed(3)}) 0%`);
+              }
+              for (let k = 0; k <= steps; k++) {
+                const t = k / steps;
+                const smooth = t * t * t * (t * (t * 6 - 15) + 10);
+                const alpha = Math.max(0, maxAlpha * (1 - smooth));
+                const pos = (s + (e - s) * t).toFixed(2);
+                stops.push(`rgba(255,255,255,${alpha.toFixed(3)}) ${pos}%`);
+              }
+              if (e < 100) {
+                stops.push(`rgba(255,255,255,0) 100%`);
+              }
+              return stops.join(', ');
+            };
+
+            if (bgFade) {
+              const dir = cfg.fadeDir || 'to bottom';
+              const fStart = Math.max(0, Math.min(75, Number(cfg.fadeStart) || 0));
+              const fSpan = Math.max(0, Math.min(100, (cfg.fadeH !== undefined ? Number(cfg.fadeH) : 55)));
+              const fOp = Math.max(0, Math.min(1, ((cfg.fadeOpacity !== undefined ? Number(cfg.fadeOpacity) : 100) / 100)));
+
+              bgFade.style.inset = '0';
+              bgFade.style.height = '100%';
+              if (dir === 'none' || fSpan <= 0 || fOp <= 0) {
+                bgFade.style.opacity = '0';
+                bgFade.style.background = 'none';
+              } else {
+                bgFade.style.opacity = '1';
+                if (dir === 'radial_tl') {
+                  const radStops = buildSmoothFadeStops(fStart * 0.6, Math.max(18, fSpan * 1.15), fOp);
+                  bgFade.style.background = `radial-gradient(ellipse 78% 72% at 18% 24%, ${radStops})`;
+                } else if (dir === 'radial_center') {
+                  const innerClear = Math.max(8, 92 - fSpan * 0.85);
+                  const outerStops = [];
+                  for (let k = 0; k <= 10; k++) {
+                    const t = k / 10;
+                    const smooth = t * t * t * (t * (t * 6 - 15) + 10);
+                    const alpha = fOp * smooth;
+                    const pos = (innerClear + (100 - innerClear) * t).toFixed(2);
+                    outerStops.push(`rgba(255,255,255,${alpha.toFixed(3)}) ${pos}%`);
+                  }
+                  bgFade.style.background = `radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255,255,255,0) 0%, ${outerStops.join(', ')})`;
+                } else {
+                  const linStops = buildSmoothFadeStops(fStart, fSpan, fOp);
+                  bgFade.style.background = `linear-gradient(${dir}, ${linStops})`;
+                }
+              }
+            }
+
+            const textHaloEl = document.getElementById('manityIntroTextHalo');
+            if (textHaloEl) {
+              const haloPct = Math.max(0, Math.min(100, Number(cfg.textHalo) || 0));
+              if (haloPct <= 0) {
+                textHaloEl.style.opacity = '0';
+                textHaloEl.style.background = 'none';
+              } else {
+                textHaloEl.style.opacity = '1';
+                const maxHaloAlpha = (haloPct / 100) * 0.94;
+                const cx = (cfg.textAlign === 'center') ? '50%' : ((cfg.textAlign === 'right') ? '78%' : '26%');
+                const cy = Math.max(16, Math.min(62, 24 + Math.round(((Number(cfg.textY) || 0) / 4)))) + '%';
+                const haloStops = [];
+                for (let k = 0; k <= 10; k++) {
+                  const t = k / 10;
+                  const smooth = t * t * t * (t * (t * 6 - 15) + 10);
+                  const alpha = Math.max(0, maxHaloAlpha * (1 - smooth));
+                  const pos = (8 + 64 * t).toFixed(1);
+                  haloStops.push(`rgba(255,255,255,${alpha.toFixed(3)}) ${pos}%`);
+                }
+                textHaloEl.style.background = `radial-gradient(ellipse 68% 58% at ${cx} ${cy}, ${haloStops.join(', ')}, rgba(255,255,255,0) 100%)`;
+              }
+            }
+
+            const container = document.getElementById('manityIntroSlidesContainer');
+            if (container) {
+              const sc = (Number(cfg.imgScale) || 100) / 100;
+              const ix = Math.round((Number(cfg.imgX) || 0) * ratioScale);
+              const iy = Math.round((Number(cfg.imgY) || 0) * ratioScale);
+              container.style.transformOrigin = 'center center';
+              container.style.backfaceVisibility = 'hidden';
+              container.style.webkitBackfaceVisibility = 'hidden';
+              container.style.transform = `translate3d(${ix}px, ${iy}px, 0) scale(${sc})`;
+            }
+          }
+
           function renderHeroStateToDOM(cfg) {
             const titleBlock = document.getElementById('pubIntroTitleBlock') || document.querySelector('#manityIntroHeroCard .pub-intro-title-block');
             const l1El = document.getElementById('pubIntroTitleL1') || document.querySelector('#manityIntroHeroCard .pub-intro-title-l1');
@@ -9071,24 +9210,34 @@
             hotspot.addEventListener('mouseleave', function() { clearTimeout(pressTimer); });
           }
 
+          let _lastHeroCardWidth = 0;
           let _heroResizeTimer = null;
-          const scheduleHeroSync = () => {
-            renderHeroStateToDOM(state);
+          const scheduleHeroLayoutOnly = () => {
+            const heroCardEl = document.getElementById('manityIntroHeroCard');
+            const w = heroCardEl ? heroCardEl.clientWidth : 0;
+            if (!w || w === _lastHeroCardWidth) return;
+            _lastHeroCardWidth = w;
+            renderHeroLayoutAndFadeOnly(state);
             clearTimeout(_heroResizeTimer);
-            _heroResizeTimer = setTimeout(() => renderHeroStateToDOM(state), 60);
+            _heroResizeTimer = setTimeout(() => {
+              renderHeroLayoutAndFadeOnly(state);
+            }, 60);
           };
-          window.addEventListener('resize', scheduleHeroSync);
+          window.addEventListener('resize', scheduleHeroLayoutOnly);
           if (typeof ResizeObserver !== 'undefined') {
             const heroCardEl = document.getElementById('manityIntroHeroCard');
             if (heroCardEl) {
-              const ro = new ResizeObserver(() => renderHeroStateToDOM(state));
+              const ro = new ResizeObserver(() => scheduleHeroLayoutOnly());
               ro.observe(heroCardEl);
             }
           }
 
           if (localStorage.getItem(STORAGE_KEY)) {
             renderHeroStateToDOM(state);
+          } else {
+            renderHeroLayoutAndFadeOnly(state);
           }
+          requestAnimationFrame(() => renderHeroLayoutAndFadeOnly(state));
           let retryCount = 0;
           const waitFbTimer = setInterval(() => {
             retryCount++;
@@ -31149,9 +31298,31 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.35",
+    version: "v3.9.37",
     date: "2026-12-09",
     isLatest: true,
+    title: "修復「業務簡介」拉闊視窗時畫面高度比例及漸白融合效果，同時保持輪播不重置",
+    highlights: [
+      "將「業務簡介」主視覺拆分為純版面比例／漸白重算（renderHeroLayoutAndFadeOnly）與相片輪播容器兩層架構。",
+      "視窗縮放或初始載入時精準還原原本畫面高度比例與頂部柔霧漸白過渡，且完全不重建輪播圖片，滾動或縮放皆不會跳回第一張或產生震動。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.37（Build 20261209.32）。"
+    ]
+  },
+  {
+    version: "v3.9.36",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "修復「業務簡介」頁面滾動時背景相片重置跳回第一張及輕微震動問題",
+    highlights: [
+      "移除手機滾動頁面觸發網址列伸縮時重複重建「業務簡介」主視覺 DOM 的 ResizeObserver 與 resize 監聽器，使其與「聯繫我們」一致保持無間斷輪播。",
+      "上下滑動瀏覽業務簡介時，背景實景輪播不會再被重設回第一張相片，亦徹底消除圖片重繪造成的微震感。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.36（Build 20261209.31）。"
+    ]
+  },
+  {
+    version: "v3.9.35",
+    date: "2026-12-09",
+    isLatest: false,
     title: "消除首頁主視覺背景圖片切換時在 iOS Safari 上的輕微跳動／震動現象",
     highlights: [
       "為首頁主視覺輪播圖片加入 translate3d(0,0,0) 與 backface-visibility: hidden 獨立 GPU 合成層鎖定，防止 Safari 在淡入淡出前後切換渲染層導致畫面微震。",
@@ -33367,7 +33538,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.30",
+  buildNumber: "Build 20261209.32",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
