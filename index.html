@@ -5710,22 +5710,25 @@
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 8px;
     min-height: 32px;
     margin-top: 2px;
     padding-top: 8px;
     border-top: 1px solid rgba(226, 216, 193, 0.7);
   }
   .svc-card-b-acc-actions {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 100%;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-left: auto;
+    margin-right: 2.3em;
+    flex-shrink: 0;
   }
   .svc-card-b-next-circle.is-corner-right {
-    position: absolute;
-    right: 0;
-    top: 8px;
+    position: static;
+    flex-shrink: 0;
   }
   .svc-card-b-next-circle {
     width: 30px;
@@ -5843,18 +5846,16 @@
     transform: scale(0.98);
   }
   .svc-card-b-acc-plan-plain {
-    position: absolute;
-    left: 0;
-    top: 8px;
-    height: 30px;
+    position: static;
+    flex: 1;
+    min-width: 0;
     display: inline-flex;
     align-items: center;
     font-size: 10.5px !important;
     font-weight: 600 !important;
     color: #8C6D23;
     letter-spacing: 0.01em;
-    line-height: 1.2 !important;
-    max-width: calc(50% - 62px);
+    line-height: 1.25 !important;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -5863,24 +5864,27 @@
   @media screen and (max-width: 396px) {
     .svc-card-b-acc-plan-plain {
       font-size: 9.5px !important;
-      max-width: calc(50% - 54px);
     }
   }
   .svc-card-b-acc-cta {
-    border: none;
+    border: 1px solid #DEC892;
     border-radius: 8px;
-    padding: 6.5px 12px;
+    padding: 6px 11px;
     font-size: 12px !important;
-    font-weight: 800 !important;
-    color: #FFFFFF;
-    background: linear-gradient(135deg, #B69A58 0%, #8C6D23 100%);
-    box-shadow: 0 2px 8px rgba(140, 109, 35, 0.22);
+    font-weight: 700 !important;
+    color: #7A5C1B;
+    background: linear-gradient(135deg, #FBF6EA 0%, #F3E5C3 100%);
+    box-shadow: 0 1px 4px rgba(182, 154, 88, 0.14);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: transform 0.14s ease;
+    transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
     white-space: nowrap;
+  }
+  .svc-card-b-acc-cta:hover {
+    background: linear-gradient(135deg, #F7EED7 0%, #ECD8AA 100%);
+    border-color: #B69A58;
   }
   .svc-card-b-acc-cta:active {
     transform: scale(0.96);
@@ -6132,6 +6136,119 @@
       font-size: 13px !important;
     }
   }
+
+  /* ================= v3.9.28: 跨頁面小卡片統一標準字級比例（手機 ➔ iPad ➔ 電腦平滑放大，絕不改動三幅主視覺圖畫字級） ================= */
+  /* 📱 手機標準版 (< 768px) */
+  #publicShowcaseScreen .pub-pillar-title,
+  #publicShowcaseScreen .pub-card-item-title,
+  #publicShowcaseScreen .svc-card-b-title,
+  #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title {
+    font-size: 15.5px !important;
+    line-height: 1.35 !important;
+  }
+  #publicShowcaseScreen .pub-pillar-sub,
+  #publicShowcaseScreen .pub-card-item-sub,
+  #publicShowcaseScreen .svc-card-b-desc,
+  #publicShowcaseScreen .svc-card-b-acc-para,
+  #publicShowcaseScreen .svc-fab-inline-box {
+    font-size: 13.5px !important;
+    line-height: 1.56 !important;
+  }
+  #publicShowcaseScreen .pub-card-item-tag,
+  #publicShowcaseScreen .svc-card-b-num,
+  #publicShowcaseScreen .pub-pillar-num {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+  }
+  @media screen and (max-width: 375px) {
+    #publicShowcaseScreen .pub-pillar-title,
+    #publicShowcaseScreen .pub-card-item-title,
+    #publicShowcaseScreen .svc-card-b-title,
+    #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title {
+      font-size: 14.5px !important;
+    }
+    #publicShowcaseScreen .pub-pillar-sub,
+    #publicShowcaseScreen .pub-card-item-sub,
+    #publicShowcaseScreen .svc-card-b-desc,
+    #publicShowcaseScreen .svc-card-b-acc-para {
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+    }
+  }
+
+  /* 📱 iPad 平板版 (768px – 1023px) */
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen .card-title > span.pub-serif,
+    #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif[style*="font-size:20px"],
+    #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+      font-size: 20.5px !important;
+      line-height: 1.3 !important;
+    }
+    #publicShowcaseScreen .pub-body-lead,
+    #publicShowcaseScreen .pub-luxury-lead-quote,
+    #publicShowcaseScreen .pub-body-callout {
+      font-size: 15.5px !important;
+      line-height: 1.65 !important;
+    }
+    #publicShowcaseScreen .pub-pillar-title,
+    #publicShowcaseScreen .pub-card-item-title,
+    #publicShowcaseScreen .svc-card-b-title,
+    #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title {
+      font-size: 16.5px !important;
+      line-height: 1.35 !important;
+    }
+    #publicShowcaseScreen .pub-pillar-sub,
+    #publicShowcaseScreen .pub-card-item-sub,
+    #publicShowcaseScreen .svc-card-b-desc,
+    #publicShowcaseScreen .svc-card-b-acc-para,
+    #publicShowcaseScreen .svc-fab-inline-box {
+      font-size: 14.5px !important;
+      line-height: 1.62 !important;
+    }
+    #publicShowcaseScreen .pub-card-item-tag,
+    #publicShowcaseScreen .svc-card-b-num,
+    #publicShowcaseScreen .pub-pillar-num {
+      font-size: 12px !important;
+      line-height: 1.35 !important;
+    }
+  }
+
+  /* 💻 電腦桌面版 (≥ 1024px) */
+  @media screen and (min-width: 1024px) {
+    #publicShowcaseScreen .card-title > span.pub-serif,
+    #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-serif[style*="font-size:20px"],
+    #publicShowcaseScreen #pubPage_intro span.pub-serif[style*="font-size:15px"] {
+      font-size: 22px !important;
+      line-height: 1.3 !important;
+    }
+    #publicShowcaseScreen .pub-body-lead,
+    #publicShowcaseScreen .pub-luxury-lead-quote,
+    #publicShowcaseScreen .pub-body-callout {
+      font-size: 16.5px !important;
+      line-height: 1.68 !important;
+    }
+    #publicShowcaseScreen .pub-pillar-title,
+    #publicShowcaseScreen .pub-card-item-title,
+    #publicShowcaseScreen .svc-card-b-title,
+    #publicShowcaseScreen #pubSinglePlanShowcaseMount .pub-card-item-title {
+      font-size: 17.5px !important;
+      line-height: 1.38 !important;
+    }
+    #publicShowcaseScreen .pub-pillar-sub,
+    #publicShowcaseScreen .pub-card-item-sub,
+    #publicShowcaseScreen .svc-card-b-desc,
+    #publicShowcaseScreen .svc-card-b-acc-para,
+    #publicShowcaseScreen .svc-fab-inline-box {
+      font-size: 15px !important;
+      line-height: 1.65 !important;
+    }
+    #publicShowcaseScreen .pub-card-item-tag,
+    #publicShowcaseScreen .svc-card-b-num,
+    #publicShowcaseScreen .pub-pillar-num {
+      font-size: 12.5px !important;
+      line-height: 1.35 !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -6281,7 +6398,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.27</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.32</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6302,11 +6419,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.27</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.32</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.22</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.27</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -12174,7 +12291,7 @@
               </a>
 
               <!-- 2. WhatsApp -->
-              <a class="pub-03-social-item" href="https://wa.me/66000000000?text=你好，我想查詢%20Manity%20Property%20Care%20泰國物業託管服務方案" target="_blank" rel="noopener">
+              <a class="pub-03-social-item" href="https://wa.me/85253353053?text=你好，我想查詢%20Manity%20Property%20Care%20泰國物業託管服務方案" target="_blank" rel="noopener">
                 <div class="pub-03-badge">
                   <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#1E3250" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -12214,7 +12331,7 @@
             <div class="pub-03-row-grid-3">
 
               <!-- 1. Facebook -->
-              <a class="pub-03-social-item" href="https://www.facebook.com" target="_blank" rel="noopener">
+              <a class="pub-03-social-item" href="https://www.facebook.com/manitypropertycare" target="_blank" rel="noopener">
                 <div class="pub-03-badge">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="#1E3250" aria-hidden="true">
                     <path d="M14.5 13.5h2.5l1-4h-3.5v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C12.428 2 10.5 3.657 10.5 6.7v2.8h-3v4h3V22h4v-8.5z"/>
@@ -12224,7 +12341,7 @@
               </a>
 
               <!-- 2. Instagram -->
-              <a class="pub-03-social-item" href="https://www.instagram.com" target="_blank" rel="noopener">
+              <a class="pub-03-social-item" href="https://www.instagram.com/manitypropertycare?hvrq=MWZyYjF0bzRzMDUwMQ==" target="_blank" rel="noopener">
                 <div class="pub-03-badge">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3250" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
@@ -12236,7 +12353,7 @@
               </a>
 
               <!-- 3. Threads -->
-              <a class="pub-03-social-item" href="https://www.threads.net" target="_blank" rel="noopener">
+              <a class="pub-03-social-item" href="https://www.threads.com/@manitypropertycare" target="_blank" rel="noopener">
                 <div class="pub-03-badge">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3250" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M19 12a7 7 0 1 0-7 7c3.6 0 6.2-2.1 6.7-5.1.4-2.3-.9-4.4-3.1-4.8-1.9-.3-3.6.9-3.9 2.7-.2 1.4.7 2.6 2 2.8 1.2.2 2.3-.5 2.6-1.7.3-1.4-.1-3.3-1.2-4.4-1.3-1.3-3.4-1.6-5.1-.8"/>
@@ -30932,9 +31049,64 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.27",
+    version: "v3.9.32",
     date: "2026-12-09",
     isLatest: true,
+    title: "更新「聯絡我們」官方 Instagram（@manitypropertycare）及 Threads 官方帳號連結",
+    highlights: [
+      "將「聯絡我們」分頁的 Instagram 圖示連結更新為官方帳號 https://www.instagram.com/manitypropertycare?hvrq=MWZyYjF0bzRzMDUwMQ==（@manitypropertycare）。",
+      "將「聯絡我們」分頁的 Threads 圖示連結更新為官方帳號 https://www.threads.com/@manitypropertycare。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.32（Build 20261209.27）。"
+    ]
+  },
+  {
+    version: "v3.9.31",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "更新「聯絡我們」官方 WhatsApp 專線（+852 5335 3053）及 Facebook 官方專頁連結",
+    highlights: [
+      "將「聯絡我們」分頁的 WhatsApp 圖示連結更新為官方專線 https://wa.me/85253353053（點擊即自動帶入查詢訊息開啟對話）。",
+      "將「聯絡我們」分頁的 Facebook 圖示連結更新為官方專頁 https://www.facebook.com/manitypropertycare。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.31（Build 20261209.26）。"
+    ]
+  },
+  {
+    version: "v3.9.30",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "精簡服務展開區行動按鈕文字為「查詢此服務」（移除箭頭）並微調向左移，與右側圓形「↓」掣保持 2–3 字呼吸間距",
+    highlights: [
+      "將「服務項目」及「套餐方案」展開區行動按鈕文字由「查詢此服務➔」改為純淨簡潔的「查詢此服務」（英文版同步改為「Inquire Service」）。",
+      "將「查詢此服務」按鈕微調向左移動，與右側圓形「↓」下一項切換掣保持約 2–3 個字寬度（2.3em）的舒適防誤觸距離，同時不遮擋左側適用套餐文字。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.30（Build 20261209.25）。"
+    ]
+  },
+  {
+    version: "v3.9.29",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "優化服務展開區「查詢此服務➔」按鈕位置（偏右排列避免遮擋左側文字）及輕盈香檳米金底色",
+    highlights: [
+      "將「服務項目」及「套餐方案」展開區底列改為彈性左右分佈排版，讓「查詢此服務➔」偏右並排於圓形「↓」下一項掣左側，左側「適用套餐」純文字完整呈現、絕不重疊遮擋。",
+      "將「查詢此服務➔」按鈕由深金色改為輕盈柔和的香檳米金漸層底色（#FBF6EA → #F3E5C3）配深金文字與淺金細邊框，視覺更清雅協調。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.29（Build 20261209.24）。"
+    ]
+  },
+  {
+    version: "v3.9.28",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "統一「服務項目」、「套餐方案」及「四大承諾」小卡片字體大細（支援手機／iPad／電腦三段平滑比例放大，完整保留三幅主視覺圖畫自訂字級）",
+    highlights: [
+      "將「服務項目」、「套餐方案」及「業務簡介」四大核心承諾所有小卡片統一套用黃金比例字級階梯：手機版（標題 15.5px / 簡介與展開詳情 13.5px / 輔助角標 11.5px）、iPad 平板版（16.5px / 14.5px / 12px）、電腦桌面版（17.5px / 15px / 12.5px）。",
+      "完整保留「業務簡介」、「套餐方案」及「聯絡我們」三幅主視覺圖畫之所有手機版自訂字體與電腦等比縮放設定，確保畫面主次層次分明協調。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.28（Build 20261209.23）。"
+    ]
+  },
+  {
+    version: "v3.9.27",
+    date: "2026-12-09",
+    isLatest: false,
     title: "還原「15 項服務」文案至 v3.9.25 版本（保留業務簡介、套餐方案及聯絡我們之最新修訂）",
     highlights: [
       "將「服務項目」分頁內全部 15 項服務（11 項核心託管服務及 4 項彈性增值服務）之標題、簡介及展開詳情完整還原為 v3.9.25 原版文案。",
@@ -33062,7 +33234,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.22",
+  buildNumber: "Build 20261209.27",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -34335,7 +34507,7 @@ function switchServiceFabCategory(catKey) {
   if (!mount) return;
 
   const cardDetTxt = isEn ? PUB_EN_TEXT.services.cardDetail : "展開詳情";
-  const ctaBtnTxt = isEn ? "Inquire Service ➔" : "查詢此服務➔";
+  const ctaBtnTxt = isEn ? "Inquire Service" : "查詢此服務";
 
   const tunerOpen = (typeof isServicePhotoTunerOpen === "function") && isServicePhotoTunerOpen();
   const activeTunerId = (typeof getActiveServicePhotoTunerId === "function") ? getActiveServicePhotoTunerId() : "";
@@ -34739,7 +34911,7 @@ function selectPubPlanTier(tierKey) {
   const fabMetaTxt = isEn ? "View Service Details ➔" : "查看服務詳情 ➔";
   const ctaBtnTxt = isEn ? `🔐 Select "${p.title}" & Enter Staff Portal` : `🔐 選用「${p.title}」並進入員工登記`;
 
-  const ctaSvcTxt = isEn ? "Inquire Service ➔" : "查詢此服務➔";
+  const ctaSvcTxt = isEn ? "Inquire Service" : "查詢此服務";
   const allFabItems = [...(FAB_SERVICES_DATA.core || []), ...(FAB_SERVICES_DATA.addon || [])];
   const itemsHtml = p.items.map((it, idx) => {
     const pCfg = (typeof getResolvedServicePhotoConfig === "function") ? getResolvedServicePhotoConfig(it.fabId) : { src: it.photo, transform: "translate(0%, 0%) scale(1)" };
@@ -34759,10 +34931,10 @@ function selectPubPlanTier(tierKey) {
         </div>
         <div style="flex:1; min-width:0;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:nowrap;">
-            <strong class="pub-card-item-title pub-serif" style="font-size:15px; color:var(--navy); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${it.name}</strong>
-            <span class="pub-card-item-tag" style="font-size:11.5px; font-weight:700; color:#8C6D23; letter-spacing:0.02em; white-space:nowrap; flex-shrink:0;">${it.freq}</span>
+            <strong class="pub-card-item-title pub-serif" style="color:var(--navy); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${it.name}</strong>
+            <span class="pub-card-item-tag" style="font-weight:700; color:#8C6D23; letter-spacing:0.02em; white-space:nowrap; flex-shrink:0;">${it.freq}</span>
           </div>
-          <div class="pub-card-item-sub" style="font-size:13px; color:#475569; margin-top:4px; line-height:1.58;">${it.detail}</div>
+          <div class="pub-card-item-sub" style="color:#475569; margin-top:4px;">${it.detail}</div>
         </div>
         <div class="plan-card-chevron" aria-label="${fabMetaTxt}">▾</div>
       </div>
