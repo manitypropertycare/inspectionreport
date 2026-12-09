@@ -6250,18 +6250,9 @@
     }
   }
 
-  /* ================= v3.9.33 ~ v3.9.39: 服務項目與套餐方案小卡片統一固定高度與對齊系統 ================= */
-  /* 1. 服務項目小卡片（摺疊狀態：固定高度） */
-  .svc-card-b-top-row {
-    height: 104px !important;
-    min-height: 104px !important;
-    max-height: 104px !important;
-    align-items: flex-start !important;
-    padding: 12px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  /* 2. 套餐方案小卡片（摺疊狀態：多留一行空間，避免第 3 行被遮擋） */
+  /* ================= v3.9.33 ~ v3.9.41: 服務項目與套餐方案小卡片統一固定高度與精準定點對齊系統 ================= */
+  /* 1. 服務項目與套餐方案小卡片（摺疊狀態：統一預留充足 3 行簡介空間，徹底避免第 3 行文字被遮擋） */
+  .svc-card-b-top-row,
   .plan-card-top-row {
     height: 122px !important;
     min-height: 122px !important;
@@ -6303,12 +6294,7 @@
     align-self: center !important;
   }
   @media screen and (max-width: 396px) {
-    .svc-card-b-top-row {
-      height: 96px !important;
-      min-height: 96px !important;
-      max-height: 96px !important;
-      padding: 10px !important;
-    }
+    .svc-card-b-top-row,
     .plan-card-top-row {
       height: 114px !important;
       min-height: 114px !important;
@@ -6317,13 +6303,7 @@
     }
   }
   @media screen and (min-width: 768px) {
-    .svc-card-b-top-row {
-      height: 112px !important;
-      min-height: 112px !important;
-      max-height: 112px !important;
-      padding: 14px 16px !important;
-    }
-    /* 大網頁版套餐方案摺疊小卡片：拉高空間容納 3-4 行文字不遮字 */
+    .svc-card-b-top-row,
     .plan-card-top-row {
       height: 132px !important;
       min-height: 132px !important;
@@ -6332,14 +6312,23 @@
     }
   }
 
-  /* 3. 手機版（< 768px）：展開詳情小視窗固定高度（消除過多留白，縮至精準適中行數） */
-  /* 手機版服務項目：上 4 行 + 下 3 行（無多餘空白） */
+  /* 2. 為服務項目與套餐方案頁面底部預留充足捲動緩衝空間，確保最後幾張卡（如冷氣清潔、鎖匙代取、代收包裹）點擊「↓」時亦能精準停在頂部相同位置 */
+  #pubPage_services,
+  #pubPage_plans {
+    padding-bottom: 42vh !important;
+  }
+
+  /* 3. 手機版（< 768px）：展開詳情小視窗嚴格鎖死完全一致的固定總高度（讓右下角圓形「↓」掣在每張卡都位於完全同一高度，拇指無需移動） */
+  /* 手機版服務項目：上 4 行 + 下 3 行，總高度嚴格鎖定 248px */
   .svc-fab-card-v2 .svc-card-b-accordion-content {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    min-height: 222px !important;
+    height: 248px !important;
+    min-height: 248px !important;
+    max-height: 248px !important;
+    overflow: hidden !important;
   }
   .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
     height: calc(4 * 1.65em) !important;
@@ -6362,13 +6351,16 @@
     overflow: hidden !important;
   }
 
-  /* 手機版套餐方案：維持已調校好的固定大小（上 5 行 + 下 3 行） */
+  /* 手機版套餐方案：上 5 行 + 下 3 行，總高度嚴格鎖定 276px（所有項目包括冷氣清潔、鎖匙代取、代收包裹完全等高） */
   .plan-detail-item-card-v2 .svc-card-b-accordion-content {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    min-height: 256px !important;
+    height: 276px !important;
+    min-height: 276px !important;
+    max-height: 276px !important;
+    overflow: hidden !important;
   }
   .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
     height: calc(5 * 1.68em) !important;
@@ -6391,16 +6383,18 @@
     overflow: hidden !important;
   }
 
-  /* 4. 平板及大網頁版（>= 768px）：各自固定行高空間，所有板塊等高整齊 */
+  /* 4. 平板及大網頁版（>= 768px）：各自嚴格鎖死固定總高度，所有板塊等高整齊、右下角圓形「↓」掣位置完全一致 */
   @media screen and (min-width: 768px) {
-    /* 大網頁版「服務項目」小卡片：垂直靠左對齊上方文字，上段固定 3 行（兩行字+留白一行）＋ 下段固定 2 行（最盡兩行字無多餘留白） */
+    /* 大網頁版「服務項目」小卡片：垂直靠左對齊上方文字，上段固定 3 行 ＋ 下段固定 2 行，總高度嚴格鎖定 214px */
     .svc-fab-card-v2 .svc-card-b-accordion-content {
       display: flex !important;
       flex-direction: column !important;
-      justify-content: flex-start !important;
+      justify-content: space-between !important;
       gap: 10px !important;
-      min-height: 0 !important;
-      height: auto !important;
+      height: 214px !important;
+      min-height: 214px !important;
+      max-height: 214px !important;
+      overflow: hidden !important;
       padding: 14px 16px 14px calc(16px + clamp(136px, 21vw, 200px) + 18px) !important;
     }
     .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
@@ -6424,14 +6418,16 @@
       overflow: hidden !important;
     }
 
-    /* 大網頁版「套餐方案」小卡片：上段固定 5 行 ＋ 下段固定 4 行，每個板塊完全固定相同高度 */
+    /* 大網頁版「套餐方案」小卡片：上段固定 5 行 ＋ 下段固定 4 行，總高度嚴格鎖定 312px */
     .plan-detail-item-card-v2 .svc-card-b-accordion-content {
       display: flex !important;
       flex-direction: column !important;
-      justify-content: flex-start !important;
+      justify-content: space-between !important;
       gap: 10px !important;
-      min-height: 0 !important;
-      height: auto !important;
+      height: 312px !important;
+      min-height: 312px !important;
+      max-height: 312px !important;
+      overflow: hidden !important;
       padding: 13px 14px !important;
     }
     .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
@@ -6604,7 +6600,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.39</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.41</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6625,11 +6621,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.39</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.41</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.34</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261209.35</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -31404,9 +31400,31 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.39",
+    version: "v3.9.41",
     date: "2026-12-09",
     isLatest: true,
+    title: "嚴格鎖定服務項目與套餐方案展開視窗完全統一固定高度，並修復按「↓」跳至下一項時捲動過頭遮字及底部項目（如冷氣清潔）跳位偏差",
+    highlights: [
+      "為「服務項目」及「套餐方案」每一張展開詳情卡片設定完全一致的鎖定高度（height / min-height / max-height 同步鎖死），確保右下角圓形「↓」掣在每張卡展開後都停留在完全同一垂直高度，拇指無需移動即可連續點按。",
+      "升級定點捲動演算法：按「↓」切換下一項時，即時扣減上方正在收合卡片的高度並鎖定頂部導航欄防遮擋，同時為「服務項目」及「套餐方案」頁面底部預留充足捲動緩衝空間，徹底解決捲動過頭睇唔到最頂文字及冷氣清潔等底部項目跳位偏差。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.41（Build 20261209.36）。"
+    ]
+  },
+  {
+    version: "v3.9.40",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "拉高「服務項目」小卡片高度預留完整三行簡介空間，徹底解決第 3 行文字被遮擋問題",
+    highlights: [
+      "將「服務項目」小卡片摺疊高度同步提升至與「套餐方案」一致（標準手機 122px、超小屏 114px、平板及電腦版 132px），完整預留三行文字空間。",
+      "所有服務項目簡介的第 3 行文字現在清晰完整顯示，不再被卡片底邊裁切遮住。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.40（Build 20261209.35）。"
+    ]
+  },
+  {
+    version: "v3.9.39",
+    date: "2026-12-09",
+    isLatest: false,
     title: "精準統一服務項目與套餐方案小卡片於手機、平板及電腦版之固定行高與對齊比例",
     highlights: [
       "大網頁／平板版（≥ 768px）服務項目展開小視窗：垂直靠左對齊上方文字，並設為固定高度（上段 3 行空間＋下段 2 行空間），所有服務卡片展開高度完全一致。",
@@ -33667,7 +33685,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.34",
+  buildNumber: "Build 20261209.36",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -34870,16 +34888,40 @@ let _isStaffPlaybookModalMode = false;
 
 let _expandedServiceCardId = null;
 
-function smoothScrollCardBelowNav(el) {
+let _cardScrollTimer = null;
+let _cardScrollReleaseTimer = null;
+
+function smoothScrollCardBelowNav(el, collapsingAboveHeight) {
   if (!el) return;
-  setTimeout(() => {
+  if (_cardScrollTimer) clearTimeout(_cardScrollTimer);
+  if (_cardScrollReleaseTimer) clearTimeout(_cardScrollReleaseTimer);
+
+  // 鎖定導航列狀態，防止捲動途中導航列突然滑出遮住卡片頂部文字
+  window._isProgrammaticCardScroll = true;
+
+  // 若上方剛收合一張卡片，立即扣減該卡片展開高度，先做一次即時平滑捲動，並於 320ms 動畫完全結束後再精準微調至最終頂部座標
+  const computeTargetY = (extraCollapseDeduction) => {
     const topbar = document.getElementById("appTopbar");
-    const navBar = document.querySelector(".pub-nav-bar");
-    const topOffset = (topbar ? topbar.offsetHeight : 48) + (navBar ? navBar.offsetHeight : 44) + 14;
+    const navBar = document.querySelector("#publicShowcaseScreen .pub-nav-bar");
+    const isNavHidden = navBar && navBar.classList.contains("nav-retracted");
+    const topbarH = topbar ? topbar.offsetHeight : 48;
+    const navH = (navBar && !isNavHidden) ? (navBar.offsetHeight + 10) : 0;
+    const safeGap = 16;
+    const topOffset = topbarH + navH + safeGap;
     const rect = el.getBoundingClientRect();
-    const targetY = window.scrollY + rect.top - topOffset;
-    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
-  }, 90);
+    return Math.max(0, window.scrollY + rect.top - (extraCollapseDeduction || 0) - topOffset);
+  };
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: computeTargetY(collapsingAboveHeight || 0), behavior: "smooth" });
+  });
+
+  _cardScrollTimer = setTimeout(() => {
+    window.scrollTo({ top: computeTargetY(0), behavior: "smooth" });
+    _cardScrollReleaseTimer = setTimeout(() => {
+      window._isProgrammaticCardScroll = false;
+    }, 360);
+  }, 325);
 }
 
 function toggleServiceFabAccordion(fabId, shouldScroll) {
@@ -34888,7 +34930,14 @@ function toggleServiceFabAccordion(fabId, shouldScroll) {
   const targetCard = mount.querySelector(`.svc-fab-card-v2[data-fab-id="${fabId}"]`);
   if (!targetCard) return;
   const willExpand = !targetCard.classList.contains("is-expanded");
+  const targetTopBefore = targetCard.getBoundingClientRect().top;
+  let collapsingAboveHeight = 0;
+
   mount.querySelectorAll(".svc-fab-card-v2.is-expanded").forEach(card => {
+    if (card !== targetCard && card.getBoundingClientRect().top < targetTopBefore) {
+      const accInner = card.querySelector(".svc-card-b-accordion-inner");
+      if (accInner) collapsingAboveHeight += accInner.offsetHeight;
+    }
     card.classList.remove("is-expanded");
     card.setAttribute("aria-expanded", "false");
   });
@@ -34896,7 +34945,7 @@ function toggleServiceFabAccordion(fabId, shouldScroll) {
     targetCard.classList.add("is-expanded");
     targetCard.setAttribute("aria-expanded", "true");
     _expandedServiceCardId = fabId;
-    if (shouldScroll) smoothScrollCardBelowNav(targetCard);
+    if (shouldScroll) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
   } else {
     _expandedServiceCardId = null;
   }
@@ -35191,12 +35240,26 @@ function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
   const targetCard = mount.querySelector(`.plan-detail-item-card-v2[data-plan-idx="${idx}"]`);
   if (!targetCard) return;
   const willExpand = !targetCard.classList.contains("is-expanded");
-  mount.querySelectorAll(".plan-detail-item-card-v2.is-expanded").forEach(c => c.classList.remove("is-expanded"));
+  const targetRectBefore = targetCard.getBoundingClientRect();
+  let collapsingAboveHeight = 0;
+
+  mount.querySelectorAll(".plan-detail-item-card-v2.is-expanded").forEach(c => {
+    if (c !== targetCard) {
+      const cRect = c.getBoundingClientRect();
+      // 同一直欄（或手機單欄）且位於目標卡片上方時，扣減即將收合的高度
+      const isSameColumn = Math.abs(cRect.left - targetRectBefore.left) < 40;
+      if (isSameColumn && cRect.top < targetRectBefore.top - 8) {
+        const accInner = c.querySelector(".plan-card-accordion-inner");
+        if (accInner) collapsingAboveHeight += accInner.offsetHeight;
+      }
+    }
+    c.classList.remove("is-expanded");
+  });
   if (willExpand) {
     targetCard.classList.add("is-expanded");
     _expandedPlanItemTier = tierKey;
     _expandedPlanItemIdx = idx;
-    if (shouldScroll) smoothScrollCardBelowNav(targetCard);
+    if (shouldScroll) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
   } else {
     _expandedPlanItemTier = null;
     _expandedPlanItemIdx = null;
@@ -36003,6 +36066,7 @@ function resetMobileViewportToTop() {
     updatePubBackToTopVisibility(currentY);
     const delta = currentY - lastScrollY;
     lastScrollY = currentY;
+    if (window._isProgrammaticCardScroll) return;
 
     // 回到最頂部時一律展開顯示
     if (currentY <= 24) {
