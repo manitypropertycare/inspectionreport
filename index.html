@@ -5230,6 +5230,61 @@
   }
 
 
+  /* === 套餐核心要點：三欄雜誌建築格網 (3-Column Architectural Grid · v3.9.48 定稿) === */
+  .pillar-d2-box {
+    background: #FFFFFF;
+    border: 1.2px solid var(--tier-border, #E2D5B5);
+    border-radius: 12px;
+    padding: 13px 4px;
+    margin-bottom: 13px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    box-shadow: 0 3px 10px rgba(30,50,80,0.05);
+  }
+  .pillar-d2-col {
+    padding: 2px 7px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pillar-d2-col + .pillar-d2-col {
+    border-left: 1px solid rgba(182, 154, 88, 0.35);
+  }
+  .pillar-d2-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pillar-d2-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--tier-col, #1E3250);
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pillar-d2-title {
+    font-family: "Noto Serif TC", "Songti TC", serif !important;
+    font-size: clamp(12px, 3.25vw, 14.5px) !important;
+    font-weight: 800 !important;
+    color: var(--tier-col, #1E3250);
+    line-height: 1.28 !important;
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+  .pillar-d2-desc {
+    font-size: clamp(10.5px, 2.75vw, 12px) !important;
+    font-weight: 400 !important;
+    color: #475569;
+    line-height: 1.44 !important;
+    word-break: break-word;
+  }
+
   /* === 三大套餐方案對比表（精品雜誌升級版） === */
   .pub-compare-card-wrap {
     overflow-x: auto;
@@ -6318,19 +6373,29 @@
     padding-bottom: 42vh !important;
   }
 
-  /* 3. 手機版（< 768px）：展開詳情小視窗嚴格鎖死完全一致的固定總高度（讓右下角圓形「↓」掣在每張卡都位於完全同一高度，拇指無需移動） */
-  /* 手機版服務項目：上 4 行 + 下 3 行，總高度嚴格鎖定 248px */
+  /* 3. 手機版（< 768px）：針對 Android / iOS 窄屏字體渲染寬度，展開詳情兩段各再加多一行空間，並嚴格鎖死完全一致的固定總高度（讓右下角圓形「↓」掣在每張卡都位於完全同一高度，拇指無需移動） */
+  /* 手機版服務項目：上 5 行 + 下 4 行，總高度嚴格鎖定 296px */
   .svc-fab-card-v2 .svc-card-b-accordion-content {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    height: 248px !important;
-    min-height: 248px !important;
-    max-height: 248px !important;
+    height: 296px !important;
+    min-height: 296px !important;
+    max-height: 296px !important;
     overflow: hidden !important;
   }
   .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
+    height: calc(5 * 1.65em) !important;
+    min-height: calc(5 * 1.65em) !important;
+    max-height: calc(5 * 1.65em) !important;
+    line-height: 1.65em !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 5 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
     height: calc(4 * 1.65em) !important;
     min-height: calc(4 * 1.65em) !important;
     max-height: calc(4 * 1.65em) !important;
@@ -6340,45 +6405,35 @@
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
   }
-  .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
-    height: calc(3 * 1.65em) !important;
-    min-height: calc(3 * 1.65em) !important;
-    max-height: calc(3 * 1.65em) !important;
-    line-height: 1.65em !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-  }
 
-  /* 手機版套餐方案：上 5 行 + 下 4 行，總高度嚴格鎖定 302px（預留完整 4 行空間顯示第 2 段全文，所有項目包括冷氣清潔、鎖匙代取、代收包裹完全等高） */
+  /* 手機版套餐方案：上 6 行 + 下 5 行，總高度嚴格鎖定 350px（針對 Android 手機窄屏寬度預留充足上下段落高度，所有項目包括冷氣清潔、鎖匙代取、代收包裹完全等高） */
   .plan-detail-item-card-v2 .svc-card-b-accordion-content {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    height: 302px !important;
-    min-height: 302px !important;
-    max-height: 302px !important;
+    height: 350px !important;
+    min-height: 350px !important;
+    max-height: 350px !important;
     overflow: hidden !important;
   }
   .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
+    height: calc(6 * 1.68em) !important;
+    min-height: calc(6 * 1.68em) !important;
+    max-height: calc(6 * 1.68em) !important;
+    line-height: 1.68em !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 6 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
     height: calc(5 * 1.68em) !important;
     min-height: calc(5 * 1.68em) !important;
     max-height: calc(5 * 1.68em) !important;
     line-height: 1.68em !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 5 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-  }
-  .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
-    height: calc(4 * 1.68em) !important;
-    min-height: calc(4 * 1.68em) !important;
-    max-height: calc(4 * 1.68em) !important;
-    line-height: 1.68em !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 4 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
   }
@@ -6600,7 +6655,7 @@
     <div class="pwd-modal-box" style="border-top-color: var(--gold); max-width: 430px; max-height: 86vh; display:flex; flex-direction:column;">
       <div class="pwd-modal-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
-        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.42</span>
+        <span id="aboutCurrentVersionPill" style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:5px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800;">v3.9.48</span>
       </div>
 
       <!-- 雙分頁切換：更新日誌 vs 版本資訊 -->
@@ -6621,7 +6676,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.42</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.48</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
@@ -9480,7 +9535,7 @@
             <span id="pubSvcTitle" class="pub-serif" style="font-size:17px; color:var(--navy);">全方位物業託管與保養服務</span>
           </div>
           <div id="pubSvcLeadQuote" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:14px;">
-            泰國長年氣候濕熱，無論單位處於空置期抑或短暫使用交接之間，定期開窗通風、冷氣及去水系統保養、信箱與水電雜費跟進，都是維持單位如新、避免損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 堅持由本地核心團隊親力親為、為您悉心打理 <strong style="color:#1E3250;">11 項核心託管服務</strong> 與 <strong style="color:#1E3250;">4 項彈性增值服務</strong>——每次巡查均附上高清實景相片報告，讓身處海外的您隨時掌握愛居點滴，真正實現輕鬆省心的物業管理體驗。
+            泰國長年氣候濕熱，無論單位處於空置期或短暫交接空檔，定期開窗通風、保養冷氣及去水系統，以及跟進信箱與水電雜費，都是保持單位如新、減少損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 由本地核心團隊親力親為，為您帶來 <strong style="color:#1E3250;">11 項核心託管</strong>及 <strong style="color:#1E3250;">4 項彈性增值服務</strong>；每次巡查均附高清實景相片報告，讓身在海外的您隨時掌握愛居狀況，真正享受輕鬆無憂的物業管理。
           </div>
 
           <div class="svc-cat-switch-v2">
@@ -31400,9 +31455,72 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.9.48",
+    date: "2026-12-10",
+    isLatest: true,
+    title: "正式定稿套餐方案核心要點「設計二（三欄雜誌建築格網）」並移除預覽切換列",
+    highlights: [
+      "正式採用三欄雜誌建築格網（白底圓角主卡片＋極細香檳金垂直分隔線＋專屬雙線 SVG 圖示），完美還原海報三大核心賣點並排氣勢。",
+      "移除臨時預覽切換列，保持全站介面純粹俐落。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.48（Build 20261210.43）。"
+    ]
+  },
+  {
+    version: "v3.9.47",
+    date: "2026-12-10",
+    isLatest: false,
+    title: "三大套餐方案核心要點升級為專屬線條圖示與三款設計即時預覽切換器",
+    highlights: [
+      "將基礎方案、全面方案 Plus Care、尊貴方案的三個核心賣點升級為海報級專屬雙線 SVG 圖示搭配完整標題與說明文案。",
+      "內置「設計一（橫向精緻名片三連列）／設計二（三欄雜誌建築格網）／設計三（一主兩副聚焦卡）」即時切換預覽條，方便直接於手機或桌面版對比實際效果。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.47（Build 20261210.42）。"
+    ]
+  },
+  {
+    version: "v3.9.46",
+    date: "2026-12-10",
+    isLatest: false,
+    title: "優化三大方案對比表中「鎖匙保管」欄位的顯示，移除「✓」符號直接顯示「全年」",
+    highlights: [
+      "將「套餐方案 ➔ 方案對比」表格內「鎖匙保管」一列的三個方案欄位由「✓ 全年」改為簡潔統一的「全年」，與下方各列純文字標示風格保持一致。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.46（Build 20261210.41）。"
+    ]
+  },
+  {
+    version: "v3.9.45",
+    date: "2026-12-10",
+    isLatest: false,
+    title: "移除「套餐方案」分頁底部的「選用方案並進入員工登記」按鈕，保持純粹對客展示體驗",
+    highlights: [
+      "刪除三個套餐方案（基礎方案、全面方案 Plus Care、尊貴方案）分頁底部之「🔐 選用『...』並進入員工登記」按鈕，避免對客瀏覽畫面出現內部跳轉入口。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.45（Build 20261210.40）。"
+    ]
+  },
+  {
+    version: "v3.9.44",
+    date: "2026-12-10",
+    isLatest: false,
+    title: "針對 Android 手機窄屏字體渲染，將「服務項目」及「套餐方案」小卡片展開詳情兩段各再加多一行空間",
+    highlights: [
+      "手機版（< 768px）「服務項目」小卡片展開區：第 1 段由 4 行加高至 5 行、第 2 段由 3 行加高至 4 行，展開總高統一鎖定為 296px。",
+      "手機版（< 768px）「套餐方案」小卡片展開區：第 1 段由 5 行加高至 6 行、第 2 段由 4 行加高至 5 行，展開總高統一鎖定為 350px，確保 Android 手機瀏覽時文字完整顯示不裁切。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.44（Build 20261210.39）。"
+    ]
+  },
+  {
+    version: "v3.9.43",
+    date: "2026-12-09",
+    isLatest: false,
+    title: "潤飾「服務項目」分頁導言段落（採用更簡潔有力、官網質感版本二文案）",
+    highlights: [
+      "將「服務項目」分頁引言區塊（#pubSvcLeadQuote）及語言切換還原邏輯同步更新為流暢版文案，精簡「短暫交接空檔」與「帶來 11 項核心託管及 4 項彈性增值服務」措辭，閱讀節奏更俐落自然。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.43（Build 20261209.38）。"
+    ]
+  },
+  {
     version: "v3.9.42",
     date: "2026-12-09",
-    isLatest: true,
+    isLatest: false,
     title: "將手機版「套餐方案」小卡片展開詳情第 2 段由 3 行擴充為完整 4 行高度空間（總高 302px），確保所有文字完整顯示不截斷",
     highlights: [
       "把手機版（< 768px）「套餐方案」小卡片展開區第 2 段（.svc-card-b-acc-para.secondary）由 3 行高度放寬至 4 行高度（calc(4 * 1.68em)，-webkit-line-clamp: 4），與平板及電腦版看齊。",
@@ -33696,7 +33814,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261209.37",
+  buildNumber: "Build 20261210.43",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -34725,7 +34843,7 @@ function applyAppUiLanguage() {
   if (svcL) {
     svcL.innerHTML = isEn
       ? PUB_EN_TEXT.services.leadQuote
-      : '泰國長年氣候濕熱，無論單位處於空置期抑或短暫使用交接之間，定期開窗通風、冷氣及去水系統保養、信箱與水電雜費跟進，都是維持單位如新、避免損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 堅持由本地核心團隊親力親為、為您悉心打理 <strong style="color:#1E3250;">11 項核心託管服務</strong> 與 <strong style="color:#1E3250;">4 項彈性增值服務</strong>——每次巡查均附上高清實景相片報告，讓身處海外的您隨時掌握愛居點滴，真正實現輕鬆省心的物業管理體驗。';
+      : '泰國長年氣候濕熱，無論單位處於空置期或短暫交接空檔，定期開窗通風、保養冷氣及去水系統，以及跟進信箱與水電雜費，都是保持單位如新、減少損耗的關鍵。<strong style="color:#1E3250;">Manity Property Care</strong> 由本地核心團隊親力親為，為您帶來 <strong style="color:#1E3250;">11 項核心託管</strong>及 <strong style="color:#1E3250;">4 項彈性增值服務</strong>；每次巡查均附高清實景相片報告，讓身在海外的您隨時掌握愛居狀況，真正享受輕鬆無憂的物業管理。';
   }
   const pbTitle = document.getElementById("menuStaffPlaybookTitle");
   if (pbTitle) pbTitle.textContent = isEn ? "📚 Internal Sales Playbook · 15 FABs" : "內部銷售手冊 · 15 項 FAB 詳解";
@@ -35388,7 +35506,7 @@ function selectPubPlanTier(tierKey) {
               </tr>
             </thead>
             <tbody>
-              <tr><td><span class="cmp-item-cell"><svg class="cmp-vec-icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5 20 3M17 6l3 3M14.5 8.5l2.5 2.5"/></svg><span>鎖匙保管</span></span></td><td><span class="cmp-pill cmp-pill-year">✓ 全年</span></td><td class="td-plus-highlight"><span class="cmp-pill cmp-pill-year">✓ 全年</span></td><td><span class="cmp-pill cmp-pill-year">✓ 全年</span></td></tr>
+              <tr><td><span class="cmp-item-cell"><svg class="cmp-vec-icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5 20 3M17 6l3 3M14.5 8.5l2.5 2.5"/></svg><span>鎖匙保管</span></span></td><td><span class="cmp-pill cmp-pill-year">全年</span></td><td class="td-plus-highlight"><span class="cmp-pill cmp-pill-year">全年</span></td><td><span class="cmp-pill cmp-pill-year">全年</span></td></tr>
               <tr><td><span class="cmp-item-cell"><svg class="cmp-vec-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="m9.5 14.5 2 2 3.5-4"/></svg><span>房間檢查</span></span></td><td><span class="cmp-pill cmp-pill-ess">4 次</span></td><td class="td-plus-highlight"><span class="cmp-pill cmp-pill-plus">6 次</span></td><td><span class="cmp-pill cmp-pill-prem">8 次</span></td></tr>
               <tr><td><span class="cmp-item-cell"><svg class="cmp-vec-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>信箱檢查</span></span></td><td><span class="cmp-pill cmp-pill-ess">4 次</span></td><td class="td-plus-highlight"><span class="cmp-pill cmp-pill-plus">6 次</span></td><td><span class="cmp-pill cmp-pill-prem">8 次</span></td></tr>
               <tr><td><span class="cmp-item-cell"><svg class="cmp-vec-icon" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>帳單代繳</span></span></td><td><span class="cmp-pill cmp-pill-ess">12 次</span></td><td class="td-plus-highlight"><span class="cmp-pill cmp-pill-plus">12 次</span></td><td><span class="cmp-pill cmp-pill-prem">12 次</span></td></tr>
@@ -35411,12 +35529,94 @@ function selectPubPlanTier(tierKey) {
   }
 
   const p = getLocalizedPlanData(tierKey);
-  const highlightsHtml = p.highlights.map(h => `
-    <span style="display:inline-block; padding:4px 10px; border-radius:20px; background:#FFFFFF; border:1px solid ${p.borderCol}; color:${p.color}; font-size:12px; font-weight:800;">✓ ${h}</span>
-  `).join("");
+  const PILLAR_RICH_DATA = {
+    essential: [
+      {
+        titleZh: "專注基本管理",
+        descZh: "涵蓋日常物業檢查與基本維護，確保單位保持良好狀態。",
+        titleEn: "Core Oversight Focus",
+        descEn: "Covers routine property checks & essential upkeep to keep your home in top shape.",
+        svg: `<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`
+      },
+      {
+        titleZh: "定期檢查安心",
+        descZh: "定期到訪檢查單位，及時發現問題，減少潛在風險。",
+        titleEn: "Scheduled Peace of Mind",
+        descEn: "Scheduled on-site inspections catch issues early and prevent costly risks.",
+        svg: `<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="18" x2="12" y2="18"/></svg>`
+      },
+      {
+        titleZh: "專業團隊處理",
+        descZh: "專業團隊跟進及匯報，讓您省時省心，即使身在海外也能安心無憂。",
+        titleEn: "In-House Professional Team",
+        descEn: "Dedicated local team follows up and reports clearly while you are overseas.",
+        svg: `<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1.5A5.5 5.5 0 0 1 10.5 13h3A5.5 5.5 0 0 1 19 18.5V20"/><path d="M12 13v7"/></svg>`
+      }
+    ],
+    plus: [
+      {
+        titleZh: "全方位物業管理",
+        descZh: "涵蓋檢查、清潔及代繳服務，全面照顧物業日常需要，讓單位時刻保持最佳狀態。",
+        titleEn: "All-Round Property Care",
+        descEn: "Covers inspections, cleaning & bill payments to keep your unit in peak condition.",
+        svg: `<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 16.5c-1.8-1.4-3-2.5-3-3.8a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 1.3-1.2 2.4-3 3.8z"/></svg>`
+      },
+      {
+        titleZh: "省時省力更安心",
+        descZh: "由專業團隊定期處理各項事務，減少突發情況與煩惱，節省您寶貴的時間。",
+        titleEn: "Effortless & Time-Saving",
+        descEn: "Routine tasks handled by specialists so you avoid surprises and save time.",
+        svg: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`
+      },
+      {
+        titleZh: "靈活滿足不同需要",
+        descZh: "服務內容全面且靈活，配合不同業主需求，提供貼心可靠的管理方案。",
+        titleEn: "Flexible Coverage",
+        descEn: "Comprehensive, adaptable care tailored to each homeowner's lifestyle.",
+        svg: `<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="m8 9 1.5 1.5L12 8"/><line x1="14" y1="9.5" x2="17" y2="9.5"/><path d="m8 14.5 1.5 1.5L12 13.5"/><line x1="14" y1="15" x2="17" y2="15"/></svg>`
+      }
+    ],
+    premium: [
+      {
+        titleZh: "極致服務體驗",
+        descZh: "以細緻周到的服務，照顧每一個細節，讓您的物業享受尊貴管理體驗。",
+        titleEn: "White-Glove Experience",
+        descEn: "Meticulous attention to every detail for a truly first-class ownership experience.",
+        svg: `<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 16.5c-1.8-1.4-3-2.5-3-3.8a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 1.3-1.2 2.4-3 3.8z"/></svg>`
+      },
+      {
+        titleZh: "專屬貼心服務",
+        descZh: "專屬團隊為您量身安排，即時回應要求，提供更快速及個人化支援。",
+        titleEn: "Dedicated VIP Attention",
+        descEn: "Priority concierge team tailored to your requests with rapid personal support.",
+        svg: `<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 20v-1.5A5.5 5.5 0 0 1 10.5 13h3A5.5 5.5 0 0 1 19 18.5V20"/><path d="M12 13v7"/></svg>`
+      },
+      {
+        titleZh: "全方位守護物業",
+        descZh: "從檢查、清潔到維護，全方位守護您的物業價值，讓您尊享無憂的尊貴生活。",
+        titleEn: "Complete 360° Protection",
+        descEn: "From inspections to deep care & transfers, safeguarding your asset value year-round.",
+        svg: `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="15.5" r="1.2"/><line x1="12" y1="16.7" x2="12" y2="18.3"/></svg>`
+      }
+    ]
+  };
+
+  const pillars = PILLAR_RICH_DATA[tierKey] || PILLAR_RICH_DATA.plus;
+  const themeVars = `--tier-col:${p.color}; --tier-soft:${p.bgSoft}; --tier-border:${p.borderCol};`;
+
+  const highlightsHtml = `
+    <div class="pillar-d2-box" style="${themeVars}">
+      ${pillars.map(item => `
+        <div class="pillar-d2-col">
+          <div class="pillar-d2-icon">${item.svg}</div>
+          <div class="pillar-d2-title">${isEn ? item.titleEn : item.titleZh}</div>
+          <div class="pillar-d2-desc">${isEn ? item.descEn : item.descZh}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
 
   const fabMetaTxt = isEn ? "View Service Details ➔" : "查看服務詳情 ➔";
-  const ctaBtnTxt = isEn ? `🔐 Select "${p.title}" & Enter Staff Portal` : `🔐 選用「${p.title}」並進入員工登記`;
 
   const ctaSvcTxt = isEn ? "Inquire Service" : "查詢此服務";
   const allFabItems = [...(FAB_SERVICES_DATA.core || []), ...(FAB_SERVICES_DATA.addon || [])];
@@ -35600,15 +35800,12 @@ function selectPubPlanTier(tierKey) {
         </div>
       </div>
       <div style="padding:12px 13px 13px 13px;">
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+        <div>
           ${highlightsHtml}
         </div>
         <div class="pub-items-grid-desktop">
           ${itemsHtml}
         </div>
-        <button type="button" class="btn" style="width:100%; margin-top:10px; padding:13px; border-radius:10px; background:${p.color}; color:#FFFFFF; font-size:14px; font-weight:800; letter-spacing:0.3px; box-shadow:0 4px 12px rgba(30,50,80,0.18);" onclick="requestStaffRegisterWithPlan('${p.key}')">
-          ${ctaBtnTxt}
-        </button>
         ${(() => {
           const relayMap = {
             essential: { next: "plus", zh: "查看下一方案：全面方案 (Plus Care) ➔", en: "Next Tier: Plus Care ➔" },
