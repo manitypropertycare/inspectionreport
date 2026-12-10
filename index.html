@@ -1123,17 +1123,17 @@
     text-align: left;
   }
   .manity-pref-zh {
-    font-family: "Noto Serif TC", "Songti TC", serif !important;
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Microsoft JhengHei", sans-serif !important;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--navy);
-    line-height: 1.2;
+    line-height: 1.25;
   }
   .manity-pref-en {
-    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
     font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     color: #9E803A;
     text-transform: uppercase;
     line-height: 1.15;
@@ -1173,11 +1173,195 @@
     box-shadow: 0 1px 3px rgba(140, 109, 35, 0.22), inset 0 0 0 1px #C9AC68;
   }
   .manity-pref-ver-val {
-    font-family: "Noto Serif TC", "Songti TC", serif !important;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
     font-size: 12.5px;
-    font-weight: 800;
+    font-weight: 700;
     color: #8C6D23;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
+  }
+  .manity-staff-nav-row {
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+  }
+  .manity-staff-nav-row:hover,
+  .manity-staff-nav-row:active {
+    background: #FBF8F1;
+  }
+  .manity-staff-action-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #FBF6EA 0%, #EFE0BC 100%);
+    border: 1px solid #C9AC68;
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif !important;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(140, 109, 35, 0.14);
+  }
+  .manity-staff-chevron {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #F6F2E7;
+    border: 1px solid #E5D9BC;
+    color: #8C6D23;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
+  .manity-subsec-bar {
+    padding: 7px 14px;
+    background: #F4F6F9;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .manity-subsec-bar.is-gold {
+    background: #F7F1E2;
+    border-top-color: #E5D9BC;
+    border-bottom-color: #E5D9BC;
+  }
+  .manity-subsec-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .manity-subsec-svg {
+    width: 13.5px;
+    height: 13.5px;
+    stroke: #8C6D23;
+    stroke-width: 1.9;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .manity-subsec-zh {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Microsoft JhengHei", sans-serif !important;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.2px;
+  }
+  .manity-subsec-en {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #9E803A;
+    text-transform: uppercase;
+  }
+  .manity-sub-item {
+    padding: 9px 14px 9px 18px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #F3EFE6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+  }
+  .manity-sub-item:hover,
+  .manity-sub-item:active {
+    background: #FAF7F0;
+  }
+  .manity-sub-item:last-child {
+    border-bottom: none;
+  }
+  .manity-sub-item-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+  .manity-sub-item-svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--navy);
+    stroke-width: 1.75;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+  .manity-sub-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+  }
+  .manity-sub-item-zh {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Microsoft JhengHei", sans-serif !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .manity-sub-item-sub {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif !important;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748B;
+    line-height: 1.25;
+  }
+  .manity-menu-help-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #F8F5EC;
+    border: 1px solid #DEC996;
+    color: #8C6D23;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .manity-menu-help-box {
+    display: none;
+    width: 100%;
+    margin-top: 5px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif !important;
+    font-size: 11px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .manity-menu-help-box.is-green {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    color: #14532D;
+  }
+  .manity-menu-help-box.is-amber {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #78350F;
   }
 
   /* 雲端同步極簡狀態小圓點（緊貼版本號右側：正常綠色、同步中／異常橙色） */
@@ -5871,13 +6055,33 @@
     padding-top: 8px;
     border-top: 1px solid rgba(226, 216, 193, 0.7);
   }
+  .svc-card-b-acc-plan-above {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-size: calc(11.5px * var(--pub-font-scale, 1)) !important;
+    font-weight: 700 !important;
+    color: #8C6D23;
+    letter-spacing: 0.015em;
+    line-height: 1.35 !important;
+    margin-top: 2px;
+    margin-bottom: -2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media screen and (max-width: 396px) {
+    .svc-card-b-acc-plan-above {
+      font-size: calc(10.8px * var(--pub-font-scale, 1)) !important;
+    }
+  }
   .svc-card-b-acc-actions {
     display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 7px;
-    margin-left: auto;
-    margin-right: 2.3em;
+    margin-left: 0;
+    margin-right: auto;
     flex-shrink: 0;
   }
   .svc-card-b-next-circle.is-corner-right {
@@ -6482,9 +6686,9 @@
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    height: calc(304px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(304px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(304px * var(--pub-font-scale, 1)) !important;
+    height: calc(328px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(328px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(328px * var(--pub-font-scale, 1)) !important;
     overflow: hidden !important;
   }
   .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
@@ -6514,9 +6718,9 @@
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    height: calc(358px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(358px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(358px * var(--pub-font-scale, 1)) !important;
+    height: calc(406px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(406px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(406px * var(--pub-font-scale, 1)) !important;
     overflow: hidden !important;
   }
   .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
@@ -6548,9 +6752,9 @@
       flex-direction: column !important;
       justify-content: space-between !important;
       gap: 10px !important;
-      height: calc(222px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(222px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(222px * var(--pub-font-scale, 1)) !important;
+      height: calc(246px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(246px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(246px * var(--pub-font-scale, 1)) !important;
       overflow: hidden !important;
       padding: 14px 16px 14px calc(16px + clamp(136px, 21vw, 200px) + 18px) !important;
     }
@@ -6581,9 +6785,9 @@
       flex-direction: column !important;
       justify-content: space-between !important;
       gap: 10px !important;
-      height: calc(320px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(320px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(320px * var(--pub-font-scale, 1)) !important;
+      height: calc(344px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(344px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(344px * var(--pub-font-scale, 1)) !important;
       overflow: hidden !important;
       padding: 13px 14px !important;
     }
@@ -6609,7 +6813,7 @@
     }
   }
 
-  /* ================= v3.9.83: 英文版（.lang-en）專屬手機及全裝置精準排版修復（100% 零影響中文版） ================= */
+  /* ================= v3.10.7: 英文版（.lang-en）專屬手機及全裝置精準排版修復（100% 零影響中文版） ================= */
   /* A. Top Navigation Bar（4 格導航列在英文模式下微調字級與內距，避免窄屏擠壓） */
   #publicShowcaseScreen.lang-en .pub-nav-btn {
     font-size: clamp(12.5px, 3.3vw, 15px) !important;
@@ -6623,42 +6827,94 @@
     }
   }
 
-  /* B. Page 1: Overview / Intro（主標題與副標於手機窄屏自然換行，絕不橫向超出或單詞孤立） */
+  /* B. Page 1: Overview / Intro（還原原本 .pub-serif 襯線字體，僅統一字級比例並連動字級倍率） */
   #publicShowcaseScreen.lang-en .pub-intro-hero-stage {
     max-width: 100% !important;
     overflow: visible !important;
   }
   #publicShowcaseScreen.lang-en .pub-intro-en-l1 {
     white-space: normal !important;
-    font-size: clamp(20.5px, 6.0cqw, 40px) !important;
-    line-height: 1.18 !important;
+    font-size: calc(clamp(19px, 5.4cqw, 36px) * var(--pub-font-scale, 1)) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 6px !important;
   }
   #publicShowcaseScreen.lang-en .pub-intro-en-l2 {
     white-space: normal !important;
-    font-size: clamp(13.8px, 3.8cqw, 24px) !important;
-    line-height: 1.28 !important;
+    font-size: calc(clamp(15.5px, 4.2cqw, 26px) * var(--pub-font-scale, 1)) !important;
+    font-weight: 700 !important;
+    line-height: 1.26 !important;
+    letter-spacing: -0.005em !important;
+    margin-bottom: 10px !important;
+  }
+  #publicShowcaseScreen.lang-en .pub-intro-brand-en {
+    font-size: calc(clamp(14.5px, 3.8cqw, 23px) * var(--pub-font-scale, 1)) !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.02em !important;
+    color: #B69A58 !important;
+    margin-bottom: 5px !important;
   }
   #publicShowcaseScreen.lang-en .pub-intro-sub-1 {
     white-space: normal !important;
-    font-size: clamp(13px, 3.6vw, 16px) !important;
-    line-height: 1.42 !important;
-    margin-bottom: 7px !important;
+    font-size: calc(13.5px * var(--pub-font-scale, 1)) !important;
+    font-weight: 600 !important;
+    color: #1E3250 !important;
+    line-height: 1.45 !important;
+    margin-bottom: 8px !important;
   }
   #publicShowcaseScreen.lang-en .pub-intro-sub-2 {
     white-space: normal !important;
-    font-size: clamp(11px, 3.05vw, 14.5px) !important;
-    line-height: 1.48 !important;
-    letter-spacing: -0.01em !important;
+    font-size: calc(12.5px * var(--pub-font-scale, 1)) !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.54 !important;
+    letter-spacing: 0 !important;
     max-width: 100% !important;
     display: block !important;
   }
   @media screen and (min-width: 768px) {
+    #publicShowcaseScreen.lang-en .pub-intro-sub-1 {
+      font-size: calc(15.5px * var(--pub-font-scale, 1)) !important;
+      line-height: 1.5 !important;
+    }
     #publicShowcaseScreen.lang-en .pub-intro-sub-2 {
-      font-size: 15.5px !important;
+      font-size: calc(14.5px * var(--pub-font-scale, 1)) !important;
       line-height: 1.62 !important;
-      letter-spacing: 0 !important;
     }
   }
+  /* 三大金線分隔副標題（FOUR CORE COMMITMENTS / THREE SERVICE GUARANTEES / EFFORTLESS ONBOARDING）保留原本 .pub-serif 字體，僅統一單行大小與字距 */
+  #publicShowcaseScreen.lang-en #pubIntroPillarsTitle,
+  #publicShowcaseScreen.lang-en #pubIntroGuaranteeTitle,
+  #publicShowcaseScreen.lang-en #pubIntroOnboardingTitle {
+    display: inline-block !important;
+    font-size: calc(12px * var(--pub-font-scale, 1)) !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    -webkit-text-size-adjust: none !important;
+    text-size-adjust: none !important;
+  }
+  @media screen and (max-width: 380px) {
+    #publicShowcaseScreen.lang-en #pubIntroPillarsTitle,
+    #publicShowcaseScreen.lang-en #pubIntroGuaranteeTitle,
+    #publicShowcaseScreen.lang-en #pubIntroOnboardingTitle {
+      font-size: calc(11px * var(--pub-font-scale, 1)) !important;
+      letter-spacing: 0.065em !important;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen.lang-en #pubIntroPillarsTitle,
+    #publicShowcaseScreen.lang-en #pubIntroGuaranteeTitle,
+    #publicShowcaseScreen.lang-en #pubIntroOnboardingTitle {
+      font-size: calc(15px * var(--pub-font-scale, 1)) !important;
+      letter-spacing: 0.1em !important;
+    }
+  }
+
   /* 四大核心承諾卡片（2x2 手機格）：英文標題允許雙行自然斷詞，字級適配窄屏 */
   #publicShowcaseScreen.lang-en .pub-pillar-card-v2 {
     padding: 14px 8px 13px 8px !important;
@@ -6745,106 +7001,241 @@
     font-size: clamp(12px, 3.2vw, 14px) !important;
     padding: 10px 6px !important;
   }
-  /* 摺疊小卡片：英文版統一固定高度（預留多一行空間，確保切換至 A+ 最大字體時 2 行標題 + 4 行簡介依然完整唔切字） */
-  #publicShowcaseScreen.lang-en .svc-card-b-top-row,
-  #publicShowcaseScreen.lang-en .plan-card-top-row {
-    height: calc(152px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(152px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(152px * var(--pub-font-scale, 1)) !important;
-    align-items: center !important;
-    padding: 10px 11px !important;
+  /* 摺疊小卡片：英文版標題置頂與相片左邊齊頭對齊，加大行高防止 g/y/p 等下伸字母被裁切；套餐卡片另設獨立一行金色次數列 */
+  #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    height: calc(140px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(140px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(140px * var(--pub-font-scale, 1)) !important;
+    padding: 9px 11px 10px 11px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    height: calc(176px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(176px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(176px * var(--pub-font-scale, 1)) !important;
+    padding: 9px 11px 10px 11px !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
   }
   @media screen and (max-width: 396px) {
-    #publicShowcaseScreen.lang-en .svc-card-b-top-row,
-    #publicShowcaseScreen.lang-en .plan-card-top-row {
-      height: calc(148px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(148px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(148px * var(--pub-font-scale, 1)) !important;
-      padding: 9px 10px !important;
+    #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked {
+      gap: 4px !important;
+      height: calc(134px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(134px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(134px * var(--pub-font-scale, 1)) !important;
+      padding: 8px 10px 9px 10px !important;
+    }
+    #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked {
+      gap: 4px !important;
+      height: calc(170px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(170px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(170px * var(--pub-font-scale, 1)) !important;
+      padding: 8px 10px 9px 10px !important;
     }
   }
   @media screen and (min-width: 768px) {
-    #publicShowcaseScreen.lang-en .svc-card-b-top-row,
-    #publicShowcaseScreen.lang-en .plan-card-top-row {
-      height: calc(154px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(154px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(154px * var(--pub-font-scale, 1)) !important;
-      padding: 12px 15px !important;
+    #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked {
+      gap: 6px !important;
+      height: calc(150px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(150px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(150px * var(--pub-font-scale, 1)) !important;
+      padding: 11px 15px 12px 15px !important;
+    }
+    #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked {
+      gap: 6px !important;
+      height: calc(188px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(188px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(188px * var(--pub-font-scale, 1)) !important;
+      padding: 11px 15px 12px 15px !important;
     }
   }
-  #publicShowcaseScreen.lang-en .svc-card-b-content,
-  #publicShowcaseScreen.lang-en .plan-card-top-row > div[style*="flex:1"] {
+  /* 英文版頂部標題列：全寬橫排、單行完整顯示，充足行高確保 g / y / p / q 下伸筆劃完全不被遮擋 */
+  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-num {
+    line-height: 1.38 !important;
+  }
+  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-vdiv {
+    margin-top: 0 !important;
+  }
+  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-title {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    font-size: calc(14.5px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.4 !important;
+    padding-bottom: 1.5px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  #publicShowcaseScreen.lang-en .plan-card-title-row.en-top-banner {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #publicShowcaseScreen.lang-en .plan-card-title-row.en-top-banner .pub-card-item-title {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    font-size: calc(14.5px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.4 !important;
+    padding-bottom: 1.5px !important;
+    width: 100% !important;
+  }
+  /* 英文版套餐卡片左側相片欄：相片下方隔開間距放置金色次數標籤，與相片左邊垂直靠齊 */
+  #publicShowcaseScreen.lang-en .plan-card-en-media-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    flex-shrink: 0 !important;
+    width: 104px !important;
+  }
+  @media screen and (max-width: 396px) {
+    #publicShowcaseScreen.lang-en .plan-card-en-media-col {
+      width: 96px !important;
+    }
+  }
+  #publicShowcaseScreen.lang-en .plan-card-en-freq-badge {
+    display: block !important;
+    margin-top: calc(26px * var(--pub-font-scale, 1)) !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-size: calc(10.5px * var(--pub-font-scale, 1)) !important;
+    font-weight: 800 !important;
+    color: #8C6D23 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+  }
+  /* 英文版下方內容列：左相片 ＋ 中簡介（緊貼頂邊對齊無留白） ＋ 右箭咀 */
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row,
+  #publicShowcaseScreen.lang-en .plan-card-en-body-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+  }
+  @media screen and (max-width: 396px) {
+    #publicShowcaseScreen.lang-en .svc-card-en-body-row,
+    #publicShowcaseScreen.lang-en .plan-card-en-body-row {
+      gap: 8px !important;
+    }
+  }
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-photo-viewport-16x9,
+  #publicShowcaseScreen.lang-en .plan-card-en-body-row .plan-photo-viewport-16x9 {
+    align-self: flex-start !important;
+    margin-top: 1px !important;
+  }
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-content,
+  #publicShowcaseScreen.lang-en .plan-card-en-desc-col {
+    flex: 1 !important;
+    min-width: 0 !important;
     height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-b-head {
-    align-items: flex-start !important;
-    margin-bottom: 3px !important;
-  }
-  #publicShowcaseScreen.lang-en .svc-card-b-num {
-    line-height: 1.26 !important;
-  }
-  #publicShowcaseScreen.lang-en .svc-card-b-vdiv {
-    margin-top: 2px !important;
-  }
-  #publicShowcaseScreen.lang-en .svc-card-b-title {
-    white-space: normal !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    font-size: calc(14px * var(--pub-font-scale, 1)) !important;
-    line-height: 1.24 !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
-  }
-  #publicShowcaseScreen.lang-en .svc-card-b-desc {
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc {
     display: -webkit-box !important;
     -webkit-line-clamp: 4 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
     font-size: calc(12px * var(--pub-font-scale, 1)) !important;
-    line-height: 1.4 !important;
-    margin-top: 3px !important;
+    line-height: 1.42 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 5 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    font-size: calc(12px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.42 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-arrow,
+  #publicShowcaseScreen.lang-en .plan-card-en-body-row .plan-card-chevron {
+    align-self: center !important;
+    margin-top: 0 !important;
+  }
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen.lang-en .plan-card-en-freq-badge {
+      margin-top: calc(30px * var(--pub-font-scale, 1)) !important;
+      font-size: calc(12px * var(--pub-font-scale, 1)) !important;
+    }
+    #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-title,
+    #publicShowcaseScreen.lang-en .plan-card-title-row.en-top-banner .pub-card-item-title {
+      font-size: calc(16.5px * var(--pub-font-scale, 1)) !important;
+    }
+    #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc,
+    #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub {
+      font-size: calc(13.6px * var(--pub-font-scale, 1)) !important;
+    }
   }
 
-  /* 展開詳情區（按 15 項英文實測字數精算收緊高度，消除多餘留白，同時保留 +1 行 A+ 放大緩衝空間，令「↓」掣位置固定不跳動） */
+  /* 展開詳情區（緊湊收斂兩段文字下方留白，即使切換至 A+ 最大字體仍完整不裁切且右下角 ↓ 按鈕定點對齊） */
   #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content,
   #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content {
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
-    height: calc(382px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(382px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(382px * var(--pub-font-scale, 1)) !important;
+    height: calc(368px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(368px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(368px * var(--pub-font-scale, 1)) !important;
     overflow: hidden !important;
-    padding: 11px 13px 12px 13px !important;
-    gap: 8px !important;
+    padding: 10px 13px 11px 13px !important;
+    gap: 6px !important;
   }
   #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
   #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
-    height: calc(7.3 * 1.54em) !important;
-    min-height: calc(7.3 * 1.54em) !important;
-    max-height: calc(7.3 * 1.54em) !important;
-    line-height: 1.54em !important;
-    font-size: calc(13px * var(--pub-font-scale, 1)) !important;
+    height: calc(6.8 * 1.52em) !important;
+    min-height: calc(6.8 * 1.52em) !important;
+    max-height: calc(6.8 * 1.52em) !important;
+    line-height: 1.52em !important;
+    font-size: calc(12.8px * var(--pub-font-scale, 1)) !important;
     display: -webkit-box !important;
-    -webkit-line-clamp: 8 !important;
+    -webkit-line-clamp: 7 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
   }
   #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary,
   #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
-    height: calc(5.2 * 1.54em) !important;
-    min-height: calc(5.2 * 1.54em) !important;
-    max-height: calc(5.2 * 1.54em) !important;
-    line-height: 1.54em !important;
-    font-size: calc(13px * var(--pub-font-scale, 1)) !important;
+    height: calc(5.2 * 1.52em) !important;
+    min-height: calc(5.2 * 1.52em) !important;
+    max-height: calc(5.2 * 1.52em) !important;
+    line-height: 1.52em !important;
+    font-size: calc(12.8px * var(--pub-font-scale, 1)) !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 6 !important;
     -webkit-box-orient: vertical !important;
@@ -6857,51 +7248,53 @@
     #publicShowcaseScreen.lang-en .svc-card-b-desc {
       font-size: calc(13.8px * var(--pub-font-scale, 1)) !important;
     }
-    /* 大網頁版「服務項目」：精算收緊高度至 244px（消除多餘留白，仍留 +1 行緩衝） */
+    /* 大網頁版「服務項目」：緊湊收斂至 256px */
     #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content {
-      height: calc(244px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(244px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(244px * var(--pub-font-scale, 1)) !important;
-      padding: 13px 16px 13px calc(16px + clamp(136px, 21vw, 200px) + 18px) !important;
+      height: calc(256px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(256px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(256px * var(--pub-font-scale, 1)) !important;
+      padding: 12px 16px 12px calc(16px + clamp(136px, 21vw, 200px) + 18px) !important;
+      gap: 7px !important;
     }
     #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
-      height: calc(3.8 * 1.58em) !important;
-      min-height: calc(3.8 * 1.58em) !important;
-      max-height: calc(3.8 * 1.58em) !important;
-      line-height: 1.58em !important;
-      font-size: calc(14.2px * var(--pub-font-scale, 1)) !important;
+      height: calc(3.8 * 1.54em) !important;
+      min-height: calc(3.8 * 1.54em) !important;
+      max-height: calc(3.8 * 1.54em) !important;
+      line-height: 1.54em !important;
+      font-size: calc(14px * var(--pub-font-scale, 1)) !important;
       -webkit-line-clamp: 4 !important;
     }
     #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
-      height: calc(2.8 * 1.58em) !important;
-      min-height: calc(2.8 * 1.58em) !important;
-      max-height: calc(2.8 * 1.58em) !important;
-      line-height: 1.58em !important;
-      font-size: calc(14.2px * var(--pub-font-scale, 1)) !important;
+      height: calc(2.8 * 1.54em) !important;
+      min-height: calc(2.8 * 1.54em) !important;
+      max-height: calc(2.8 * 1.54em) !important;
+      line-height: 1.54em !important;
+      font-size: calc(14px * var(--pub-font-scale, 1)) !important;
       -webkit-line-clamp: 3 !important;
     }
 
-    /* 大網頁版「套餐方案」：精算收緊高度至 346px（消除多餘留白，仍留 +1 行緩衝） */
+    /* 大網頁版「套餐方案」：緊湊收斂至 346px */
     #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content {
       height: calc(346px * var(--pub-font-scale, 1)) !important;
       min-height: calc(346px * var(--pub-font-scale, 1)) !important;
       max-height: calc(346px * var(--pub-font-scale, 1)) !important;
-      padding: 12px 14px !important;
+      padding: 11px 14px !important;
+      gap: 7px !important;
     }
     #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
-      height: calc(6.0 * 1.58em) !important;
-      min-height: calc(6.0 * 1.58em) !important;
-      max-height: calc(6.0 * 1.58em) !important;
-      line-height: 1.58em !important;
-      font-size: calc(13.8px * var(--pub-font-scale, 1)) !important;
-      -webkit-line-clamp: 7 !important;
+      height: calc(5.6 * 1.54em) !important;
+      min-height: calc(5.6 * 1.54em) !important;
+      max-height: calc(5.6 * 1.54em) !important;
+      line-height: 1.54em !important;
+      font-size: calc(13.6px * var(--pub-font-scale, 1)) !important;
+      -webkit-line-clamp: 6 !important;
     }
     #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
-      height: calc(4.4 * 1.58em) !important;
-      min-height: calc(4.4 * 1.58em) !important;
-      max-height: calc(4.4 * 1.58em) !important;
-      line-height: 1.58em !important;
-      font-size: calc(13.8px * var(--pub-font-scale, 1)) !important;
+      height: calc(4.2 * 1.54em) !important;
+      min-height: calc(4.2 * 1.54em) !important;
+      max-height: calc(4.2 * 1.54em) !important;
+      line-height: 1.54em !important;
+      font-size: calc(13.6px * var(--pub-font-scale, 1)) !important;
       -webkit-line-clamp: 5 !important;
     }
   }
@@ -6921,6 +7314,11 @@
     font-size: clamp(10.8px, 2.85vw, 14px) !important;
     line-height: 1.18 !important;
     letter-spacing: 0 !important;
+  }
+  @media screen and (max-width: 639px) {
+    #publicShowcaseScreen.lang-en #tierPillMain_plus {
+      max-width: 4.5em !important;
+    }
   }
   #publicShowcaseScreen.lang-en .plan-tier-pill-v2 .tier-pill-sub {
     white-space: normal !important;
@@ -6966,34 +7364,7 @@
     line-height: 1.36 !important;
   }
 
-  /* D4. 套餐內服務小卡片文字排版（與上方統一固定高度系統無縫搭配） */
-  #publicShowcaseScreen.lang-en .plan-card-top-row > div[style*="flex:1"] > div:first-child {
-    flex-wrap: wrap !important;
-    gap: 2px 6px !important;
-    align-items: center !important;
-  }
-  #publicShowcaseScreen.lang-en .plan-card-top-row .pub-card-item-title {
-    white-space: normal !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    font-size: calc(14.2px * var(--pub-font-scale, 1)) !important;
-    line-height: 1.26 !important;
-  }
-  #publicShowcaseScreen.lang-en .plan-card-top-row .pub-card-item-tag {
-    font-size: calc(10.8px * var(--pub-font-scale, 1)) !important;
-    line-height: 1.22 !important;
-  }
-  #publicShowcaseScreen.lang-en .plan-card-top-row .pub-card-item-sub {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 4 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    font-size: calc(12px * var(--pub-font-scale, 1)) !important;
-    line-height: 1.4 !important;
-    margin-top: 3px !important;
-  }
+  /* D4. 套餐內服務小卡片文字排版已整合至上方 .is-en-stacked 置頂齊頭系統 */
 
   /* D5. 方案對比表（Compare All）：調整欄寬與表頭換行，手機窄屏絕不逼爆 */
   #publicShowcaseScreen.lang-en .pub-compare-table col.col-item {
@@ -7031,6 +7402,77 @@
   }
 
   /* E. Page 4: Contact Us（主視覺中英文口號與中文版保持 100% 一致字級與比例） */
+
+
+  /* ================= v3.10.7: Android 裝置專屬字形寬度與行高補償（100% 零影響 iPhone / iOS / iPad / 桌面版） ================= */
+  #publicShowcaseScreen.is-android:not(.lang-en) .plan-card-top-row {
+    height: calc(150px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(150px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(150px * var(--pub-font-scale, 1)) !important;
+    padding: 10px 11px !important;
+  }
+  #publicShowcaseScreen.is-android:not(.lang-en) .svc-card-b-top-row {
+    height: calc(136px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(136px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(136px * var(--pub-font-scale, 1)) !important;
+    padding: 10px 11px !important;
+  }
+  @media screen and (max-width: 396px) {
+    #publicShowcaseScreen.is-android .plan-card-top-row {
+      height: calc(144px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(144px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(144px * var(--pub-font-scale, 1)) !important;
+      padding: 9px 10px !important;
+    }
+    #publicShowcaseScreen.is-android .svc-card-b-top-row {
+      height: calc(130px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(130px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(130px * var(--pub-font-scale, 1)) !important;
+      padding: 9px 10px !important;
+    }
+  }
+  #publicShowcaseScreen.is-android .plan-card-top-row > div[style*="flex:1"] > div:first-child {
+    align-items: flex-start !important;
+    gap: 5px !important;
+  }
+  #publicShowcaseScreen.is-android .plan-card-top-row .pub-card-item-title {
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    font-size: calc(14.6px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.01em !important;
+  }
+  #publicShowcaseScreen.is-android .plan-card-top-row .pub-card-item-tag {
+    font-size: calc(10.8px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.32 !important;
+    padding-top: 1px !important;
+  }
+  #publicShowcaseScreen.is-android .plan-card-top-row .pub-card-item-sub {
+    font-size: calc(12.8px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.44 !important;
+    -webkit-line-clamp: 4 !important;
+  }
+  #publicShowcaseScreen.is-android .svc-card-b-title {
+    font-size: calc(14.8px * var(--pub-font-scale, 1)) !important;
+    letter-spacing: -0.01em !important;
+  }
+  #publicShowcaseScreen.is-android .svc-card-b-desc {
+    font-size: calc(12.8px * var(--pub-font-scale, 1)) !important;
+    line-height: 1.44 !important;
+  }
+  #publicShowcaseScreen.is-android:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content {
+    height: calc(350px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(350px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(350px * var(--pub-font-scale, 1)) !important;
+  }
+  #publicShowcaseScreen.is-android:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content {
+    height: calc(408px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(408px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(408px * var(--pub-font-scale, 1)) !important;
+  }
 
 </style>
 </head>
@@ -7183,7 +7625,7 @@
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
         <div style="position:relative; display:inline-flex; align-items:center;">
           <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.18); user-select:none; -webkit-user-select:none;">
-            <span id="aboutCurrentVersionText">v3.9.83</span>
+            <span id="aboutCurrentVersionText">v3.10.7</span>
             <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
           </button>
 
@@ -7270,7 +7712,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.83</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.7</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
@@ -7889,7 +8331,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
         <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.9.83</span>
+          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.7</span>
           <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
         </div>
         <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -7901,97 +8343,141 @@
             </svg>
           </button>
           <div id="homeBackupDropdown" class="cust-dropdown-menu manity-pref-dropdown">
-            <!-- 員工工作台專屬：返回客戶網頁（僅進入員工平台後顯示） -->
-            <div id="menuStaffReturnClientItem" class="cust-dropdown-item" style="display:none; padding:10px 12px; justify-content:space-between; align-items:center; background:linear-gradient(135deg, #1E3250 0%, #2B4872 100%); color:#FFFFFF; border-bottom:1.5px solid var(--gold);" onclick="handleMenuReturnClientClick(event)">
-              <div style="display:flex; align-items:center; gap:7px; min-width:0;">
-                <span style="font-size:14px;">🌐</span>
-                <span id="menuStaffReturnClientLabel" style="font-size:13px; font-weight:800; color:#FFFFFF; letter-spacing:0.2px;">返回客戶網頁</span>
+            <!-- 員工工作台專屬：返回客戶網頁（私人會所精品名片風） -->
+            <div id="menuStaffReturnClientItem" class="manity-pref-row manity-staff-nav-row" style="display:none;" onclick="handleMenuReturnClientClick(event)">
+              <div class="manity-pref-left">
+                <svg class="manity-pref-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18"/></svg>
+                <div class="manity-pref-titles">
+                  <span id="menuStaffReturnClientLabel" class="manity-pref-zh">返回客戶網頁</span>
+                  <span class="manity-pref-en">CLIENT SHOWCASE</span>
+                </div>
               </div>
-              <span style="font-size:11px; font-weight:800; color:#F3E7CA;">➔</span>
+              <span class="manity-staff-action-badge">開啟 ➔</span>
             </div>
 
-            <!-- 員工工作台專屬：備份與還原（僅進入員工平台後顯示） -->
-            <div id="menuStaffBackupHeaderItem" class="cust-dropdown-item" style="display:none; padding:10px 12px; justify-content:space-between; align-items:center; background:linear-gradient(135deg, #FBF6EA 0%, #F4E9CE 100%); border-bottom:1px solid #E5D4A8;" onclick="toggleBackupSubMenuGroup(event)">
-              <div style="display:flex; align-items:center; gap:7px;">
-                <span>🛡️</span>
-                <span id="menuStaffBackupLabel" style="font-size:13px; font-weight:800; color:var(--navy);">備份與還原</span>
+            <!-- 員工工作台專屬：鎖定此頁為主頁（開 / 關，開啟後每次重新開啟系統需先輸入管理員密碼進入員工版） -->
+            <div id="menuStaffHomeLockRow" class="manity-pref-row" style="display:none;" onclick="event.stopPropagation()">
+              <div class="manity-pref-left">
+                <svg class="manity-pref-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <div class="manity-pref-titles">
+                  <span id="menuStaffHomeLockLabel" class="manity-pref-zh">鎖定此頁為主頁</span>
+                  <span class="manity-pref-en">STAFF HOME LOCK</span>
+                </div>
               </div>
-              <span id="backupSubMenuChevron" style="font-size:11px; font-weight:800; color:#8C6D23; transition:transform 0.18s ease;">▸</span>
+              <div class="manity-pref-seg cols-2">
+                <button type="button" id="staffHomeLockOptBtn_off" class="is-active" onclick="setStaffHomeLockMode(false)">關</button>
+                <button type="button" id="staffHomeLockOptBtn_on" onclick="setStaffHomeLockMode(true)">開</button>
+              </div>
             </div>
 
-            <!-- 展開後顯示：匯出備份 + 匯入還原 -->
-            <div id="backupSubMenuContainer" style="display:none; background:#FFFFFF; border-bottom:1.5px solid #DCE3EC;">
-              <!-- 一、匯出備份（Out） -->
-              <div style="padding:5.5px 10px 5.5px 14px; font-size:11px; font-weight:800; color:var(--navy); background:#EEF2F6; border-bottom:1px solid #DCE3EC; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                <span>📤 匯出備份</span>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_exportGroup')" title="點擊查看功能說明" style="width:18px; height:18px; border-radius:50%; background:#FFFFFF; border:1px solid #CBD5E1; color:var(--navy); font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
+            <!-- 員工工作台專屬：備份與還原（私人會所精品名片風） -->
+            <div id="menuStaffBackupHeaderItem" class="manity-pref-row manity-staff-nav-row" style="display:none;" onclick="toggleBackupSubMenuGroup(event)">
+              <div class="manity-pref-left">
+                <svg class="manity-pref-svg" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                <div class="manity-pref-titles">
+                  <span id="menuStaffBackupLabel" class="manity-pref-zh">備份與還原</span>
+                  <span class="manity-pref-en">BACKUP &amp; RESTORE</span>
+                </div>
               </div>
-              <div id="menuHelp_exportGroup" class="menu-help-drawer" style="display:none; padding:6px 14px; font-size:10.5px; line-height:1.42; color:#475569; background:#F8FAFC; border-bottom:1px solid #E2E8F0;">
+              <span id="backupSubMenuChevron" class="manity-staff-chevron">▸</span>
+            </div>
+
+            <!-- 展開後顯示：匯出備份 + 匯入還原（統一精品宋體＋香檳金幼線結構） -->
+            <div id="backupSubMenuContainer" style="display:none; background:#FCFBF7; border-bottom:1px solid #EAE0C8;">
+              <!-- 一、匯出備份（OUT） -->
+              <div class="manity-subsec-bar">
+                <div class="manity-subsec-title-wrap">
+                  <svg class="manity-subsec-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span class="manity-subsec-zh">匯出備份</span>
+                  <span class="manity-subsec-en">EXPORT</span>
+                </div>
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_exportGroup')" title="點擊查看功能說明" class="manity-menu-help-dot">?</span>
+              </div>
+              <div id="menuHelp_exportGroup" class="menu-help-drawer manity-menu-help-box">
                 把現有資料<strong>向外備份或下載</strong>保存，不會覆蓋或改動系統內任何紀錄。
               </div>
 
-              <div class="cust-dropdown-item" style="padding:8px 10px 8px 16px; justify-content:space-between; gap:6px; flex-wrap:wrap;" onclick="openCloudVaultCreateModal(event)">
-                <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
-                  <span>☁️</span>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--navy);">雲端完整備份</span>
+              <div class="manity-sub-item" onclick="openCloudVaultCreateModal(event)">
+                <div class="manity-sub-item-left">
+                  <svg class="manity-sub-item-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                  <div class="manity-sub-item-text">
+                    <span class="manity-sub-item-zh">雲端完整備份</span>
+                    <span class="manity-sub-item-sub">Cloud Full Vault · 含高清相片</span>
+                  </div>
                 </div>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_cloudBackup')" title="查看詳情" style="width:19px; height:19px; border-radius:50%; background:#F1F5F9; border:1px solid #CBD5E1; color:#64748B; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
-                <div id="menuHelp_cloudBackup" class="menu-help-drawer" style="display:none; width:100%; margin-top:4px; padding:6px 8px; border-radius:6px; background:#F0FDF4; border:1px solid #BBF7D0; font-size:10.5px; font-weight:500; color:#14532D; line-height:1.45;">
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_cloudBackup')" title="查看詳情" class="manity-menu-help-dot">?</span>
+                <div id="menuHelp_cloudBackup" class="menu-help-drawer manity-menu-help-box is-green">
                   <strong>✅ 100% 完整備份（含相片及所有紀錄）</strong><br>
                   直接封存所有客戶、巡查報告、發票、簽名及高清相片至雲端（保留最新 6 份，不佔用額外本機空間）。還原後可 100% 恢復全部資料並重新匯出 PDF。
                 </div>
               </div>
 
-              <div class="cust-dropdown-item" style="padding:8px 10px 8px 16px; justify-content:space-between; gap:6px; flex-wrap:wrap;" onclick="exportUnifiedExcelWorkbook(event)">
-                <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
-                  <span>📊</span>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--navy);">Excel 總表 (.xlsx)</span>
+              <div class="manity-sub-item" onclick="exportUnifiedExcelWorkbook(event)">
+                <div class="manity-sub-item-left">
+                  <svg class="manity-sub-item-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                  <div class="manity-sub-item-text">
+                    <span class="manity-sub-item-zh">Excel 總表 (.xlsx)</span>
+                    <span class="manity-sub-item-sub">Spreadsheet · 報表與對帳查閱</span>
+                  </div>
                 </div>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_exportXlsx')" title="查看詳情" style="width:19px; height:19px; border-radius:50%; background:#F1F5F9; border:1px solid #CBD5E1; color:#64748B; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
-                <div id="menuHelp_exportXlsx" class="menu-help-drawer" style="display:none; width:100%; margin-top:4px; padding:5px 8px; border-radius:6px; background:#F8FAFC; border:1px solid #E2E8F0; font-size:10.5px; font-weight:500; color:#475569; line-height:1.42;">
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_exportXlsx')" title="查看詳情" class="manity-menu-help-dot">?</span>
+                <div id="menuHelp_exportXlsx" class="menu-help-drawer manity-menu-help-box">
                   僅匯出純文字與數據報表至本機，方便電腦開 Excel 查閱、對帳或轉交同事（<strong>不含相片，不可用於系統還原</strong>）。
                 </div>
               </div>
 
-              <div class="cust-dropdown-item" style="padding:8px 10px 8px 16px; justify-content:space-between; gap:6px; flex-wrap:wrap;" onclick="exportFullSystemJsonBackup(event)">
-                <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
-                  <span>💾</span>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--navy);">本機備份檔 (.json)</span>
+              <div class="manity-sub-item" onclick="exportFullSystemJsonBackup(event)">
+                <div class="manity-sub-item-left">
+                  <svg class="manity-sub-item-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <div class="manity-sub-item-text">
+                    <span class="manity-sub-item-zh">本機備份檔 (.json)</span>
+                    <span class="manity-sub-item-sub">Local Archive · 離線完整存檔</span>
+                  </div>
                 </div>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_exportJson')" title="查看詳情" style="width:19px; height:19px; border-radius:50%; background:#F1F5F9; border:1px solid #CBD5E1; color:#64748B; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
-                <div id="menuHelp_exportJson" class="menu-help-drawer" style="display:none; width:100%; margin-top:4px; padding:6px 8px; border-radius:6px; background:#F0FDF4; border:1px solid #BBF7D0; font-size:10.5px; font-weight:500; color:#14532D; line-height:1.45;">
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_exportJson')" title="查看詳情" class="manity-menu-help-dot">?</span>
+                <div id="menuHelp_exportJson" class="menu-help-drawer manity-menu-help-box is-green">
                   <strong>✅ 100% 完整備份（含相片及所有紀錄）</strong><br>
                   連線狀態下點擊，將全部客戶、巡查報告、發票、簽名及雲端高清相片打包下載為單一 <code>.json</code> 離線備份檔。日後匯入即可 100% 完整還原並重新匯出 PDF。
                 </div>
               </div>
 
-              <!-- 二、匯入還原（In） -->
-              <div style="padding:5.5px 10px 5.5px 14px; font-size:11px; font-weight:800; color:#8C6D23; background:#FAF7F0; border-top:1px solid #E5D4A8; border-bottom:1px solid #EFE4C8; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                <span>📥 匯入還原</span>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_importGroup')" title="點擊查看功能說明" style="width:18px; height:18px; border-radius:50%; background:#FFFFFF; border:1px solid #D5C49A; color:#8C6D23; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
+              <!-- 二、匯入還原（IN） -->
+              <div class="manity-subsec-bar is-gold">
+                <div class="manity-subsec-title-wrap">
+                  <svg class="manity-subsec-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span class="manity-subsec-zh">匯入還原</span>
+                  <span class="manity-subsec-en">RESTORE</span>
+                </div>
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_importGroup')" title="點擊查看功能說明" class="manity-menu-help-dot">?</span>
               </div>
-              <div id="menuHelp_importGroup" class="menu-help-drawer" style="display:none; padding:6px 14px; font-size:10.5px; line-height:1.42; color:#78350F; background:#FFFBEB; border-bottom:1px solid #FDE68A;">
+              <div id="menuHelp_importGroup" class="menu-help-drawer manity-menu-help-box is-amber">
                 從雲端時間點或本機備份檔<strong>讀入並還原資料</strong>至系統（適用於誤刪資料或更換新手機時恢復紀錄）。
               </div>
 
-              <div class="cust-dropdown-item" style="padding:8px 10px 8px 16px; justify-content:space-between; gap:6px; flex-wrap:wrap;" onclick="openCloudBackupRestoreModal(event)">
-                <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
-                  <span>🕰️</span>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--navy);">雲端時光機還原</span>
+              <div class="manity-sub-item" onclick="openCloudBackupRestoreModal(event)">
+                <div class="manity-sub-item-left">
+                  <svg class="manity-sub-item-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <div class="manity-sub-item-text">
+                    <span class="manity-sub-item-zh">雲端時光機還原</span>
+                    <span class="manity-sub-item-sub">Time Machine · 保險庫與快照</span>
+                  </div>
                 </div>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_cloudRestore')" title="查看詳情" style="width:19px; height:19px; border-radius:50%; background:#FAF7F0; border:1px solid #E5D4A8; color:#8C6D23; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
-                <div id="menuHelp_cloudRestore" class="menu-help-drawer" style="display:none; width:100%; margin-top:4px; padding:6px 8px; border-radius:6px; background:#FFFBEB; border:1px solid #FDE68A; font-size:10.5px; font-weight:500; color:#78350F; line-height:1.45;">
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_cloudRestore')" title="查看詳情" class="manity-menu-help-dot">?</span>
+                <div id="menuHelp_cloudRestore" class="menu-help-drawer manity-menu-help-box is-amber">
                   可瀏覽「<strong>正式完整保險庫</strong>」（含相片 100% 完整還原）及「<strong>自動快照</strong>」（每次儲存自動留底最近 15 筆），選取時間點一鍵還原，並可隨時重新匯出 PDF。
                 </div>
               </div>
 
-              <div class="cust-dropdown-item" style="padding:8px 10px 8px 16px; justify-content:space-between; gap:6px; flex-wrap:wrap;" onclick="triggerRestoreJsonBackup(event)">
-                <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
-                  <span>📂</span>
-                  <span style="font-size:12.5px; font-weight:700; color:var(--navy);">本機備份檔 (.json)</span>
+              <div class="manity-sub-item" onclick="triggerRestoreJsonBackup(event)">
+                <div class="manity-sub-item-left">
+                  <svg class="manity-sub-item-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  <div class="manity-sub-item-text">
+                    <span class="manity-sub-item-zh">本機備份檔 (.json)</span>
+                    <span class="manity-sub-item-sub">Restore File · 讀取本機存檔</span>
+                  </div>
                 </div>
-                <span onclick="toggleMenuHelpHint(event, 'menuHelp_importJson')" title="查看詳情" style="width:19px; height:19px; border-radius:50%; background:#FAF7F0; border:1px solid #E5D4A8; color:#8C6D23; font-size:10.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">?</span>
-                <div id="menuHelp_importJson" class="menu-help-drawer" style="display:none; width:100%; margin-top:4px; padding:6px 8px; border-radius:6px; background:#FFFBEB; border:1px solid #FDE68A; font-size:10.5px; font-weight:500; color:#78350F; line-height:1.45;">
+                <span onclick="toggleMenuHelpHint(event, 'menuHelp_importJson')" title="查看詳情" class="manity-menu-help-dot">?</span>
+                <div id="menuHelp_importJson" class="menu-help-drawer manity-menu-help-box is-amber">
                   選取先前下載的 <code>.json</code> 本機備份檔，<strong>100% 完整還原</strong>所有客戶、巡查報告、發票、簽名及高清相片，並可隨時重新匯出所有 PDF。
                 </div>
               </div>
@@ -8037,7 +8523,7 @@
                   <span class="manity-pref-en">VERSION</span>
                 </div>
               </div>
-              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.9.83</span>
+              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.7</span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -8056,6 +8542,61 @@
 
 
 
+
+  <!-- ================= 員工工作台鎖定主頁安全驗證門（開啟「鎖定此頁為主頁」後，每次開啟系統顯示） ================= -->
+  <div id="staffHomeLockGateScreen" style="display:none; min-height:calc(100vh - 54px); background:linear-gradient(180deg, #FAF7F0 0%, #EFF3F8 100%); padding:26px 14px 48px 14px;">
+    <div style="max-width:400px; margin:16px auto 0 auto; background:#FFFFFF; border-radius:16px; border:1.4px solid #D5C49A; border-top:4.5px solid var(--navy); box-shadow:0 12px 32px rgba(30, 50, 80, 0.11); padding:26px 20px 22px 20px; text-align:center;">
+      <div style="margin-bottom:14px;">
+        <span style="display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:999px; background:#FBF6EA; border:1px solid #DEC892; color:#8C6D23; font-size:11px; font-weight:800; letter-spacing:0.4px;">
+          STAFF WORKSPACE · 已鎖定為主頁
+        </span>
+      </div>
+
+      <div style="width:54px; height:54px; margin:0 auto 12px auto; border-radius:50%; background:radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F6ECD4 100%); border:1.4px solid #D5C49A; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(182, 154, 88, 0.18);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3250" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2.2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          <circle cx="12" cy="15.5" r="1.2"/>
+          <line x1="12" y1="16.7" x2="12" y2="18.3"/>
+        </svg>
+      </div>
+
+      <div style="font-size:19px; font-weight:800; color:var(--navy); letter-spacing:0.3px; line-height:1.3;">員工工作台安全驗證</div>
+      <div style="font-size:11.5px; font-weight:700; color:#9E803A; letter-spacing:0.08em; text-transform:uppercase; margin-top:2px; margin-bottom:12px;">
+        INTERNAL WORKSPACE LOCKED
+      </div>
+
+      <div style="font-size:13px; color:#475569; line-height:1.58; margin-bottom:16px; padding:0 4px;">
+        此裝置已啟用「<strong>鎖定員工版為主頁</strong>」保護。<br>請於方便時點擊下方輸入系統管理員密碼解鎖進入。
+      </div>
+
+      <div style="position:relative; display:flex; align-items:center; margin-bottom:10px;">
+        <input type="password" id="staffHomeLockGatePwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="點擊此處輸入系統管理員密碼..." style="width:100%; height:44px; min-height:44px; padding:0 42px 0 14px; font-size:15px; font-weight:700; color:var(--navy); border:1.3px solid #CBD5E1; border-radius:10px; background:#FDFCF9;" onkeydown="if(event.key==='Enter') unlockStaffHomeGate()">
+        <button type="button" onclick="toggleStaffHomeGatePwdVis()" title="顯示或隱藏密碼" aria-label="顯示或隱藏密碼" style="position:absolute; right:6px; width:34px; height:34px; border:none; background:transparent; color:#64748B; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
+          <svg id="staffHomeGateEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="staffHomeLockGateErr" style="display:none; font-size:12px; font-weight:700; color:#DC2626; margin-bottom:10px;">
+        ⚠️ 系統管理員密碼錯誤，請核對後重新輸入！
+      </div>
+
+      <button type="button" class="btn btn-navy" style="width:100%; height:44px; padding:0 16px; font-size:14.5px; font-weight:800; border-radius:10px; letter-spacing:0.3px; box-shadow:0 4px 12px rgba(30, 50, 80, 0.22);" onclick="unlockStaffHomeGate()">
+        🔓 解鎖進入員工工作台
+      </button>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #E2E8F0; display:flex; justify-content:center;">
+        <button type="button" onclick="switchFromLockGateToPublicShowcase()" style="border:none; background:transparent; color:#64748B; font-size:12px; font-weight:700; cursor:pointer; padding:4px 8px; text-decoration:underline; text-underline-offset:3px;">
+          切換至對客展示網頁（無需解鎖工作台）
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= 對客四版遞進式官網 (簡介 ➔ 服務細節FAB＋增值服務 ➔ 三大套餐 ➔ 聯絡諮詢) ================= -->
   <div id="publicShowcaseScreen" class="pub-showcase-shell">
@@ -16297,6 +16838,8 @@ function goHome() {
 
 function openEditor(initialTabIdx = 0) {
   document.getElementById("homeScreen").style.display = "none";
+  const lockGateEl = document.getElementById("staffHomeLockGateScreen");
+  if (lockGateEl) lockGateEl.style.display = "none";
   document.getElementById("editorContainer").style.display = "block";
   document.getElementById("mainTabs").style.display = "flex";
   document.getElementById("editorBottomBar").style.display = "flex";
@@ -32055,29 +32598,29 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: true,
     title: "補齊除蟲服務英文名稱為「Pest Control」並確認房間清潔「Room Cleaning」全站一致",
     highlights: [
       "將客戶網頁英文版增值服務「專業除蟲服務」英文名稱由「Professional Pest Control」統一更新為「Pest Control」，與發票系統完全對齊。",
       "核實「房間清潔」全站（核心服務、三大套餐、方案對比表及發票加購目錄）均已統一為「Room Cleaning」。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.64）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.64）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "全站服務項目及預付款項英文正式名稱全面統一",
     highlights: [
       "客戶網頁英文版（服務項目、套餐方案明細、方案對比表及詳情彈窗）全面統一採用官方發票英文項目名稱（Key Holding、Mailbox Checking、Bill Payment Handling、Photographic Inspection Report、Air Conditioner Cleaning、Key Pick-up & Handover Service、Parcel Receiving & Handling、Washing Machine Cleaning、Airport Transfer Service、Bed Linen Laundry、Upholstery & Fabric Cleaning）。",
       "同步更新發票及報表預付款項預設名稱為「Utility & Miscellaneous Fees / 水電及雜項預繳」，確保前後台與客戶端術語 100% 一致。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.63）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.63）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶網頁英文版同步更新與在地化潤飾（保留聯絡我們原裝雙語主視覺）",
@@ -32085,11 +32628,11 @@ const APP_CHANGELOG_ENTRIES = [
       "補齊業務簡介「三大服務保障」（100% Photo Reporting / 24hr Repair Response / 0 Barriers 4-Language Care）及「簡易四步流程」（Free Consult ➔ Site Handover ➔ Regular Care ➔ Cloud Reports）完整英文切換。",
       "同步更新 Service Philosophy 英文理念文案，與中文版「在地核心團隊親力親為、透明帳目與高清實拍報告」完全對應。",
       "優化方案對比表英文模式表頭為純英文（Core Plan / Most Popular / All-Inclusive），並更新 WhatsApp 預設英文查詢訊息及 WeChat 複製提示（按業主指示保留聯絡我們頂部原裝雙語主視覺標語）。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.62）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.62）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶網頁文案全面校對與港式用詞潤飾（套用 10 項精準修訂）",
@@ -32097,21 +32640,21 @@ const APP_CHANGELOG_ENTRIES = [
       "修正增值 03「專業除蟲服務」句末贅字（「守護房屋價值定期」➔「守護房屋長遠價值」）及核心 06 錯別字（「無交帶」➔「無交代」）。",
       "全站統一港式專業用語：「遠程」統一為「遙距」、四步流程優化為「實地核實／點交鎖匙建立檔案」及「定期報告／高清圖文月結存檔」，並統一全形斜線「鎖匙代取／交還」。",
       "精簡四大核心承諾、服務項目引言、信箱檢查、鎖匙交收及床品清潔內文，消除重複句式並提升閱讀質感（按業主指示保留原有「鑰匙／鎖匙」寫法及業務簡介首頁副標）。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.61）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.61）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "優化「服務項目」導言段落分段排版（分為上下兩段提升閱讀呼吸感）",
     highlights: [
       "將「服務項目」分頁導言區塊（#pubSvcLeadQuote）由單一段落調整為上下兩段清晰分段，分別闡述泰國氣候與物業保養關鍵，以及 Manity Property Care 本地團隊與相片報告承諾（同步更新語言切換還原邏輯）。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.60）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.60）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "升級客戶版面設定選單為「方案 A+B 融合：私人會所建築精品名片風」",
@@ -32119,11 +32662,11 @@ const APP_CHANGELOG_ENTRIES = [
       "融合方案 A（1.75px 香檳金單色幼線 SVG 圖示 ＋ 暖米金漸層選中鍵 ＋ 宋體版號）與方案 B（去重清透布局 ＋ 宋體中文與香檳金英文微標雙行層次），徹底移除彩色 Emoji 與深藍實心色塊。",
       "頂部右上角選單圓形按鈕同步微調為暖米金微漸層配幼線三橫線圖示，與官網香檳米金高級美學 100% 無縫融合。",
       "完整保留客戶版面「系統版本」連按 5 下無提示觸發機制及員工版面單擊直入功能。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.59）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.59）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "更新控制台三大入口名稱（銷售及巡查系統／服務項目FAB講解／網頁設定）及簡化員工端版本操作",
@@ -32131,22 +32674,22 @@ const APP_CHANGELOG_ENTRIES = [
       "將內部控制台選單的三個選項正式更名為：「銷售及巡查系統」、「服務項目FAB講解」及「網頁設定」。",
       "進入員工版面後，右上角選單的「🏷️ 版本」恢復單擊 1 下即開啟完整「更新日誌／版本資訊」視窗。",
       "員工版面開啟「關於 Manity+」彈窗時，移除右上角版本編號的隱藏下拉選單及箭頭指示，保持純淨版本顯示。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.58）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.58）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶版面版本元件零提示靜態化（無游標變化、無下拉箭頭、無懸停提示）",
     highlights: [
       "客戶版面頂部版本號、設定選單「版本」列及「關於 Manity+」右上角版本膠囊全面設為標準靜態游標（cursor: default），滑鼠指向或長按皆不顯示手指指標、工具提示（tooltip）或下拉箭頭（▾）。",
       "員工平台則保留完整的「▾」下拉指示與單擊控制台入口。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.57）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.57）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶端隱藏更新日誌與統一「系統管理員密碼」安全規範",
@@ -32154,22 +32697,22 @@ const APP_CHANGELOG_ENTRIES = [
       "客戶版面開啟「關於 Manity+」時自動隱藏「更新日誌」分頁與切換列，僅展示「版本資訊」，避免內部開發紀錄外露；員工平台則完整保留雙分頁查閱。",
       "客戶版面右上角版本編號按鈕需連續點擊 5 下並通過「系統管理員密碼」驗證方可開啟內部控制台，且全程不顯示任何密碼明文或提示字樣。",
       "全系統所有管理權限驗證彈窗、錯誤提示及標籤名稱全面統一稱為「系統管理員密碼」。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.56）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.56）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "統一全系統管理員權限密碼為 manityadmin 並移除介面明文提示",
     highlights: [
       "將「進入內部控制台（員工平台／銷售平台／官網視覺排版設定）」與「永久刪除資料／設定版面預設值」兩大管理權限統一為同一組系統管理員密碼（manityadmin）。",
       "徹底清除彈窗與輸入框內的舊暫定密碼（000000）明文提示，並支援英數字元純密碼輸入。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.55）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.55）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "員工平台極簡設定、雙重五連擊加密碼安全驗證與免密碼返回客戶首頁",
@@ -32177,11 +32720,11 @@ const APP_CHANGELOG_ENTRIES = [
       "進入員工平台後，自動隱藏僅適用於客戶官網的「語言」與「字體大小」設定，保留「🌐 返回客戶網頁」、「🛡️ 備份與還原」及「🏷️ 版本」三項核心選單。",
       "由員工平台點擊「返回客戶網頁」或於版本彈窗切換控制台，全面免除密碼確認，單手秒速切換。",
       "加強客戶端防護：於客戶首頁連按 5 下版本開啟更新日誌後，右上角版本按鈕亦需連按 5 下並通過密碼驗證，方可展開「員工平台／銷售平台／官網視覺排版設定」三大入口。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.54）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.54）。"
     ]
   },
   {
-    version: "v3.9.83",
+    version: "v3.10.7",
     date: "2026-12-10",
     isLatest: false,
     title: "正式設定「客戶展示主頁」為預設首頁、三項極簡客戶設定選單與版本連按 5 下內部控制台",
@@ -32190,7 +32733,7 @@ const APP_CHANGELOG_ENTRIES = [
       "客戶模式下，右上角設定選單僅顯示「🌐 語言 / Lang」、「🔠 字體大小」及「🏷️ 版本」三項核心功能。",
       "設定選單內「版本」列內建隱藏 5 下連擊觸發機制：連按 5 下開啟「關於 Manity+」視窗，點擊右上角版本編號即可展開「進入員工平台」、「進入銷售平台」及「官網視覺排版設定」三大內部入口。",
       "進入員工平台後，設定選單自動解鎖「🌐 返回客戶網頁」與「🛡️ 備份與還原」功能。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.53）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.7（Build 20261210.53）。"
     ]
   },
   {
@@ -35418,10 +35961,10 @@ const PUB_EN_TEXT = {
   intro: {
     heroHtml: `
       <div class="pub-intro-en-hero-box" style="max-width:100%;">
-        <div class="pub-serif pub-intro-en-l1" style="font-size:clamp(19.5px, 5.6cqw, 38px); font-weight:800; line-height:1.18; color:#1E3250; margin-bottom:6px; letter-spacing:-0.01em; white-space:normal !important; word-break:normal !important;">
+        <div class="pub-serif pub-intro-en-l1" style="font-weight:800; line-height:1.2; color:#1E3250; margin-bottom:6px; letter-spacing:-0.01em;">
           Dedicated Stewardship<br>for <span class="pub-serif" style="color:#B69A58;">Thailand</span> Properties
         </div>
-        <div class="pub-serif pub-intro-en-l2" style="font-size:clamp(13.8px, 3.85cqw, 23.5px); font-weight:700; line-height:1.28; color:#1E3250; margin-bottom:8px; white-space:normal !important;">
+        <div class="pub-serif pub-intro-en-l2" style="font-weight:700; line-height:1.26; color:#1E3250; margin-bottom:10px;">
           Peace of Mind for Overseas Homeowners
         </div>
       </div>
@@ -35591,7 +36134,7 @@ const PUB_EN_TEXT = {
     washer_cleaning: {
       name: "Washing Machine Cleaning",
       tagline: "Deep drum descaling & sanitization · Hygienic laundry care",
-      plansTag: "Premium Exclusive (1x / Year)",
+      plansTag: "Premium 1x",
       why: "In humid climates, hidden mold and detergent buildup accumulate behind washer drums, causing odors and skin irritation.",
       feature: "Specialized descaling and antibacterial cleaning of inner/outer drums, drain filters, and rubber door seals.",
       advantage: "Eliminates stubborn biofilm and residue while testing drain pump and spin performance.",
@@ -35602,7 +36145,7 @@ const PUB_EN_TEXT = {
     airport_transfer: {
       name: "Airport Transfer Service",
       tagline: "Dedicated private chauffeur · Seamless airport-to-home arrival",
-      plansTag: "Premium Exclusive (2x / Year)",
+      plansTag: "Premium 2x",
       why: "Queuing for taxis with luggage or explaining condo directions in Thai after a flight can be tiring—especially late at night.",
       feature: "Private chauffeur transfer between Suvarnabhumi (BKK) or Don Mueang (DMK) Airport and your residence with meet-and-greet service.",
       advantage: "Experienced drivers familiar with Bangkok condominiums ensure a comfortable, direct ride with zero language barriers.",
@@ -35663,7 +36206,7 @@ const PUB_EN_TEXT = {
       desc: "Designed for value-conscious owners—covering scheduled room inspections, mailbox checks, monthly bill payments, and routine housekeeping to safeguard your Thailand home.",
       highlights: ["Core Oversight Focus", "Scheduled Peace of Mind", "In-House Professional Team"],
       freqs: {
-        key_custody: "Year-Round Custody",
+        key_custody: "Year-Round",
         room_inspection: "4x / Year",
         mailbox_check: "4x / Year",
         bill_payment: "12x / Year",
@@ -35678,7 +36221,7 @@ const PUB_EN_TEXT = {
       desc: "Designed for comprehensive peace of mind—adding higher-frequency inspections, aircon cleaning, key handovers, and parcel handling to save you maximum time and effort.",
       highlights: ["All-Round Property Care", "Effortless & Time-Saving", "Flexible Coverage"],
       freqs: {
-        key_custody: "Year-Round Custody",
+        key_custody: "Year-Round",
         room_inspection: "6x / Year",
         mailbox_check: "6x / Year",
         bill_payment: "12x / Year",
@@ -35696,7 +36239,7 @@ const PUB_EN_TEXT = {
       desc: "Designed for discerning homeowners—delivering all 11 white-glove services including washing machine sanitization and private airport transfers for effortless VIP living.",
       highlights: ["White-Glove Experience", "Dedicated VIP Attention", "Complete 360° Protection"],
       freqs: {
-        key_custody: "Year-Round Custody",
+        key_custody: "Year-Round",
         room_inspection: "8x / Year",
         mailbox_check: "8x / Year",
         bill_payment: "12x / Year",
@@ -35819,8 +36362,13 @@ function applyAppUiLanguage() {
   const isEn = _currentAppLang === "en";
   document.documentElement.lang = isEn ? "en" : "zh-Hant";
   if (document.body) document.body.classList.toggle("lang-en", isEn);
+  const isAndroidUa = /Android/i.test(navigator.userAgent || "");
+  if (document.body) document.body.classList.toggle("is-android", isAndroidUa);
   const pubShell = document.getElementById("publicShowcaseScreen");
-  if (pubShell) pubShell.classList.toggle("lang-en", isEn);
+  if (pubShell) {
+    pubShell.classList.toggle("lang-en", isEn);
+    pubShell.classList.toggle("is-android", isAndroidUa);
+  }
   const fabModalEl = document.getElementById("serviceFabDetailModal");
   if (fabModalEl) fabModalEl.classList.toggle("lang-en", isEn);
   const quickBtn = document.getElementById("topbarQuickLangBtn");
@@ -35877,7 +36425,10 @@ function applyAppUiLanguage() {
       : '您在遠距離置業時，是否也曾面臨語言溝通障礙、遙距監管困難、突發維修無人跟進，或是繁雜帳單不知如何處理的煩惱？作為您在泰國最值得信賴的<strong style="color:#1E3250;">「專屬物業管家」</strong>，從接手物業的第一天起，即為您提供全方位的專業支援：';
   }
   const pilT = document.getElementById("pubIntroPillarsTitle");
-  if (pilT) pilT.textContent = isEn ? PUB_EN_TEXT.intro.pillarsTitle : "四大核心承諾";
+  if (pilT) {
+    pilT.textContent = isEn ? PUB_EN_TEXT.intro.pillarsTitle : "四大核心承諾";
+    pilT.style.letterSpacing = isEn ? "0.08em" : "0.16em";
+  }
 
   const zhPillars = [
     { title: "定期巡查", sub: "全屋仔細檢查與維護<br>確保物業時刻保持最佳狀態" },
@@ -35982,8 +36533,8 @@ function applyAppUiLanguage() {
   ["essential", "plus", "premium", "compare"].forEach(k => {
     const mEl = document.getElementById("tierPillMain_" + k);
     const sEl = document.getElementById("tierPillSub_" + k);
-    if (mEl) mEl.textContent = tierObj[k].main;
-    if (sEl) sEl.textContent = tierObj[k].sub;
+    if (mEl) mEl.innerHTML = tierObj[k].main;
+    if (sEl) sEl.innerHTML = tierObj[k].sub;
   });
   const plPrev = document.getElementById("pubPlansPrevBtnText");
   if (plPrev) plPrev.textContent = isEn ? PUB_EN_TEXT.plans.prevBtn : "服務項目";
@@ -36268,7 +36819,23 @@ function switchServiceFabCategory(catKey) {
     const safeNameAttr = String(item.name || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "\'");
     return `
       <div class="svc-fab-card-v2${isSelectedForTune ? " svc-tuner-active-card" : ""}${isExpanded ? " is-expanded" : ""}" data-fab-id="${rawItem.id}" aria-expanded="${isExpanded ? "true" : "false"}">
-        <div class="svc-card-b-top-row" onclick="handleServiceCardClick('${catKey}', ${idx}, '${rawItem.id}')">
+        <div class="svc-card-b-top-row${isEn ? " is-en-stacked" : ""}" onclick="handleServiceCardClick('${catKey}', ${idx}, '${rawItem.id}')">
+          ${isEn ? `
+          <div class="svc-card-b-head en-top-banner">
+            <span class="svc-card-b-num">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="svc-card-b-vdiv"></span>
+            <h3 class="svc-card-b-title pub-card-item-title">${item.name}</h3>
+          </div>
+          <div class="svc-card-en-body-row">
+            <div class="svc-photo-viewport-16x9">
+              <img src="${pCfg.src}" alt="${item.name}" class="svc-fab-thumb-v2" style="transform:${pCfg.transform};">
+            </div>
+            <div class="svc-card-b-content">
+              <p class="svc-card-b-desc">${item.feature}</p>
+            </div>
+            <div class="svc-card-b-arrow" aria-label="${cardDetTxt}">▾</div>
+          </div>
+          ` : `
           <div class="svc-photo-viewport-16x9">
             <img src="${pCfg.src}" alt="${item.name}" class="svc-fab-thumb-v2" style="transform:${pCfg.transform};">
           </div>
@@ -36281,6 +36848,7 @@ function switchServiceFabCategory(catKey) {
             <p class="svc-card-b-desc">${item.feature}</p>
           </div>
           <div class="svc-card-b-arrow" aria-label="${cardDetTxt}">▾</div>
+          `}
         </div>
         <div class="svc-card-b-accordion-body">
           <div class="svc-card-b-accordion-inner">
@@ -36288,8 +36856,8 @@ function switchServiceFabCategory(catKey) {
               <p class="svc-card-b-acc-para">${p1}</p>
               <div class="svc-card-b-acc-divider"></div>
               <p class="svc-card-b-acc-para secondary">${p2}</p>
+              ${cleanPlan ? `<div class="svc-card-b-acc-plan-above" title="${cleanPlan}">${cleanPlan}</div>` : ""}
               <div class="svc-card-b-acc-footer">
-                ${cleanPlan ? `<span class="svc-card-b-acc-plan-plain" title="${cleanPlan}">${cleanPlan}</span>` : ""}
                 <div class="svc-card-b-acc-actions">
                   <button type="button" class="svc-card-b-acc-cta" onclick="inquireServiceByName('${safeNameAttr}', event)">${ctaBtnTxt}</button>
                 </div>
@@ -36581,7 +37149,7 @@ function selectPubPlanTier(tierKey) {
                   <span class="cmp-th-sub">Core Plan</span>
                 </th>
                 <th class="th-plus">
-                  <span class="cmp-th-main">Plus Care</span>
+                  <span class="cmp-th-main">Plus<br>Care</span>
                   <span class="cmp-th-sub">Most Popular</span>
                 </th>
                 <th class="th-premium">
@@ -36766,26 +37334,44 @@ function selectPubPlanTier(tierKey) {
     const isExpanded = _expandedPlanItemIdx === idx && _expandedPlanItemTier === tierKey;
     return `
     <div class="plan-detail-item-card-v2${isExpanded ? " is-expanded" : ""}" data-plan-idx="${idx}" style="border-left: 3.5px solid ${p.color};">
-      <div class="plan-card-top-row" onclick="togglePlanItemAccordion('${tierKey}', ${idx})">
+      <div class="plan-card-top-row${isEn ? " is-en-stacked" : ""}" style="position:relative;" onclick="togglePlanItemAccordion('${tierKey}', ${idx})">
+        ${isEn ? `
+        <div class="plan-card-title-row en-top-banner">
+          <strong class="pub-card-item-title pub-serif" style="color:var(--navy);">${it.name}</strong>
+        </div>
+        <div class="plan-card-en-body-row">
+          <div class="plan-card-en-media-col">
+            <div class="plan-photo-viewport-16x9">
+              <img src="${pCfg.src}" alt="${it.name}" class="plan-detail-photo-v2" style="transform:${pCfg.transform};">
+            </div>
+            ${it.freq ? `<span class="pub-card-item-tag plan-card-en-freq-badge">${it.freq}</span>` : ""}
+          </div>
+          <div class="plan-card-en-desc-col">
+            <div class="pub-card-item-sub" style="color:#475569;">${it.detail}</div>
+          </div>
+          <div class="plan-card-chevron" aria-label="${fabMetaTxt}">▾</div>
+        </div>
+        ` : `
         <div class="plan-photo-viewport-16x9">
           <img src="${pCfg.src}" alt="${it.name}" class="plan-detail-photo-v2" style="transform:${pCfg.transform};">
         </div>
         <div style="flex:1; min-width:0;">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:nowrap;">
+          <div class="plan-card-title-row" style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:nowrap;">
             <strong class="pub-card-item-title pub-serif" style="color:var(--navy); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${it.name}</strong>
-            <span class="pub-card-item-tag" style="font-weight:700; color:#8C6D23; letter-spacing:0.02em; white-space:nowrap; flex-shrink:0;">${it.freq}</span>
+            ${it.freq ? `<span class="pub-card-item-tag" style="font-weight:700; color:#8C6D23; letter-spacing:0.02em; white-space:nowrap; flex-shrink:0;">${it.freq}</span>` : ""}
           </div>
           <div class="pub-card-item-sub" style="color:#475569; margin-top:4px;">${it.detail}</div>
         </div>
         <div class="plan-card-chevron" aria-label="${fabMetaTxt}">▾</div>
+        `}
       </div>
       <div class="plan-card-accordion-body">
         <div class="plan-card-accordion-inner">
           <div class="svc-card-b-accordion-content" onclick="event.stopPropagation()">
             <p class="svc-card-b-acc-para">${p1}</p>
             ${p2 ? `<div class="svc-card-b-acc-divider"></div><p class="svc-card-b-acc-para secondary">${p2}</p>` : ""}
+            ${cleanPlan ? `<div class="svc-card-b-acc-plan-above" title="${cleanPlan}">${cleanPlan}</div>` : ""}
             <div class="svc-card-b-acc-footer">
-              ${cleanPlan ? `<span class="svc-card-b-acc-plan-plain" title="${cleanPlan}">${cleanPlan}</span>` : ""}
               <div class="svc-card-b-acc-actions">
                 <button type="button" class="svc-card-b-acc-cta" onclick="inquireServiceByName('${safeNameAttr}', event)">${ctaSvcTxt}</button>
               </div>
@@ -37080,7 +37666,142 @@ function requestStaffRegisterWithPlan(pkgKey) {
   });
 }
 
+const STAFF_HOME_LOCK_STORAGE_KEY = "manity_staff_home_locked";
+
+function isStaffHomeLockEnabled() {
+  try {
+    return localStorage.getItem(STAFF_HOME_LOCK_STORAGE_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function syncStaffHomeLockToggleUI() {
+  const locked = isStaffHomeLockEnabled();
+  const btnOff = document.getElementById("staffHomeLockOptBtn_off");
+  const btnOn = document.getElementById("staffHomeLockOptBtn_on");
+  if (btnOff) btnOff.classList.toggle("is-active", !locked);
+  if (btnOn) btnOn.classList.toggle("is-active", locked);
+}
+
+function setStaffHomeLockMode(enable) {
+  const wantLock = !!enable;
+  const current = isStaffHomeLockEnabled();
+  if (wantLock === current) {
+    syncStaffHomeLockToggleUI();
+    return;
+  }
+  if (wantLock) {
+    try { localStorage.setItem(STAFF_HOME_LOCK_STORAGE_KEY, "1"); } catch (e) {}
+    _staffPortalUnlocked = true;
+    syncStaffHomeLockToggleUI();
+    if (typeof showToast === "function") {
+      showToast("✓ 已開啟「鎖定此頁為主頁」，下次重新開啟將先驗證密碼");
+    }
+  } else {
+    // 關閉鎖定需輸入系統管理員密碼，防止未經授權關閉主頁保安鎖
+    const dd = document.getElementById("homeBackupDropdown");
+    if (dd) dd.classList.remove("open");
+    openPortalConfirmModal({
+      title: "🔓 關閉「鎖定員工版為主頁」",
+      badge: "系統管理員密碼",
+      desc: "關閉後，下次開啟系統將恢復預設顯示「客戶網頁」。請輸入系統管理員密碼以確認：",
+      requirePwd: true,
+      placeholder: "請輸入系統管理員密碼...",
+      actionFn: () => {
+        try { localStorage.setItem(STAFF_HOME_LOCK_STORAGE_KEY, "0"); } catch (e) {}
+        syncStaffHomeLockToggleUI();
+        if (typeof showToast === "function") {
+          showToast("✓ 已關閉「鎖定此頁為主頁」");
+        }
+      }
+    });
+  }
+}
+
+function showStaffHomeLockGateView() {
+  const gate = document.getElementById("staffHomeLockGateScreen");
+  const pub = document.getElementById("publicShowcaseScreen");
+  const staff = document.getElementById("homeScreen");
+  if (gate) gate.style.display = "block";
+  if (pub) pub.style.display = "none";
+  if (staff) staff.style.display = "none";
+  document.getElementById("editorContainer").style.display = "none";
+  const invEd = document.getElementById("invoiceEditorContainer");
+  if (invEd) invEd.style.display = "none";
+  document.getElementById("mainTabs").style.display = "none";
+  const invTabs = document.getElementById("invoiceTabs");
+  if (invTabs) invTabs.style.display = "none";
+  document.getElementById("editorBottomBar").style.display = "none";
+  const actRow = document.getElementById("topbarActionsRow");
+  if (actRow) actRow.classList.remove("active");
+  window._isInStaffWorkspace = false;
+
+  // 鎖定門畫面右上角設定選單僅顯示「系統版本」，不暴露員工功能
+  const retItem = document.getElementById("menuStaffReturnClientItem");
+  const lockRow = document.getElementById("menuStaffHomeLockRow");
+  const bkpItem = document.getElementById("menuStaffBackupHeaderItem");
+  const bkpSub = document.getElementById("backupSubMenuContainer");
+  const langRow = document.getElementById("menuClientLangRow");
+  const fontRow = document.getElementById("menuClientFontRow");
+  if (retItem) retItem.style.display = "none";
+  if (lockRow) lockRow.style.display = "none";
+  if (bkpItem) bkpItem.style.display = "none";
+  if (bkpSub) bkpSub.style.display = "none";
+  if (langRow) langRow.style.display = "none";
+  if (fontRow) fontRow.style.display = "none";
+
+  // 清空密碼欄與錯誤提示，且刻意不自動 focus（避免開啟網頁時手機鍵盤自動彈出遮擋畫面）
+  const pwdInp = document.getElementById("staffHomeLockGatePwdInput");
+  if (pwdInp) {
+    pwdInp.value = "";
+    pwdInp.type = "password";
+  }
+  const errEl = document.getElementById("staffHomeLockGateErr");
+  if (errEl) errEl.style.display = "none";
+  if (typeof syncFixedHeaderLayoutOffsets === "function") syncFixedHeaderLayoutOffsets();
+  window.scrollTo(0, 0);
+}
+
+function toggleStaffHomeGatePwdVis() {
+  const inp = document.getElementById("staffHomeLockGatePwdInput");
+  const eye = document.getElementById("staffHomeGateEyeIcon");
+  if (!inp) return;
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  if (eye) {
+    eye.innerHTML = show
+      ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  }
+}
+
+function unlockStaffHomeGate() {
+  const inp = document.getElementById("staffHomeLockGatePwdInput");
+  const errEl = document.getElementById("staffHomeLockGateErr");
+  const val = (inp ? inp.value : "").trim();
+  if (val !== PUBLIC_SHOWCASE_PWD) {
+    if (errEl) errEl.style.display = "block";
+    return;
+  }
+  if (errEl) errEl.style.display = "none";
+  _staffPortalUnlocked = true;
+  if (inp) inp.value = "";
+  resetMobileViewportScale();
+  showStaffWorkspaceView();
+  if (typeof showToast === "function") {
+    showToast("✓ 驗證成功，歡迎進入員工工作台");
+  }
+}
+
+function switchFromLockGateToPublicShowcase() {
+  resetMobileViewportScale();
+  showPublicShowcaseView();
+}
+
 function showPublicShowcaseView() {
+  const gate = document.getElementById("staffHomeLockGateScreen");
+  if (gate) gate.style.display = "none";
   const pub = document.getElementById("publicShowcaseScreen");
   const staff = document.getElementById("homeScreen");
   if (pub) pub.style.display = "block";
@@ -37096,11 +37817,13 @@ function showPublicShowcaseView() {
   if (actRow) actRow.classList.remove("active");
   window._isInStaffWorkspace = false;
   const retItem = document.getElementById("menuStaffReturnClientItem");
+  const lockRow = document.getElementById("menuStaffHomeLockRow");
   const bkpItem = document.getElementById("menuStaffBackupHeaderItem");
   const bkpSub = document.getElementById("backupSubMenuContainer");
   const langRow = document.getElementById("menuClientLangRow");
   const fontRow = document.getElementById("menuClientFontRow");
   if (retItem) retItem.style.display = "none";
+  if (lockRow) lockRow.style.display = "none";
   if (bkpItem) bkpItem.style.display = "none";
   if (bkpSub) bkpSub.style.display = "none";
   if (langRow) langRow.style.display = "flex";
@@ -37114,6 +37837,8 @@ function showPublicShowcaseView() {
 }
 
 function showStaffWorkspaceView() {
+  const gate = document.getElementById("staffHomeLockGateScreen");
+  if (gate) gate.style.display = "none";
   const pub = document.getElementById("publicShowcaseScreen");
   const staff = document.getElementById("homeScreen");
   if (pub) pub.style.display = "none";
@@ -37122,13 +37847,16 @@ function showStaffWorkspaceView() {
   if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
   window._isInStaffWorkspace = true;
   const retItem = document.getElementById("menuStaffReturnClientItem");
+  const lockRow = document.getElementById("menuStaffHomeLockRow");
   const bkpItem = document.getElementById("menuStaffBackupHeaderItem");
   const langRow = document.getElementById("menuClientLangRow");
   const fontRow = document.getElementById("menuClientFontRow");
   if (retItem) retItem.style.display = "flex";
+  if (lockRow) lockRow.style.display = "flex";
   if (bkpItem) bkpItem.style.display = "flex";
   if (langRow) langRow.style.display = "none";
   if (fontRow) fontRow.style.display = "none";
+  syncStaffHomeLockToggleUI();
   const verMenuRow = document.getElementById("menuSecretVersionRow");
   if (verMenuRow) verMenuRow.style.cursor = "pointer";
   window.scrollTo(0, 0);
@@ -37272,10 +38000,15 @@ function deleteClientLedgerEntry(entryId) {
   showToast("✓ 已刪除該筆收支紀錄");
 }
 
-// 初始化四步探索官網資料，正式設定「客戶展示主頁」為預設首頁
+// 初始化四步探索官網資料：若已開啟「鎖定員工版為主頁」則每次開啟先進入密碼驗證門，否則顯示「客戶展示主頁」
 applyAppUiLanguage();
 _staffPortalUnlocked = false;
-showPublicShowcaseView();
+syncStaffHomeLockToggleUI();
+if (isStaffHomeLockEnabled()) {
+  showStaffHomeLockGateView();
+} else {
+  showPublicShowcaseView();
+}
 
 
 // ================= 固定頂部 Logo 列與分頁列高度動態鎖定（防止手機切換巡房／過往報告時頂欄走位消失） =================
