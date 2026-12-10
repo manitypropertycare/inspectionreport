@@ -6609,7 +6609,7 @@
     }
   }
 
-  /* ================= v3.9.81: 英文版（.lang-en）專屬手機及全裝置精準排版修復（100% 零影響中文版） ================= */
+  /* ================= v3.9.83: 英文版（.lang-en）專屬手機及全裝置精準排版修復（100% 零影響中文版） ================= */
   /* A. Top Navigation Bar（4 格導航列在英文模式下微調字級與內距，避免窄屏擠壓） */
   #publicShowcaseScreen.lang-en .pub-nav-btn {
     font-size: clamp(12.5px, 3.3vw, 15px) !important;
@@ -7183,7 +7183,7 @@
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
         <div style="position:relative; display:inline-flex; align-items:center;">
           <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.18); user-select:none; -webkit-user-select:none;">
-            <span id="aboutCurrentVersionText">v3.9.81</span>
+            <span id="aboutCurrentVersionText">v3.9.83</span>
             <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
           </button>
 
@@ -7270,7 +7270,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.81</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.9.83</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
@@ -7889,7 +7889,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
         <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.9.81</span>
+          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.9.83</span>
           <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
         </div>
         <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8037,7 +8037,7 @@
                   <span class="manity-pref-en">VERSION</span>
                 </div>
               </div>
-              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.9.81</span>
+              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.9.83</span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -9384,8 +9384,9 @@
               l2El.style.setProperty('color', colL2, 'important');
             }
 
+            const isEnMode = (typeof _currentAppLang !== 'undefined' && _currentAppLang === 'en');
             if (enEl) {
-              enEl.textContent = cfg.txtBrandEn || '';
+              enEl.textContent = isEnMode ? 'Manity Property Care' : (cfg.txtBrandEn || '');
               enEl.style.setProperty('font-size', szEnCss, 'important');
               enEl.style.setProperty('font-family', font3Css, 'important');
               enEl.style.setProperty('font-weight', weight3Val, 'important');
@@ -9393,19 +9394,19 @@
             }
 
             if (s1El) {
-              s1El.textContent = cfg.txtSub1 || '';
+              s1El.textContent = isEnMode ? PUB_EN_TEXT.intro.sub1 : (cfg.txtSub1 || '');
               s1El.style.setProperty('font-size', szS1Css, 'important');
               s1El.style.setProperty('font-family', font45Css, 'important');
               s1El.style.setProperty('font-weight', weight45Val, 'important');
               s1El.style.setProperty('color', colS1, 'important');
             }
             if (s2El) {
-              s2El.innerHTML = (cfg.txtSub2 || '').replace(/\n/g, '<br>');
+              s2El.innerHTML = isEnMode ? PUB_EN_TEXT.intro.sub2 : (cfg.txtSub2 || '').replace(/\n/g, '<br>');
               s2El.style.setProperty('font-size', szS2Css, 'important');
               s2El.style.setProperty('font-family', font45Css, 'important');
               s2El.style.setProperty('font-weight', weight45Val, 'important');
               s2El.style.setProperty('color', colS2, 'important');
-              if (pxS2 > 14) {
+              if (isEnMode || pxS2 > 14) {
                 s2El.style.setProperty('white-space', 'normal', 'important');
               } else {
                 s2El.style.setProperty('white-space', 'nowrap', 'important');
@@ -32054,29 +32055,29 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: true,
     title: "補齊除蟲服務英文名稱為「Pest Control」並確認房間清潔「Room Cleaning」全站一致",
     highlights: [
       "將客戶網頁英文版增值服務「專業除蟲服務」英文名稱由「Professional Pest Control」統一更新為「Pest Control」，與發票系統完全對齊。",
       "核實「房間清潔」全站（核心服務、三大套餐、方案對比表及發票加購目錄）均已統一為「Room Cleaning」。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.64）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.64）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "全站服務項目及預付款項英文正式名稱全面統一",
     highlights: [
       "客戶網頁英文版（服務項目、套餐方案明細、方案對比表及詳情彈窗）全面統一採用官方發票英文項目名稱（Key Holding、Mailbox Checking、Bill Payment Handling、Photographic Inspection Report、Air Conditioner Cleaning、Key Pick-up & Handover Service、Parcel Receiving & Handling、Washing Machine Cleaning、Airport Transfer Service、Bed Linen Laundry、Upholstery & Fabric Cleaning）。",
       "同步更新發票及報表預付款項預設名稱為「Utility & Miscellaneous Fees / 水電及雜項預繳」，確保前後台與客戶端術語 100% 一致。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.63）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.63）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶網頁英文版同步更新與在地化潤飾（保留聯絡我們原裝雙語主視覺）",
@@ -32084,11 +32085,11 @@ const APP_CHANGELOG_ENTRIES = [
       "補齊業務簡介「三大服務保障」（100% Photo Reporting / 24hr Repair Response / 0 Barriers 4-Language Care）及「簡易四步流程」（Free Consult ➔ Site Handover ➔ Regular Care ➔ Cloud Reports）完整英文切換。",
       "同步更新 Service Philosophy 英文理念文案，與中文版「在地核心團隊親力親為、透明帳目與高清實拍報告」完全對應。",
       "優化方案對比表英文模式表頭為純英文（Core Plan / Most Popular / All-Inclusive），並更新 WhatsApp 預設英文查詢訊息及 WeChat 複製提示（按業主指示保留聯絡我們頂部原裝雙語主視覺標語）。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.62）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.62）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶網頁文案全面校對與港式用詞潤飾（套用 10 項精準修訂）",
@@ -32096,21 +32097,21 @@ const APP_CHANGELOG_ENTRIES = [
       "修正增值 03「專業除蟲服務」句末贅字（「守護房屋價值定期」➔「守護房屋長遠價值」）及核心 06 錯別字（「無交帶」➔「無交代」）。",
       "全站統一港式專業用語：「遠程」統一為「遙距」、四步流程優化為「實地核實／點交鎖匙建立檔案」及「定期報告／高清圖文月結存檔」，並統一全形斜線「鎖匙代取／交還」。",
       "精簡四大核心承諾、服務項目引言、信箱檢查、鎖匙交收及床品清潔內文，消除重複句式並提升閱讀質感（按業主指示保留原有「鑰匙／鎖匙」寫法及業務簡介首頁副標）。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.61）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.61）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "優化「服務項目」導言段落分段排版（分為上下兩段提升閱讀呼吸感）",
     highlights: [
       "將「服務項目」分頁導言區塊（#pubSvcLeadQuote）由單一段落調整為上下兩段清晰分段，分別闡述泰國氣候與物業保養關鍵，以及 Manity Property Care 本地團隊與相片報告承諾（同步更新語言切換還原邏輯）。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.60）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.60）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "升級客戶版面設定選單為「方案 A+B 融合：私人會所建築精品名片風」",
@@ -32118,11 +32119,11 @@ const APP_CHANGELOG_ENTRIES = [
       "融合方案 A（1.75px 香檳金單色幼線 SVG 圖示 ＋ 暖米金漸層選中鍵 ＋ 宋體版號）與方案 B（去重清透布局 ＋ 宋體中文與香檳金英文微標雙行層次），徹底移除彩色 Emoji 與深藍實心色塊。",
       "頂部右上角選單圓形按鈕同步微調為暖米金微漸層配幼線三橫線圖示，與官網香檳米金高級美學 100% 無縫融合。",
       "完整保留客戶版面「系統版本」連按 5 下無提示觸發機制及員工版面單擊直入功能。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.59）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.59）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "更新控制台三大入口名稱（銷售及巡查系統／服務項目FAB講解／網頁設定）及簡化員工端版本操作",
@@ -32130,22 +32131,22 @@ const APP_CHANGELOG_ENTRIES = [
       "將內部控制台選單的三個選項正式更名為：「銷售及巡查系統」、「服務項目FAB講解」及「網頁設定」。",
       "進入員工版面後，右上角選單的「🏷️ 版本」恢復單擊 1 下即開啟完整「更新日誌／版本資訊」視窗。",
       "員工版面開啟「關於 Manity+」彈窗時，移除右上角版本編號的隱藏下拉選單及箭頭指示，保持純淨版本顯示。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.58）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.58）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶版面版本元件零提示靜態化（無游標變化、無下拉箭頭、無懸停提示）",
     highlights: [
       "客戶版面頂部版本號、設定選單「版本」列及「關於 Manity+」右上角版本膠囊全面設為標準靜態游標（cursor: default），滑鼠指向或長按皆不顯示手指指標、工具提示（tooltip）或下拉箭頭（▾）。",
       "員工平台則保留完整的「▾」下拉指示與單擊控制台入口。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.57）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.57）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "客戶端隱藏更新日誌與統一「系統管理員密碼」安全規範",
@@ -32153,22 +32154,22 @@ const APP_CHANGELOG_ENTRIES = [
       "客戶版面開啟「關於 Manity+」時自動隱藏「更新日誌」分頁與切換列，僅展示「版本資訊」，避免內部開發紀錄外露；員工平台則完整保留雙分頁查閱。",
       "客戶版面右上角版本編號按鈕需連續點擊 5 下並通過「系統管理員密碼」驗證方可開啟內部控制台，且全程不顯示任何密碼明文或提示字樣。",
       "全系統所有管理權限驗證彈窗、錯誤提示及標籤名稱全面統一稱為「系統管理員密碼」。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.56）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.56）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "統一全系統管理員權限密碼為 manityadmin 並移除介面明文提示",
     highlights: [
       "將「進入內部控制台（員工平台／銷售平台／官網視覺排版設定）」與「永久刪除資料／設定版面預設值」兩大管理權限統一為同一組系統管理員密碼（manityadmin）。",
       "徹底清除彈窗與輸入框內的舊暫定密碼（000000）明文提示，並支援英數字元純密碼輸入。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.55）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.55）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "員工平台極簡設定、雙重五連擊加密碼安全驗證與免密碼返回客戶首頁",
@@ -32176,11 +32177,11 @@ const APP_CHANGELOG_ENTRIES = [
       "進入員工平台後，自動隱藏僅適用於客戶官網的「語言」與「字體大小」設定，保留「🌐 返回客戶網頁」、「🛡️ 備份與還原」及「🏷️ 版本」三項核心選單。",
       "由員工平台點擊「返回客戶網頁」或於版本彈窗切換控制台，全面免除密碼確認，單手秒速切換。",
       "加強客戶端防護：於客戶首頁連按 5 下版本開啟更新日誌後，右上角版本按鈕亦需連按 5 下並通過密碼驗證，方可展開「員工平台／銷售平台／官網視覺排版設定」三大入口。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.54）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.54）。"
     ]
   },
   {
-    version: "v3.9.81",
+    version: "v3.9.83",
     date: "2026-12-10",
     isLatest: false,
     title: "正式設定「客戶展示主頁」為預設首頁、三項極簡客戶設定選單與版本連按 5 下內部控制台",
@@ -32189,7 +32190,7 @@ const APP_CHANGELOG_ENTRIES = [
       "客戶模式下，右上角設定選單僅顯示「🌐 語言 / Lang」、「🔠 字體大小」及「🏷️ 版本」三項核心功能。",
       "設定選單內「版本」列內建隱藏 5 下連擊觸發機制：連按 5 下開啟「關於 Manity+」視窗，點擊右上角版本編號即可展開「進入員工平台」、「進入銷售平台」及「官網視覺排版設定」三大內部入口。",
       "進入員工平台後，設定選單自動解鎖「🌐 返回客戶網頁」與「🛡️ 備份與還原」功能。",
-      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.81（Build 20261210.53）。"
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.9.83（Build 20261210.53）。"
     ]
   },
   {
@@ -35417,16 +35418,16 @@ const PUB_EN_TEXT = {
   intro: {
     heroHtml: `
       <div class="pub-intro-en-hero-box" style="max-width:100%;">
-        <div class="pub-serif pub-intro-en-l1" style="font-size:clamp(21px, 6.2cqw, 40px); font-weight:800; line-height:1.18; color:#1E3250; margin-bottom:6px; letter-spacing:-0.01em; white-space:normal !important; word-break:normal !important;">
-          Dedicated <span class="pub-serif" style="color:#B69A58;">Thailand</span><br>Property Stewardship
+        <div class="pub-serif pub-intro-en-l1" style="font-size:clamp(19.5px, 5.6cqw, 38px); font-weight:800; line-height:1.18; color:#1E3250; margin-bottom:6px; letter-spacing:-0.01em; white-space:normal !important; word-break:normal !important;">
+          Dedicated Stewardship<br>for <span class="pub-serif" style="color:#B69A58;">Thailand</span> Properties
         </div>
-        <div class="pub-serif pub-intro-en-l2" style="font-size:clamp(14px, 3.9cqw, 24px); font-weight:700; line-height:1.28; color:#1E3250; margin-bottom:8px; white-space:normal !important;">
+        <div class="pub-serif pub-intro-en-l2" style="font-size:clamp(13.8px, 3.85cqw, 23.5px); font-weight:700; line-height:1.28; color:#1E3250; margin-bottom:8px; white-space:normal !important;">
           Peace of Mind for Overseas Homeowners
         </div>
       </div>
     `,
-    sub1: "Your one-stop Thailand property maintenance & stewardship partner",
-    sub2: "An on-the-ground property management team rooted in Thailand,<br>delivering reliable, transparent, and attentive end-to-end care.",
+    sub1: "Your one-stop partner for property maintenance and stewardship in Thailand.",
+    sub2: "We are an on-the-ground property management team based in Thailand, providing reliable, transparent and attentive end-to-end care.",
     sec1Title: "Comprehensive Professional Support",
     sec1Badge: "Dedicated Steward",
     leadQuote: 'Managing a property from afar often brings language barriers, oversight challenges, unattended urgent repairs, and complex utility bills. As your trusted <strong style="color:#1E3250;">"Dedicated Property Steward"</strong> in Thailand, we provide complete support from day one:',
@@ -35761,7 +35762,7 @@ function applyPubFontSizeTier() {
   document.documentElement.style.setProperty("--pub-font-scale", String(cfg.scale));
   const isEn = _currentAppLang === "en";
   const headerLbl = document.getElementById("menuFontHeaderLabel");
-  if (headerLbl) headerLbl.textContent = isEn ? "Text Size" : "字體大小";
+  if (headerLbl) headerLbl.textContent = "字體大小";
   const quickBtn = document.getElementById("topbarQuickFontBtn");
   if (quickBtn) {
     quickBtn.textContent = isEn ? cfg.quickEn : cfg.quickZh;
@@ -35829,7 +35830,7 @@ function applyAppUiLanguage() {
   if (btnZh) btnZh.classList.toggle("is-active", !isEn);
   if (btnEn) btnEn.classList.toggle("is-active", isEn);
   const langHdrLbl = document.getElementById("menuLangHeaderLabel");
-  if (langHdrLbl) langHdrLbl.textContent = isEn ? "Language" : "語言切換";
+  if (langHdrLbl) langHdrLbl.textContent = "語言切換";
 
   // 1. Top Nav Bar
   const navMap = isEn ? PUB_EN_TEXT.nav : { intro: "業務簡介", services: "服務項目", plans: "套餐方案", contact: "聯絡我們" };
@@ -35855,10 +35856,15 @@ function applyAppUiLanguage() {
       window.rerenderManityHeroFromState();
     }
   }
+  const brandEnEl = document.getElementById("pubIntroBrandEn");
+  if (brandEnEl && isEn) brandEnEl.textContent = "Manity Property Care";
   const sub1 = document.getElementById("pubIntroSub1");
   if (sub1) sub1.textContent = isEn ? PUB_EN_TEXT.intro.sub1 : "至誠為您提供一站式泰國物業維護與託管服務";
   const sub2 = document.getElementById("pubIntroSub2");
-  if (sub2) sub2.innerHTML = isEn ? PUB_EN_TEXT.intro.sub2 : "我們是一支專注於泰國物業管理的在地團隊，深耕泰國市場，<br>致力為您提供可靠、透明、貼心的一站式物業託管服務。";
+  if (sub2) {
+    sub2.innerHTML = isEn ? PUB_EN_TEXT.intro.sub2 : "我們是一支專注於泰國物業管理的在地團隊，深耕泰國市場，<br>致力為您提供可靠、透明、貼心的一站式物業託管服務。";
+    if (isEn) sub2.style.setProperty("white-space", "normal", "important");
+  }
 
   const sec1T = document.getElementById("pubIntroSec1Title");
   if (sec1T) sec1T.textContent = isEn ? PUB_EN_TEXT.intro.sec1Title : "全方位的專業支援";
