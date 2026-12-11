@@ -7532,28 +7532,49 @@
   }
 
 
-  /* ================= v3.10.14: 修復 Android 英文最大字體唔夠位 ＋ 中文展開最後一行切半截問題 ================= */
-  /* 1. 解除英文版 (.lang-en) 摺疊小卡片固定高度，讓最大字體自動撐開唔會唔夠位 */
-  #publicShowcaseScreen .svc-card-b-top-row.is-en-stacked,
-  #publicShowcaseScreen .plan-card-top-row.is-en-stacked,
-  #publicShowcaseScreen.is-android .plan-card-top-row.is-en-stacked,
-  #publicShowcaseScreen.is-android .svc-card-b-top-row.is-en-stacked {
+  /* ================= v3.10.15: 英文版 Services & Packages 摺疊小卡片精算加高（比多兩行）＋ 中文展開區完整行高修復 ================= */
+
+  /* 1. 英文版 (.lang-en) Services & Packages 摺疊小卡片：精算每行高度並比原本多預留 2 行（合共容納 6-7 行），確保中字體 (1.0x) 及大字體 (1.14x) 全部完整顯示 */
+  #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked,
+  #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked,
+  #publicShowcaseScreen.lang-en.is-android .plan-card-top-row.is-en-stacked,
+  #publicShowcaseScreen.lang-en.is-android .svc-card-b-top-row.is-en-stacked {
     height: auto !important;
-    min-height: calc(136px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(176px * var(--pub-font-scale, 1)) !important;
     max-height: none !important;
     overflow: visible !important;
+    padding: 10px 11px 11px 11px !important;
+  }
+  @media screen and (max-width: 396px) {
+    #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked,
+    #publicShowcaseScreen.lang-en.is-android .plan-card-top-row.is-en-stacked,
+    #publicShowcaseScreen.lang-en.is-android .svc-card-b-top-row.is-en-stacked {
+      min-height: calc(184px * var(--pub-font-scale, 1)) !important;
+      padding: 9px 10px 10px 10px !important;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked,
+    #publicShowcaseScreen.lang-en.is-android .plan-card-top-row.is-en-stacked,
+    #publicShowcaseScreen.lang-en.is-android .svc-card-b-top-row.is-en-stacked {
+      min-height: calc(172px * var(--pub-font-scale, 1)) !important;
+      padding: 12px 15px 13px 15px !important;
+    }
   }
 
-  /* 英文版摺疊卡片簡介：最大字體時容許顯示多 1 行，並增加底部安全留白 */
-  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc {
-    -webkit-line-clamp: 5 !important;
-    line-height: 1.48 !important;
-    padding-bottom: 2px !important;
-  }
-  #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub {
-    -webkit-line-clamp: 6 !important;
-    line-height: 1.48 !important;
-    padding-bottom: 2px !important;
+  /* 解除英文版摺疊卡片簡介的 4-5 行裁切限制，完整顯示所有字句（多預留 2 行高度緩衝） */
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc,
+  #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub,
+  #publicShowcaseScreen.lang-en.is-android .svc-card-en-body-row .svc-card-b-desc,
+  #publicShowcaseScreen.lang-en.is-android .plan-card-en-desc-col .pub-card-item-sub {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    overflow: visible !important;
+    line-height: 1.46 !important;
+    padding-bottom: 3px !important;
   }
 
   /* 2. 解除展開詳情區（服務項目 & 套餐方案）固定高度限制，徹底解決 Android 最後一行中文字無咗下半截 */
@@ -7566,13 +7587,13 @@
   #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content,
   #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content {
     height: auto !important;
-    min-height: calc(290px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(300px * var(--pub-font-scale, 1)) !important;
     max-height: none !important;
     overflow: visible !important;
     padding-bottom: 14px !important;
   }
 
-  /* 3. 移除段落文字固定高度同 line-clamp 截斷，並加大 Android 中文字體行高至 1.65，確保最後一行筆畫完整 */
+  /* 3. 移除展開段落固定高度與 line-clamp 截斷，加大行高至 1.65，確保最後一行筆畫 100% 完整 */
   #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
   #publicShowcaseScreen .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
   #publicShowcaseScreen:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
