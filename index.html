@@ -7610,6 +7610,83 @@
     padding-bottom: 3px !important;
   }
 
+
+  /* ================= v3.10.16: 動態字級實測 ＋ 行高公倍數統一等高引擎（Services & Packages 小卡片） ================= */
+  /* 1. 摺疊小卡片：由 JS 實測當前字級與螢幕寬度下最長卡片所需行數，計算整數行高倍數並統一鎖定所有卡片高度 */
+  #publicShowcaseScreen .svc-card-b-top-row.is-en-stacked {
+    height: var(--svc-top-uniform-h, auto) !important;
+    min-height: var(--svc-top-uniform-h, calc(120px * var(--pub-font-scale, 1))) !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #publicShowcaseScreen .plan-card-top-row.is-en-stacked {
+    height: var(--plan-top-uniform-h, auto) !important;
+    min-height: var(--plan-top-uniform-h, calc(120px * var(--pub-font-scale, 1))) !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc,
+  #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub,
+  #publicShowcaseScreen.lang-en.is-android .svc-card-en-body-row .svc-card-b-desc,
+  #publicShowcaseScreen.lang-en.is-android .plan-card-en-desc-col .pub-card-item-sub {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    overflow: visible !important;
+    line-height: 1.46 !important;
+    padding-bottom: 2px !important;
+  }
+
+  /* 2. 展開詳情區：由 JS 實測當前字級（小/中/大）下最長服務卡片所需行數，以整數行高公倍數統一所有卡片高度，保證最大字體 100% 完整顯示且右下角「↓」定點對齊 */
+  #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content,
+  #publicShowcaseScreen:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content,
+  #publicShowcaseScreen.is-android:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content,
+  #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    height: var(--svc-acc-uniform-h, auto) !important;
+    min-height: var(--svc-acc-uniform-h, calc(310px * var(--pub-font-scale, 1))) !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 11px 13px 13px 13px !important;
+    gap: 8px !important;
+  }
+  #publicShowcaseScreen .plan-detail-item-card-v2 .svc-card-b-accordion-content,
+  #publicShowcaseScreen:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content,
+  #publicShowcaseScreen.is-android:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content,
+  #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    height: var(--plan-acc-uniform-h, auto) !important;
+    min-height: var(--plan-acc-uniform-h, calc(310px * var(--pub-font-scale, 1))) !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 11px 13px 13px 13px !important;
+    gap: 8px !important;
+  }
+
+  /* 3. 展開段落解除固定行數截斷，交由動態行高公倍數容器統一分配空間 */
+  #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  #publicShowcaseScreen .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  #publicShowcaseScreen:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  #publicShowcaseScreen:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    overflow: visible !important;
+    line-height: 1.58 !important;
+    padding-bottom: 2px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -7761,7 +7838,7 @@
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
         <div style="position:relative; display:inline-flex; align-items:center;">
           <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.18); user-select:none; -webkit-user-select:none;">
-            <span id="aboutCurrentVersionText">v3.10.13</span>
+            <span id="aboutCurrentVersionText">v3.10.14</span>
             <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
           </button>
 
@@ -7848,15 +7925,15 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.13</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.14</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261210.53</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261211.1</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
-            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-10</span>
+            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-11</span>
           </div>
           <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
             Manity+ 由 Manity Property Care 國際團隊自主研發，專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
@@ -8467,7 +8544,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
         <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.13</span>
+          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.14</span>
           <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
         </div>
         <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8659,7 +8736,7 @@
                   <span class="manity-pref-en">VERSION</span>
                 </div>
               </div>
-              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.13</span>
+              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.14</span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -16979,6 +17056,7 @@ function goHome() {
   document.getElementById("print-preview-wrapper").classList.remove("active");
   performAutoSave();
   window.scrollTo(0, 0);
+  requestAnimationFrame(() => equalizePublicCardsUniformHeight());
 }
 
 function openEditor(initialTabIdx = 0) {
@@ -21730,6 +21808,7 @@ function resetA4PreviewScaleForPrint() {
 })();
 
 window.addEventListener("resize", () => {
+  equalizePublicCardsUniformHeight();
   if (document.getElementById("print-preview-wrapper")?.classList.contains("active")) {
     fitA4PreviewToScreen(false);
   }
@@ -32743,9 +32822,21 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.10.14",
+    date: "2026-12-11",
+    isLatest: true,
+    title: "升級 Services 與 Packages 小卡片動態字級實測及行高公倍數統一等高引擎（支援全裝置與英文最大字體）",
+    highlights: [
+      "新增動態字級實測與行高整數倍數統一等高引擎（equalizePublicCardsUniformHeight）：切換語言（中 / En）、字體大小（A- / A / A+）或分頁時，即時量度當前螢幕寬度下最長卡片所需行數並向上取整行倍數，確保所有卡片摺疊與展開高度完全一致。",
+      "徹底解決 Android 與 iOS 切換至英文版中字體（A）及最大字體（A+）後，Services 與 Packages 小卡片簡介及展開詳情內文空間不足或被裁切的問題，同時保留右下角「↓」下一項切換掣定點對齊。",
+      "解除中文版展開詳情段落固定高度截斷並優化行高至 1.58–1.65，修復 Android 裝置最後一行中文字下半截被切走的問題。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.14（Build 20261211.1）。"
+    ]
+  },
+  {
     version: "v3.10.13",
     date: "2026-12-10",
-    isLatest: true,
+    isLatest: false,
     title: "補齊除蟲服務英文名稱為「Pest Control」並確認房間清潔「Room Cleaning」全站一致",
     highlights: [
       "將客戶網頁英文版增值服務「專業除蟲服務」英文名稱由「Professional Pest Control」統一更新為「Pest Control」，與發票系統完全對齊。",
@@ -35339,7 +35430,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261210.64",
+  buildNumber: "Build 20261211.1",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -36445,6 +36536,120 @@ try {
   if (savedFontTier && PUB_FONT_SCALE_MAP[savedFontTier]) _currentPubFontTier = savedFontTier;
 } catch (e) {}
 
+
+// ================= v3.10.16: 動態字級實測 ＋ 行高整數倍數（最小公倍數概念）小卡片統一等高計算器 =================
+function equalizePublicCardsUniformHeight() {
+  const pubScreen = document.getElementById("publicShowcaseScreen");
+  if (!pubScreen) return;
+
+  const measureAndLockContainer = (containerEl, cardSelector, topSelector, accSelector, cssVarTop, cssVarAcc) => {
+    if (!containerEl) return;
+    const cards = Array.from(containerEl.querySelectorAll(cardSelector));
+    if (!cards.length) return;
+
+    // 暫時清除舊的固定高度變數，讓瀏覽器以當前字體大小（小/中/大）與實際卡片寬度自然排出每張卡的真實所需高度
+    pubScreen.style.removeProperty(cssVarTop);
+    pubScreen.style.removeProperty(cssVarAcc);
+
+    let maxTopH = 0;
+    let topLineStep = 18;
+    cards.forEach(card => {
+      const topEl = card.querySelector(topSelector);
+      if (!topEl) return;
+      const descEl = topEl.querySelector(".svc-card-b-desc, .pub-card-item-sub");
+      if (descEl) {
+        const lh = parseFloat(window.getComputedStyle(descEl).lineHeight);
+        if (lh && !isNaN(lh)) topLineStep = lh;
+      }
+      const prevH = topEl.style.height;
+      const prevMinH = topEl.style.minHeight;
+      topEl.style.setProperty("height", "auto", "important");
+      topEl.style.setProperty("min-height", "0px", "important");
+      const h = Math.ceil(topEl.getBoundingClientRect().height);
+      if (h > maxTopH) maxTopH = h;
+      topEl.style.height = prevH;
+      topEl.style.minHeight = prevMinH;
+    });
+
+    if (maxTopH > 0) {
+      // 以單行行高為基本單位（step），向上取整數行倍數，確保所有摺疊小卡片高度完全一致且零裁切
+      const step = Math.max(14, Math.round(topLineStep));
+      const quantizedTopH = Math.ceil(maxTopH / step) * step + 2;
+      pubScreen.style.setProperty(cssVarTop, quantizedTopH + "px");
+    }
+
+    // 測量展開詳情區（.svc-card-b-accordion-content）在當前字體大小下的最大自然高度
+    let maxAccH = 0;
+    let accLineStep = 21;
+    cards.forEach(card => {
+      const bodyEl = card.querySelector(".svc-card-b-accordion-body, .plan-card-accordion-body");
+      const accEl = card.querySelector(accSelector);
+      if (!bodyEl || !accEl) return;
+
+      const paraEl = accEl.querySelector(".svc-card-b-acc-para");
+      if (paraEl) {
+        const lh = parseFloat(window.getComputedStyle(paraEl).lineHeight);
+        if (lh && !isNaN(lh)) accLineStep = lh;
+      }
+
+      const wasExpanded = card.classList.contains("is-expanded");
+      const prevTrans = bodyEl.style.transition;
+      const prevGridRows = bodyEl.style.gridTemplateRows;
+      const prevAccH = accEl.style.height;
+      const prevAccMinH = accEl.style.minHeight;
+
+      bodyEl.style.transition = "none";
+      bodyEl.style.gridTemplateRows = "1fr";
+      accEl.style.setProperty("height", "auto", "important");
+      accEl.style.setProperty("min-height", "0px", "important");
+
+      const h = Math.ceil(accEl.getBoundingClientRect().height);
+      if (h > maxAccH) maxAccH = h;
+
+      accEl.style.height = prevAccH;
+      accEl.style.minHeight = prevAccMinH;
+      bodyEl.style.gridTemplateRows = prevGridRows;
+      bodyEl.style.transition = prevTrans;
+      if (!wasExpanded) {
+        card.classList.remove("is-expanded");
+      }
+    });
+
+    if (maxAccH > 0) {
+      // 以展開內文單行行高為基本度量單位，向上取整數行倍數（共通行高基準），確保最大字體下所有段落完整顯示且每張卡片高度一致
+      const step = Math.max(16, Math.round(accLineStep));
+      const quantizedAccH = Math.ceil(maxAccH / step) * step + 4;
+      pubScreen.style.setProperty(cssVarAcc, quantizedAccH + "px");
+    }
+  };
+
+  const svcMount = document.getElementById("serviceFabGridMount");
+  if (svcMount && svcMount.offsetParent !== null) {
+    measureAndLockContainer(
+      svcMount,
+      ".svc-fab-card-v2",
+      ".svc-card-b-top-row",
+      ".svc-card-b-accordion-content",
+      "--svc-top-uniform-h",
+      "--svc-acc-uniform-h"
+    );
+  }
+
+  const planMount = document.getElementById("pubSinglePlanShowcaseMount");
+  if (planMount && planMount.offsetParent !== null) {
+    measureAndLockContainer(
+      planMount,
+      ".plan-detail-item-card-v2",
+      ".plan-card-top-row",
+      ".svc-card-b-accordion-content",
+      "--plan-top-uniform-h",
+      "--plan-acc-uniform-h"
+    );
+  }
+}
+
+window.equalizePublicCardsUniformHeight = equalizePublicCardsUniformHeight;
+
 function applyPubFontSizeTier() {
   const cfg = PUB_FONT_SCALE_MAP[_currentPubFontTier] || PUB_FONT_SCALE_MAP.md;
   document.documentElement.style.setProperty("--pub-font-scale", String(cfg.scale));
@@ -36471,6 +36676,7 @@ function setPubFontSizeTier(tierKey) {
   _currentPubFontTier = tierKey;
   try { localStorage.setItem("manity_pub_font_tier", tierKey); } catch (e) {}
   applyPubFontSizeTier();
+  requestAnimationFrame(() => equalizePublicCardsUniformHeight());
   const fabModal = document.getElementById("serviceFabDetailModal");
   if (fabModal && fabModal.classList.contains("active") && typeof lockServiceFabModalUniformMaxHeight === "function") {
     lockServiceFabModalUniformMaxHeight();
@@ -36993,6 +37199,7 @@ function switchServiceFabCategory(catKey) {
       </div>
     `;
   }).join("");
+  requestAnimationFrame(() => equalizePublicCardsUniformHeight());
 }
 
 function openStaffSalesPlaybookModal(ev) {
@@ -37737,6 +37944,7 @@ function selectPubPlanTier(tierKey) {
   if (typeof window.bindPlanHeroSecretHotspot === 'function') {
     window.bindPlanHeroSecretHotspot();
   }
+  requestAnimationFrame(() => equalizePublicCardsUniformHeight());
 }
 
 function openPortalConfirmModal({ title, badge, desc, requirePwd, placeholder, actionFn }) {
@@ -39032,6 +39240,7 @@ window.exportAllManityHeroPresetsBundle = async function(mode) {
   setTimeout(() => {
     attachCloudServicePhotosListener();
     rerenderAllServicePhotoViews();
+    equalizePublicCardsUniformHeight();
   }, 450);
   setTimeout(() => {
     attachCloudServicePhotosListener();
