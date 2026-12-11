@@ -5837,10 +5837,10 @@
       gap: 13px;
     }
     .svc-fab-card-v2 .svc-photo-viewport-16x9 {
-      width: clamp(136px, 21vw, 200px) !important;
-      height: auto !important;
-      aspect-ratio: 108 / 76 !important;
-      border-radius: 12px !important;
+      width: 120px !important;
+      height: 67.5px !important;
+      aspect-ratio: 16 / 9 !important;
+      border-radius: 9px !important;
     }
     .svc-card-b-top-row {
       padding: 14px 16px !important;
@@ -5879,10 +5879,10 @@
     transform: scale(0.988);
   }
   .svc-fab-card-v2 .svc-photo-viewport-16x9 {
-    width: 108px;
-    height: 76px;
-    aspect-ratio: auto;
-    border-radius: 10px;
+    width: 104px;
+    height: 58.5px;
+    aspect-ratio: 16 / 9;
+    border-radius: 9px;
     overflow: hidden;
     flex-shrink: 0;
     border: 1px solid #E5D9BC;
@@ -5895,8 +5895,8 @@
       gap: 9px;
     }
     .svc-fab-card-v2 .svc-photo-viewport-16x9 {
-      width: 92px;
-      height: 66px;
+      width: 96px;
+      height: 54px;
     }
   }
   .svc-card-b-content {
@@ -6756,7 +6756,7 @@
       min-height: calc(246px * var(--pub-font-scale, 1)) !important;
       max-height: calc(246px * var(--pub-font-scale, 1)) !important;
       overflow: hidden !important;
-      padding: 14px 16px 14px calc(16px + clamp(136px, 21vw, 200px) + 18px) !important;
+      padding: 14px 16px 14px 16px !important;
     }
     .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
       height: calc(3 * 1.68em) !important;
@@ -7002,66 +7002,42 @@
     padding: 10px 6px !important;
   }
   /* 摺疊小卡片：英文版標題置頂與相片左邊齊頭對齊，加大行高防止 g/y/p 等下伸字母被裁切；套餐卡片另設獨立一行金色次數列 */
-  #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked {
+  #publicShowcaseScreen .svc-card-b-top-row.is-en-stacked,
+  #publicShowcaseScreen .plan-card-top-row.is-en-stacked {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
     gap: 5px !important;
-    height: calc(140px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(140px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(140px * var(--pub-font-scale, 1)) !important;
-    padding: 9px 11px 10px 11px !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 5px !important;
-    height: calc(176px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(176px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(176px * var(--pub-font-scale, 1)) !important;
-    padding: 9px 11px 10px 11px !important;
+    height: calc(136px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(136px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(136px * var(--pub-font-scale, 1)) !important;
+    padding: 9px 11px 9px 11px !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
   }
   @media screen and (max-width: 396px) {
-    #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked {
+    #publicShowcaseScreen .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen .plan-card-top-row.is-en-stacked {
       gap: 4px !important;
-      height: calc(134px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(134px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(134px * var(--pub-font-scale, 1)) !important;
-      padding: 8px 10px 9px 10px !important;
-    }
-    #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked {
-      gap: 4px !important;
-      height: calc(170px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(170px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(170px * var(--pub-font-scale, 1)) !important;
-      padding: 8px 10px 9px 10px !important;
+      height: calc(130px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(130px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(130px * var(--pub-font-scale, 1)) !important;
+      padding: 8px 10px 8px 10px !important;
     }
   }
   @media screen and (min-width: 768px) {
-    #publicShowcaseScreen.lang-en .svc-card-b-top-row.is-en-stacked {
+    #publicShowcaseScreen .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen .plan-card-top-row.is-en-stacked {
       gap: 6px !important;
-      height: calc(150px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(150px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(150px * var(--pub-font-scale, 1)) !important;
-      padding: 11px 15px 12px 15px !important;
-    }
-    #publicShowcaseScreen.lang-en .plan-card-top-row.is-en-stacked {
-      gap: 6px !important;
-      height: calc(188px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(188px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(188px * var(--pub-font-scale, 1)) !important;
-      padding: 11px 15px 12px 15px !important;
+      height: calc(148px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(148px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(148px * var(--pub-font-scale, 1)) !important;
+      padding: 11px 15px 11px 15px !important;
     }
   }
   /* 英文版頂部標題列：全寬橫排、單行完整顯示，充足行高確保 g / y / p / q 下伸筆劃完全不被遮擋 */
-  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner {
+  #publicShowcaseScreen .svc-card-b-head.en-top-banner {
     width: 100% !important;
     display: flex !important;
     align-items: center !important;
@@ -7070,13 +7046,13 @@
     padding: 0 !important;
     flex-shrink: 0 !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-num {
+  #publicShowcaseScreen .svc-card-b-head.en-top-banner .svc-card-b-num {
     line-height: 1.38 !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-vdiv {
+  #publicShowcaseScreen .svc-card-b-head.en-top-banner .svc-card-b-vdiv {
     margin-top: 0 !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-title {
+  #publicShowcaseScreen .svc-card-b-head.en-top-banner .svc-card-b-title {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -7087,7 +7063,7 @@
     flex: 1 !important;
     min-width: 0 !important;
   }
-  #publicShowcaseScreen.lang-en .plan-card-title-row.en-top-banner {
+  #publicShowcaseScreen .plan-card-title-row.en-top-banner {
     width: 100% !important;
     display: flex !important;
     align-items: center !important;
@@ -7096,7 +7072,7 @@
     flex-shrink: 0 !important;
     box-sizing: border-box !important;
   }
-  #publicShowcaseScreen.lang-en .plan-card-title-row.en-top-banner .pub-card-item-title {
+  #publicShowcaseScreen .plan-card-title-row.en-top-banner .pub-card-item-title {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -7106,23 +7082,34 @@
     padding-bottom: 1.5px !important;
     width: 100% !important;
   }
-  /* 英文版套餐卡片左側相片欄：相片下方隔開間距放置金色次數標籤，與相片左邊垂直靠齊 */
-  #publicShowcaseScreen.lang-en .plan-card-en-media-col {
+  /* 套餐方案卡片左側相片欄：相片下方貼齊卡片左下角放置金色次數標籤，與相片左邊垂直靠齊 */
+  #publicShowcaseScreen .plan-card-en-media-col {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    justify-content: flex-start !important;
+    justify-content: space-between !important;
+    align-self: stretch !important;
     flex-shrink: 0 !important;
     width: 104px !important;
   }
   @media screen and (max-width: 396px) {
-    #publicShowcaseScreen.lang-en .plan-card-en-media-col {
+    #publicShowcaseScreen .plan-card-en-media-col {
       width: 96px !important;
     }
   }
-  #publicShowcaseScreen.lang-en .plan-card-en-freq-badge {
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen .plan-card-en-media-col {
+      width: 120px !important;
+    }
+    #publicShowcaseScreen .plan-card-en-media-col .plan-photo-viewport-16x9 {
+      width: 120px !important;
+      height: 67.5px !important;
+    }
+  }
+  #publicShowcaseScreen .plan-card-en-freq-badge {
     display: block !important;
-    margin-top: calc(26px * var(--pub-font-scale, 1)) !important;
+    margin-top: auto !important;
+    margin-bottom: 1px !important;
     padding: 0 !important;
     text-align: left !important;
     font-size: calc(10.5px * var(--pub-font-scale, 1)) !important;
@@ -7133,8 +7120,8 @@
     white-space: nowrap !important;
   }
   /* 英文版下方內容列：左相片 ＋ 中簡介（緊貼頂邊對齊無留白） ＋ 右箭咀 */
-  #publicShowcaseScreen.lang-en .svc-card-en-body-row,
-  #publicShowcaseScreen.lang-en .plan-card-en-body-row {
+  #publicShowcaseScreen .svc-card-en-body-row,
+  #publicShowcaseScreen .plan-card-en-body-row {
     display: flex !important;
     flex-direction: row !important;
     align-items: flex-start !important;
@@ -7144,18 +7131,18 @@
     min-height: 0 !important;
   }
   @media screen and (max-width: 396px) {
-    #publicShowcaseScreen.lang-en .svc-card-en-body-row,
-    #publicShowcaseScreen.lang-en .plan-card-en-body-row {
+    #publicShowcaseScreen .svc-card-en-body-row,
+    #publicShowcaseScreen .plan-card-en-body-row {
       gap: 8px !important;
     }
   }
-  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-photo-viewport-16x9,
-  #publicShowcaseScreen.lang-en .plan-card-en-body-row .plan-photo-viewport-16x9 {
+  #publicShowcaseScreen .svc-card-en-body-row .svc-photo-viewport-16x9,
+  #publicShowcaseScreen .plan-card-en-body-row .plan-photo-viewport-16x9 {
     align-self: flex-start !important;
     margin-top: 1px !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-content,
-  #publicShowcaseScreen.lang-en .plan-card-en-desc-col {
+  #publicShowcaseScreen .svc-card-en-body-row .svc-card-b-content,
+  #publicShowcaseScreen .plan-card-en-desc-col {
     flex: 1 !important;
     min-width: 0 !important;
     height: 100% !important;
@@ -7163,7 +7150,7 @@
     flex-direction: column !important;
     justify-content: flex-start !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc {
+  #publicShowcaseScreen .svc-card-en-body-row .svc-card-b-desc {
     display: -webkit-box !important;
     -webkit-line-clamp: 4 !important;
     -webkit-box-orient: vertical !important;
@@ -7173,7 +7160,7 @@
     margin: 0 !important;
     padding: 0 !important;
   }
-  #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub {
+  #publicShowcaseScreen .plan-card-en-desc-col .pub-card-item-sub {
     display: -webkit-box !important;
     -webkit-line-clamp: 5 !important;
     -webkit-box-orient: vertical !important;
@@ -7183,22 +7170,24 @@
     margin: 0 !important;
     padding: 0 !important;
   }
-  #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-arrow,
-  #publicShowcaseScreen.lang-en .plan-card-en-body-row .plan-card-chevron {
-    align-self: center !important;
+  #publicShowcaseScreen .svc-card-en-body-row .svc-card-b-arrow,
+  #publicShowcaseScreen .plan-card-en-body-row .plan-card-chevron {
+    align-self: flex-end !important;
     margin-top: 0 !important;
+    margin-bottom: 1px !important;
   }
   @media screen and (min-width: 768px) {
-    #publicShowcaseScreen.lang-en .plan-card-en-freq-badge {
-      margin-top: calc(30px * var(--pub-font-scale, 1)) !important;
+    #publicShowcaseScreen .plan-card-en-freq-badge {
+      margin-top: auto !important;
+      margin-bottom: 1px !important;
       font-size: calc(12px * var(--pub-font-scale, 1)) !important;
     }
-    #publicShowcaseScreen.lang-en .svc-card-b-head.en-top-banner .svc-card-b-title,
-    #publicShowcaseScreen.lang-en .plan-card-title-row.en-top-banner .pub-card-item-title {
+    #publicShowcaseScreen .svc-card-b-head.en-top-banner .svc-card-b-title,
+    #publicShowcaseScreen .plan-card-title-row.en-top-banner .pub-card-item-title {
       font-size: calc(16.5px * var(--pub-font-scale, 1)) !important;
     }
-    #publicShowcaseScreen.lang-en .svc-card-en-body-row .svc-card-b-desc,
-    #publicShowcaseScreen.lang-en .plan-card-en-desc-col .pub-card-item-sub {
+    #publicShowcaseScreen .svc-card-en-body-row .svc-card-b-desc,
+    #publicShowcaseScreen .plan-card-en-desc-col .pub-card-item-sub {
       font-size: calc(13.6px * var(--pub-font-scale, 1)) !important;
     }
   }
@@ -7253,7 +7242,7 @@
       height: calc(256px * var(--pub-font-scale, 1)) !important;
       min-height: calc(256px * var(--pub-font-scale, 1)) !important;
       max-height: calc(256px * var(--pub-font-scale, 1)) !important;
-      padding: 12px 16px 12px calc(16px + clamp(136px, 21vw, 200px) + 18px) !important;
+      padding: 12px 16px 12px 16px !important;
       gap: 7px !important;
     }
     #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
@@ -7405,30 +7394,20 @@
 
 
   /* ================= v3.10.13: Android 裝置專屬字形寬度與行高補償（100% 零影響 iPhone / iOS / iPad / 桌面版） ================= */
-  #publicShowcaseScreen.is-android:not(.lang-en) .plan-card-top-row {
-    height: calc(150px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(150px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(150px * var(--pub-font-scale, 1)) !important;
-    padding: 10px 11px !important;
-  }
-  #publicShowcaseScreen.is-android:not(.lang-en) .svc-card-b-top-row {
-    height: calc(136px * var(--pub-font-scale, 1)) !important;
-    min-height: calc(136px * var(--pub-font-scale, 1)) !important;
-    max-height: calc(136px * var(--pub-font-scale, 1)) !important;
-    padding: 10px 11px !important;
+  #publicShowcaseScreen.is-android .plan-card-top-row.is-en-stacked,
+  #publicShowcaseScreen.is-android .svc-card-b-top-row.is-en-stacked {
+    height: calc(138px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(138px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(138px * var(--pub-font-scale, 1)) !important;
+    padding: 9px 11px 9px 11px !important;
   }
   @media screen and (max-width: 396px) {
-    #publicShowcaseScreen.is-android .plan-card-top-row {
-      height: calc(144px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(144px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(144px * var(--pub-font-scale, 1)) !important;
-      padding: 9px 10px !important;
-    }
-    #publicShowcaseScreen.is-android .svc-card-b-top-row {
-      height: calc(130px * var(--pub-font-scale, 1)) !important;
-      min-height: calc(130px * var(--pub-font-scale, 1)) !important;
-      max-height: calc(130px * var(--pub-font-scale, 1)) !important;
-      padding: 9px 10px !important;
+    #publicShowcaseScreen.is-android .plan-card-top-row.is-en-stacked,
+    #publicShowcaseScreen.is-android .svc-card-b-top-row.is-en-stacked {
+      height: calc(132px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(132px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(132px * var(--pub-font-scale, 1)) !important;
+      padding: 8px 10px 8px 10px !important;
     }
   }
   #publicShowcaseScreen.is-android .plan-card-top-row > div[style*="flex:1"] > div:first-child {
@@ -7472,6 +7451,84 @@
     height: calc(408px * var(--pub-font-scale, 1)) !important;
     min-height: calc(408px * var(--pub-font-scale, 1)) !important;
     max-height: calc(408px * var(--pub-font-scale, 1)) !important;
+  }
+
+
+  /* ================= 中文版（:not(.lang-en)）專屬緊湊收窄高度 · 以最大 Android 尺寸 + 字大 A+ 精算 ================= */
+  /* 1. 中文版摺疊小卡片：收窄至 114px（英文版維持 136px） */
+  #publicShowcaseScreen:not(.lang-en) .svc-card-b-top-row.is-en-stacked,
+  #publicShowcaseScreen:not(.lang-en) .plan-card-top-row.is-en-stacked {
+    height: calc(114px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(114px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(114px * var(--pub-font-scale, 1)) !important;
+    padding: 8px 11px !important;
+    gap: 4px !important;
+  }
+  #publicShowcaseScreen.is-android:not(.lang-en) .svc-card-b-top-row.is-en-stacked,
+  #publicShowcaseScreen.is-android:not(.lang-en) .plan-card-top-row.is-en-stacked {
+    height: calc(118px * var(--pub-font-scale, 1)) !important;
+    min-height: calc(118px * var(--pub-font-scale, 1)) !important;
+    max-height: calc(118px * var(--pub-font-scale, 1)) !important;
+    padding: 8px 11px !important;
+  }
+  @media screen and (max-width: 396px) {
+    #publicShowcaseScreen:not(.lang-en) .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen:not(.lang-en) .plan-card-top-row.is-en-stacked {
+      height: calc(108px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(108px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(108px * var(--pub-font-scale, 1)) !important;
+      padding: 7px 10px !important;
+    }
+    #publicShowcaseScreen.is-android:not(.lang-en) .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen.is-android:not(.lang-en) .plan-card-top-row.is-en-stacked {
+      height: calc(112px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(112px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(112px * var(--pub-font-scale, 1)) !important;
+      padding: 7px 10px !important;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    #publicShowcaseScreen:not(.lang-en) .svc-card-b-top-row.is-en-stacked,
+    #publicShowcaseScreen:not(.lang-en) .plan-card-top-row.is-en-stacked {
+      height: calc(126px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(126px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(126px * var(--pub-font-scale, 1)) !important;
+      padding: 10px 15px !important;
+    }
+  }
+
+  /* 2. 中文版展開詳情區：服務項目與套餐方案統一收窄至 312px（Android 324px），消除底部空隙並保持定點對齊 */
+  @media screen and (max-width: 767px) {
+    #publicShowcaseScreen:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content,
+    #publicShowcaseScreen:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content {
+      height: calc(312px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(312px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(312px * var(--pub-font-scale, 1)) !important;
+      padding: 10px 13px !important;
+      gap: 6px !important;
+    }
+    #publicShowcaseScreen.is-android:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content,
+    #publicShowcaseScreen.is-android:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content {
+      height: calc(324px * var(--pub-font-scale, 1)) !important;
+      min-height: calc(324px * var(--pub-font-scale, 1)) !important;
+      max-height: calc(324px * var(--pub-font-scale, 1)) !important;
+    }
+    #publicShowcaseScreen:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
+    #publicShowcaseScreen:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary) {
+      height: calc(5.5 * 1.56em) !important;
+      min-height: calc(5.5 * 1.56em) !important;
+      max-height: calc(5.5 * 1.56em) !important;
+      line-height: 1.56em !important;
+      -webkit-line-clamp: 6 !important;
+    }
+    #publicShowcaseScreen:not(.lang-en) .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary,
+    #publicShowcaseScreen:not(.lang-en) .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
+      height: calc(4 * 1.56em) !important;
+      min-height: calc(4 * 1.56em) !important;
+      max-height: calc(4 * 1.56em) !important;
+      line-height: 1.56em !important;
+      -webkit-line-clamp: 4 !important;
+    }
   }
 
 </style>
@@ -10547,8 +10604,7 @@
               
             </div>
             <div id="pubIntroLeadQuote" class="pub-body-lead pub-luxury-lead-quote">
-              在泰國置業不難，人在海外打理才最令人頭痛——水龍頭微漏、冷氣突然失靈、帳單逾期未付、維修報價缺乏實拍佐證；當當地沒有值得信賴的人跟進，小問題隨時演變成大煩惱。<br><br>
-              無論您的泰國物業是<strong style="color:#1E3250;">度假屋</strong>、<strong style="color:#1E3250;">未來的退休居所</strong>，還是<strong style="color:#1E3250;">每年只到訪數次的投資物業</strong>，我們就是您在泰國的<strong style="color:#1E3250;">眼睛、耳朵和雙手</strong>，在您不在的時候妥善守護您的家：
+              您在遠距離置業時，是否也曾面臨語言溝通障礙、遙距監管困難、突發維修無人跟進，或是繁雜帳單不知如何處理的煩惱？作為您在泰國最值得信賴的「專屬物業管家」，從接手物業的第一天起，即為您提供全方位的專業支援：
             </div>
 
             <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin:16px 0 12px 0;">
@@ -35983,7 +36039,7 @@ const PUB_EN_TEXT = {
     sub2: "We are an on-the-ground property management team based in Thailand, providing reliable, transparent and attentive end-to-end care.",
     sec1Title: "Comprehensive Professional Support",
     sec1Badge: "Dedicated Steward",
-    leadQuote: 'Buying property in Thailand is easy—managing it from overseas is the real headache. A dripping faucet, a suddenly broken air conditioner, overdue bills, or repair quotes without photo evidence; when you don’t have someone trustworthy on the ground, minor issues can quickly turn into major headaches.<br><br>Whether your Thai property is a <strong style="color:#1E3250;">holiday home</strong>, a <strong style="color:#1E3250;">future retirement residence</strong>, or an <strong style="color:#1E3250;">investment unit you only visit a few times a year</strong>, we are your <strong style="color:#1E3250;">eyes, ears, and hands</strong> in Thailand—properly safeguarding your home while you are away:',
+    leadQuote: 'Managing a property from afar often brings language barriers, oversight challenges, unattended urgent repairs, and complex utility bills. As your trusted "Dedicated Property Steward" in Thailand, we provide complete support from day one:',
     pillarsTitle: "FOUR CORE COMMITMENTS",
     pillars: [
       { title: "On-Site Inspections", sub: "In-person checks by our local Thai team<br>not a remote call center" },
@@ -36425,7 +36481,7 @@ function applyAppUiLanguage() {
   if (leadQ) {
     leadQ.innerHTML = isEn
       ? PUB_EN_TEXT.intro.leadQuote
-      : '在泰國置業不難，人在海外打理才最令人頭痛——水龍頭微漏、冷氣突然失靈、帳單逾期未付、維修報價缺乏實拍佐證；當當地沒有值得信賴的人跟進，小問題隨時演變成大煩惱。<br><br>無論您的泰國物業是<strong style="color:#1E3250;">度假屋</strong>、<strong style="color:#1E3250;">未來的退休居所</strong>，還是<strong style="color:#1E3250;">每年只到訪數次的投資物業</strong>，我們就是您在泰國的<strong style="color:#1E3250;">眼睛、耳朵和雙手</strong>，在您不在的時候妥善守護您的家：';
+      : '您在遠距離置業時，是否也曾面臨語言溝通障礙、遙距監管困難、突發維修無人跟進，或是繁雜帳單不知如何處理的煩惱？作為您在泰國最值得信賴的「專屬物業管家」，從接手物業的第一天起，即為您提供全方位的專業支援：';
   }
   const pilT = document.getElementById("pubIntroPillarsTitle");
   if (pilT) {
@@ -36823,8 +36879,7 @@ function switchServiceFabCategory(catKey) {
     const safeNameAttr = String(item.name || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "\'");
     return `
       <div class="svc-fab-card-v2${isSelectedForTune ? " svc-tuner-active-card" : ""}${isExpanded ? " is-expanded" : ""}" data-fab-id="${rawItem.id}" aria-expanded="${isExpanded ? "true" : "false"}">
-        <div class="svc-card-b-top-row${isEn ? " is-en-stacked" : ""}" onclick="handleServiceCardClick('${catKey}', ${idx}, '${rawItem.id}')">
-          ${isEn ? `
+        <div class="svc-card-b-top-row is-en-stacked" onclick="handleServiceCardClick('${catKey}', ${idx}, '${rawItem.id}')">
           <div class="svc-card-b-head en-top-banner">
             <span class="svc-card-b-num">${String(idx + 1).padStart(2, '0')}</span>
             <span class="svc-card-b-vdiv"></span>
@@ -36839,20 +36894,6 @@ function switchServiceFabCategory(catKey) {
             </div>
             <div class="svc-card-b-arrow" aria-label="${cardDetTxt}">▾</div>
           </div>
-          ` : `
-          <div class="svc-photo-viewport-16x9">
-            <img src="${pCfg.src}" alt="${item.name}" class="svc-fab-thumb-v2" style="transform:${pCfg.transform};">
-          </div>
-          <div class="svc-card-b-content">
-            <div class="svc-card-b-head">
-              <span class="svc-card-b-num">${String(idx + 1).padStart(2, '0')}</span>
-              <span class="svc-card-b-vdiv"></span>
-              <h3 class="svc-card-b-title pub-card-item-title">${item.name}</h3>
-            </div>
-            <p class="svc-card-b-desc">${item.feature}</p>
-          </div>
-          <div class="svc-card-b-arrow" aria-label="${cardDetTxt}">▾</div>
-          `}
         </div>
         <div class="svc-card-b-accordion-body">
           <div class="svc-card-b-accordion-inner">
@@ -37423,8 +37464,7 @@ function selectPubPlanTier(tierKey) {
     const isExpanded = _expandedPlanItemIdx === idx && _expandedPlanItemTier === tierKey;
     return `
     <div class="plan-detail-item-card-v2${isExpanded ? " is-expanded" : ""}" data-plan-idx="${idx}" style="border-left: 3.5px solid ${p.color};">
-      <div class="plan-card-top-row${isEn ? " is-en-stacked" : ""}" style="position:relative;" onclick="togglePlanItemAccordion('${tierKey}', ${idx})">
-        ${isEn ? `
+      <div class="plan-card-top-row is-en-stacked" style="position:relative;" onclick="togglePlanItemAccordion('${tierKey}', ${idx})">
         <div class="plan-card-title-row en-top-banner">
           <strong class="pub-card-item-title pub-serif" style="color:var(--navy);">${it.name}</strong>
         </div>
@@ -37440,19 +37480,6 @@ function selectPubPlanTier(tierKey) {
           </div>
           <div class="plan-card-chevron" aria-label="${fabMetaTxt}">▾</div>
         </div>
-        ` : `
-        <div class="plan-photo-viewport-16x9">
-          <img src="${pCfg.src}" alt="${it.name}" class="plan-detail-photo-v2" style="transform:${pCfg.transform};">
-        </div>
-        <div style="flex:1; min-width:0;">
-          <div class="plan-card-title-row" style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:nowrap;">
-            <strong class="pub-card-item-title pub-serif" style="color:var(--navy); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${it.name}</strong>
-            ${it.freq ? `<span class="pub-card-item-tag" style="font-weight:700; color:#8C6D23; letter-spacing:0.02em; white-space:nowrap; flex-shrink:0;">${it.freq}</span>` : ""}
-          </div>
-          <div class="pub-card-item-sub" style="color:#475569; margin-top:4px;">${it.detail}</div>
-        </div>
-        <div class="plan-card-chevron" aria-label="${fabMetaTxt}">▾</div>
-        `}
       </div>
       <div class="plan-card-accordion-body">
         <div class="plan-card-accordion-inner">
