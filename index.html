@@ -6983,10 +6983,11 @@
     gap: 3px !important;
   }
   #publicShowcaseScreen.lang-en .pub-onboarding-step-title {
-    white-space: normal !important;
-    font-size: clamp(10.8px, 2.85vw, 13.5px) !important;
-    line-height: 1.22 !important;
-    padding: 0 1px !important;
+    white-space: nowrap !important;
+    font-size: clamp(9.5px, 2.55vw, 13.5px) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+    padding: 0 !important;
   }
   #publicShowcaseScreen.lang-en .pub-onboarding-step-desc {
     white-space: normal !important;
@@ -7687,6 +7688,31 @@
     padding-bottom: 2px !important;
   }
 
+
+  /* ================= v3.10.15: 徹底解除英文版展開段落 :not(.secondary) / .secondary 權重覆蓋及下伸字母裁切 ================= */
+  html body #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  html body #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
+  html body #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary,
+  html body #publicShowcaseScreen .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  html body #publicShowcaseScreen .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
+  html body #publicShowcaseScreen .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary,
+  html body #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  html body #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
+  html body #publicShowcaseScreen.lang-en .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary,
+  html body #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
+  html body #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
+  html body #publicShowcaseScreen.lang-en .plan-detail-item-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para.secondary {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    overflow: visible !important;
+    line-height: 1.62 !important;
+    padding-bottom: 4px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -7838,7 +7864,7 @@
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
         <div style="position:relative; display:inline-flex; align-items:center;">
           <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.18); user-select:none; -webkit-user-select:none;">
-            <span id="aboutCurrentVersionText">v3.10.14</span>
+            <span id="aboutCurrentVersionText">v3.10.19</span>
             <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
           </button>
 
@@ -7925,11 +7951,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.14</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.19</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261211.1</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261211.6</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -8544,7 +8570,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
         <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.14</span>
+          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.19</span>
           <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
         </div>
         <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8736,7 +8762,7 @@
                   <span class="manity-pref-en">VERSION</span>
                 </div>
               </div>
-              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.14</span>
+              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.19</span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -13904,7 +13930,12 @@
         <!-- 第二個 Subject：保留第一版標題設計與小句 ＋ 外框設置 ＋ 5 大純正官方原色無框 Logo -->
         <div class="card" style="padding:16px 14px 18px 14px; border:1.3px solid #E5D4A8; border-top:4px solid var(--navy); background:linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%); box-shadow:0 4px 16px rgba(30, 50, 80, 0.06);">
           <div class="card-title" style="margin-bottom:10px;">
-            <span id="pubContactTitle" class="pub-serif" style="font-size:16px; color:var(--navy);">📞 聯絡 Manity 團隊</span>
+            <span style="display:inline-flex; align-items:center; gap:8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9E7E36" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span id="pubContactTitle" class="pub-serif" style="font-size:16px; color:var(--navy);">聯絡 Manity 團隊</span>
+            </span>
           </div>
 
           <div id="pubContactLead" class="pub-body-lead pub-luxury-lead-quote" style="margin-bottom:16px;">
@@ -32822,9 +32853,61 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.10.14",
+    version: "v3.10.19",
     date: "2026-12-11",
     isLatest: true,
+    title: "升級「聯絡我們」標題電話圖示為精品香檳金 Vector 矢量圖示",
+    highlights: [
+      "將客戶網頁「聯絡我們」區塊標題左側原本的系統 Emoji「📞」替換為高解析度香檳金（#9E7E36）Vector 矢量電話線條圖示，中英文切換（聯絡 Manity 團隊 / Contact Manity Property Care）均完美對齊且跨裝置質感統一。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.19（Build 20261211.6）。"
+    ]
+  },
+  {
+    version: "v3.10.18",
+    date: "2026-12-11",
+    isLatest: false,
+    title: "鎖定英文版「簡易四步流程」標題（Cloud Reports 等四格）為單行水平對齊顯示",
+    highlights: [
+      "為客戶網頁英文版「輕鬆開啟專屬託管 ➔ 簡易四步流程」四格標題（Free Consult / Site Handover / Regular Care / Cloud Reports）套用 white-space: nowrap 強制單行鎖定與自適應字級，確保手機窄屏下四格標題水平一線齊平不折行。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.18（Build 20261211.5）。"
+    ]
+  },
+  {
+    version: "v3.10.17",
+    date: "2026-12-11",
+    isLatest: false,
+    title: "統一英文版「三大服務保障」四語副標為「HK / CN / EN / TH」",
+    highlights: [
+      "將客戶網頁英文版「業務簡介 ➔ 三大服務保障」第三欄副標由「Yue / Mand / EN / TH」統一更新為全大寫國際標準代碼「HK / CN / EN / TH」，全手機型號單行整齊顯示且國際客戶一目了然。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.17（Build 20261211.4）。"
+    ]
+  },
+  {
+    version: "v3.10.16",
+    date: "2026-12-11",
+    isLatest: false,
+    title: "精簡英文版「三大服務保障」第三欄標題為「Quad-Lingual」",
+    highlights: [
+      "將客戶網頁英文版「業務簡介 ➔ 三大服務保障」第三欄標題由「4-Language Care」精簡為更俐落典雅的「Quad-Lingual」（搭配上方 0 Barriers 與下方 Yue / Mand / EN / TH），手機三欄並排單行更整齊。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.16（Build 20261211.3）。"
+    ]
+  },
+  {
+    version: "v3.10.15",
+    date: "2026-12-11",
+    isLatest: false,
+    title: "徹底修復英文版（最大字體 A+）展開詳情被舊選擇器權重裁切及尾行 g/y/p 下伸字母缺角問題",
+    highlights: [
+      "提升展開段落選擇器權重至 html body #publicShowcaseScreen.lang-en ... :not(.secondary) / .secondary，完全解除舊版 6.8 行固定高度及 -webkit-line-clamp 截斷，使動態等高引擎能完整量度整篇英文內文高度。",
+      "為展開內文段落加入 padding-bottom: 4px 與 1.62 行高緩衝，確保尾行英文字母（如 g、y、p、q）下半截筆畫 100% 完整顯示。",
+      "於點擊展開卡片與切換語言時同步觸發動態統一等高重算，確保 Services 與 Packages 所有卡片在最大字體下高度完全一致。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.15（Build 20261211.2）。"
+    ]
+  },
+  {
+    version: "v3.10.14",
+    date: "2026-12-11",
+    isLatest: false,
     title: "升級 Services 與 Packages 小卡片動態字級實測及行高公倍數統一等高引擎（支援全裝置與英文最大字體）",
     highlights: [
       "新增動態字級實測與行高整數倍數統一等高引擎（equalizePublicCardsUniformHeight）：切換語言（中 / En）、字體大小（A- / A / A+）或分頁時，即時量度當前螢幕寬度下最長卡片所需行數並向上取整行倍數，確保所有卡片摺疊與展開高度完全一致。",
@@ -35430,7 +35513,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261211.1",
+  buildNumber: "Build 20261211.6",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -36221,7 +36304,7 @@ const PUB_EN_TEXT = {
     metrics: [
       { numHtml: "100<span>%</span>", label: "Photo Reporting", sub: "Sent after every visit" },
       { numHtml: "24<span>hr</span>", label: "Repair Response", sub: "Fast local follow-up" },
-      { numHtml: "0<span>Barriers</span>", label: "4-Language Care", sub: "Yue / Mand / EN / TH" }
+      { numHtml: "0<span>Barriers</span>", label: "Quad-Lingual", sub: "HK / CN / EN / TH" }
     ],
     onboardingTitle: "EFFORTLESS ONBOARDING",
     onboardingInnerHead: "4 Simple Steps",
@@ -36261,7 +36344,7 @@ const PUB_EN_TEXT = {
     nextBtn: "Next: Contact Us"
   },
   contact: {
-    title: "📞 Contact Manity Property Care",
+    title: "Contact Manity Property Care",
     lead: 'Reach out to our team for a <strong style="color:#1E3250;">complimentary consultation</strong> tailored to your Thailand property! Connect with us instantly via <strong style="color:#1E3250;">WhatsApp</strong> or our official channels below:',
     cat1: "Direct Messaging",
     cat2: "Social Media",
@@ -36887,7 +36970,7 @@ function applyAppUiLanguage() {
 
   // 5. Page 4: Contact
   const ctT = document.getElementById("pubContactTitle");
-  if (ctT) ctT.textContent = isEn ? PUB_EN_TEXT.contact.title : "📞 聯絡 Manity 團隊";
+  if (ctT) ctT.textContent = isEn ? PUB_EN_TEXT.contact.title : "聯絡 Manity 團隊";
   const ctL = document.getElementById("pubContactLead");
   if (ctL) {
     ctL.innerHTML = isEn
@@ -36935,6 +37018,7 @@ function applyAppUiLanguage() {
   // Re-render dynamic grids & modal if open
   switchServiceFabCategory(_activeFabCatKey);
   selectPubPlanTier(_activePlanTierKey);
+  requestAnimationFrame(() => { if (typeof equalizePublicCardsUniformHeight === "function") equalizePublicCardsUniformHeight(); });
   if (typeof renderPubPlansFaqList === "function") renderPubPlansFaqList();
   const fabModal = document.getElementById("serviceFabDetailModal");
   if (fabModal && fabModal.classList.contains("active")) {
@@ -37084,6 +37168,7 @@ function smoothScrollCardBelowNav(el, collapsingAboveHeight) {
 }
 
 function toggleServiceFabAccordion(fabId, shouldScroll) {
+  if (typeof equalizePublicCardsUniformHeight === "function") equalizePublicCardsUniformHeight();
   const mount = document.getElementById("serviceFabGridMount");
   if (!mount) return;
   const targetCard = mount.querySelector(`.svc-fab-card-v2[data-fab-id="${fabId}"]`);
@@ -37397,6 +37482,7 @@ let _expandedPlanItemTier = null;
 let _expandedPlanItemIdx = null;
 
 function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
+  if (typeof equalizePublicCardsUniformHeight === "function") equalizePublicCardsUniformHeight();
   const mount = document.getElementById("pubSinglePlanShowcaseMount");
   if (!mount) return;
   const targetCard = mount.querySelector(`.plan-detail-item-card-v2[data-plan-idx="${idx}"]`);
