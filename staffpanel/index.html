@@ -111,6 +111,8 @@ top: 0;
 left: 0;
 right: 0;
 width: 100%;
+max-width: 100vw;
+box-sizing: border-box;
 z-index: 120;
 display: flex;
 flex-direction: column;
@@ -7598,7 +7600,7 @@ padding-bottom: 4px !important;
 </div>
 </div>
 <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:4px 11px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.16); user-select:none; -webkit-user-select:none;">
-<span id="aboutCurrentVersionText">v4.0.5-S</span>
+<span id="aboutCurrentVersionText">v4.0.7-S</span>
 <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
 </button>
 </div>
@@ -7615,7 +7617,7 @@ padding-bottom: 4px !important;
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblReleaseVer" style="font-weight:700; color:#64748B;">發行版本</span>
-<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.5-S</strong>
+<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.7-S</strong>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblBuildNo" style="font-weight:700; color:#64748B;">建置編號</span>
@@ -8005,7 +8007,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 <span style="margin-right:3px;">💡</span><strong style="font-weight:800;">密碼提示：</strong><code style="font-weight:700; color:#1E3250;">manity</code> + 登記電話最後 <strong>6</strong> 位數字（小寫）
 </div>
 <div style="position:relative; display:flex; align-items:center; margin-bottom:10px;">
-<input type="password" id="remoteAccessPwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入密碼" style="width:100%; height:42px; min-height:42px; padding:0 42px 0 14px; font-size:14.5px; font-weight:700; color:var(--navy); border:1.3px solid #CBD5E1; border-radius:9px; background:#FFFFFF;" onkeydown="if(event.key==='Enter') verifyRemoteClientPassword()">
+<input type="password" id="remoteAccessPwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入密碼" style="width:100%; height:42px; min-height:42px; padding:0 42px 0 14px; font-size:16px; font-weight:700; color:var(--navy); border:1.3px solid #CBD5E1; border-radius:9px; background:#FFFFFF;" onkeydown="if(event.key==='Enter') verifyRemoteClientPassword()">
 <button type="button" id="btnToggleRemotePwdVis" onclick="toggleRemoteAccessPwdVisibility()" title="顯示或隱藏密碼" aria-label="顯示或隱藏密碼" style="position:absolute; right:6px; width:32px; height:32px; border:none; background:transparent; color:#64748B; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
 <svg id="remotePwdEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
@@ -8135,7 +8137,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 <div class="pwd-modal-desc" id="staffPortalPwdDesc" style="margin-bottom:14px; font-size:13px; color:#475569; line-height:1.55;">
 請輸入管理員密碼以繼續操作。
 </div>
-<input type="password" id="staffPortalPwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-size:15px !important; height:42px; min-height:42px; border-radius:10px; border:1.3px solid #CBD5E1; background:#FDFCF9; font-weight:700; color:var(--navy);" placeholder="請輸入管理員密碼" onkeydown="if(event.key==='Enter') verifyStaffPortalPassword()">
+<input type="password" id="staffPortalPwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-size:16px !important; height:42px; min-height:42px; border-radius:10px; border:1.3px solid #CBD5E1; background:#FDFCF9; font-weight:700; color:var(--navy);" placeholder="請輸入管理員密碼" onkeydown="if(event.key==='Enter') verifyStaffPortalPassword()">
 <div id="staffPortalPwdErr" class="pwd-modal-err" style="display:none; margin-top:8px;">⚠️ 管理員密碼錯誤，請核對後重新輸入！</div>
 <div style="display:flex; gap:8px; margin-top:14px;">
 <button type="button" class="btn btn-outline" style="flex:1; height:40px; border-radius:10px;" onclick="closeStaffPortalPwdModal()">取消</button>
@@ -8226,7 +8228,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 </div>
 <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
 <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.5-S</span>
+<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.7-S</span>
 <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
 </div>
 <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8443,7 +8445,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 <span class="manity-pref-en">VERSION</span>
 </div>
 </div>
-<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.5-S</span>
+<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.7-S</span>
 </div>
 </div>
 <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -8482,7 +8484,7 @@ STAFF WORKSPACE VERIFICATION
 此裝置已啟用「<strong>鎖定員工版為主頁</strong>」保護。<br>請輸入管理員密碼以解鎖進入。
 </div>
 <div style="position:relative; display:flex; align-items:center; margin-bottom:10px;">
-<input type="password" id="staffHomeLockGatePwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入管理員密碼" style="width:100%; height:44px; min-height:44px; padding:0 42px 0 14px; font-size:15px; font-weight:700; color:var(--navy); border:1.3px solid #CBD5E1; border-radius:10px; background:#FDFCF9;" onkeydown="if(event.key==='Enter') unlockStaffHomeGate()">
+<input type="password" id="staffHomeLockGatePwdInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入管理員密碼" style="width:100%; height:44px; min-height:44px; padding:0 42px 0 14px; font-size:16px; font-weight:700; color:var(--navy); border:1.3px solid #CBD5E1; border-radius:10px; background:#FDFCF9;" onkeydown="if(event.key==='Enter') unlockStaffHomeGate()">
 <button type="button" onclick="toggleStaffHomeGatePwdVis()" title="顯示或隱藏密碼" aria-label="顯示或隱藏密碼" style="position:absolute; right:6px; width:34px; height:34px; border:none; background:transparent; color:#64748B; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
 <svg id="staffHomeGateEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
@@ -30745,7 +30747,7 @@ let _remoteCustSigDataUrl = "";
 window._isClientRemoteSignMode = false;
 
 function buildClientSignUrlForInvId(invId) {
-  const base = "https://manity.homes/index.html";
+  const base = "https://manity.homes/staffpanel/index.html";
   return `${base}?sign_inv=${encodeURIComponent(invId)}`;
 }
 
@@ -31396,7 +31398,7 @@ let _remoteViewReportDoc = null;
 
 function buildClientViewUrlForReport(refNo, inspNo) {
   const token = `${String(refNo || "").trim()}__${String(inspNo || "1").trim()}`;
-  const base = "https://manity.homes/index.html";
+  const base = "https://manity.homes/staffpanel/index.html";
   return `${base}?view_rpt=${encodeURIComponent(token)}`;
 }
 
@@ -32199,17 +32201,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v4.0.5-S",
+    version: "v4.0.7-S",
     date: "2026-12-12",
     isLatest: true,
-    title: "雲端連線秒開優化（v4.0.5-S 員工工作台加速版）",
+    title: "雲端連線秒開優化（v4.0.7-S 員工工作台加速版）",
     highlights: [
       "修復啟動瞬間 pageshow 重複觸發全量伺服器拉取（forceCloudReconcileNow）導致雲端指示燈停留黃燈約 15 秒之問題。",
       "啟用 Firestore WebChannel 快速長輪詢偵測（experimentalAutoDetectLongPolling），並於首個核心集合（客戶／報告／發票）連通後即時亮起綠燈，實現 1–2 秒秒連同步。"
     ]
   },
   {
-    version: "v4.0.5-S",
+    version: "v4.0.7-S",
     date: "2026-12-12",
     isLatest: false,
     title: "獨立雙端架構正式升級（v4.0.0-S 員工工作台專屬版）",
@@ -32221,7 +32223,7 @@ const APP_CHANGELOG_ENTRIES = [
     ]
   },
   {
-    version: "v4.0.5-S",
+    version: "v4.0.7-S",
     date: "2026-12-12",
     isLatest: false,
     title: "優化英文版主標題與統一聯絡我們區塊標題字體樣式",
@@ -36460,13 +36462,21 @@ function resetMobileViewportScale() {
     if (document.activeElement && typeof document.activeElement.blur === "function") {
       document.activeElement.blur();
     }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollLeft = 0;
+    document.body.scrollLeft = 0;
     const meta = document.getElementById("appViewportMeta");
     if (meta) {
-      meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
+      meta.setAttribute("content", "width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
       requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
         setTimeout(() => {
           meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover");
-        }, 60);
+          window.scrollTo(0, 0);
+          document.documentElement.scrollLeft = 0;
+          document.body.scrollLeft = 0;
+          if (typeof syncFixedHeaderLayoutOffsets === "function") syncFixedHeaderLayoutOffsets();
+        }, 80);
       });
     }
   } catch (e) {}
