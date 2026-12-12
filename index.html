@@ -6010,12 +6010,14 @@
     }
   }
   .svc-card-b-accordion-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+    height: 0px;
+    overflow: hidden;
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: height;
   }
   .svc-fab-card-v2.is-expanded .svc-card-b-accordion-body {
-    grid-template-rows: 1fr;
+    height: var(--svc-acc-uniform-h, 310px);
   }
   .svc-card-b-accordion-inner {
     overflow: hidden;
@@ -6168,12 +6170,14 @@
     color: #FFFFFF;
   }
   .plan-card-accordion-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+    height: 0px;
+    overflow: hidden;
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: height;
   }
   .plan-detail-item-card-v2.is-expanded .plan-card-accordion-body {
-    grid-template-rows: 1fr;
+    height: var(--plan-acc-uniform-h, 310px);
   }
   .plan-card-accordion-inner {
     overflow: hidden;
@@ -7882,7 +7886,7 @@
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
         <div style="position:relative; display:inline-flex; align-items:center;">
           <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.18); user-select:none; -webkit-user-select:none;">
-            <span id="aboutCurrentVersionText">v3.10.20</span>
+            <span id="aboutCurrentVersionText">v3.10.21</span>
             <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
           </button>
 
@@ -7969,11 +7973,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.20</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.21</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261212.1</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261212.2</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
@@ -8588,7 +8592,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
         <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.20</span>
+          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.21</span>
           <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
         </div>
         <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8780,7 +8784,7 @@
                   <span class="manity-pref-en">VERSION</span>
                 </div>
               </div>
-              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.20</span>
+              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.21</span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -32871,9 +32875,20 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v3.10.20",
+    version: "v3.10.21",
     date: "2026-12-12",
     isLatest: true,
+    title: "升級卡片展開動畫為 GPU 零重排定高過渡，並恢復開啟任一卡片自動流暢對齊頂部與右下角「↓」定點連續點擊",
+    highlights: [
+      "將展開區塊動畫由 grid-template-rows（每幀觸發全頁重排導致手機窒頓）升級為預算精準定高（height: 0px ➔ --svc-acc-uniform-h / --plan-acc-uniform-h）過渡，開合全程如絲般順滑零卡頓。",
+      "恢復無論直接點擊卡片標題列或點擊右下角「↓」按鈕展開下一張卡片，皆以單次同步平滑動畫（扣除上方收合高度）精準對齊頂欄下方同一位置，確保右下角「↓」按鈕始終固定在拇指同一高度。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.21（Build 20261212.2）。"
+    ]
+  },
+  {
+    version: "v3.10.20",
+    date: "2026-12-12",
+    isLatest: false,
     title: "徹底修復中英文版「服務項目」及「套餐方案」小卡片上下滑動與展開時的閃跳問題",
     highlights: [
       "移除點擊卡片展開／收合時重複觸發的全頁等高重算（改為僅於切換頁面、語言或字體大小時執行），消除點擊瞬間因高度先歸零再撑大造成的畫面抖動。",
@@ -35543,7 +35558,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261212.1",
+  buildNumber: "Build 20261212.2",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -36707,12 +36722,12 @@ function equalizePublicCardsUniformHeight() {
 
       const wasExpanded = card.classList.contains("is-expanded");
       const prevTrans = bodyEl.style.transition;
-      const prevGridRows = bodyEl.style.gridTemplateRows;
+      const prevBodyH = bodyEl.style.height;
       const prevAccH = accEl.style.height;
       const prevAccMinH = accEl.style.minHeight;
 
       bodyEl.style.transition = "none";
-      bodyEl.style.gridTemplateRows = "1fr";
+      bodyEl.style.setProperty("height", "auto", "important");
       accEl.style.setProperty("height", "auto", "important");
       accEl.style.setProperty("min-height", "0px", "important");
 
@@ -36721,7 +36736,7 @@ function equalizePublicCardsUniformHeight() {
 
       accEl.style.height = prevAccH;
       accEl.style.minHeight = prevAccMinH;
-      bodyEl.style.gridTemplateRows = prevGridRows;
+      bodyEl.style.height = prevBodyH;
       bodyEl.style.transition = prevTrans;
       if (!wasExpanded) {
         card.classList.remove("is-expanded");
@@ -37161,14 +37176,9 @@ let _isStaffPlaybookModalMode = false;
 
 let _expandedServiceCardId = null;
 
-let _cardScrollTimer = null;
 let _cardScrollReleaseTimer = null;
 
 function cancelProgrammaticCardScroll() {
-  if (_cardScrollTimer) {
-    clearTimeout(_cardScrollTimer);
-    _cardScrollTimer = null;
-  }
   if (_cardScrollReleaseTimer) {
     clearTimeout(_cardScrollReleaseTimer);
     _cardScrollReleaseTimer = null;
@@ -37178,14 +37188,6 @@ function cancelProgrammaticCardScroll() {
 
 if (typeof window !== "undefined" && !window._cardScrollInterruptBound) {
   window._cardScrollInterruptBound = true;
-  ["touchstart", "wheel", "pointerdown"].forEach(evtName => {
-    window.addEventListener(evtName, function(e) {
-      // 若使用者手指觸碰或滑動螢幕（非點擊卡片本身觸發的瞬間），立即取消程式自動捲動，100% 交還控制權
-      if (window._isProgrammaticCardScroll && e && e.target && !e.target.closest(".svc-fab-card-v2, .plan-detail-item-card-v2")) {
-        cancelProgrammaticCardScroll();
-      }
-    }, { passive: true });
-  });
   window.addEventListener("touchmove", cancelProgrammaticCardScroll, { passive: true });
   window.addEventListener("wheel", cancelProgrammaticCardScroll, { passive: true });
 }
@@ -37197,39 +37199,25 @@ function smoothScrollCardBelowNav(el, collapsingAboveHeight) {
   // 鎖定導航列狀態，防止捲動途中導航列突然滑出遮住卡片頂部文字
   window._isProgrammaticCardScroll = true;
 
-  const computeTargetY = (extraCollapseDeduction) => {
-    const topbar = document.getElementById("appTopbar");
-    const navBar = document.querySelector("#publicShowcaseScreen .pub-nav-bar");
-    const isNavHidden = navBar && navBar.classList.contains("nav-retracted");
-    const topbarH = topbar ? topbar.offsetHeight : 48;
-    const navH = (navBar && !isNavHidden) ? (navBar.offsetHeight + 10) : 0;
-    const safeGap = 14;
-    const topOffset = topbarH + navH + safeGap;
-    const rect = el.getBoundingClientRect();
-    return Math.max(0, window.scrollY + rect.top - (extraCollapseDeduction || 0) - topOffset);
-  };
+  const topbar = document.getElementById("appTopbar");
+  const navBar = document.querySelector("#publicShowcaseScreen .pub-nav-bar");
+  const isNavHidden = navBar && navBar.classList.contains("nav-retracted");
+  const topbarH = topbar ? topbar.offsetHeight : 48;
+  const navH = (navBar && !isNavHidden) ? (navBar.offsetHeight + 10) : 0;
+  const safeGap = 14;
+  const topOffset = topbarH + navH + safeGap;
+  const rect = el.getBoundingClientRect();
+  const targetY = Math.max(0, Math.round(window.scrollY + rect.top - (collapsingAboveHeight || 0) - topOffset));
 
-  // 等待 315ms 展開／收合動畫完成後，僅在卡片頂部被頂欄遮住或偏離可視範圍時做「單次」平滑對齊，避免雙重 scrollTo 互相拉扯跳動
-  _cardScrollTimer = setTimeout(() => {
-    const topbar = document.getElementById("appTopbar");
-    const navBar = document.querySelector("#publicShowcaseScreen .pub-nav-bar");
-    const isNavHidden = navBar && navBar.classList.contains("nav-retracted");
-    const topbarH = topbar ? topbar.offsetHeight : 48;
-    const navH = (navBar && !isNavHidden) ? (navBar.offsetHeight + 10) : 0;
-    const safeTop = topbarH + navH + 12;
-    const rect = el.getBoundingClientRect();
-    const viewH = window.innerHeight || document.documentElement.clientHeight || 700;
+  // 單次同步平滑捲動至精準定點位置（不設延遲二次補跳，消除窒頓與彈跳，並確保每張展開卡片的右下角「↓」按鈕都在同一高度）
+  window.scrollTo({ top: targetY, behavior: "smooth" });
 
-    if (rect.top < safeTop || rect.bottom > viewH - 12) {
-      window.scrollTo({ top: computeTargetY(0), behavior: "smooth" });
-    }
-    _cardScrollReleaseTimer = setTimeout(() => {
-      window._isProgrammaticCardScroll = false;
-    }, 380);
-  }, 315);
+  _cardScrollReleaseTimer = setTimeout(() => {
+    window._isProgrammaticCardScroll = false;
+  }, 420);
 }
 
-function toggleServiceFabAccordion(fabId, shouldScroll) {
+function toggleServiceFabAccordion(fabId, shouldScroll = true) {
   const mount = document.getElementById("serviceFabGridMount");
   if (!mount) return;
   const targetCard = mount.querySelector(`.svc-fab-card-v2[data-fab-id="${fabId}"]`);
@@ -37240,8 +37228,8 @@ function toggleServiceFabAccordion(fabId, shouldScroll) {
 
   mount.querySelectorAll(".svc-fab-card-v2.is-expanded").forEach(card => {
     if (card !== targetCard && card.getBoundingClientRect().top < targetTopBefore) {
-      const accInner = card.querySelector(".svc-card-b-accordion-inner");
-      if (accInner) collapsingAboveHeight += accInner.offsetHeight;
+      const bodyEl = card.querySelector(".svc-card-b-accordion-body");
+      if (bodyEl) collapsingAboveHeight += bodyEl.getBoundingClientRect().height;
     }
     card.classList.remove("is-expanded");
     card.setAttribute("aria-expanded", "false");
@@ -37250,7 +37238,7 @@ function toggleServiceFabAccordion(fabId, shouldScroll) {
     targetCard.classList.add("is-expanded");
     targetCard.setAttribute("aria-expanded", "true");
     _expandedServiceCardId = fabId;
-    if (shouldScroll) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
+    if (shouldScroll !== false) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
   } else {
     cancelProgrammaticCardScroll();
     _expandedServiceCardId = null;
@@ -37543,7 +37531,7 @@ function renderServiceFabModalBody() {
 let _expandedPlanItemTier = null;
 let _expandedPlanItemIdx = null;
 
-function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
+function togglePlanItemAccordion(tierKey, idx, shouldScroll = true) {
   const mount = document.getElementById("pubSinglePlanShowcaseMount");
   if (!mount) return;
   const targetCard = mount.querySelector(`.plan-detail-item-card-v2[data-plan-idx="${idx}"]`);
@@ -37558,8 +37546,8 @@ function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
       // 同一直欄（或手機單欄）且位於目標卡片上方時，扣減即將收合的高度
       const isSameColumn = Math.abs(cRect.left - targetRectBefore.left) < 40;
       if (isSameColumn && cRect.top < targetRectBefore.top - 8) {
-        const accInner = c.querySelector(".plan-card-accordion-inner");
-        if (accInner) collapsingAboveHeight += accInner.offsetHeight;
+        const bodyEl = c.querySelector(".plan-card-accordion-body");
+        if (bodyEl) collapsingAboveHeight += bodyEl.getBoundingClientRect().height;
       }
     }
     c.classList.remove("is-expanded");
@@ -37568,7 +37556,7 @@ function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
     targetCard.classList.add("is-expanded");
     _expandedPlanItemTier = tierKey;
     _expandedPlanItemIdx = idx;
-    if (shouldScroll) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
+    if (shouldScroll !== false) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
   } else {
     cancelProgrammaticCardScroll();
     _expandedPlanItemTier = null;
