@@ -7689,6 +7689,24 @@
   }
 
 
+
+  /* ================= v3.10.20: 徹底消除手機端服務項目與套餐方案卡片閃爍、彈跳與捲動搶位 ================= */
+  #pubPage_services,
+  #pubPage_plans,
+  #serviceFabGridMount,
+  #pubSinglePlanShowcaseMount,
+  .svc-fab-grid,
+  .pub-items-grid-desktop,
+  .svc-fab-card-v2,
+  .plan-detail-item-card-v2 {
+    overflow-anchor: none !important;
+  }
+  .svc-fab-card-v2,
+  .plan-detail-item-card-v2 {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
   /* ================= v3.10.15: 徹底解除英文版展開段落 :not(.secondary) / .secondary 權重覆蓋及下伸字母裁切 ================= */
   html body #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para,
   html body #publicShowcaseScreen .svc-fab-card-v2 .svc-card-b-accordion-content .svc-card-b-acc-para:not(.secondary),
@@ -7864,7 +7882,7 @@
         <span style="display:inline-flex; align-items:center; gap:6px;">ℹ️ 關於 Manity+</span>
         <div style="position:relative; display:inline-flex; align-items:center;">
           <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.18); user-select:none; -webkit-user-select:none;">
-            <span id="aboutCurrentVersionText">v3.10.19</span>
+            <span id="aboutCurrentVersionText">v3.10.20</span>
             <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
           </button>
 
@@ -7951,15 +7969,15 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">發行版本</span>
-            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.19</strong>
+            <strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:13.5px;">v3.10.20</strong>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">建置編號</span>
-            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261211.6</span>
+            <span id="aboutDetailBuildText" style="font-weight:600; color:var(--navy);">Build 20261212.1</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px dashed #E2E8F0;">
             <span style="font-weight:700; color:#64748B;">最近更新</span>
-            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-11</span>
+            <span id="aboutDetailReleaseDate" style="font-weight:600; color:var(--navy);">2026-12-12</span>
           </div>
           <div style="font-size:11.5px; color:#64748B; line-height:1.5; background:#F8FAFC; padding:8px 10px; border-radius:7px; border:1px solid #E2E8F0;">
             Manity+ 由 Manity Property Care 國際團隊自主研發，專為物業巡查報告、電子發票開立、遠端客戶加密簽署及跨裝置雲端即時同步而設之一體化工作平台。
@@ -8570,7 +8588,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
         <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.19</span>
+          <span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v3.10.20</span>
           <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
         </div>
         <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8762,7 +8780,7 @@
                   <span class="manity-pref-en">VERSION</span>
                 </div>
               </div>
-              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.19</span>
+              <span id="dropdownMenuVersionText" class="manity-pref-ver-val">v3.10.20</span>
             </div>
           </div>
           <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -32853,9 +32871,21 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
+    version: "v3.10.20",
+    date: "2026-12-12",
+    isLatest: true,
+    title: "徹底修復中英文版「服務項目」及「套餐方案」小卡片上下滑動與展開時的閃跳問題",
+    highlights: [
+      "移除點擊卡片展開／收合時重複觸發的全頁等高重算（改為僅於切換頁面、語言或字體大小時執行），消除點擊瞬間因高度先歸零再撑大造成的畫面抖動。",
+      "為服務項目與套餐方案卡片容器加入 overflow-anchor: none 及 GPU 防閃爍優化，防止 iOS Safari 與 Android Chrome 瀏覽器自動捲動錨點拉扯畫面。",
+      "優化卡片展開後的單次平滑對齊邏輯並加入手指觸控（touchmove / wheel）即時中斷機制，確保向下滑動及展開卡片閱讀時完全定點順滑、零彈跳。",
+      "全站版本標籤、版本資訊及更新日誌同步更新至 v3.10.20（Build 20261212.1）。"
+    ]
+  },
+  {
     version: "v3.10.19",
     date: "2026-12-11",
-    isLatest: true,
+    isLatest: false,
     title: "升級「聯絡我們」標題電話圖示為精品香檳金 Vector 矢量圖示",
     highlights: [
       "將客戶網頁「聯絡我們」區塊標題左側原本的系統 Emoji「📞」替換為高解析度香檳金（#9E7E36）Vector 矢量電話線條圖示，中英文切換（聯絡 Manity 團隊 / Contact Manity Property Care）均完美對齊且跨裝置質感統一。",
@@ -35513,7 +35543,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261211.6",
+  buildNumber: "Build 20261212.1",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -37134,41 +37164,72 @@ let _expandedServiceCardId = null;
 let _cardScrollTimer = null;
 let _cardScrollReleaseTimer = null;
 
+function cancelProgrammaticCardScroll() {
+  if (_cardScrollTimer) {
+    clearTimeout(_cardScrollTimer);
+    _cardScrollTimer = null;
+  }
+  if (_cardScrollReleaseTimer) {
+    clearTimeout(_cardScrollReleaseTimer);
+    _cardScrollReleaseTimer = null;
+  }
+  window._isProgrammaticCardScroll = false;
+}
+
+if (typeof window !== "undefined" && !window._cardScrollInterruptBound) {
+  window._cardScrollInterruptBound = true;
+  ["touchstart", "wheel", "pointerdown"].forEach(evtName => {
+    window.addEventListener(evtName, function(e) {
+      // 若使用者手指觸碰或滑動螢幕（非點擊卡片本身觸發的瞬間），立即取消程式自動捲動，100% 交還控制權
+      if (window._isProgrammaticCardScroll && e && e.target && !e.target.closest(".svc-fab-card-v2, .plan-detail-item-card-v2")) {
+        cancelProgrammaticCardScroll();
+      }
+    }, { passive: true });
+  });
+  window.addEventListener("touchmove", cancelProgrammaticCardScroll, { passive: true });
+  window.addEventListener("wheel", cancelProgrammaticCardScroll, { passive: true });
+}
+
 function smoothScrollCardBelowNav(el, collapsingAboveHeight) {
   if (!el) return;
-  if (_cardScrollTimer) clearTimeout(_cardScrollTimer);
-  if (_cardScrollReleaseTimer) clearTimeout(_cardScrollReleaseTimer);
+  cancelProgrammaticCardScroll();
 
   // 鎖定導航列狀態，防止捲動途中導航列突然滑出遮住卡片頂部文字
   window._isProgrammaticCardScroll = true;
 
-  // 若上方剛收合一張卡片，立即扣減該卡片展開高度，先做一次即時平滑捲動，並於 320ms 動畫完全結束後再精準微調至最終頂部座標
   const computeTargetY = (extraCollapseDeduction) => {
     const topbar = document.getElementById("appTopbar");
     const navBar = document.querySelector("#publicShowcaseScreen .pub-nav-bar");
     const isNavHidden = navBar && navBar.classList.contains("nav-retracted");
     const topbarH = topbar ? topbar.offsetHeight : 48;
     const navH = (navBar && !isNavHidden) ? (navBar.offsetHeight + 10) : 0;
-    const safeGap = 16;
+    const safeGap = 14;
     const topOffset = topbarH + navH + safeGap;
     const rect = el.getBoundingClientRect();
     return Math.max(0, window.scrollY + rect.top - (extraCollapseDeduction || 0) - topOffset);
   };
 
-  requestAnimationFrame(() => {
-    window.scrollTo({ top: computeTargetY(collapsingAboveHeight || 0), behavior: "smooth" });
-  });
-
+  // 等待 315ms 展開／收合動畫完成後，僅在卡片頂部被頂欄遮住或偏離可視範圍時做「單次」平滑對齊，避免雙重 scrollTo 互相拉扯跳動
   _cardScrollTimer = setTimeout(() => {
-    window.scrollTo({ top: computeTargetY(0), behavior: "smooth" });
+    const topbar = document.getElementById("appTopbar");
+    const navBar = document.querySelector("#publicShowcaseScreen .pub-nav-bar");
+    const isNavHidden = navBar && navBar.classList.contains("nav-retracted");
+    const topbarH = topbar ? topbar.offsetHeight : 48;
+    const navH = (navBar && !isNavHidden) ? (navBar.offsetHeight + 10) : 0;
+    const safeTop = topbarH + navH + 12;
+    const rect = el.getBoundingClientRect();
+    const viewH = window.innerHeight || document.documentElement.clientHeight || 700;
+
+    if (rect.top < safeTop || rect.bottom > viewH - 12) {
+      window.scrollTo({ top: computeTargetY(0), behavior: "smooth" });
+    }
     _cardScrollReleaseTimer = setTimeout(() => {
       window._isProgrammaticCardScroll = false;
-    }, 360);
-  }, 325);
+    }, 380);
+  }, 315);
 }
 
 function toggleServiceFabAccordion(fabId, shouldScroll) {
-  if (typeof equalizePublicCardsUniformHeight === "function") equalizePublicCardsUniformHeight();
   const mount = document.getElementById("serviceFabGridMount");
   if (!mount) return;
   const targetCard = mount.querySelector(`.svc-fab-card-v2[data-fab-id="${fabId}"]`);
@@ -37191,6 +37252,7 @@ function toggleServiceFabAccordion(fabId, shouldScroll) {
     _expandedServiceCardId = fabId;
     if (shouldScroll) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
   } else {
+    cancelProgrammaticCardScroll();
     _expandedServiceCardId = null;
   }
 }
@@ -37482,7 +37544,6 @@ let _expandedPlanItemTier = null;
 let _expandedPlanItemIdx = null;
 
 function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
-  if (typeof equalizePublicCardsUniformHeight === "function") equalizePublicCardsUniformHeight();
   const mount = document.getElementById("pubSinglePlanShowcaseMount");
   if (!mount) return;
   const targetCard = mount.querySelector(`.plan-detail-item-card-v2[data-plan-idx="${idx}"]`);
@@ -37509,6 +37570,7 @@ function togglePlanItemAccordion(tierKey, idx, shouldScroll) {
     _expandedPlanItemIdx = idx;
     if (shouldScroll) smoothScrollCardBelowNav(targetCard, collapsingAboveHeight);
   } else {
+    cancelProgrammaticCardScroll();
     _expandedPlanItemTier = null;
     _expandedPlanItemIdx = null;
   }
@@ -39162,10 +39224,14 @@ window.exportAllManityHeroPresetsBundle = async function(mode) {
             nextCfg[id] = remote[id];
           }
         });
+        const prevJson = JSON.stringify(svcPhotoConfigs);
+        const nextJson = JSON.stringify(nextCfg);
         svcPhotoConfigs = nextCfg;
         _svcTunerLastUpdatedAt = remote._updatedAt || '';
         saveSvcPhotosLocal();
-        rerenderAllServicePhotoViews();
+        if (prevJson !== nextJson) {
+          rerenderAllServicePhotoViews();
+        }
         if (window.isServicePhotoTunerOpen()) {
           syncSvcTunerControlsFromState(_activeTuneSvcId);
         }
