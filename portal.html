@@ -8042,10 +8042,10 @@ function initFirebaseRealtimeSync() {
               if (typeof _currentInvoiceId !== "undefined" && _currentInvoiceId === d.invId && typeof setInvSignatureImage === "function") {
                 setInvSignatureImage("cust", d.custSigDataUrl);
                 if (d.custSignName && document.getElementById("invCustSignName")) {
-                  document.getElementById("invCustSignName").value = d.custSignName;
+                  document.getElementById("invCustSignName")?.value = d.custSignName;
                 }
                 if (d.custSignDate && document.getElementById("invCustSignDate")) {
-                  document.getElementById("invCustSignDate").value = d.custSignDate;
+                  document.getElementById("invCustSignDate")?.value = d.custSignDate;
                 }
               }
             }
@@ -8847,6 +8847,7 @@ function saveWorkflowTab() {
 function showToast(msg, forceInRemote = false) {
   if (window._isClientRemoteSignMode && !forceInRemote && !/^⚠️|^✅|^📥|^💬|^✉️/.test(String(msg || ""))) return;
   const el = document.getElementById("toastMsg");
+  if (!el) return;
   el.textContent = msg;
   el.style.display = "block";
   clearTimeout(window._toastTimer);
@@ -8985,28 +8986,28 @@ function saveCurrentReportToHistory() {
 function applyReportRecordToEditor(ref, rec) {
   _isRestoring = true;
   _activeCustomerKey = ref;
-  document.getElementById("refNo").value = ref;
+  document.getElementById("refNo")?.value = ref;
   const parsedRecName = splitCustTitleAndName(rec.custTitle, rec.custName);
   const fallbackCust = getCustomers()[ref] || {};
-  document.getElementById("custTitle").value = parsedRecName.title;
-  document.getElementById("custName").value = parsedRecName.name;
-  document.getElementById("custPhone").value = formatSmartContactPhone(rec.custPhone || fallbackCust.custPhone || "");
-  document.getElementById("custEmail").value = (rec.custEmail || fallbackCust.custEmail || "").toLowerCase();
-  document.getElementById("roomNo").value = rec.roomNo || "";
-  if (document.getElementById("floorNo")) document.getElementById("floorNo").value = formatSmartFloorNo(rec.floorNo || fallbackCust.floorNo || "");
-  if (document.getElementById("blockNo")) document.getElementById("blockNo").value = formatSmartBlockNo(rec.blockNo || fallbackCust.blockNo || "");
+  document.getElementById("custTitle")?.value = parsedRecName.title;
+  document.getElementById("custName")?.value = parsedRecName.name;
+  document.getElementById("custPhone")?.value = formatSmartContactPhone(rec.custPhone || fallbackCust.custPhone || "");
+  document.getElementById("custEmail")?.value = (rec.custEmail || fallbackCust.custEmail || "").toLowerCase();
+  document.getElementById("roomNo")?.value = rec.roomNo || "";
+  if (document.getElementById("floorNo")) document.getElementById("floorNo")?.value = formatSmartFloorNo(rec.floorNo || fallbackCust.floorNo || "");
+  if (document.getElementById("blockNo")) document.getElementById("blockNo")?.value = formatSmartBlockNo(rec.blockNo || fallbackCust.blockNo || "");
   const rptRecAddrRes = buildWysiwygReportAddressData(rec.address || "");
-  document.getElementById("address").value = rptRecAddrRes.formattedTextarea;
+  document.getElementById("address")?.value = rptRecAddrRes.formattedTextarea;
   if (typeof _skippedAddrProofreadKeys !== "undefined") _skippedAddrProofreadKeys.rpt.clear();
   updateRptAddressLivePreviewBox();
-  document.getElementById("program").value = rec.program || "";
-  document.getElementById("periodStart").value = rec.periodStart || "";
-  document.getElementById("periodEnd").value = rec.periodEnd || "";
-  document.getElementById("period").value = rec.period || "";
+  document.getElementById("program")?.value = rec.program || "";
+  document.getElementById("periodStart")?.value = rec.periodStart || "";
+  document.getElementById("periodEnd")?.value = rec.periodEnd || "";
+  document.getElementById("period")?.value = rec.period || "";
   if (rec.periodStart || rec.periodEnd) syncPeriodString();
-  document.getElementById("inspDate").value = rec.inspDate || new Date().toISOString().split("T")[0];
-  document.getElementById("inspNo").value = rec.inspNo || "1";
-  document.getElementById("inspTotal").value = rec.inspTotal || "";
+  document.getElementById("inspDate")?.value = rec.inspDate || new Date().toISOString().split("T")[0];
+  document.getElementById("inspNo")?.value = rec.inspNo || "1";
+  document.getElementById("inspTotal")?.value = rec.inspTotal || "";
   const gnEl = document.getElementById("generalNotes");
   gnEl.value = rec.generalNotes || "";
   handleNotesInput(gnEl);
@@ -9589,23 +9590,23 @@ function restoreAutoSavedDraft() {
     _isRestoring = true;
     const dbCheck = getCustomers();
     _activeCustomerKey = (d.activeCustomerKey && dbCheck[d.activeCustomerKey]) ? d.activeCustomerKey : ((d.refNo && dbCheck[d.refNo.trim()]) ? d.refNo.trim() : "");
-    document.getElementById("refNo").value = d.refNo || "";
+    document.getElementById("refNo")?.value = d.refNo || "";
     const parsedDraftName = splitCustTitleAndName(d.custTitle, d.custName);
-    document.getElementById("custTitle").value = parsedDraftName.title;
-    document.getElementById("custName").value = parsedDraftName.name;
-    document.getElementById("custPhone").value = formatSmartContactPhone(d.custPhone || "");
-    document.getElementById("custEmail").value = (d.custEmail || "").toLowerCase();
-    document.getElementById("roomNo").value = d.roomNo || "";
-    if (document.getElementById("floorNo")) document.getElementById("floorNo").value = formatSmartFloorNo(d.floorNo || "");
-    document.getElementById("address").value = d.address || "";
-    document.getElementById("program").value = d.program || "";
-    document.getElementById("periodStart").value = d.periodStart || "";
-    document.getElementById("periodEnd").value = d.periodEnd || "";
-    document.getElementById("period").value = d.period || "";
+    document.getElementById("custTitle")?.value = parsedDraftName.title;
+    document.getElementById("custName")?.value = parsedDraftName.name;
+    document.getElementById("custPhone")?.value = formatSmartContactPhone(d.custPhone || "");
+    document.getElementById("custEmail")?.value = (d.custEmail || "").toLowerCase();
+    document.getElementById("roomNo")?.value = d.roomNo || "";
+    if (document.getElementById("floorNo")) document.getElementById("floorNo")?.value = formatSmartFloorNo(d.floorNo || "");
+    document.getElementById("address")?.value = d.address || "";
+    document.getElementById("program")?.value = d.program || "";
+    document.getElementById("periodStart")?.value = d.periodStart || "";
+    document.getElementById("periodEnd")?.value = d.periodEnd || "";
+    document.getElementById("period")?.value = d.period || "";
     if (d.periodStart || d.periodEnd) syncPeriodString();
-    if (d.inspDate) document.getElementById("inspDate").value = d.inspDate;
-    document.getElementById("inspNo").value = d.inspNo || "1";
-    document.getElementById("inspTotal").value = d.inspTotal || "";
+    if (d.inspDate) document.getElementById("inspDate")?.value = d.inspDate;
+    document.getElementById("inspNo")?.value = d.inspNo || "1";
+    document.getElementById("inspTotal")?.value = d.inspTotal || "";
     const gnEl = document.getElementById("generalNotes"); gnEl.value = d.generalNotes || ""; handleNotesInput(gnEl);
     const snEl = document.getElementById("specialNotes"); if (snEl) { snEl.value = d.specialNotes || ""; handleSpecialNotesInput(snEl); }
     notesSaved = !!d.notesSaved;
@@ -9678,7 +9679,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }, true);
   }
 
-  document.getElementById("inspDate").value = new Date().toISOString().split("T")[0];
+  if (window._isClientRemoteSignMode || !document.getElementById("homeScreen")) return;
+  if (document.getElementById("inspDate")) document.getElementById("inspDate")?.value = new Date().toISOString().split("T")[0];
   renderChecklistUI();
   renderPhotoUI();
   renderWorkflowUI();
@@ -9726,14 +9728,14 @@ function goHome() {
   renderHomeCustomerList();
   const pubSc = document.getElementById("publicShowcaseScreen");
   if (pubSc) pubSc.style.display = "none";
-  document.getElementById("homeScreen").style.display = "block";
-  document.getElementById("editorContainer").style.display = "none";
+  document.getElementById("homeScreen")?.style.display = "block";
+  document.getElementById("editorContainer")?.style.display = "none";
   const invEd = document.getElementById("invoiceEditorContainer");
   if (invEd) invEd.style.display = "none";
   _isInvoicePreviewMode = false;
   if (typeof renderHomeInvoiceList === "function") renderHomeInvoiceList();
-  document.getElementById("mainTabs").style.display = "none";
-  document.getElementById("editorBottomBar").style.display = "none";
+  document.getElementById("mainTabs")?.style.display = "none";
+  document.getElementById("editorBottomBar")?.style.display = "none";
   const actRow = document.getElementById("topbarActionsRow");
   if (actRow) actRow.classList.remove("active");
   document.getElementById("print-preview-wrapper").classList.remove("active");
@@ -9743,14 +9745,14 @@ function goHome() {
 }
 
 function openEditor(initialTabIdx = 0) {
-  document.getElementById("homeScreen").style.display = "none";
+  document.getElementById("homeScreen")?.style.display = "none";
   const pubScreenEl = document.getElementById("publicShowcaseScreen");
   if (pubScreenEl) pubScreenEl.style.display = "none";
   const lockGateEl = document.getElementById("staffHomeLockGateScreen");
   if (lockGateEl) lockGateEl.style.display = "none";
-  document.getElementById("editorContainer").style.display = "block";
-  document.getElementById("mainTabs").style.display = "flex";
-  document.getElementById("editorBottomBar").style.display = "flex";
+  document.getElementById("editorContainer")?.style.display = "block";
+  document.getElementById("mainTabs")?.style.display = "flex";
+  document.getElementById("editorBottomBar")?.style.display = "flex";
   const actRow = document.getElementById("topbarActionsRow");
   if (actRow) actRow.classList.add("active");
   switchTab(initialTabIdx, true);
@@ -9771,17 +9773,17 @@ let _pendingAdminAction = null;
 
 function requireAdminPwd(title, desc, actionFn) {
   _pendingAdminAction = actionFn;
-  document.getElementById("pwdModalTitle").textContent = title;
-  document.getElementById("pwdModalDesc").textContent = desc;
+  document.getElementById("pwdModalTitle")?.textContent = title;
+  document.getElementById("pwdModalDesc")?.textContent = desc;
   const inp = document.getElementById("adminPwdInput");
   inp.value = "";
-  document.getElementById("adminPwdErr").style.display = "none";
-  document.getElementById("adminPwdModal").classList.add("active");
+  document.getElementById("adminPwdErr")?.style.display = "none";
+  document.getElementById("adminPwdModal")?.classList.add("active");
   setTimeout(() => inp.focus(), 80);
 }
 
 function closeAdminPwdModal() {
-  document.getElementById("adminPwdModal").classList.remove("active");
+  document.getElementById("adminPwdModal")?.classList.remove("active");
   _pendingAdminAction = null;
   _strictPwdMode = false;
   const box = document.querySelector("#adminPwdModal .pwd-modal-box");
@@ -9809,7 +9811,7 @@ function requireStrictAdminPwd(title, desc, actionFn) {
 
 function submitAdminPwdModal() {
   if (_strictPwdMode) {
-    const val = (document.getElementById("adminPwdInput").value || "").trim();
+    const val = (document.getElementById("adminPwdInput")?.value || "").trim();
     if (val !== ADMIN_DELETE_PWD) {
       const errEl = document.getElementById("adminPwdErr");
       errEl.textContent = "系統管理員系統系統管理員密碼錯誤，請重新輸入！";
@@ -11061,9 +11063,9 @@ function handleProgramChange(val) {
     const curRef = (document.getElementById("refNo")?.value || "").trim();
     const existingCust = curRef ? getCustomers()[curRef] : null;
     const prevExtra = existingCust ? (parseInt(existingCust.extraInspections || "0", 10) || 0) : 0;
-    document.getElementById("inspTotal").value = baseMin + Math.max(0, prevExtra);
+    document.getElementById("inspTotal")?.value = baseMin + Math.max(0, prevExtra);
     if (!existingCust) {
-      document.getElementById("inspNo").value = "1";
+      document.getElementById("inspNo")?.value = "1";
     }
   }
   updateCustomerFieldHighlights();
@@ -11166,15 +11168,15 @@ function handleDMYTextInput(which, el) {
 
   const iso = parseDMYToISO(formatted);
   if (which === "start") {
-    document.getElementById("periodStart").value = iso;
+    document.getElementById("periodStart")?.value = iso;
     if (iso) {
       handlePeriodStartChange();
       return;
     }
   } else if (which === "end") {
-    document.getElementById("periodEnd").value = iso;
+    document.getElementById("periodEnd")?.value = iso;
   } else if (which === "visit") {
-    document.getElementById("inspDate").value = iso;
+    document.getElementById("inspDate")?.value = iso;
     updateCustomerFieldHighlights();
     if (iso) scheduleAutoSave(true);
     return;
@@ -11205,7 +11207,7 @@ function handlePeriodStartChange() {
       const mm = String(dt.getMonth() + 1).padStart(2, "0");
       const dd = String(dt.getDate()).padStart(2, "0");
       const endIso = `${yyyy}-${mm}-${dd}`;
-      document.getElementById("periodEnd").value = endIso;
+      document.getElementById("periodEnd")?.value = endIso;
       const endDisp = document.getElementById("periodEndDisplay");
       if (endDisp) endDisp.value = fmtDMY(endIso);
     }
@@ -11242,7 +11244,7 @@ function clearCurrentTabInputs(scope) {
     if (titleEl) titleEl.textContent = "確認清除「增值及總額」？";
     if (descEl) descEl.textContent = "此操作僅重置本分頁的增值服務、預繳款項及其他金額，不會影響客戶資料及服務套餐。確定清除？";
   }
-  document.getElementById("confirmClearModal").classList.add("active");
+  document.getElementById("confirmClearModal")?.classList.add("active");
 }
 
 function clearAllFormInputs() {
@@ -11251,7 +11253,7 @@ function clearAllFormInputs() {
 }
 
 function closeConfirmClearModal() {
-  document.getElementById("confirmClearModal").classList.remove("active");
+  document.getElementById("confirmClearModal")?.classList.remove("active");
 }
 
 function executeClearAllFormInputs() {
@@ -11407,7 +11409,7 @@ function deleteCurrentPeriodPage() {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
-      document.getElementById("inspNo").value = "1";
+      document.getElementById("inspNo")?.value = "1";
           Object.keys(checkState).forEach(code => {
         checkState[code] = { status: "", remark: "" };
         updatePillUI(code);
@@ -11428,10 +11430,10 @@ function deleteCurrentPeriodPage() {
       // 返回主頁並即時刷新期數格子看板
       refreshCustomerDropdown();
       renderHomeCustomerList();
-      document.getElementById("homeScreen").style.display = "block";
-      document.getElementById("editorContainer").style.display = "none";
-      document.getElementById("mainTabs").style.display = "none";
-      document.getElementById("editorBottomBar").style.display = "none";
+      document.getElementById("homeScreen")?.style.display = "block";
+      document.getElementById("editorContainer")?.style.display = "none";
+      document.getElementById("mainTabs")?.style.display = "none";
+      document.getElementById("editorBottomBar")?.style.display = "none";
       const actRow = document.getElementById("topbarActionsRow");
       if (actRow) actRow.classList.remove("active");
       document.getElementById("print-preview-wrapper").classList.remove("active");
@@ -11462,7 +11464,7 @@ function syncPeriodString() {
   if (sText && eText) res = `${sText} 至 ${eText}`;
   else if (sText) res = `${sText} 至 `;
   else if (eText) res = `至 ${eText}`;
-  document.getElementById("period").value = res;
+  document.getElementById("period")?.value = res;
 }
 
 const CUSTOMER_REQUIRED_FIELDS = [
@@ -12705,13 +12707,13 @@ function saveCustomerProfile(silentToast = false) {
     );
     return false;
   }
-  let ref = document.getElementById("refNo").value.trim();
+  let ref = document.getElementById("refNo")?.value.trim();
   if (!ref) {
     ref = _activeCustomerKey || getNextSequentialRefNo();
   } else if (!_activeCustomerKey || _activeCustomerKey !== ref) {
     ref = ensureNonDuplicateSequentialRefNo(ref, _activeCustomerKey || "", "");
   }
-  document.getElementById("refNo").value = ref;
+  document.getElementById("refNo")?.value = ref;
   syncPeriodString();
   const db = getCustomers();
 
@@ -12728,11 +12730,11 @@ function saveCustomerProfile(silentToast = false) {
   }
 
   const prevCust = db[ref] || {};
-  const progVal = document.getElementById("program").value;
-  const rawInputTotal = parseInt(document.getElementById("inspTotal").value || "0", 10) || 0;
+  const progVal = document.getElementById("program")?.value;
+  const rawInputTotal = parseInt(document.getElementById("inspTotal")?.value || "0", 10) || 0;
   const counts = calculateProgramInspectionCounts(progVal, rawInputTotal, prevCust.extraInspections || 0);
   if (rawInputTotal > 0 && rawInputTotal < counts.basePlanTotal) {
-    document.getElementById("inspTotal").value = counts.safeTotal;
+    document.getElementById("inspTotal")?.value = counts.safeTotal;
     showToast(`⚠️ [${progVal}] 應有基礎次數為 ${counts.basePlanTotal} 次，已自動修正為 ${counts.safeTotal} 次`);
   }
   const existingExtraNotes = Array.isArray(prevCust.extraInspectionNotes)
@@ -12741,19 +12743,19 @@ function saveCustomerProfile(silentToast = false) {
   _activeCustomerKey = ref;
   db[ref] = {
     refNo: ref,
-    custTitle: document.getElementById("custTitle").value,
-    custName: formatTitleCaseName(document.getElementById("custName").value),
-    custPhone: formatSmartContactPhone(document.getElementById("custPhone").value),
-    custEmail: document.getElementById("custEmail").value.trim().toLowerCase(),
-    roomNo: document.getElementById("roomNo").value,
+    custTitle: document.getElementById("custTitle")?.value,
+    custName: formatTitleCaseName(document.getElementById("custName")?.value),
+    custPhone: formatSmartContactPhone(document.getElementById("custPhone")?.value),
+    custEmail: document.getElementById("custEmail")?.value.trim().toLowerCase(),
+    roomNo: document.getElementById("roomNo")?.value,
     floorNo: formatSmartFloorNo(document.getElementById("floorNo")?.value || ""),
     blockNo: formatSmartBlockNo(document.getElementById("blockNo")?.value || ""),
-    address: document.getElementById("address").value,
+    address: document.getElementById("address")?.value,
     program: progVal,
-    period: document.getElementById("period").value,
-    periodStart: document.getElementById("periodStart").value,
-    periodEnd: document.getElementById("periodEnd").value,
-    lastInspNo: parseInt(document.getElementById("inspNo").value || "1", 10),
+    period: document.getElementById("period")?.value,
+    periodStart: document.getElementById("periodStart")?.value,
+    periodEnd: document.getElementById("periodEnd")?.value,
+    lastInspNo: parseInt(document.getElementById("inspNo")?.value || "1", 10),
     inspTotal: counts.safeTotal,
     extraInspections: counts.extraCount,
     extraInspectionNotes: existingExtraNotes,
@@ -12976,36 +12978,36 @@ function loadCustomer(ref, overrideInspNo = null) {
     }
   }
   _activeCustomerKey = c.refNo;
-  document.getElementById("refNo").value = c.refNo;
+  document.getElementById("refNo")?.value = c.refNo;
   const parsedCustName = splitCustTitleAndName(c.custTitle, c.custName);
-  document.getElementById("custTitle").value = parsedCustName.title;
-  document.getElementById("custName").value = parsedCustName.name;
-  document.getElementById("custPhone").value = formatSmartContactPhone(c.custPhone || "");
-  document.getElementById("custEmail").value = (c.custEmail || "").toLowerCase();
-  document.getElementById("roomNo").value = c.roomNo || "";
-  if (document.getElementById("floorNo")) document.getElementById("floorNo").value = formatSmartFloorNo(c.floorNo || "");
-  if (document.getElementById("blockNo")) document.getElementById("blockNo").value = formatSmartBlockNo(c.blockNo || "");
+  document.getElementById("custTitle")?.value = parsedCustName.title;
+  document.getElementById("custName")?.value = parsedCustName.name;
+  document.getElementById("custPhone")?.value = formatSmartContactPhone(c.custPhone || "");
+  document.getElementById("custEmail")?.value = (c.custEmail || "").toLowerCase();
+  document.getElementById("roomNo")?.value = c.roomNo || "";
+  if (document.getElementById("floorNo")) document.getElementById("floorNo")?.value = formatSmartFloorNo(c.floorNo || "");
+  if (document.getElementById("blockNo")) document.getElementById("blockNo")?.value = formatSmartBlockNo(c.blockNo || "");
   const rptAddrRes = buildWysiwygReportAddressData(c.address || "");
-  document.getElementById("address").value = rptAddrRes.formattedTextarea;
+  document.getElementById("address")?.value = rptAddrRes.formattedTextarea;
   if (typeof _skippedAddrProofreadKeys !== "undefined") _skippedAddrProofreadKeys.rpt.clear();
   updateRptAddressLivePreviewBox();
-  document.getElementById("program").value = c.program || "";
-  document.getElementById("periodStart").value = c.periodStart || "";
-  document.getElementById("periodEnd").value = c.periodEnd || "";
+  document.getElementById("program")?.value = c.program || "";
+  document.getElementById("periodStart")?.value = c.periodStart || "";
+  document.getElementById("periodEnd")?.value = c.periodEnd || "";
   const psDisp = document.getElementById("periodStartDisplay");
   const peDisp = document.getElementById("periodEndDisplay");
   if (psDisp) psDisp.value = c.periodStart ? fmtDMY(c.periodStart) : "";
   if (peDisp) peDisp.value = c.periodEnd ? fmtDMY(c.periodEnd) : "";
-  document.getElementById("period").value = c.period || "";
+  document.getElementById("period")?.value = c.period || "";
   if (c.periodStart || c.periodEnd) syncPeriodString();
   const total = parseInt(c.inspTotal || "0", 10) || PROGRAM_TOTAL_MAP[c.program] || "";
-  document.getElementById("inspTotal").value = total;
+  document.getElementById("inspTotal")?.value = total;
 
   const slotStatus = getCustomerNextEmptySlot(ref);
   const nextNo = overrideInspNo !== null
     ? overrideInspNo
     : (slotStatus.nextEmpty !== null ? slotStatus.nextEmpty : total);
-  document.getElementById("inspNo").value = nextNo;
+  document.getElementById("inspNo")?.value = nextNo;
 
   // 保留主頁預排的增值服務為「planned」狀態（直至該次報告正式發送加密連結才鎖定為已完成），確保返回主頁時仍可隨時於小卡片一鍵取消或改期
 
@@ -13068,9 +13070,9 @@ function newCustomer(silent = false) {
   });
   const refNoElInit = document.getElementById("refNo");
   if (refNoElInit) refNoElInit.value = getNextSequentialRefNo();
-  document.getElementById("inspNo").value = "1";
-  document.getElementById("inspTotal").value = "";
-  document.getElementById("inspDate").value = new Date().toISOString().split("T")[0];
+  document.getElementById("inspNo")?.value = "1";
+  document.getElementById("inspTotal")?.value = "";
+  document.getElementById("inspDate")?.value = new Date().toISOString().split("T")[0];
   setCustomerProfileEditMode(true, false);
   updateCustomerFieldHighlights();
   handleNotesInput(document.getElementById("generalNotes"));
@@ -13967,20 +13969,20 @@ function buildMetaHTML(overrideRec = null) {
   const src = overrideRec || {};
   const custName = getFormattedCustomerName(
     overrideRec ? src.custTitle : document.getElementById("custTitle")?.value,
-    overrideRec ? (src.custName || "") : document.getElementById("custName").value
+    overrideRec ? (src.custName || "") : document.getElementById("custName")?.value
   );
   const roomNo = formatUnitFloorBlockDisplay(
     overrideRec ? (src.roomNo || "") : (document.getElementById("roomNo")?.value || ""),
     overrideRec ? (src.floorNo || "") : (document.getElementById("floorNo")?.value || ""),
     overrideRec ? (src.blockNo || "") : (document.getElementById("blockNo")?.value || "")
   );
-  const address = overrideRec ? (src.address || "") : document.getElementById("address").value;
-  const refNo = overrideRec ? (src.refNo || "") : document.getElementById("refNo").value;
-  const program = overrideRec ? (src.program || "") : document.getElementById("program").value;
-  const period = overrideRec ? (src.period || "") : document.getElementById("period").value;
-  const inspNo = overrideRec ? String(src.inspNo || "") : document.getElementById("inspNo").value;
-  const inspTotal = overrideRec ? String(src.inspTotal || "") : document.getElementById("inspTotal").value;
-  const rawDate = overrideRec ? (src.inspDate || "") : document.getElementById("inspDate").value;
+  const address = overrideRec ? (src.address || "") : document.getElementById("address")?.value;
+  const refNo = overrideRec ? (src.refNo || "") : document.getElementById("refNo")?.value;
+  const program = overrideRec ? (src.program || "") : document.getElementById("program")?.value;
+  const period = overrideRec ? (src.period || "") : document.getElementById("period")?.value;
+  const inspNo = overrideRec ? String(src.inspNo || "") : document.getElementById("inspNo")?.value;
+  const inspTotal = overrideRec ? String(src.inspTotal || "") : document.getElementById("inspTotal")?.value;
+  const rawDate = overrideRec ? (src.inspDate || "") : document.getElementById("inspDate")?.value;
   const fmtDate = rawDate ? rawDate.split("-").reverse().join("/") : "";
 
   return `
@@ -14051,7 +14053,7 @@ function renderReportPages(overrideRec = null) {
 
   const activeCheck = (overrideRec && overrideRec.checkState) ? overrideRec.checkState : checkState;
   const activePhotos = (overrideRec && Array.isArray(overrideRec.photosState)) ? overrideRec.photosState : photosState;
-  const activeNotes = overrideRec ? (overrideRec.generalNotes || "") : document.getElementById("generalNotes").value;
+  const activeNotes = overrideRec ? (overrideRec.generalNotes || "") : document.getElementById("generalNotes")?.value;
   const activeSpNotes = overrideRec ? (overrideRec.specialNotes || "") : (document.getElementById("specialNotes")?.value || "");
   const activeSig = overrideRec ? (overrideRec.sigDataUrl || "") : sigDataUrl;
 
@@ -14089,7 +14091,7 @@ function renderReportPages(overrideRec = null) {
   } else {
     sigImg.style.display = "none";
   }
-  const rawDate = overrideRec ? (overrideRec.inspDate || "") : document.getElementById("inspDate").value;
+  const rawDate = overrideRec ? (overrideRec.inspDate || "") : document.getElementById("inspDate")?.value;
   document.getElementById("outSignDate").textContent = rawDate ? rawDate.split("-").reverse().join("/") : "";
 
   document.getElementById("p2PhotoGrid").innerHTML = activePhotos.map((p, i) => `
@@ -15471,10 +15473,10 @@ function togglePreview(show, bypassWarning = false, onlyPage3 = false, pageScope
     }
 
     wrapper.classList.add("active");
-    document.getElementById("homeScreen").style.display = "none";
-    document.getElementById("editorContainer").style.display = "none";
-    document.getElementById("mainTabs").style.display = "none";
-    document.getElementById("editorBottomBar").style.display = "none";
+    document.getElementById("homeScreen")?.style.display = "none";
+    document.getElementById("editorContainer")?.style.display = "none";
+    document.getElementById("mainTabs")?.style.display = "none";
+    document.getElementById("editorBottomBar")?.style.display = "none";
     const actRow = document.getElementById("topbarActionsRow");
     if (actRow) actRow.classList.remove("active");
     window.scrollTo(0, 0);
@@ -15501,12 +15503,12 @@ function togglePreview(show, bypassWarning = false, onlyPage3 = false, pageScope
       return;
     }
     if (_isInvoicePreviewMode) {
-      document.getElementById("homeScreen").style.display = "none";
-      document.getElementById("editorContainer").style.display = "none";
-      document.getElementById("mainTabs").style.display = "none";
+      document.getElementById("homeScreen")?.style.display = "none";
+      document.getElementById("editorContainer")?.style.display = "none";
+      document.getElementById("mainTabs")?.style.display = "none";
       const invTabs = document.getElementById("invoiceTabs");
       if (invTabs) invTabs.style.display = "flex";
-      document.getElementById("editorBottomBar").style.display = "none";
+      document.getElementById("editorBottomBar")?.style.display = "none";
       const invEd = document.getElementById("invoiceEditorContainer");
       if (invEd) invEd.style.display = "block";
       const actRow = document.getElementById("topbarActionsRow");
@@ -15514,9 +15516,9 @@ function togglePreview(show, bypassWarning = false, onlyPage3 = false, pageScope
       window.scrollTo(0, 0);
       return;
     }
-    document.getElementById("editorContainer").style.display = "block";
-    document.getElementById("mainTabs").style.display = "flex";
-    document.getElementById("editorBottomBar").style.display = "flex";
+    document.getElementById("editorContainer")?.style.display = "block";
+    document.getElementById("mainTabs")?.style.display = "flex";
+    document.getElementById("editorBottomBar")?.style.display = "flex";
     const actRow = document.getElementById("topbarActionsRow");
     if (actRow) actRow.classList.add("active");
   }
@@ -17071,12 +17073,12 @@ function goToInvoiceSignStep() {
 }
 
 function openInvoiceEditor() {
-  document.getElementById("homeScreen").style.display = "none";
-  document.getElementById("editorContainer").style.display = "none";
-  document.getElementById("mainTabs").style.display = "none";
+  document.getElementById("homeScreen")?.style.display = "none";
+  document.getElementById("editorContainer")?.style.display = "none";
+  document.getElementById("mainTabs")?.style.display = "none";
   const invTabs = document.getElementById("invoiceTabs");
   if (invTabs) invTabs.style.display = "flex";
-  document.getElementById("editorBottomBar").style.display = "none";
+  document.getElementById("editorBottomBar")?.style.display = "none";
   document.getElementById("print-preview-wrapper").classList.remove("active");
   const invEd = document.getElementById("invoiceEditorContainer");
   if (invEd) invEd.style.display = "block";
@@ -20929,13 +20931,13 @@ function openStandaloneServiceSheetPreview() {
   const dtCompact = (_svcSheetState.dateIso || formatIsoLocal(new Date())).replace(/-/g, "");
   document.title = `${cleanRef}_Service_Report_${dtCompact}`;
 
-  document.getElementById("homeScreen").style.display = "none";
-  document.getElementById("editorContainer").style.display = "none";
-  document.getElementById("invoiceEditorContainer").style.display = "none";
-  document.getElementById("mainTabs").style.display = "none";
+  document.getElementById("homeScreen")?.style.display = "none";
+  document.getElementById("editorContainer")?.style.display = "none";
+  document.getElementById("invoiceEditorContainer")?.style.display = "none";
+  document.getElementById("mainTabs")?.style.display = "none";
   const invTabs = document.getElementById("invoiceTabs");
   if (invTabs) invTabs.style.display = "none";
-  document.getElementById("editorBottomBar").style.display = "none";
+  document.getElementById("editorBottomBar")?.style.display = "none";
   const actRow = document.getElementById("topbarActionsRow");
   if (actRow) actRow.classList.remove("active");
   window.scrollTo(0, 0);
@@ -21717,42 +21719,42 @@ function resetInvoiceForm(showNotify) {
   const todayEng = formatEnglishShortDate(today);
   const nextYear = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate() - 1);
 
-  document.getElementById("invRefNo").value = getNextSequentialRefNo();
+  document.getElementById("invRefNo")?.value = getNextSequentialRefNo();
   setInvRefNoLockedState(true);
-  document.getElementById("invDatePicker").value = todayIso;
-  document.getElementById("invDateDisplay").value = todayDmy;
-  document.getElementById("invCustTitle").value = "";
-  document.getElementById("invCustName").value = "";
-  document.getElementById("invCustPhone").value = "";
-  document.getElementById("invCustEmail").value = "";
-  if (document.getElementById("invRoomNo")) document.getElementById("invRoomNo").value = "";
-  if (document.getElementById("invFloorNo")) document.getElementById("invFloorNo").value = "";
-  if (document.getElementById("invBlockNo")) document.getElementById("invBlockNo").value = "";
-  document.getElementById("invAddress").value = "";
+  document.getElementById("invDatePicker")?.value = todayIso;
+  document.getElementById("invDateDisplay")?.value = todayDmy;
+  document.getElementById("invCustTitle")?.value = "";
+  document.getElementById("invCustName")?.value = "";
+  document.getElementById("invCustPhone")?.value = "";
+  document.getElementById("invCustEmail")?.value = "";
+  if (document.getElementById("invRoomNo")) document.getElementById("invRoomNo")?.value = "";
+  if (document.getElementById("invFloorNo")) document.getElementById("invFloorNo")?.value = "";
+  if (document.getElementById("invBlockNo")) document.getElementById("invBlockNo")?.value = "";
+  document.getElementById("invAddress")?.value = "";
   if (typeof _skippedAddrProofreadKeys !== "undefined") _skippedAddrProofreadKeys.inv.clear();
   updateInvAddressLivePreviewBox();
-  if (document.getElementById("invIssuerTitle")) document.getElementById("invIssuerTitle").value = "";
-  document.getElementById("invIssuer").value = "";
+  if (document.getElementById("invIssuerTitle")) document.getElementById("invIssuerTitle")?.value = "";
+  document.getElementById("invIssuer")?.value = "";
 
-  document.getElementById("invPeriodStartPicker").value = todayIso;
-  document.getElementById("invPeriodStartText").value = todayEng;
-  document.getElementById("invPeriodEndPicker").value = nextYear.toISOString().split("T")[0];
-  document.getElementById("invPeriodEndText").value = formatEnglishShortDate(nextYear);
+  document.getElementById("invPeriodStartPicker")?.value = todayIso;
+  document.getElementById("invPeriodStartText")?.value = todayEng;
+  document.getElementById("invPeriodEndPicker")?.value = nextYear.toISOString().split("T")[0];
+  document.getElementById("invPeriodEndText")?.value = formatEnglishShortDate(nextYear);
 
-  document.getElementById("invPkgQty").value = "1";
-  if (document.getElementById("invPkgYears")) document.getElementById("invPkgYears").value = "1";
+  document.getElementById("invPkgQty")?.value = "1";
+  if (document.getElementById("invPkgYears")) document.getElementById("invPkgYears")?.value = "1";
   window._invLegacyAddonActive = false;
   resetInvoiceAddonsState();
-  document.getElementById("invAddonDesc").value = "Nil";
-  document.getElementById("invAddonQty").value = "0";
-  document.getElementById("invAddonPrice").value = "0";
-  document.getElementById("invAdvDesc").value = "Utility & Miscellaneous Fees / 水電及雜項預繳";
-  document.getElementById("invAdvQty").value = "1";
-  document.getElementById("invAdvPrice").value = "500";
+  document.getElementById("invAddonDesc")?.value = "Nil";
+  document.getElementById("invAddonQty")?.value = "0";
+  document.getElementById("invAddonPrice")?.value = "0";
+  document.getElementById("invAdvDesc")?.value = "Utility & Miscellaneous Fees / 水電及雜項預繳";
+  document.getElementById("invAdvQty")?.value = "1";
+  document.getElementById("invAdvPrice")?.value = "500";
   const resetOtherDesc = document.getElementById("invOtherDesc");
   if (resetOtherDesc) { resetOtherDesc.value = ""; updateInvOtherDescCounterUI(""); }
-  document.getElementById("invOtherAmount").value = "0";
-  document.getElementById("invCurrency").value = "HKD";
+  document.getElementById("invOtherAmount")?.value = "0";
+  document.getElementById("invCurrency")?.value = "HKD";
 
   const custSignNameEl = document.getElementById("invCustSignName");
   if (custSignNameEl) {
@@ -21769,7 +21771,7 @@ function resetInvoiceForm(showNotify) {
     delete authSignDateEl.dataset.manualEdited;
     authSignDateEl.value = todayEng;
   }
-  document.getElementById("invAuthSignName").value = "";
+  document.getElementById("invAuthSignName")?.value = "";
 
   clearInvSignature("cust", true);
   clearInvSignature("auth", true);
@@ -22032,12 +22034,12 @@ function handleInvoiceYearsInput(el) {
     let sDate = parseFlexibleEnglishOrIsoDate(startText);
     if (!sDate) {
       sDate = new Date();
-      document.getElementById("invPeriodStartPicker").value = formatIsoLocal(sDate);
-      document.getElementById("invPeriodStartText").value = formatEnglishShortDate(sDate);
+      document.getElementById("invPeriodStartPicker")?.value = formatIsoLocal(sDate);
+      document.getElementById("invPeriodStartText")?.value = formatEnglishShortDate(sDate);
     }
     const endD = addDurationSpecMinusOneDay(sDate, spec);
-    document.getElementById("invPeriodEndPicker").value = formatIsoLocal(endD);
-    document.getElementById("invPeriodEndText").value = formatEnglishShortDate(endD);
+    document.getElementById("invPeriodEndPicker")?.value = formatIsoLocal(endD);
+    document.getElementById("invPeriodEndText")?.value = formatEnglishShortDate(endD);
     const qtyEl = document.getElementById("invPkgQty");
     if (qtyEl) qtyEl.value = String(spec.qtyYears);
     recalculateInvoiceTotals();
@@ -22058,8 +22060,8 @@ function handleInvoiceYearsBlur(el) {
 function handleInvoicePeriodManualTextChange() {
   const sDate = parseFlexibleEnglishOrIsoDate(document.getElementById("invPeriodStartText")?.value);
   const eDate = parseFlexibleEnglishOrIsoDate(document.getElementById("invPeriodEndText")?.value);
-  if (sDate) document.getElementById("invPeriodStartPicker").value = formatIsoLocal(sDate);
-  if (eDate) document.getElementById("invPeriodEndPicker").value = formatIsoLocal(eDate);
+  if (sDate) document.getElementById("invPeriodStartPicker")?.value = formatIsoLocal(sDate);
+  if (eDate) document.getElementById("invPeriodEndPicker")?.value = formatIsoLocal(eDate);
   syncInvoiceYearsFromPeriodTexts();
   handleInvoiceFieldChange();
 }
@@ -22068,7 +22070,7 @@ function handleInvoiceDatePicked(isoVal) {
   if (!isoVal) return;
   const d = new Date(isoVal + "T00:00:00");
   const engStr = formatEnglishShortDate(d);
-  document.getElementById("invDateDisplay").value = formatDMYFromISO(isoVal);
+  document.getElementById("invDateDisplay")?.value = formatDMYFromISO(isoVal);
   const custSignDateEl = document.getElementById("invCustSignDate");
   const authSignDateEl = document.getElementById("invAuthSignDate");
   if (custSignDateEl && !custSignDateEl.dataset.manualEdited) {
@@ -22084,11 +22086,11 @@ function handleInvoiceDatePicked(isoVal) {
 function handleInvoicePeriodStartPicked(isoVal) {
   if (!isoVal) return;
   const d = new Date(isoVal + "T00:00:00");
-  document.getElementById("invPeriodStartText").value = formatEnglishShortDate(d);
+  document.getElementById("invPeriodStartText")?.value = formatEnglishShortDate(d);
   const spec = parseDurationSpec(document.getElementById("invPkgYears")?.value || "1") || { years: 1, months: 0, days: 0, qtyYears: 1 };
   const endD = addDurationSpecMinusOneDay(d, spec);
-  document.getElementById("invPeriodEndPicker").value = formatIsoLocal(endD);
-  document.getElementById("invPeriodEndText").value = formatEnglishShortDate(endD);
+  document.getElementById("invPeriodEndPicker")?.value = formatIsoLocal(endD);
+  document.getElementById("invPeriodEndText")?.value = formatEnglishShortDate(endD);
   syncInvoiceYearsFromPeriodTexts();
   recalculateInvoiceTotals();
   scheduleInvoiceAutoSave();
@@ -22097,7 +22099,7 @@ function handleInvoicePeriodStartPicked(isoVal) {
 function handleInvoicePeriodEndPicked(isoVal) {
   if (!isoVal) return;
   const d = new Date(isoVal + "T00:00:00");
-  document.getElementById("invPeriodEndText").value = formatEnglishShortDate(d);
+  document.getElementById("invPeriodEndText")?.value = formatEnglishShortDate(d);
   syncInvoiceYearsFromPeriodTexts();
   recalculateInvoiceTotals();
   scheduleInvoiceAutoSave();
@@ -22360,7 +22362,7 @@ function recalculateInvoiceTotals() {
     otherTextEl.textContent = otherFormatted;
     otherTextEl.style.color = otherAmt < 0 ? "#DC2626" : "var(--navy)";
   }
-  document.getElementById("invGrandTotalText").textContent = `${grandTotal < 0 ? "-" : ""}${formatMoneyCommas(Math.abs(grandTotal))} ${cur}`;
+  document.getElementById("invGrandTotalText")?.textContent = `${grandTotal < 0 ? "-" : ""}${formatMoneyCommas(Math.abs(grandTotal))} ${cur}`;
 
   return { cur, pkgQty, pkgPrice, pkgTotal, addonQty, addonPrice, addonTotal, advQty, advPrice, advTotal, otherAmt, subtotal, grandTotal };
 }
@@ -22531,41 +22533,41 @@ function loadInvoiceIntoEditor(invId) {
   _invoiceRecordPersisted = true;
   _invPackageConfirmed = !!(data.pkgConfirmed !== undefined ? data.pkgConfirmed : (data.pkgKey && INVOICE_PACKAGES[data.pkgKey]));
   _invTotalsConfirmed = !!(data.totalsConfirmed !== undefined ? data.totalsConfirmed : (data.manualSaved || data.pdfExported || data.reportCreated || data.clientSignedRemote));
-  document.getElementById("invRefNo").value = data.refNo || getNextSequentialRefNo();
+  document.getElementById("invRefNo")?.value = data.refNo || getNextSequentialRefNo();
   setInvRefNoLockedState(true);
   const loadedIso = parseDMYToISO(data.invDate || "");
   if (loadedIso) {
-    document.getElementById("invDatePicker").value = loadedIso;
-    document.getElementById("invDateDisplay").value = formatDMYFromISO(loadedIso);
+    document.getElementById("invDatePicker")?.value = loadedIso;
+    document.getElementById("invDateDisplay")?.value = formatDMYFromISO(loadedIso);
   } else {
-    document.getElementById("invDateDisplay").value = data.invDate || "";
+    document.getElementById("invDateDisplay")?.value = data.invDate || "";
   }
-  document.getElementById("invCustTitle").value = data.custTitle || "";
-  document.getElementById("invCustName").value = data.custName || "";
-  document.getElementById("invCustPhone").value = data.custPhone || "";
-  document.getElementById("invCustEmail").value = (data.custEmail || "").toLowerCase();
-  if (document.getElementById("invRoomNo")) document.getElementById("invRoomNo").value = data.roomNo || "";
-  if (document.getElementById("invFloorNo")) document.getElementById("invFloorNo").value = formatSmartFloorNo(data.floorNo || "");
-  if (document.getElementById("invBlockNo")) document.getElementById("invBlockNo").value = formatSmartBlockNo(data.blockNo || "");
+  document.getElementById("invCustTitle")?.value = data.custTitle || "";
+  document.getElementById("invCustName")?.value = data.custName || "";
+  document.getElementById("invCustPhone")?.value = data.custPhone || "";
+  document.getElementById("invCustEmail")?.value = (data.custEmail || "").toLowerCase();
+  if (document.getElementById("invRoomNo")) document.getElementById("invRoomNo")?.value = data.roomNo || "";
+  if (document.getElementById("invFloorNo")) document.getElementById("invFloorNo")?.value = formatSmartFloorNo(data.floorNo || "");
+  if (document.getElementById("invBlockNo")) document.getElementById("invBlockNo")?.value = formatSmartBlockNo(data.blockNo || "");
   const loadedAddrRes = buildWysiwygInvoiceAddressData(data.roomNo || "", data.floorNo || "", data.blockNo || "", data.address || "");
-  document.getElementById("invAddress").value = loadedAddrRes.formattedTextarea;
+  document.getElementById("invAddress")?.value = loadedAddrRes.formattedTextarea;
   if (typeof _skippedAddrProofreadKeys !== "undefined") _skippedAddrProofreadKeys.inv.clear();
   updateInvAddressLivePreviewBox();
   const parsedIss = splitCustTitleAndName(data.issuerTitle || "", data.issuerName || data.issuer || "");
-  if (document.getElementById("invIssuerTitle")) document.getElementById("invIssuerTitle").value = parsedIss.title || "";
-  document.getElementById("invIssuer").value = parsedIss.name || "";
+  if (document.getElementById("invIssuerTitle")) document.getElementById("invIssuerTitle")?.value = parsedIss.title || "";
+  document.getElementById("invIssuer")?.value = parsedIss.name || "";
 
-  document.getElementById("invPeriodStartText").value = data.periodStart || "";
-  document.getElementById("invPeriodEndText").value = data.periodEnd || "";
+  document.getElementById("invPeriodStartText")?.value = data.periodStart || "";
+  document.getElementById("invPeriodEndText")?.value = data.periodEnd || "";
   selectInvoicePackage(data.pkgKey || "", true);
 
   const loadedQty = data.pkgQty !== undefined ? data.pkgQty : 1;
-  document.getElementById("invPkgQty").value = loadedQty;
+  document.getElementById("invPkgQty")?.value = loadedQty;
   if (document.getElementById("invPkgYears")) {
-    document.getElementById("invPkgYears").value = formatCleanYearsNumber(loadedQty);
+    document.getElementById("invPkgYears")?.value = formatCleanYearsNumber(loadedQty);
     syncInvoiceYearsFromPeriodTexts();
   }
-  document.getElementById("invPkgPrice").value = data.pkgPrice !== undefined ? data.pkgPrice : (data.pkgKey && INVOICE_PACKAGES[data.pkgKey] ? INVOICE_PACKAGES[data.pkgKey].price : "");
+  document.getElementById("invPkgPrice")?.value = data.pkgPrice !== undefined ? data.pkgPrice : (data.pkgKey && INVOICE_PACKAGES[data.pkgKey] ? INVOICE_PACKAGES[data.pkgKey].price : "");
   _invAddonSelections = {};
   window._invLegacyAddonActive = false;
   if (Array.isArray(data.addonItems) && data.addonItems.length > 0) {
@@ -22577,27 +22579,27 @@ function loadInvoiceIntoEditor(invId) {
   } else if (data.addonDesc && data.addonDesc.toLowerCase() !== "nil" && Number(data.addonQty) > 0) {
     window._invLegacyAddonActive = true;
   }
-  document.getElementById("invAddonDesc").value = data.addonDesc || "Nil";
-  document.getElementById("invAddonQty").value = data.addonQty || 0;
-  document.getElementById("invAddonPrice").value = data.addonPrice || 0;
+  document.getElementById("invAddonDesc")?.value = data.addonDesc || "Nil";
+  document.getElementById("invAddonQty")?.value = data.addonQty || 0;
+  document.getElementById("invAddonPrice")?.value = data.addonPrice || 0;
   renderInvoiceAddonCatalog();
-  document.getElementById("invAdvDesc").value = data.advDesc || "Utility & Miscellaneous Fees / 水電及雜項預繳";
-  document.getElementById("invAdvQty").value = data.advQty !== undefined ? data.advQty : 1;
-  document.getElementById("invAdvPrice").value = data.advPrice !== undefined ? data.advPrice : 500;
+  document.getElementById("invAdvDesc")?.value = data.advDesc || "Utility & Miscellaneous Fees / 水電及雜項預繳";
+  document.getElementById("invAdvQty")?.value = data.advQty !== undefined ? data.advQty : 1;
+  document.getElementById("invAdvPrice")?.value = data.advPrice !== undefined ? data.advPrice : 500;
   const otherDescEl = document.getElementById("invOtherDesc");
   if (otherDescEl) {
     otherDescEl.value = updateInvOtherDescCounterUI(data.otherDesc || "");
   }
-  document.getElementById("invOtherAmount").value = data.otherAmount || 0;
-  document.getElementById("invCurrency").value = data.currency || "HKD";
+  document.getElementById("invOtherAmount")?.value = data.otherAmount || 0;
+  document.getElementById("invCurrency")?.value = data.currency || "HKD";
 
-  document.getElementById("invCustSignName").value = data.custSignName || "";
-  document.getElementById("invCustSignDate").value = data.custSignDate || "";
+  document.getElementById("invCustSignName")?.value = data.custSignName || "";
+  document.getElementById("invCustSignDate")?.value = data.custSignDate || "";
   const custPickerEl = document.getElementById("invCustSignDatePicker");
   if (custPickerEl) custPickerEl.value = parseFlexibleEnglishOrIsoDate(data.custSignDate || "") || "";
-  document.getElementById("invAuthSignName").value = data.authSignName || "";
+  document.getElementById("invAuthSignName")?.value = data.authSignName || "";
   const cleanAuthDateStr = String(data.authSignDate || "").replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, "$1 $2 $3");
-  document.getElementById("invAuthSignDate").value = cleanAuthDateStr;
+  document.getElementById("invAuthSignDate")?.value = cleanAuthDateStr;
   const authPickerEl = document.getElementById("invAuthSignDatePicker");
   if (authPickerEl) authPickerEl.value = parseFlexibleEnglishOrIsoDate(cleanAuthDateStr) || "";
 
@@ -22936,23 +22938,23 @@ function openInvoicePaymentModal(invId, e) {
   _editingPayInvoiceId = invId;
   const fullName = [inv.custTitle, inv.custName].filter(Boolean).join(" ") || "未填寫客戶姓名";
   const cur = inv.currency || "HKD";
-  document.getElementById("invPayModalRefBadge").textContent = inv.refNo || "未編訂 Ref";
-  document.getElementById("invPayModalCustDesc").textContent = `${fullName} · 應付總額：${formatMoneyCommas(inv.grandTotal || 0)} ${cur}`;
-  document.getElementById("invPayModalErr").style.display = "none";
+  document.getElementById("invPayModalRefBadge")?.textContent = inv.refNo || "未編訂 Ref";
+  document.getElementById("invPayModalCustDesc")?.textContent = `${fullName} · 應付總額：${formatMoneyCommas(inv.grandTotal || 0)} ${cur}`;
+  document.getElementById("invPayModalErr")?.style.display = "none";
 
   const todayIso = formatIsoLocal(new Date());
   const defaultDmy = inv.paymentDate || formatDMYFromISO(todayIso);
   const parsedIso = parseDMYToISO(defaultDmy) || todayIso;
-  document.getElementById("invPayDateText").value = defaultDmy;
-  document.getElementById("invPayDatePicker").value = parsedIso;
-  document.getElementById("invPayMethodInput").value = inv.paymentMethod || "";
+  document.getElementById("invPayDateText")?.value = defaultDmy;
+  document.getElementById("invPayDatePicker")?.value = parsedIso;
+  document.getElementById("invPayMethodInput")?.value = inv.paymentMethod || "";
 
   selectInvPaymentStatusTab(inv.paymentStatus === "paid" ? "paid" : "unpaid");
-  document.getElementById("invPaymentModal").classList.add("active");
+  document.getElementById("invPaymentModal")?.classList.add("active");
 }
 
 function closeInvPaymentModal() {
-  document.getElementById("invPaymentModal").classList.remove("active");
+  document.getElementById("invPaymentModal")?.classList.remove("active");
   _editingPayInvoiceId = "";
 }
 
@@ -22970,10 +22972,10 @@ function selectInvPaymentStatusTab(status) {
     btnUnpaid.style.color = "#64748B";
     btnUnpaid.style.border = "1.2px solid #CBD5E1";
     detailsBox.style.display = "block";
-    if (!document.getElementById("invPayDateText").value.trim()) {
+    if (!document.getElementById("invPayDateText")?.value.trim()) {
       const todayIso = formatIsoLocal(new Date());
-      document.getElementById("invPayDateText").value = formatDMYFromISO(todayIso);
-      document.getElementById("invPayDatePicker").value = todayIso;
+      document.getElementById("invPayDateText")?.value = formatDMYFromISO(todayIso);
+      document.getElementById("invPayDatePicker")?.value = todayIso;
     }
   } else {
     btnUnpaid.style.background = "linear-gradient(135deg, #D97706 0%, #B45309 100%)";
@@ -22984,7 +22986,7 @@ function selectInvPaymentStatusTab(status) {
     btnPaid.style.border = "1.2px solid #CBD5E1";
     detailsBox.style.display = "none";
   }
-  document.getElementById("invPayModalErr").style.display = "none";
+  document.getElementById("invPayModalErr")?.style.display = "none";
 }
 
 function handleInvPayDateTextInput(el) {
@@ -22998,12 +23000,12 @@ function handleInvPayDateTextInput(el) {
   }
   el.value = formatted;
   const iso = parseDMYToISO(formatted);
-  if (iso) document.getElementById("invPayDatePicker").value = iso;
+  if (iso) document.getElementById("invPayDatePicker")?.value = iso;
 }
 
 function handleInvPayDatePicked(isoVal) {
   if (!isoVal) return;
-  document.getElementById("invPayDateText").value = formatDMYFromISO(isoVal);
+  document.getElementById("invPayDateText")?.value = formatDMYFromISO(isoVal);
 }
 
 function pickInvPayMethodPreset(methodLabel) {
@@ -23602,13 +23604,13 @@ function toggleInvoicePreview(show) {
   wrapper.classList.remove("only-p3-mode");
   wrapper.classList.add("active");
   wrapper.classList.add("invoice-preview-mode");
-  document.getElementById("homeScreen").style.display = "none";
-  document.getElementById("editorContainer").style.display = "none";
-  document.getElementById("invoiceEditorContainer").style.display = "none";
-  document.getElementById("mainTabs").style.display = "none";
+  document.getElementById("homeScreen")?.style.display = "none";
+  document.getElementById("editorContainer")?.style.display = "none";
+  document.getElementById("invoiceEditorContainer")?.style.display = "none";
+  document.getElementById("mainTabs")?.style.display = "none";
   const invTabs = document.getElementById("invoiceTabs");
   if (invTabs) invTabs.style.display = "none";
-  document.getElementById("editorBottomBar").style.display = "none";
+  document.getElementById("editorBottomBar")?.style.display = "none";
   const actRow = document.getElementById("topbarActionsRow");
   if (actRow) actRow.classList.remove("active");
   window.scrollTo(0, 0);
@@ -25104,13 +25106,10 @@ async function initClientRemoteSignModeIfRequested() {
   if (gateScreen) gateScreen.style.display = "none";
   const pubScreen = document.getElementById("publicShowcaseScreen");
   if (pubScreen) pubScreen.style.display = "none";
-  document.getElementById("appTopbar").style.display = "none";
-  document.getElementById("homeScreen").style.display = "none";
-  document.getElementById("mainTabs").style.display = "none";
-  document.getElementById("invoiceTabs").style.display = "none";
-  document.getElementById("editorContainer").style.display = "none";
-  document.getElementById("invoiceEditorContainer").style.display = "none";
-  document.getElementById("editorBottomBar").style.display = "none";
+  ["appTopbar", "homeScreen", "mainTabs", "invoiceTabs", "editorContainer", "invoiceEditorContainer", "editorBottomBar"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
 
   const remoteScreen = document.getElementById("clientRemoteSignScreen");
   if (remoteScreen) remoteScreen.style.display = "block";
@@ -25508,17 +25507,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v4.0.9-P",
+    version: "v4.0.10-P",
     date: "2026-12-12",
     isLatest: true,
-    title: "雲端連線秒開優化（v4.0.9-P 員工工作台加速版）",
+    title: "雲端連線秒開優化（v4.0.10-P 員工工作台加速版）",
     highlights: [
       "修復啟動瞬間 pageshow 重複觸發全量伺服器拉取（forceCloudReconcileNow）導致雲端指示燈停留黃燈約 15 秒之問題。",
       "啟用 Firestore WebChannel 快速長輪詢偵測（experimentalAutoDetectLongPolling），並於首個核心集合（客戶／報告／發票）連通後即時亮起綠燈，實現 1–2 秒秒連同步。"
     ]
   },
   {
-    version: "v4.0.9-P",
+    version: "v4.0.10-P",
     date: "2026-12-12",
     isLatest: false,
     title: "獨立雙端架構正式升級（v4.0.0-S 員工工作台專屬版）",
@@ -25530,7 +25529,7 @@ const APP_CHANGELOG_ENTRIES = [
     ]
   },
   {
-    version: "v4.0.9-P",
+    version: "v4.0.10-P",
     date: "2026-12-12",
     isLatest: false,
     title: "優化英文版主標題與統一聯絡我們區塊標題字體樣式",
@@ -29122,7 +29121,7 @@ function openServiceFabDetailModal(catKey, index, isPlaybookMode) {
   _activeFabIndex = Math.max(0, Math.min(index, _activeFabList.length - 1));
   updateFabModalHeaderBadge(catKey);
   renderServiceFabModalBody();
-  document.getElementById("serviceFabDetailModal").classList.add("active");
+  document.getElementById("serviceFabDetailModal")?.classList.add("active");
   lockServiceFabModalUniformMaxHeight();
 }
 
@@ -29148,7 +29147,7 @@ function navigateServiceFabModal(step) {
 
 function closeServiceFabDetailModal() {
   _isStaffPlaybookModalMode = false;
-  document.getElementById("serviceFabDetailModal").classList.remove("active");
+  document.getElementById("serviceFabDetailModal")?.classList.remove("active");
 }
 
 function renderServiceFabModalBody() {
@@ -29758,7 +29757,7 @@ function openPortalConfirmModal({ title, badge, desc, requirePwd, placeholder, a
   }
   const err = document.getElementById("staffPortalPwdErr");
   if (err) err.style.display = "none";
-  document.getElementById("staffPortalPwdModal").classList.add("active");
+  document.getElementById("staffPortalPwdModal")?.classList.add("active");
   if (requirePwd && inp) {
     setTimeout(() => inp.focus(), 80);
   }
@@ -29790,7 +29789,7 @@ function resetMobileViewportScale() {
 }
 
 function closeStaffPortalPwdModal() {
-  document.getElementById("staffPortalPwdModal").classList.remove("active");
+  document.getElementById("staffPortalPwdModal")?.classList.remove("active");
   _pendingPortalAction = null;
   _requirePortalPwd = false;
   resetMobileViewportScale();
@@ -29945,13 +29944,13 @@ function showStaffHomeLockGateView() {
   if (gate) gate.style.display = "block";
   if (pub) pub.style.display = "none";
   if (staff) staff.style.display = "none";
-  document.getElementById("editorContainer").style.display = "none";
+  document.getElementById("editorContainer")?.style.display = "none";
   const invEd = document.getElementById("invoiceEditorContainer");
   if (invEd) invEd.style.display = "none";
-  document.getElementById("mainTabs").style.display = "none";
+  document.getElementById("mainTabs")?.style.display = "none";
   const invTabs = document.getElementById("invoiceTabs");
   if (invTabs) invTabs.style.display = "none";
-  document.getElementById("editorBottomBar").style.display = "none";
+  document.getElementById("editorBottomBar")?.style.display = "none";
   const actRow = document.getElementById("topbarActionsRow");
   if (actRow) actRow.classList.remove("active");
   window._isInStaffWorkspace = false;
@@ -30035,13 +30034,13 @@ function showPublicShowcaseView() {
   const staff = document.getElementById("homeScreen");
   if (pub) pub.style.display = "block";
   if (staff) staff.style.display = "none";
-  document.getElementById("editorContainer").style.display = "none";
+  document.getElementById("editorContainer")?.style.display = "none";
   const invEd = document.getElementById("invoiceEditorContainer");
   if (invEd) invEd.style.display = "none";
-  document.getElementById("mainTabs").style.display = "none";
+  document.getElementById("mainTabs")?.style.display = "none";
   const invTabs = document.getElementById("invoiceTabs");
   if (invTabs) invTabs.style.display = "none";
-  document.getElementById("editorBottomBar").style.display = "none";
+  document.getElementById("editorBottomBar")?.style.display = "none";
   const actRow = document.getElementById("topbarActionsRow");
   if (actRow) actRow.classList.remove("active");
   window._isInStaffWorkspace = false;
@@ -30136,16 +30135,16 @@ function openClientLedgerModal(e, ref) {
   const db = getCustomers();
   const c = db[_activeLedgerRef];
   if (!c) return;
-  document.getElementById("ledgerModalRefPill").textContent = _activeLedgerRef;
-  document.getElementById("ledgerModalCustName").textContent = `${c.custTitle || ""} ${c.custName || ""} · ${c.program || ""}`.trim();
-  document.getElementById("ledgerEntryNote").value = "";
-  document.getElementById("ledgerEntryAmount").value = "";
+  document.getElementById("ledgerModalRefPill")?.textContent = _activeLedgerRef;
+  document.getElementById("ledgerModalCustName")?.textContent = `${c.custTitle || ""} ${c.custName || ""} · ${c.program || ""}`.trim();
+  document.getElementById("ledgerEntryNote")?.value = "";
+  document.getElementById("ledgerEntryAmount")?.value = "";
   renderClientLedgerModalBody();
-  document.getElementById("clientLedgerModal").classList.add("active");
+  document.getElementById("clientLedgerModal")?.classList.add("active");
 }
 
 function closeClientLedgerModal() {
-  document.getElementById("clientLedgerModal").classList.remove("active");
+  document.getElementById("clientLedgerModal")?.classList.remove("active");
   _activeLedgerRef = "";
 }
 
@@ -30158,8 +30157,8 @@ function renderClientLedgerModalBody() {
     else totalOut += amt;
   });
   const net = totalIn - totalOut;
-  document.getElementById("ledgerTotalIn").textContent = `฿${totalIn.toLocaleString()}`;
-  document.getElementById("ledgerTotalOut").textContent = `฿${totalOut.toLocaleString()}`;
+  document.getElementById("ledgerTotalIn")?.textContent = `฿${totalIn.toLocaleString()}`;
+  document.getElementById("ledgerTotalOut")?.textContent = `฿${totalOut.toLocaleString()}`;
   const netEl = document.getElementById("ledgerNetBalance");
   netEl.textContent = `${net >= 0 ? "+" : "-"}฿${Math.abs(net).toLocaleString()}`;
   netEl.style.color = net >= 0 ? "#15803D" : "#DC2626";
@@ -30194,10 +30193,10 @@ function renderClientLedgerModalBody() {
 
 function addClientLedgerEntry() {
   if (!_activeLedgerRef) return;
-  const type = document.getElementById("ledgerEntryType").value;
-  const category = document.getElementById("ledgerEntryCat").value;
-  const note = (document.getElementById("ledgerEntryNote").value || "").trim() || category;
-  const amount = parseFloat(document.getElementById("ledgerEntryAmount").value || "0");
+  const type = document.getElementById("ledgerEntryType")?.value;
+  const category = document.getElementById("ledgerEntryCat")?.value;
+  const note = (document.getElementById("ledgerEntryNote")?.value || "").trim() || category;
+  const amount = parseFloat(document.getElementById("ledgerEntryAmount")?.value || "0");
   if (!amount || amount <= 0) {
     showToast("⚠️ 請輸入有效金額");
     return;
@@ -30218,8 +30217,8 @@ function addClientLedgerEntry() {
   db[_activeLedgerRef] = c;
   setCustomers(db);
   if (typeof syncCustomerToCloud === "function") syncCustomerToCloud(c);
-  document.getElementById("ledgerEntryNote").value = "";
-  document.getElementById("ledgerEntryAmount").value = "";
+  document.getElementById("ledgerEntryNote")?.value = "";
+  document.getElementById("ledgerEntryAmount")?.value = "";
   renderClientLedgerModalBody();
   renderHomeCustomerList();
   showToast("✓ 已儲存收支記帳紀錄");
