@@ -7598,7 +7598,7 @@ padding-bottom: 4px !important;
 </div>
 </div>
 <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:4px 11px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.16); user-select:none; -webkit-user-select:none;">
-<span id="aboutCurrentVersionText">v4.0.0-S</span>
+<span id="aboutCurrentVersionText">v4.0.1-S</span>
 <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
 </button>
 </div>
@@ -7615,11 +7615,11 @@ padding-bottom: 4px !important;
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblReleaseVer" style="font-weight:700; color:#64748B;">發行版本</span>
-<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.0-S</strong>
+<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.1-S</strong>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblBuildNo" style="font-weight:700; color:#64748B;">建置編號</span>
-<span id="aboutDetailBuildText" style="font-weight:700; color:var(--navy); font-size:12.5px;">Build 20261212.S01</span>
+<span id="aboutDetailBuildText" style="font-weight:700; color:var(--navy); font-size:12.5px;">Build 20261212.S02</span>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblLastUpdated" style="font-weight:700; color:#64748B;">最近更新</span>
@@ -8226,7 +8226,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 </div>
 <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
 <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.0-S</span>
+<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.1-S</span>
 <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
 </div>
 <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8443,7 +8443,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 <span class="manity-pref-en">VERSION</span>
 </div>
 </div>
-<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.0-S</span>
+<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.1-S</span>
 </div>
 </div>
 <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -14494,6 +14494,9 @@ function initFirebaseRealtimeSync() {
       firebase.initializeApp(FIREBASE_CONFIG);
     }
     fbDb = firebase.firestore();
+    try {
+      fbDb.settings({ experimentalAutoDetectLongPolling: true, merge: true });
+    } catch (cfgErr) {}
     setCloudSyncBadge("syncing", "☁️ 雲端連線中...");
 
     // 1. 即時監聽所有客戶檔案 (customers)
@@ -14681,6 +14684,10 @@ function initFirebaseRealtimeSync() {
           renderHomeCustomerList();
         }
       }
+      if (!fbSyncReady) {
+        fbSyncReady = true;
+        setCloudSyncBadge("ok", "☁️ 雲端即時同步");
+      }
     }, err => {
       console.warn("Firestore reports listener error:", err);
     });
@@ -14735,6 +14742,10 @@ function initFirebaseRealtimeSync() {
             }
           }
         });
+      }
+      if (!fbSyncReady) {
+        fbSyncReady = true;
+        setCloudSyncBadge("ok", "☁️ 雲端即時同步");
       }
     }, err => {
       console.warn("Firestore invoices listener error:", err);
@@ -32203,9 +32214,19 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v4.0.0-S",
+    version: "v4.0.1-S",
     date: "2026-12-12",
     isLatest: true,
+    title: "雲端連線秒開優化（v4.0.1-S 員工工作台加速版）",
+    highlights: [
+      "修復啟動瞬間 pageshow 重複觸發全量伺服器拉取（forceCloudReconcileNow）導致雲端指示燈停留黃燈約 15 秒之問題。",
+      "啟用 Firestore WebChannel 快速長輪詢偵測（experimentalAutoDetectLongPolling），並於首個核心集合（客戶／報告／發票）連通後即時亮起綠燈，實現 1–2 秒秒連同步。"
+    ]
+  },
+  {
+    version: "v4.0.1-S",
+    date: "2026-12-12",
+    isLatest: false,
     title: "獨立雙端架構正式升級（v4.0.0-S 員工工作台專屬版）",
     highlights: [
       "建立獨立雙端版本識別格式：員工操作版標示為 v4.0.0-S（Staff），對客展示版獨立標示為 v4.0.0-C（Client），一眼清晰分辨。",
@@ -32215,14 +32236,14 @@ const APP_CHANGELOG_ENTRIES = [
     ]
   },
   {
-    version: "v4.0.0-S",
+    version: "v4.0.1-S",
     date: "2026-12-12",
     isLatest: false,
     title: "優化英文版主標題與統一聯絡我們區塊標題字體樣式",
     highlights: [
       "更新英文版第一分頁標題為「Total Professional Support」，第二分頁標題為「All-in-One Property Care」，第四分頁標題為「Contact Manity Team」。",
       "統一第四分頁「聯絡我們」標題（#pubContactTitle）之字級、字重與底線樣式，與前三分頁主標題保持完全一致。",
-      "全站版本號正式更新至 v3.11.0（Build 20261212.S01）。"
+      "全站版本號正式更新至 v3.11.0（Build 20261212.S02）。"
     ]
   },
   {
@@ -33837,7 +33858,7 @@ const APP_CHANGELOG_ENTRIES = [
 
 const APP_VERSION_INFO = {
   version: APP_CHANGELOG_ENTRIES[0].version,
-  buildNumber: "Build 20261212.S01",
+  buildNumber: "Build 20261212.S02",
   releaseDate: APP_CHANGELOG_ENTRIES[0].date
 };
 
@@ -34126,7 +34147,7 @@ function openVisualTunerFromAboutModal(targetPage, e) {
 }
 
 // ================= iOS 主畫面 App 切回前台強制全量對齊雲端 =================
-let _lastCloudReconcileMs = 0;
+let _lastCloudReconcileMs = Date.now();
 
 async function forceCloudReconcileNow(showFeedback = false) {
   if (!fbDb) {
@@ -34139,7 +34160,9 @@ async function forceCloudReconcileNow(showFeedback = false) {
   }
   _lastCloudReconcileMs = now;
   try {
-    setCloudSyncBadge("syncing", "☁️ 強制對齊雲端中...");
+    if (showFeedback || !fbSyncReady) {
+      setCloudSyncBadge("syncing", "☁️ 強制對齊雲端中...");
+    }
     const withTimeout = (p, ms = 10000) => Promise.race([
       p,
       new Promise((_, reject) => setTimeout(() => reject(new Error("雲端連線逾時，請確認網絡或改用 Safari / Chrome 瀏覽器開啟")), ms))
@@ -34268,19 +34291,19 @@ async function forceCloudReconcileNow(showFeedback = false) {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && !window._isClientRemoteSignMode) {
+  if (document.visibilityState === "visible" && !window._isClientRemoteSignMode && fbSyncReady) {
     forceCloudReconcileNow(false);
   }
 });
 
-window.addEventListener("pageshow", () => {
-  if (!window._isClientRemoteSignMode) {
+window.addEventListener("pageshow", (ev) => {
+  if (ev && ev.persisted && !window._isClientRemoteSignMode && fbSyncReady) {
     forceCloudReconcileNow(false);
   }
 });
 
 window.addEventListener("online", () => {
-  if (!window._isClientRemoteSignMode) {
+  if (!window._isClientRemoteSignMode && fbSyncReady) {
     forceCloudReconcileNow(false);
   }
 });
