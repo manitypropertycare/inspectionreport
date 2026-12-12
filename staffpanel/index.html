@@ -7598,7 +7598,7 @@ padding-bottom: 4px !important;
 </div>
 </div>
 <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:4px 11px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.16); user-select:none; -webkit-user-select:none;">
-<span id="aboutCurrentVersionText">v4.0.1-S</span>
+<span id="aboutCurrentVersionText">v4.0.2-S</span>
 <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
 </button>
 </div>
@@ -7615,7 +7615,7 @@ padding-bottom: 4px !important;
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblReleaseVer" style="font-weight:700; color:#64748B;">發行版本</span>
-<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.1-S</strong>
+<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.2-S</strong>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblBuildNo" style="font-weight:700; color:#64748B;">建置編號</span>
@@ -8226,7 +8226,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 </div>
 <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
 <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.1-S</span>
+<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.2-S</span>
 <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
 </div>
 <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8443,7 +8443,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 <span class="manity-pref-en">VERSION</span>
 </div>
 </div>
-<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.1-S</span>
+<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.2-S</span>
 </div>
 </div>
 <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -30745,18 +30745,8 @@ let _remoteCustSigDataUrl = "";
 window._isClientRemoteSignMode = false;
 
 function buildClientSignUrlForInvId(invId) {
-  const isHttp = /^https?:$/i.test(window.location.protocol);
-  let base = "";
-  if (isHttp) {
-    base = window.location.origin + window.location.pathname;
-  } else {
-    base = (localStorage.getItem("manity_hosted_app_url") || "").trim();
-  }
-  if (!base) {
-    return `?sign_inv=${encodeURIComponent(invId)}`;
-  }
-  const sep = base.includes("?") ? "&" : "?";
-  return `${base}${sep}sign_inv=${encodeURIComponent(invId)}`;
+  const base = "https://manity.homes/index.html";
+  return `${base}?sign_inv=${encodeURIComponent(invId)}`;
 }
 
 function handleHostedBaseUrlChange(val) {
@@ -31406,17 +31396,8 @@ let _remoteViewReportDoc = null;
 
 function buildClientViewUrlForReport(refNo, inspNo) {
   const token = `${String(refNo || "").trim()}__${String(inspNo || "1").trim()}`;
-  let base = "";
-  if (/^https?:$/i.test(window.location.protocol)) {
-    base = window.location.origin + window.location.pathname;
-  } else {
-    base = (localStorage.getItem("manity_hosted_app_url") || "").trim();
-  }
-  if (!base) {
-    return `?view_rpt=${encodeURIComponent(token)}`;
-  }
-  const sep = base.includes("?") ? "&" : "?";
-  return `${base}${sep}view_rpt=${encodeURIComponent(token)}`;
+  const base = "https://manity.homes/index.html";
+  return `${base}?view_rpt=${encodeURIComponent(token)}`;
 }
 
 function isReportClientLinkSent(rec) {
@@ -32214,17 +32195,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v4.0.1-S",
+    version: "v4.0.2-S",
     date: "2026-12-12",
     isLatest: true,
-    title: "雲端連線秒開優化（v4.0.1-S 員工工作台加速版）",
+    title: "雲端連線秒開優化（v4.0.2-S 員工工作台加速版）",
     highlights: [
       "修復啟動瞬間 pageshow 重複觸發全量伺服器拉取（forceCloudReconcileNow）導致雲端指示燈停留黃燈約 15 秒之問題。",
       "啟用 Firestore WebChannel 快速長輪詢偵測（experimentalAutoDetectLongPolling），並於首個核心集合（客戶／報告／發票）連通後即時亮起綠燈，實現 1–2 秒秒連同步。"
     ]
   },
   {
-    version: "v4.0.1-S",
+    version: "v4.0.2-S",
     date: "2026-12-12",
     isLatest: false,
     title: "獨立雙端架構正式升級（v4.0.0-S 員工工作台專屬版）",
@@ -32236,7 +32217,7 @@ const APP_CHANGELOG_ENTRIES = [
     ]
   },
   {
-    version: "v4.0.1-S",
+    version: "v4.0.2-S",
     date: "2026-12-12",
     isLatest: false,
     title: "優化英文版主標題與統一聯絡我們區塊標題字體樣式",
@@ -36578,8 +36559,13 @@ function requestStaffRegisterWithPlan(pkgKey) {
 
 const STAFF_HOME_LOCK_STORAGE_KEY = "manity_staff_home_locked";
 
-function isStaffHomeLockEnabled() { return false; } catch (e) {
-    return false;
+function isStaffHomeLockEnabled() {
+  try {
+    const v = localStorage.getItem(STAFF_HOME_LOCK_STORAGE_KEY);
+    if (v === "0") return false;
+    return true;
+  } catch (e) {
+    return true;
   }
 }
 
