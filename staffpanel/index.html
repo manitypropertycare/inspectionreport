@@ -7598,7 +7598,7 @@ padding-bottom: 4px !important;
 </div>
 </div>
 <button type="button" id="aboutCurrentVersionPill" onclick="toggleAboutSecretAdminPopover(event)" style="cursor:default; display:inline-flex; align-items:center; gap:4px; padding:4px 11px; border-radius:999px; background:linear-gradient(135deg, #FBF6EA 0%, #F3E7CA 100%); border:1.2px solid var(--gold); color:var(--navy); font-size:11.5px; font-weight:800; box-shadow:0 1px 4px rgba(182,154,88,0.16); user-select:none; -webkit-user-select:none;">
-<span id="aboutCurrentVersionText">v4.0.2-S</span>
+<span id="aboutCurrentVersionText">v4.0.5-S</span>
 <span id="aboutCurrentVersionChevron" style="display:none; font-size:9px; color:#8C6D23;">▾</span>
 </button>
 </div>
@@ -7615,7 +7615,7 @@ padding-bottom: 4px !important;
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblReleaseVer" style="font-weight:700; color:#64748B;">發行版本</span>
-<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.2-S</strong>
+<strong id="aboutDetailVersionText" style="color:#8C6D23; font-size:14px; font-weight:800;">v4.0.5-S</strong>
 </div>
 <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:1px dashed #E8DEC4;">
 <span id="aboutLblBuildNo" style="font-weight:700; color:#64748B;">建置編號</span>
@@ -8226,7 +8226,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 </div>
 <div style="display:flex; align-items:center; gap:9px; flex-shrink:0;">
 <div style="display:inline-flex; align-items:center; gap:5px; user-select:none;">
-<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.2-S</span>
+<span id="topbarVersionBadge" style="color:#9CA3AF; font-size:10.5px; font-weight:500; letter-spacing:0.3px; line-height:1; cursor:default;">v4.0.5-S</span>
 <span id="cloudSyncBadge" class="cloud-status-orb syncing" title="雲端連線狀態" aria-label="雲端連線狀態"></span>
 </div>
 <div class="cust-menu-wrap" style="flex-shrink:0;">
@@ -8443,7 +8443,7 @@ Manity+ 由 Manity Property Care 國際團隊自主研發，專為泰國物業�
 <span class="manity-pref-en">VERSION</span>
 </div>
 </div>
-<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.2-S</span>
+<span id="dropdownMenuVersionText" class="manity-pref-ver-val">v4.0.5-S</span>
 </div>
 </div>
 <input type="file" id="restoreJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonFileSelected(event)">
@@ -31791,6 +31791,10 @@ async function initClientRemoteSignModeIfRequested() {
   if (!signInvId && !viewRptToken) return false;
 
   window._isClientRemoteSignMode = true;
+  const gateScreen = document.getElementById("staffHomeLockGateScreen");
+  if (gateScreen) gateScreen.style.display = "none";
+  const pubScreen = document.getElementById("publicShowcaseScreen");
+  if (pubScreen) pubScreen.style.display = "none";
   document.getElementById("appTopbar").style.display = "none";
   document.getElementById("homeScreen").style.display = "none";
   document.getElementById("mainTabs").style.display = "none";
@@ -32195,17 +32199,17 @@ document.addEventListener("DOMContentLoaded", () => {
 // ================= 系統版本與更新日誌 (國際標準語意化版本格式 vX.X.X) =================
 const APP_CHANGELOG_ENTRIES = [
   {
-    version: "v4.0.2-S",
+    version: "v4.0.5-S",
     date: "2026-12-12",
     isLatest: true,
-    title: "雲端連線秒開優化（v4.0.2-S 員工工作台加速版）",
+    title: "雲端連線秒開優化（v4.0.5-S 員工工作台加速版）",
     highlights: [
       "修復啟動瞬間 pageshow 重複觸發全量伺服器拉取（forceCloudReconcileNow）導致雲端指示燈停留黃燈約 15 秒之問題。",
       "啟用 Firestore WebChannel 快速長輪詢偵測（experimentalAutoDetectLongPolling），並於首個核心集合（客戶／報告／發票）連通後即時亮起綠燈，實現 1–2 秒秒連同步。"
     ]
   },
   {
-    version: "v4.0.2-S",
+    version: "v4.0.5-S",
     date: "2026-12-12",
     isLatest: false,
     title: "獨立雙端架構正式升級（v4.0.0-S 員工工作台專屬版）",
@@ -32217,7 +32221,7 @@ const APP_CHANGELOG_ENTRIES = [
     ]
   },
   {
-    version: "v4.0.2-S",
+    version: "v4.0.5-S",
     date: "2026-12-12",
     isLatest: false,
     title: "優化英文版主標題與統一聯絡我們區塊標題字體樣式",
@@ -36498,6 +36502,10 @@ function handleMenuReturnStaffClick(ev) {
   if (ev) ev.stopPropagation();
   const dd = document.getElementById("homeBackupDropdown");
   if (dd) dd.classList.remove("open");
+  if (!_staffPortalUnlocked) {
+    if (typeof showStaffHomeLockGateView === "function") showStaffHomeLockGateView();
+    return;
+  }
   if (typeof showStaffWorkspaceView === "function") {
     showStaffWorkspaceView();
   }
@@ -36510,12 +36518,7 @@ function handleMenuReturnClientClick(ev) {
   if (ev) ev.stopPropagation();
   const dd = document.getElementById("homeBackupDropdown");
   if (dd) dd.classList.remove("open");
-  if (typeof showPublicShowcaseView === "function") {
-    showPublicShowcaseView();
-  }
-  if (typeof showToast === "function") {
-    showToast("✓ 已返回對客戶展示主頁");
-  }
+  window.location.href = "https://manity.homes/";
 }
 
 function enterPublicShowcaseWithPwd() {
@@ -36613,6 +36616,12 @@ function setStaffHomeLockMode(enable) {
 }
 
 function showStaffHomeLockGateView() {
+  const _p = new URLSearchParams(window.location.search || "");
+  if (window._isClientRemoteSignMode || (_p.get("sign_inv") || "").trim() || (_p.get("view_rpt") || "").trim()) {
+    const g = document.getElementById("staffHomeLockGateScreen");
+    if (g) g.style.display = "none";
+    return;
+  }
   const gate = document.getElementById("staffHomeLockGateScreen");
   const pub = document.getElementById("publicShowcaseScreen");
   const staff = document.getElementById("homeScreen");
@@ -36638,12 +36647,7 @@ function showStaffHomeLockGateView() {
   const langRow = document.getElementById("menuClientLangRow");
   const fontRow = document.getElementById("menuClientFontRow");
   if (retItem) {
-    retItem.style.display = "flex";
-    retItem.setAttribute("onclick", "handleMenuReturnStaffClick(event)");
-    const lbl = document.getElementById("menuStaffReturnClientLabel");
-    if (lbl) lbl.textContent = "返回員工工作台";
-    const enLbl = retItem.querySelector(".manity-pref-en");
-    if (enLbl) enLbl.textContent = "STAFF WORKSPACE";
+    retItem.style.display = "none";
   }
   if (lockRow) lockRow.style.display = "none";
   if (bkpItem) bkpItem.style.display = "none";
@@ -36700,10 +36704,14 @@ function unlockStaffHomeGate() {
 
 function switchFromLockGateToPublicShowcase() {
   resetMobileViewportScale();
-  showPublicShowcaseView();
+  window.location.href = "https://manity.homes/";
 }
 
 function showPublicShowcaseView() {
+  if (/^https?:$/i.test(window.location.protocol) && window.location.pathname.includes("staffpanel")) {
+    window.location.href = "https://manity.homes/";
+    return;
+  }
   const gate = document.getElementById("staffHomeLockGateScreen");
   if (gate) gate.style.display = "none";
   const pub = document.getElementById("publicShowcaseScreen");
@@ -36741,6 +36749,10 @@ function showPublicShowcaseView() {
 }
 
 function showStaffWorkspaceView() {
+  if (isStaffHomeLockEnabled() && !_staffPortalUnlocked) {
+    showStaffHomeLockGateView();
+    return;
+  }
   const gate = document.getElementById("staffHomeLockGateScreen");
   if (gate) gate.style.display = "none";
   const pub = document.getElementById("publicShowcaseScreen");
@@ -36911,11 +36923,16 @@ function deleteClientLedgerEntry(entryId) {
   showToast("✓ 已刪除該筆收支紀錄");
 }
 
-// 初始化四步探索官網資料：若已開啟「鎖定員工版為主頁」則每次開啟先進入密碼驗證門，否則顯示「客戶展示主頁」
+// 初始化四步探索官網資料：若為客戶簽署/報告連結則隱藏所有後台畫面；否則若已開啟「鎖定員工版為主頁」則先進入密碼驗證門
 applyAppUiLanguage();
 _staffPortalUnlocked = false;
 syncStaffHomeLockToggleUI();
-if (isStaffHomeLockEnabled()) {
+const _bootUrlParams = new URLSearchParams(window.location.search || "");
+const _isBootRemoteClient = !!((_bootUrlParams.get("sign_inv") || "").trim() || (_bootUrlParams.get("view_rpt") || "").trim());
+if (_isBootRemoteClient) {
+  const _g = document.getElementById("staffHomeLockGateScreen");
+  if (_g) _g.style.display = "none";
+} else if (isStaffHomeLockEnabled()) {
   showStaffHomeLockGateView();
 } else {
   showStaffWorkspaceView();
